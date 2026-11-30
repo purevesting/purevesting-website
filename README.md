@@ -214,7 +214,7 @@ purevesting.com/ask/.
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
 | `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). |
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
-| `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; how it is worked out, as a drawing; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. Since 21 Nov 2026 (step 1.1). |
+| `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; how it is worked out, as a drawing; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
 | `zakat/` | "Zakat and giving": the zakat room's front page. Seven tiles (the zakat calculator, Nisab today, the three answer pages, Interest to give away, the purification calculator), then one card, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. Linked from /learn/. Since 30 Nov 2026 (step 1.3). |
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above). Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
@@ -239,7 +239,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool and Nisab today (with their scripts, the rates and the fonts) on the first visit to any page, so those three tools work in flight mode (step 1.5; raise VERSION by one whenever its PRECACHE list changes). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -424,7 +424,9 @@ screen code: it reads the boxes, calls zakat.js and draws the answer)
 
 **The screen.** On a phone the first screen is the quick calculator:
 three boxes (cash and bank, gold, what you must pay now) and the
-answer under them. "Add more" opens the full calculator in six groups:
+answer under them, down to its big amount, even on a 360px phone with
+the browser's address bar showing (a slightly smaller heading and less
+air on a phone: site.css, section 33, part 7; since step 1.5). "Add more" opens the full calculator in six groups:
 Money · Gold and silver · Investments · Property · Business (after the
 tick "I run a business or a shop") · What you owe. A phone shows one
 group at a time, with Back and Next; a computer shows them all, with
@@ -535,6 +537,34 @@ phone. Without JavaScript the banner shows, without its ✕.
 
 What stays all year: the app's four shortcuts, the zakat share picture
 and /zakat/checklist/.
+
+### The launch check (step 1.5)
+
+Before a big launch, run these nine checks again. Each was ✓ on 30 Nov
+2026.
+
+1. `node --test tests/`: all pass. `python3 scripts/check_site.py`: 0
+   ERROR.
+2. Flight mode: open any page once with internet, turn on flight mode,
+   open the zakat calculator, Interest to give away and Nisab today.
+   All three work (`sw.js` saves them on the first visit).
+3. On a 360px phone the first screen of the zakat calculator shows the
+   three boxes and the answer's big amount.
+4. With "reduce motion" on in the phone's settings, nothing moves or
+   fades in: everything is simply there (site.css, section 14).
+5. Every figure has its source and "as of" date (Sources, closed, at the
+   bottom; the figure points at it with `data-src`).
+   `assets/data/prices.json` is no more than 7 days old (its `as_of`).
+6. The zakat pages' titles are under 60 letters and descriptions under
+   160 (the checker warns past that).
+7. Each zakat page has its own link picture (`og:image`, 1200 × 630,
+   under 300 KB, which WhatsApp needs).
+8. Each page is in `sitemap.xml`, with the date it last changed.
+9. No published file, not even a code comment or a script, names a
+   madrasa, a school of thought, a council, a mufti or a standards
+   body. Their web addresses may appear only as links in the closed
+   Sources part. (The checker looks only at page text; for comments and
+   scripts, search the files by hand.)
 
 ### Building blocks, and their names in the HTML
 

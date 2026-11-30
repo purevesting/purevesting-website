@@ -428,9 +428,8 @@
        numbers, so the example reads correctly even with JavaScript
        switched off. The small script at the bottom of this page only
        makes the three inputs live. Scale: 0% to 50%, so a bar's --to is
-       the figure × 2 and a limit's --at is the limit × 2. (The ids still
-       say "aaoifi" for the international standard's row; visitors never
-       see them.)
+       the figure × 2 and a limit's --at is the limit × 2. (The ids say
+       "intl" for the international standard's row.)
        ============================================================ -->
 
   <section class="section reveal">
@@ -462,11 +461,11 @@
         <div class="limit-row">
           <div class="limit-head">
             <span class="limit-name">International standard <small>Debt up to 30% of market value</small></span>
-            <span class="chip chip-pass" id="c-aaoifi">&#10003; Within</span>
+            <span class="chip chip-pass" id="c-intl">&#10003; Within</span>
           </div>
           <div class="limit-meter">
-            <span class="limit-track"><span class="bar" id="b-aaoifi" style="--to: 44"></span><span class="limit-line" style="--at: 60"></span></span>
-            <span class="limit-value num" id="r-aaoifi" data-src="none">22.0%</span>
+            <span class="limit-track"><span class="bar" id="b-intl" style="--to: 44"></span><span class="limit-line" style="--at: 60"></span></span>
+            <span class="limit-value num" id="r-intl" data-src="none">22.0%</span>
           </div>
         </div>
         <div class="limit-row">
@@ -860,11 +859,11 @@
                  'total assets, zero or more for debt.';
 
   // One entry per row of the table. "base" is what debt is divided by:
-  // the international standard ("aaoifi") divides by market value, NSE
+  // the international standard ("intl") divides by market value, NSE
   // by total assets. Both limits are
   // "up to", so a result exactly on the limit still counts as within it.
   var screens = [
-    { id: 'aaoifi', limit: 30, base: mcap },
+    { id: 'intl',   limit: 30, base: mcap },
     { id: 'nse',    limit: 25, base: assets }
   ];
 

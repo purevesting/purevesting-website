@@ -202,7 +202,33 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       76 of 76 pass. Checker: 0 ERROR (with the banner on and off). sw.js
       unchanged (its PRECACHE list did not change). Open points: section
       0, item 38.
-- [ ] **1.5 Scholar's edits and launch**
+- [x] **1.5 The launch check** — done 30 Nov 2026, on branch
+      claude/sleepy-einstein-aaxhff (the branch this session was given,
+      built on step 1.4's branch); live once MAS says "go live". (The
+      plan first called it "Scholar's edits and launch"; the step MAS
+      gave was the nine-point launch check, so no scholar's edits were
+      made.) All nine checks ✓ (README.md, "The launch check"):
+      tests 76 of 76 pass, checker 0 ERROR (4 WARN, item 16); the
+      calculator, the interest tool and Nisab today work in flight mode
+      after one visit to the home page; the zakat calculator's three
+      boxes and its big amount on a 360px first screen; nothing moves
+      with "reduce motion" on (all 38 pages); every figure with its
+      source and date, prices.json from 27 Nov 2026 (3 days old); the
+      eight zakat pages' titles under 60 letters, descriptions under
+      160; each has a link picture (1200 × 630, under 100 KB, served to
+      WhatsApp by the live site); all in sitemap.xml with today's date;
+      no published file names a madrasa, school of thought, council,
+      mufti or standards body. Three fixes for the check: (1) sw.js
+      (v5) now also saves Nisab today and the two small ₹ fonts on the
+      first visit — before, Nisab today worked offline only if it had
+      been opened; (2) on a phone the zakat calculator's heading is a
+      little smaller and its boxes a little closer (site.css, section 33,
+      part 7), so the big amount ends at 717 px, not 764 — on screen even
+      with the browser's address bar showing; (3) the methodology page's
+      code used a standards body's short name as an id and in two
+      comments; it now says "intl" (visitors never saw it). sitemap:
+      Nisab today dated 30 Nov. What is left for MAS: section 0, item 39.
+      **Phase 1 finished on 30 November 2026.**
 
 ---
 
@@ -217,7 +243,10 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 30 November 2026, step 1.4 of the plan above: the Ramadan
+Last updated: 30 November 2026, step 1.5 of the plan above, the launch
+check — all nine checks ✓, and **phase 1 finished on 30 November 2026**
+(what is left for MAS: section 0, item 39). Earlier the same day, step
+1.4 of the plan above: the Ramadan
 switch — the season banner and the home page's zakat tile (both off until
 about two weeks before Ramadan), the app's four shortcuts, the zakat share
 picture, the printable /zakat/checklist/, and the Ramadan line on /join/
@@ -802,6 +831,62 @@ decision only he can make.
          changes every day): step 3 points to Nisab today. (i) The
          checklist is not in sw.js's list, so it is saved for offline
          use only once opened, like any page.
+
+- [ ] **39. After the launch check: three jobs (added 30 Nov, step 1.5).**
+      **A. Send the sitemap to Google again** (once step 1.5 is live).
+      1. Open **search.google.com/search-console** and sign in with the
+         Google account that owns purevesting.com.
+      2. Top left, in the property box, pick **purevesting.com**.
+      3. Left menu: **Indexing** → **Sitemaps**.
+      4. Under "Add a new sitemap", type **sitemap.xml** after the
+         address shown, and tap **Submit**.
+      5. It says "Sitemap submitted successfully". Tap **Got it**. In
+         the list below, "sitemap.xml" shows today's date under "Last
+         read" within a day or two, and "Success" under "Status".
+      **B. Test the calculator on one Android phone and one iPhone.**
+      Do the same on both: Chrome on the Android phone, Safari on the
+      iPhone.
+      1. With internet on, open **purevesting.com** (the home page) once
+         and wait until it has fully loaded. Close the tab.
+      2. Turn on **flight mode** (Android: swipe down from the top, tap
+         the plane. iPhone: swipe down from the top-right corner, tap
+         the plane).
+      3. Open the browser again and type **purevesting.com/zakat-calculator**.
+         The page opens. In "Cash and bank balance" type **500000**. Under
+         the boxes: "Your zakat ₹12,500". Without scrolling, you see the
+         three boxes and the ₹12,500.
+      4. Tap the **Gold** box and check that the number keypad opens (with
+         a dot). Type **10**, keep **22K**: the answer grows.
+      5. Type **purevesting.com/interest-to-give-away**. Type **412** in
+         Line 1 and **398** in Line 2: the total says **₹810**.
+      6. Type **purevesting.com/zakat/nisab-today**: the nisab shows, with
+         "As of" and a date.
+      7. Turn flight mode **off**. On the zakat calculator, tap **Share**:
+         the share sheet opens, with no amount in the picture.
+      8. Turn on less motion (iPhone: Settings → Accessibility → Motion →
+         **Reduce Motion**. Android: Settings → Accessibility → **Remove
+         animations**). Open purevesting.com: nothing fades or
+         slides in, everything is simply there. Turn it back off if you
+         like.
+      If any step fails, tell the website chat which phone and which
+      step.
+      **C. Gold and silver rates every day in Ramadan.** Nothing to run on
+      your computer: GitHub runs `scripts/update_prices.py` by itself
+      every morning after a working day (Tuesday to Saturday, 8:47 in
+      India; IBJA publishes nothing on weekends and holidays, so there is
+      nothing new on those days). In Ramadan, each morning:
+      1. Open **purevesting.com/zakat/nisab-today** and look at "As of":
+         it should be the last working day.
+      2. If it is older, open **github.com/purevesting/purevesting-website**
+         → the **Actions** tab at the top → in the left list, **Gold and
+         silver rate** → on the right, **Run workflow** → keep "Branch:
+         main" → the green **Run workflow** button.
+      3. Wait about two minutes and refresh. A green tick means the new
+         rates are saved and go live by themselves within a minute or
+         two. A red cross: GitHub also opens an issue, "The gold and
+         silver rate did not update", and emails you; ask the website
+         chat to fix it. The page keeps the last rates, with their date,
+         meanwhile.
 
 ---
 

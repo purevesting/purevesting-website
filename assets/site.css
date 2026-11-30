@@ -4477,6 +4477,21 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .zakat-method ol { margin: 0 0 var(--space-3); padding-left: 1.2rem; }
 .zakat-method li { margin-bottom: var(--space-2); }
 
+/* ON A PHONE, THE BOXES AND THE ANSWER'S AMOUNT ON THE FIRST SCREEN —
+   even on a 360px phone with the browser's address bar showing (step 1.5,
+   the launch check). A slightly smaller heading and less air between the
+   boxes, as on the other calculators (section 31). A computer keeps the
+   layout below. Shows on: /zakat-calculator/. */
+@media (max-width: 45.99em) {
+  .zakat-page h1 { font-size: 1.75rem; }
+  .zakat-page .standfirst { margin-bottom: var(--space-3); line-height: 1.45; }
+  .js .zakat-page .zakat-layout { gap: var(--space-3); }
+  .zakat-page .tool-form.is-quick { gap: var(--space-2); }
+  .zakat-page .tool-form.is-quick .step-group { gap: var(--space-2); }
+  .zakat-page .tool-form.is-quick .step-field { gap: var(--space-1); }
+  .zakat-page .zakat-answer { padding-top: var(--space-2); }
+}
+
 @media (min-width: 46em) {
   .js .zakat-layout {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
