@@ -146,7 +146,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       Open points: section 0, item 36.
 - [x] **1.3 Zakat answers and interest tool** — done 30 Nov 2026, on
       branch claude/bold-planck-lweder (the branch this session was
-      given); live once MAS says "go live". Five new pages:
+      given). Live 30 Nov 2026 (MAS: "go live"). Five new pages:
       /zakat/, "Zakat and giving" (seven tiles and "Where should I give?":
       three steps to check a trust is registered, "Purevesting never
       collects zakat"; 2.3 phone screens); three answer pages in the
@@ -187,8 +187,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 30 November 2026, step 1.3 of the plan above: the zakat
-room's front page /zakat/, three zakat answer pages, and the tool
+Last updated: 30 November 2026, step 1.3 of the plan above, live the
+same day: the zakat room's front page /zakat/, three zakat answer pages, and the tool
 /interest-to-give-away/ with its maths in `assets/calc/interest.js` and
 its tests (what is left for MAS: section 0, item 37). Before that, 26
 November 2026, an extra step: the links page /links/,
