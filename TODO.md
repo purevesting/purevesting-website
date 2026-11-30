@@ -175,7 +175,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       claude/vibrant-turing-hti8g3 (the branch this session was given);
       live once MAS says "go live". Small changes switched on and off each
       year (how: README.md, "The Ramadan switch"; the yearly job: section
-      0b, "Every year"). A season banner — "Ramadan: work out your zakat
+      0b, "By itself"). A season banner — "Ramadan: work out your zakat
       →", a thin gold strip under the header, closed with ✕ (the phone
       remembers for about half a year) — on the home page, /tools/ and
       /learn/, between `<!-- SEASON BANNER START -->` and
@@ -200,15 +200,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       checklist." waits inside comment marks. site.css: section 37.
       Tests: `tests/share-card.test.js` (7 tests); `node --test tests/`:
       76 of 76 pass. Checker: 0 ERROR (with the banner on and off). sw.js
-      unchanged (its PRECACHE list did not change). Open points: section
-      0, item 38.
+      unchanged (its PRECACHE list did not change). The same day MAS
+      asked for no hand job: `scripts/season_switch.py`, run every
+      morning by `.github/workflows/season-switch.yml`, switches the
+      banner and tile on and off by itself (Ramadan 2027 to 2031), with
+      3 tests in `tests/season-switch.test.js` (79 of 79 pass). Live 30
+      Nov 2026 (MAS: "go live"). Open points: section 0, item 38.
 - [x] **1.5 The launch check** — done 30 Nov 2026, on branch
       claude/sleepy-einstein-aaxhff (the branch this session was given,
-      built on step 1.4's branch); live once MAS says "go live". (The
+      built on step 1.4's branch). Live 30 Nov 2026 (MAS: "go live"). (The
       plan first called it "Scholar's edits and launch"; the step MAS
       gave was the nine-point launch check, so no scholar's edits were
       made.) All nine checks ✓ (README.md, "The launch check"):
-      tests 76 of 76 pass, checker 0 ERROR (4 WARN, item 16); the
+      tests 79 of 79 pass (with step 1.4's season-switch tests), checker 0 ERROR (4 WARN, item 16); the
       calculator, the interest tool and Nisab today work in flight mode
       after one visit to the home page; the zakat calculator's three
       boxes and its big amount on a 360px first screen; nothing moves
@@ -806,9 +810,9 @@ decision only he can make.
          purevesting.com/zakat/checklist/ in the welcome email (Beehiiv →
          Automations, or Settings → Welcome email), so joining really
          sends it.
-      4. **About 25 January 2027** (Ramadan 2027 is expected to begin
-         around 8 February; check the date nearer the time): do the
-         yearly job in section 0b, "Every year".
+      4. **Nothing to do on 25 January 2027**: GitHub switches the
+         banner and the tile on by itself, and off after Eid (section 0b,
+         "By itself"). You get an email only if it fails.
       5. **What I decided where nothing said — say "fine", or change it.**
          (a) Everything Ramadan is **off** for now: the banner, the season
          tile and the /join/ line. Switched on in December it would look
@@ -897,6 +901,30 @@ Each one says what to send or change, and where.
 
 ### By itself — nothing to do
 
+- [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
+      after Eid — automatic (since step 1.4; MAS: "I don't want to come
+      again").** GitHub runs `.github/workflows/season-switch.yml` every
+      morning at 9:37 in India. It runs `scripts/season_switch.py`,
+      which switches the season banner (home page, /tools/, /learn/) and
+      the home page's zakat tile ON about two weeks before Ramadan and
+      OFF two days after the expected Eid: for Ramadan 2027, on 25
+      January 2027 and off 12 March 2027; the dates up to 2031 are at the
+      top of the script. **Rates daily:** the gold and silver rates
+      already update by themselves (the next item). The exact lines it
+      changes: in `index.html`, `tools/index.html` and
+      `learn/index.html`, the line `<!--` just under
+      `<!-- SEASON BANNER START -->` and the line `-->` just above
+      `<!-- SEASON BANNER END -->` (removed = on, put back = off); in
+      `index.html` the same two lines around the SEASON TILE block. It
+      then runs the checker and the tests and publishes. **Only if** an
+      issue "The Ramadan switch did not run" appears on GitHub (you get an
+      email): ask the website chat to fix it. **Before the end of 2031:**
+      ask the website chat to add the next years' dates. **The /join/
+      line** "Join and get the zakat checklist." is not switched yet: it
+      needs the checklist link in the Beehiiv welcome email first
+      (section 0, item 38); then ask the website chat to add it to the
+      switch (one `#` in the script).
+
 - [ ] **The gold and silver rate: automatic, every morning after a
       working day (since 21 Nov 2026, step 1.1; MAS: "I don't want to run
       anything").** GitHub runs `.github/workflows/update-prices.yml`
@@ -912,33 +940,6 @@ Each one says what to send or change, and where.
       rates and their date meanwhile. How it works, and the by-hand
       command for the website chat: README.md, "The gold and silver rate
       updates itself". First run: see section 0, item 32.
-
-### Every year
-
-- [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
-      after Eid (since step 1.4).** Ramadan 2027 is expected to begin
-      around 8 February 2027, so switch on around 25 January 2027.
-      **Rates daily:** nothing to do — the gold and silver rates already
-      update by themselves after every working day ("By itself", above).
-      **Switch ON (about two weeks before):**
-      1. `index.html`, `tools/index.html`, `learn/index.html`: just under
-         the line `<!-- SEASON BANNER START -->`, delete the line `<!--`;
-         just above the line `<!-- SEASON BANNER END -->`, delete the
-         line `-->`.
-      2. `index.html`: the same two lines around the season tile — under
-         `<!-- SEASON TILE START -->` delete `<!--`; above
-         `<!-- SEASON TILE END -->` delete `-->`.
-      3. `join/index.html`: delete the line `<!--` just above
-         `<p class="join-season">Join and get the zakat checklist.</p>`
-         and the line `-->` just below it. (First add the checklist link
-         to the Beehiiv welcome email: section 0, item 38.)
-      4. Run `python3 scripts/check_site.py` (0 ERROR), then push.
-      **Switch OFF (the day after Eid):** put the same lines back — a
-      line `<!--` under each START line and a line `-->` above each END
-      line (banner on three pages, tile on the home page), and the two
-      lines around the /join/ line. Run the checker, push. Nothing else
-      changes: the app's shortcuts, the share picture and
-      /zakat/checklist/ stay all year.
 
 ### Every month
 
