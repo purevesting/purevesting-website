@@ -144,7 +144,33 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       name, and the buttons rising in one after another (none of it when
       a phone asks for less motion). Live 26 Nov 2026 (MAS: "go live").
       Open points: section 0, item 36.
-- [ ] **1.3 Zakat answers and interest tool**
+- [x] **1.3 Zakat answers and interest tool** — done 30 Nov 2026, on
+      branch claude/bold-planck-lweder (the branch this session was
+      given); live once MAS says "go live". Five new pages:
+      /zakat/, "Zakat and giving" (seven tiles and "Where should I give?":
+      three steps to check a trust is registered, "Purevesting never
+      collects zakat"; 2.3 phone screens); three answer pages in the
+      answer-page pattern (README.md): /zakat/gold/,
+      /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/, each with its
+      answer drawn on the first screen of a 360px phone, the fatwas as
+      short cards quoting the ruling, two cards of the same size where
+      scholars differ (worn jewellery; gold kept for a gold loan; shares
+      kept for years; NPS's two nearest rules), each followed by "Ask a
+      scholar you trust"; and the tool /interest-to-give-away/ (rows and
+      total on the first screen; a statement drawn; where the money goes,
+      two views; "not zakat and not sadaqah"; Save · Share · What next).
+      Every ruling was opened and read on 30 Nov 2026; three from one
+      website could not be opened and are not used (section 0, item 37).
+      The maths: `assets/calc/interest.js`, with 6 tests in
+      `tests/interest.test.js` (412 + 398 + 455 + 431 = 1,696);
+      `node --test tests/`: 69 of 69 pass. The screen code:
+      `assets/tools/interest-page.js`. site.css: section 36. The zakat
+      calculator's "What next" now leads to the interest tool and its
+      "Read more" links the three answer pages. "Interest to give away"
+      in the Tools menu on every page; a tile on /tools/; a "Zakat" group
+      on /learn/; sitemap; five link pictures in `assets/og/`; sw.js (v4)
+      keeps the tool for use with no internet. Checker: 0 ERROR. Open
+      points: section 0, item 37.
 - [ ] **1.4 Ramadan switch**
 - [ ] **1.5 Scholar's edits and launch**
 
@@ -161,7 +187,11 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 26 November 2026, an extra step: the links page /links/,
+Last updated: 30 November 2026, step 1.3 of the plan above: the zakat
+room's front page /zakat/, three zakat answer pages, and the tool
+/interest-to-give-away/ with its maths in `assets/calc/interest.js` and
+its tests (what is left for MAS: section 0, item 37). Before that, 26
+November 2026, an extra step: the links page /links/,
 live the same day (what is left for MAS: section 0, item 36). Before that, 21 November
 2026, step 1.2 of the plan above: the zakat
 calculator at /zakat-calculator/, its maths in `assets/calc/zakat.js`
@@ -610,8 +640,9 @@ decision only he can make.
 - [ ] **35. Two things waiting (added 21 Nov, step 1.2).** (a) The
       "check it with me on a call" block is in the page, inside comment
       marks: remove them only when the zakat check-up is live and the
-      lawyer has said yes. (b) Step 1.3: "Interest to give away", under
-      "What next", goes to /tools/ until the interest page exists.
+      lawyer has said yes. (b) ~~Step 1.3: "Interest to give away", under
+      "What next", goes to /tools/ until the interest page exists.~~ DONE
+      in step 1.3: it goes to /interest-to-give-away/.
 - [ ] **36. The links page: put it to work (added 26 Nov, links page).**
       It is live (26 Nov):
       1. Open **purevesting.com/links** on your phone and tap each of the
@@ -648,6 +679,54 @@ decision only he can make.
       same channel; say "use @purevesting everywhere" to change them.
       The page has no link picture of its own yet (a WhatsApp preview
       shows the site's default one); ask for one if you want it.
+
+- [ ] **37. Step 1.3: look, read, decide (added 30 Nov, step 1.3).**
+      1. **Look on your phone** (once it is live, or on the preview link):
+         purevesting.com/zakat/, then each tile. On
+         /interest-to-give-away/ type 412, 398, 455, tap "Add another
+         line", type 431: the total must say ₹1,696. Tap Save, close the
+         browser, open the page again: the four lines are still there.
+         Then once in flight mode: the page still opens and works.
+      2. **Read the rulings** behind each page: every link is in the
+         page's closed Sources part, and the hand-over message of step
+         1.3 lists them all.
+      3. **Three rulings could not be opened, so they are not used**: the
+         UK fatwa site behind the zakat rules' [S23] (EMI interest),
+         [S83] (pension pots) and [S85] (crypto and ETFs) refused
+         automatic visits. The zakat calculator still links [S23] and
+         [S85] (unchanged). For gold ETFs the gold page uses a zakat
+         guide instead (it says "a zakat guide", not "a fatwa").
+      4. **Two things in the rulings to know about (not changed):**
+         (a) The fatwa on gold kept with a bank for a loan ([S78]) says in
+         English that zakat is due, but the Arabic text it quotes says no
+         zakat on pledged property. The gold page quotes the Arabic text,
+         as "a classical text, quoted in a fatwa from India", for the
+         second view; the first view uses two other rulings.
+         (b) The answer on digital gold ([S88]) also says that investing in
+         "sovereign bonds" is not permissible. The gold page does not say
+         this; say if the SGB card should.
+      5. **What I decided where nothing said — say "fine", or change it.**
+         (a) Sign "!" (good to know) for "Counted", "Every year", "Full
+         value"; "?" for SGB, digital gold and NPS (no fatwa found).
+         (b) A country is named on two cards ("a fatwa from Singapore",
+         "a fatwa from Egypt"), as the EPF page does for Sri Lanka and the
+         UK; never who gave it.
+         (c) The gold page's "Whose gold is it?" card (each person counts
+         their own) and its "Read more" on lent gold, jewellers' schemes and
+         diamonds come from the rules' Part 2, section C and Fix 2.
+         (d) Mutual funds and SIPs: the pages say the calculator counts
+         them like shares (no separate ruling on funds was found).
+         (e) "Where should I give?": the three steps use two Income Tax
+         Department pages (Verify PAN Status; the 80G certificate, Form
+         10BE). Step 3 also says to ask who receives the zakat.
+         (f) /zakat/ is not in the menu: it is linked from /learn/, and
+         every new page's breadcrumb (for Google) goes through it. Say if
+         you want it in the menu.
+         (g) The statement drawing's four amounts are the test's (412,
+         398, 455, 431), marked as an example.
+         (h) In `sitemap.xml` only the pages whose words changed got
+         today's date (the five new ones, the zakat calculator, /tools/,
+         /learn/), not the pages where only the menu changed.
 
 ---
 
@@ -824,6 +903,12 @@ Each one says what to send or change, and where.
 
 ### Every few months
 
+- [ ] **The zakat pages' rulings still open (since step 1.3).** Open each
+      link in the Sources part of /zakat/gold/, /zakat/shares-mutual-funds/,
+      /zakat/pf-ppf-nps/ and /interest-to-give-away/. If one no longer
+      opens, or has moved, tell the website chat: the quote must stay
+      word for word, so a moved ruling gets its new link, and a lost one
+      is taken off the page.
 - [ ] **Digital gold storage terms.** Providers change these without
       notice. Re-open the three terms pages linked in the gold page's
       Sources part and check the free periods (2 / 5 / 5 years) and the

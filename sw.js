@@ -24,6 +24,8 @@
    - The zakat calculator (since step 1.2): the page, its two scripts and
      the rates are saved the first time anyone visits the site, so the
      calculator works in flight mode after one visit.
+   - Interest to give away (since step 1.3): the page and its two scripts
+     are saved the same way, so it works in flight mode too.
    - Fonts and images: the saved copy at once (they almost never change),
      and a fresh copy is fetched quietly in the background for next time.
    - Anything on another website (YouTube thumbnails, Beehiiv, the form
@@ -35,26 +37,31 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v3';
+var VERSION = 'v4';
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
 var RATES_URL = '/assets/data/prices.json';   // the gold and silver rates (step 1.1)
 var ZAKAT_URL = '/zakat-calculator/';         // the zakat calculator (step 1.2)
+var INTEREST_URL = '/interest-to-give-away/';  // interest to give away (step 1.3)
 
 // Saved the moment the app is installed (or the site is first visited), so
-// the home page, the "you're offline" page and the zakat calculator (with
-// its scripts and the rates) open even with no internet.
+// the home page, the "you're offline" page, the zakat calculator (with
+// its scripts and the rates) and the interest tool (with its scripts) open
+// even with no internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
   ZAKAT_URL,
+  INTEREST_URL,
   '/assets/site.css',
   '/assets/site.js',
   '/assets/share-card.js',
   '/assets/calc/nisab.js',
   '/assets/calc/zakat.js',
   '/assets/tools/zakat-page.js',
+  '/assets/calc/interest.js',
+  '/assets/tools/interest-page.js',
   RATES_URL,
   '/assets/fonts/bricolage-grotesque-latin-wght.woff2',
   '/assets/fonts/plus-jakarta-sans-latin-wght.woff2',
@@ -63,7 +70,7 @@ var PRECACHE = [
 ];
 
 // The pages in that list; they go in the pages store.
-var PRECACHE_PAGES = ['/', OFFLINE_URL, ZAKAT_URL];
+var PRECACHE_PAGES = ['/', OFFLINE_URL, ZAKAT_URL, INTEREST_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */
