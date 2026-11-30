@@ -1,0 +1,86 @@
+# ==========================================================================
+# THE RAMADAN SWITCH, BY ITSELF (step 1.4, 30 Nov 2026)
+# Shows on: the home page, /tools/ and /learn/ — the season banner and
+# the home page's zakat tile.
+#
+# Every morning (9:37 in India) GitHub:
+#   1. runs scripts/season_switch.py, which switches the banner and the
+#      tile ON about two weeks before Ramadan and OFF two days after Eid,
+#      by the dates in that script (for Ramadan 2027 to 2031);
+#   2. on a day that changed something, runs the checker and the tests;
+#   3. if they pass, saves to main, which puts it live (Cloudflare
+#      publishes every push to main).
+# On every other day nothing changes and nothing is saved.
+#
+# If anything goes wrong, nothing is saved, and GitHub opens an issue,
+# "The Ramadan switch did not run" (you get an email). Ask the website
+# chat to fix it.
+#
+# "Run workflow" on the Actions tab of GitHub runs it once by hand.
+# ==========================================================================
+
+name: Ramadan switch
+
+on:
+  schedule:
+    - cron: "7 4 * * *"        # 04:07 UTC = 9:37 in India, every day
+  workflow_dispatch:           # the "Run workflow" button, for a test
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two runs at once.
+concurrency:
+  group: ramadan-switch
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+
+      - name: Get Node 22, for the tests
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Switch on or off, by today's date
+        run: python3 scripts/season_switch.py | tee "$RUNNER_TEMP/switch.txt"
+
+      - name: Check, test and publish, if anything changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to switch today."
+            exit 0
+          fi
+          python3 scripts/check_site.py
+          node --test tests/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          git commit -m "$(cat "$RUNNER_TEMP/switch.txt")"
+          git pull --rebase
+          git push
+
+      - name: If anything went wrong, open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="The Ramadan switch did not run"
+          OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --title "$TITLE" --body "The automatic Ramadan switch stopped on $(date -u +%Y-%m-%d). Nothing was saved: the banner stays as it was.
+
+          What happened: $RUN_LINK
+
+          Ask the website chat to fix the Ramadan switch. Close this issue once it runs again."
+          else
+            echo "An issue is already open; not opening another."
+          fi

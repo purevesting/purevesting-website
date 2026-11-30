@@ -256,8 +256,10 @@ purevesting.com/ask/.
 | `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. |
+| `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
+| `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `plan/`, `data/`, `partials/`, `templates/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
@@ -496,8 +498,17 @@ Change them only with MAS.
 ### The Ramadan switch
 
 Small changes, switched on before Ramadan and off after Eid each year
-(step 1.4, 30 Nov 2026). The yearly job, with the date, is in
-`TODO.md`, section 0b, "Every year".
+(step 1.4, 30 Nov 2026). **Nobody has to do it** (MAS, 30 Nov 2026):
+every morning GitHub runs `.github/workflows/season-switch.yml`, which
+runs `scripts/season_switch.py`. It switches the banner and the tile ON
+about two weeks before Ramadan and OFF two days after the expected Eid,
+by the dates at the top of the script (Ramadan 2027 to 2031; the first:
+on 25 January 2027, off 12 March 2027), then runs the checker and the
+tests and publishes. If it goes wrong, nothing is saved and GitHub opens
+an issue, "The Ramadan switch did not run". Before 2031 ends, ask the
+website chat to add the next years' dates. To switch by hand:
+`python3 scripts/season_switch.py --on` (or `--off`), then push; the next
+morning's run puts it back to what the dates say.
 
 **The parts.** The season banner — "Ramadan: work out your zakat →", a
 thin gold strip under the header — on the home page, /tools/ and /learn/,
@@ -505,8 +516,11 @@ between `<!-- SEASON BANNER START -->` and `<!-- SEASON BANNER END -->`.
 The season tile — "How much zakat do I owe?", the home page's first
 question tile — between `<!-- SEASON TILE START -->` and
 `<!-- SEASON TILE END -->`. The line "Join and get the zakat checklist."
-on /join/. All three are switched **off** until about two weeks before
-Ramadan.
+on /join/, between `<!-- SEASON JOIN LINE START -->` and
+`<!-- SEASON JOIN LINE END -->`. All three are **off** until about two
+weeks before Ramadan. The /join/ line is not in the automatic switch
+yet: it joins once the Beehiiv welcome email links the checklist (take
+the `#` off its line in the script's `BLOCKS` list).
 
 **Off** means the block is inside comment marks: a line `<!--` just
 under the START line and a line `-->` just above the END line:
@@ -519,9 +533,11 @@ under the START line and a line `-->` just above the END line:
     <!-- SEASON BANNER END -->
 
 **On**: delete those two lines (`<!--` and `-->`), on all three pages for
-the banner. Then run the checker.
+the banner. Then run the checker. (The script does exactly this, and
+nothing else.)
 
-**After Eid, putting the home page's tiles back** (three lines):
+**After Eid, putting the home page's tiles back** by hand, only if the
+automatic switch is broken (three lines):
 1. In `index.html`, find `<!-- SEASON TILE START -->`.
 2. Under it, add a line `<!--`; above `<!-- SEASON TILE END -->`, add a line `-->`.
 3. Run `python3 scripts/check_site.py`, then push: the six usual tiles are back, "Is my stock halal?" first.
