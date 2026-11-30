@@ -231,6 +231,41 @@
 
 <main>
 
+  <!-- ===== THE SEASON BANNER (step 1.4, the Ramadan switch). Shows on:
+       the home page, /tools/ and /learn/, under the header. A thin gold
+       strip, one line and one link; the ✕ closes it, and it stays closed
+       for that visitor for about half a year (their own phone remembers,
+       nothing is sent anywhere), so next Ramadan it shows again.
+       It is switched on and off with comment marks, on all three pages
+       at once: README.md, "The Ramadan switch", shows the exact lines.
+       The home page's season tile has a switch of its own, the same way.
+       ===== -->
+  <!-- SEASON BANNER START -->
+  <!--
+  <div class="season-banner" id="season-banner">
+    <div class="wrap">
+      <a class="season-link" href="/zakat-calculator/">Ramadan: work out your zakat&nbsp;&rarr;</a>
+      <button type="button" class="season-close" aria-label="Close this line">&#x2715;</button>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var banner = document.getElementById('season-banner');
+    var KEY = 'purevesting-season-closed';
+    var HALF_A_YEAR = 180 * 24 * 60 * 60 * 1000;
+    try {
+      var closedAt = Number(window.localStorage.getItem(KEY)) || 0;
+      if (Date.now() - closedAt < HALF_A_YEAR) banner.hidden = true;
+    } catch (problem) { }
+    banner.querySelector('.season-close').addEventListener('click', function () {
+      banner.hidden = true;
+      try { window.localStorage.setItem(KEY, String(Date.now())); } catch (problem) { }
+    });
+  })();
+  </script>
+  -->
+  <!-- SEASON BANNER END -->
+
   <section class="section">
     <div class="wrap">
 

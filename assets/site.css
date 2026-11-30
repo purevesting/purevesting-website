@@ -49,6 +49,8 @@
      35. The links page — one big button per link (/links/)
      36. Zakat answer pages and the interest tool — two views the same
          size, "Where should I give?", the interest rows, a statement drawn
+     37. The Ramadan switch — the season banner, the season tile, the
+         share picture's panel, the printable zakat checklist
    ========================================================================== */
 
 
@@ -5693,6 +5695,347 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   grid-template-columns: minmax(0, 1fr) auto;
   font-weight: 800;
   color: var(--ink);
+}
+
+
+/* 37. THE RAMADAN SWITCH ==================================================
+   Shows on: the home page, /tools/ and /learn/ (the season banner, while
+   it is switched on), the home page (the season tile), the zakat
+   calculator (the share picture's panel) and /zakat/checklist/ (step 1.4,
+   MAS, 30 Nov 2026). How to switch it on and off: README.md, "The
+   Ramadan switch", and TODO.md, section 0b.
+
+   1. THE SEASON BANNER: <div class="season-banner"> — a thin gold strip
+      under the header, one line and one link, and an ✕ that closes it.
+   2. THE SEASON TILE: <a class="tile tile-season"> — the first question
+      tile on the home page while the banner is on. It spans the whole
+      row, so the six tiles under it stay in even rows.
+   3. A TIGHTER TOP ON A PHONE while the banner shows, so the banner and
+      the season tile both fit on the first screen of a 360px phone.
+   4. THE SHARE PICTURE'S PANEL (zakat calculator): the preview, the three
+      sizes, the "Show my amount" switch and the Share button. Also the
+      Ramadan line on /join/ (.join-season).
+   5. THE ZAKAT CHECKLIST (/zakat/checklist/): tick boxes on screen, one
+      clean A4 page on paper.
+   ========================================================================== */
+
+/* 1. THE SEASON BANNER. Gold, because gold is for zakat. One line; on a
+   small phone the words may take two, never more. */
+.season-banner {
+  background: var(--gold-tint);
+  border-bottom: 1px solid var(--line);
+}
+
+.season-banner .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.season-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.season-link:hover { color: var(--ink); }
+
+/* The ✕. It needs JavaScript to remember the choice, so without it the
+   button stays hidden and the banner simply stays. */
+.season-close {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: calc(-1 * var(--space-3));
+  padding: 0;
+  font: 700 1.1rem/1 var(--font-body);
+  color: var(--gold-ink);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.js .season-close { display: inline-flex; }
+.season-close:hover { background: var(--white); }
+
+/* 2. THE SEASON TILE: the whole row, its icon beside the question, gold. */
+.tile-season {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+  padding-right: var(--space-7);
+  background: var(--gold-tint);
+  border-color: var(--gold-tint);
+}
+
+.tile-season .tile-arrow { top: 50%; margin-top: -0.625rem; color: var(--gold-deep); }
+.tile-season:hover { border-color: var(--gold-deep); }
+
+/* 3. A TIGHTER TOP ON A PHONE, only while the banner shows. A browser
+   too old for ":has" keeps the usual gaps: nothing breaks, the tile is
+   just a little lower. */
+@media (max-width: 45.99em) {
+  body:has(.season-banner:not([hidden])) .hero { padding-top: var(--space-4); }
+  body:has(.season-banner:not([hidden])) .hero-search { margin-top: var(--space-4); }
+  body:has(.season-banner:not([hidden])) #start { padding-top: var(--space-5); }
+}
+
+/* 4. THE SHARE PICTURE'S PANEL (zakat calculator). Opens under Save ·
+   Share · What next. The preview is the picture itself, shrunk to fit. */
+.share-panel {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bone);
+  border-radius: var(--radius-sm);
+}
+
+.share-panel[hidden] { display: none; }
+
+.share-preview {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.share-preview img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 16rem;
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.share-sizes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.share-sizes legend {
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.share-sizes .choice-options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* "Show my amount": a small on/off switch. A real tick box underneath,
+   so it works with a keyboard and a screen reader; off at the start. */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.6rem;
+  background: var(--line);
+  border-radius: 999px;
+  transition: background-color 150ms ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms var(--ease);
+}
+
+.switch input:checked + .switch-track { background: var(--green-deep); }
+.switch input:checked + .switch-track::after { transform: translateX(1.15rem); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+
+.share-panel .button { width: 100%; }
+.share-panel .link-button { justify-self: start; font-size: 0.88rem; color: var(--ink-2); }
+
+@media print {
+  .share-panel { display: none !important; }
+}
+
+/* The Ramadan line on /join/, under the first line (inside comment marks
+   until MAS switches it on): gold, like the season banner. */
+.join-season {
+  margin: 0 0 var(--space-4);
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+
+/* 5. THE ZAKAT CHECKLIST (/zakat/checklist/). On screen: tick boxes you
+   can tap. On paper: one A4 page, black on white, with empty lines to
+   write on, and nothing else from the site. */
+.checklist-head .standfirst { margin-bottom: var(--space-2); }
+.checklist-person { font-weight: 700; color: var(--gold-ink); }
+
+.checklist-actions { display: none; margin: var(--space-4) 0 0; }
+.js .checklist-actions { display: block; }   /* the Print button needs JavaScript */
+
+.checklist {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.checklist-part {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.checklist-part h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: 1.2rem;
+}
+
+.checklist-part h2 .icon { width: 2.25rem; height: 2.25rem; }
+.checklist-part h2 .icon svg { width: 1.25rem; height: 1.25rem; }
+
+.checklist-part ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One tick box and its words. The whole line is the tap area. */
+.check-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.checklist-part li:first-child .check-line { border-top: 0; }
+
+.check-line input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--green-deep);
+}
+
+.check-line > span { flex: 1; min-width: 0; }
+.check-what { display: block; font-weight: 700; }
+.check-help { display: block; font-size: 0.85rem; color: var(--ink-3); }
+
+/* The line to write a figure on: shows only on paper. */
+.write-line { display: none; }
+
+/* The three steps, numbered in gold circles (like "Where should I give?"). */
+.checklist-steps { counter-reset: check-step; }
+.checklist-steps .check-line::before {
+  counter-increment: check-step;
+  content: counter(check-step);
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gold-ink);
+  background: var(--gold-tint);
+  border-radius: 50%;
+}
+.checklist-steps .check-line > span { order: 2; }
+
+.checklist-foot { margin-top: var(--space-4); font-size: 0.85rem; color: var(--ink-3); }
+
+@media (min-width: 46em) {
+  .checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checklist-part-wide { grid-column: 1 / -1; }
+}
+
+/* On paper: A4, small margins, two columns, everything on one sheet. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body:has(.checklist) { background: var(--white); font-size: 9.5pt; }
+  body:has(.checklist) .site-header,
+  body:has(.checklist) .site-footer,
+  body:has(.checklist) .season-banner,
+  body:has(.checklist) .offline-note,
+  body:has(.checklist) .sources,
+  body:has(.checklist) .ask-line,
+  body:has(.checklist) .join-line,
+  .checklist-actions { display: none !important; }
+  body:has(.checklist) main > .section { padding: 0; }
+  body:has(.checklist) .wrap { max-width: none; padding: 0; }
+  .checklist-head h1 { margin: 0 0 2mm; font-size: 18pt; }
+  .checklist-head .standfirst { margin: 0 0 1mm; font-size: 10pt; }
+  .checklist-person { font-size: 10pt; }
+  .checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm;
+    margin-top: 3mm;
+  }
+  .checklist-part {
+    padding: 3mm 4mm;
+    border: 0.3mm solid var(--ink-3);
+    border-radius: 2mm;
+    break-inside: avoid;
+  }
+  .checklist-part-wide { grid-column: 1 / -1; }
+  .checklist-part h2 { margin-bottom: 1mm; font-size: 11pt; }
+  .checklist-part h2 .icon { display: none; }
+  .check-line { min-height: 0; padding: 1.2mm 0; gap: 2mm; }
+  .check-line input { width: 3.5mm; height: 3.5mm; margin-top: 0.3mm; }
+  .check-help { font-size: 8pt; }
+  .write-line {
+    display: block;
+    height: 5mm;
+    border-bottom: 0.2mm solid var(--ink-3);
+  }
+  .checklist-steps .check-line::before {
+    width: 4.5mm; height: 4.5mm; font-size: 7.5pt;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .checklist-foot { margin-top: 2mm; font-size: 8pt; }
 }
 
 

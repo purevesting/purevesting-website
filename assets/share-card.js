@@ -3,8 +3,19 @@
    Save at:  /assets/share-card.js
    Shows on: the "Share as image" button under the answer of an article
    (the instrument pages, /halal-stocks/, /methodology/, the mutual funds
-   page). Every page loads this file; a page with no answer box gets no
-   button.
+   page), and the zakat calculator's share picture (since step 1.4).
+   Every page loads this file; a page with no answer box gets no button.
+
+   THE ZAKAT PICTURE (step 1.4, MAS, 30 Nov 2026): "I worked out my
+   zakat. Have you?", with our logo, a few squares and
+   purevesting.com/zakat, in three sizes: 1200 × 630 (wide, for
+   WhatsApp and links), 1080 × 1080 (square, for Instagram) and
+   1080 × 1920 (tall, for Status and Stories). It shows NO amount, unless
+   the visitor turns on "Show my amount" (off at the start). The picture
+   is drawn on the visitor's own phone; nothing is sent anywhere. The
+   zakat calculator's screen code (assets/tools/zakat-page.js) asks for
+   it through window.PurevestingShare (section 7). The words are in
+   section 0, so the tests (tests/share-card.test.js) can check them.
 
    Puts a "Share as image" button under the main answer of a page — the
    first answer box (<div class="answer">) — and nowhere else (MAS,
@@ -27,16 +38,59 @@
      4. Drawing — the card itself, and the table inside it
      5. Sharing — share sheet on phones, download everywhere else
      6. Start-up — waits for the fonts and logo, then adds the button
+     7. The zakat picture — drawn in three sizes, for the zakat calculator
+
+   Section 0, before them all, holds the zakat picture's words: plain
+   code with no page in it, so the tests can load it in Node.
    ========================================================================== */
+
+
+/* 0. THE ZAKAT PICTURE'S WORDS ===========================================
+   Shows on: the zakat calculator's share picture.
+   What the picture says, and its three sizes. zakatWords() gives back the
+   words for one picture: the amount is there ONLY when "Show my amount"
+   is on and there is an amount; otherwise it is null and the picture
+   has no amount at all. */
+
+var ShareCardWords = (function () {
+  'use strict';
+
+  // The three sizes, in pixels (MAS, step 1.4).
+  var ZAKAT_SIZES = {
+    wide:   { width: 1200, height: 630 },    // WhatsApp, links
+    square: { width: 1080, height: 1080 },   // Instagram posts
+    story:  { width: 1080, height: 1920 }    // Status and Stories
+  };
+
+  function zakatWords(amountWords, showAmount) {
+    var amount = String(amountWords || '').trim();
+    return {
+      firstLine: 'I worked out my zakat.',
+      secondLine: 'Have you?',
+      amountLabel: 'My zakat',
+      amount: showAmount === true && amount !== '' ? amount : null,
+      address: 'purevesting.com/zakat'
+    };
+  }
+
+  return { ZAKAT_SIZES: ZAKAT_SIZES, zakatWords: zakatWords };
+})();
+
+// Lets the tests (in Node) load this same file. In a browser this line
+// does nothing.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = ShareCardWords;
+}
+
 
 (function () {
   'use strict';
 
+  // In Node (the tests) there is no page: stop here.
+  if (typeof window === 'undefined') return;
+
   // Very old browsers can't draw or share the card, so they get no buttons.
   if (!window.Promise || !document.fonts || !window.HTMLCanvasElement) return;
-
-  // Pages with no answer box have nothing to share.
-  if (!document.querySelector('.answer')) return;
 
 
   /* 1. SETTINGS ========================================================== */
@@ -54,10 +108,11 @@
   var ANSWER_SCALES = [1, 0.92, 0.85, 0.78, 0.72];
   var TABLE_SCALES  = [1, 0.92, 0.85];
 
-  var C = {                   // the colours from site.css
+  var C = {                   // the colours from site.css, section 2
     bone: '#FAF7F0', white: '#FFFFFF', ink: '#1A1814', ink2: '#5B5951',
     ink3: '#6E6B60', line: '#E7E1D4', green: '#0E9E6E',
-    greenDeep: '#0A7F58', greenTint: '#D7F2E6', greenInk: '#0A5B41'
+    greenDeep: '#0A7F58', greenTint: '#D7F2E6', greenInk: '#0A5B41',
+    goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF4D9'
   };
 
   var FONT = {                // the fonts from site.css
@@ -336,6 +391,29 @@
     };
   }
 
+  // The logo and "Purevesting" at (x, y). At size 1 the logo is 56
+  // pixels and the name 40.
+  function drawBrand(ctx, x, y, size) {
+    var logo = 56 * size, name = 40 * size, gap = 16 * size;
+    ctx.textBaseline = 'top';
+    if (LOGO.complete && LOGO.naturalWidth) ctx.drawImage(LOGO, x, y, logo, logo);
+    ctx.font = font(800, name, FONT.display);
+    ctx.fillStyle = C.ink;
+    ctx.fillText('Purevesting', x + logo + gap, y + 8 * size);
+
+    // The green dot after the name, as in the site header: sitting on the
+    // baseline like a full stop. alphabeticBaseline says how far below the
+    // top of the text the baseline is; 31 is the same figure for browsers
+    // too old to report it.
+    var wordmark = ctx.measureText('Purevesting');
+    var drop = typeof wordmark.alphabeticBaseline === 'number' ? -wordmark.alphabeticBaseline : 31 * size;
+    var dot = name * 0.13;
+    ctx.fillStyle = C.green;
+    ctx.beginPath();
+    ctx.arc(x + logo + gap + wordmark.width + name * 0.06 + dot, y + 8 * size + drop - dot, dot, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
   function drawCard(card) {
     var canvas = document.createElement('canvas');
     var ctx = canvas.getContext('2d');
@@ -365,23 +443,7 @@
 
     // Logo and name
     var y = PAD;
-    if (LOGO.complete && LOGO.naturalWidth) ctx.drawImage(LOGO, PAD, y, 56, 56);
-    ctx.font = font(800, 40, FONT.display);
-    ctx.fillStyle = C.ink;
-    ctx.fillText('Purevesting', PAD + 56 + 16, y + 8);
-
-    // The green dot after the name, as in the site header: sitting on the
-    // baseline like a full stop. alphabeticBaseline says how far below the
-    // top of the text the baseline is; 31 is the same figure for browsers
-    // too old to report it.
-    var wordmark = ctx.measureText('Purevesting');
-    var drop = typeof wordmark.alphabeticBaseline === 'number' ? -wordmark.alphabeticBaseline : 31;
-    var dot = 40 * 0.13;
-    ctx.fillStyle = C.green;
-    ctx.beginPath();
-    ctx.arc(PAD + 56 + 16 + wordmark.width + 40 * 0.06 + dot, y + 8 + drop - dot, dot, 0, 2 * Math.PI);
-    ctx.fill();
-
+    drawBrand(ctx, PAD, y, 1);
     y += L.brandH + L.gapAfterBrand;
 
     // Heading
@@ -662,10 +724,14 @@
   }
 
   function share(card, fileName) {
-    var file = canvasToFile(drawCard(card), fileName);
+    shareFile(canvasToFile(drawCard(card), fileName), document.title, 'https://' + card.address);
+  }
+
+  // Opens the share sheet with one picture, or downloads it on a computer.
+  function shareFile(file, title, text) {
     if (!CAN_SHARE_FILES) return download(file);
     try {
-      navigator.share({ files: [file], title: document.title, text: 'https://' + card.address })
+      navigator.share({ files: [file], title: title, text: text })
         .catch(function (err) {
           // Closing the share sheet isn't an error. Anything else: download.
           if (err && err.name !== 'AbortError') download(file);
@@ -717,7 +783,8 @@
   }
 
   // Wait for the fonts and the logo, so the very first card is drawn with
-  // them. If either fails to load, start anyway with fallbacks.
+  // them. If either fails to load, start anyway with fallbacks. (Every
+  // page already loads both fonts and the logo, so this costs nothing.)
   var ready = [
     document.fonts.load('800 40px "Bricolage Grotesque"'),
     document.fonts.load('400 30px "Plus Jakarta Sans"'),
@@ -728,5 +795,201 @@
       LOGO.src = '/assets/img/logo.svg';
     })
   ];
-  Promise.all(ready.map(function (p) { return p.catch(function () {}); })).then(start);
+  var allReady = Promise.all(ready.map(function (p) { return p.catch(function () {}); }));
+  allReady.then(start);
+
+
+  /* 7. THE ZAKAT PICTURE =================================================
+     Shows on: the zakat calculator, when Share is tapped.
+     One picture: the cream page, a pale gold circle, the logo and name,
+     "I worked out my zakat." and, in green, "Have you?", a few squares
+     (gold, green and grey, like the home page's squares), the amount only
+     if asked for, and purevesting.com/zakat at the bottom. The same parts
+     in all three sizes; only where they sit changes:
+       wide   — the words on the left, the squares on the right;
+       square — the squares above the words;
+       story  — the same, bigger, kept clear of the top and bottom of the
+                screen, where Status and Stories put their own buttons. */
+
+  // Where things sit in each size. pad: the space at the edges; top and
+  // bottom: the space kept clear at the top and bottom; title: the size
+  // of the two lines; squares: how many across and down, their size and
+  // the gap between them.
+  var ZAKAT_LAYOUT = {
+    wide:   { pad: 64, top: 64, bottom: 56, brand: 1, title: 66, amount: 60,
+              squares: { across: 4, down: 4, size: 50, gap: 14 } },
+    square: { pad: 84, top: 84, bottom: 76, brand: 1.15, title: 96, amount: 84,
+              squares: { across: 6, down: 2, size: 64, gap: 16 } },
+    story:  { pad: 96, top: 230, bottom: 270, brand: 1.4, title: 116, amount: 100,
+              squares: { across: 5, down: 4, size: 96, gap: 22 } }
+  };
+
+  // The colour of each square, in reading order: g gold, G green, l grey.
+  var SQUARE_COLOURS = 'gGlgGgllGgGlgglGlgGgGlgl';
+
+  function drawSquares(ctx, x, y, layout) {
+    var sq = layout.squares;
+    var colours = { g: C.goldDeep, G: C.green, l: C.line };
+    for (var row = 0; row < sq.down; row++) {
+      for (var col = 0; col < sq.across; col++) {
+        var which = SQUARE_COLOURS.charAt((row * sq.across + col) % SQUARE_COLOURS.length);
+        ctx.fillStyle = colours[which];
+        roundRect(ctx, x + col * (sq.size + sq.gap), y + row * (sq.size + sq.gap), sq.size, sq.size, sq.size * 0.2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function squaresWidth(layout) {
+    var sq = layout.squares;
+    return sq.across * sq.size + (sq.across - 1) * sq.gap;
+  }
+
+  function squaresHeight(layout) {
+    var sq = layout.squares;
+    return sq.down * sq.size + (sq.down - 1) * sq.gap;
+  }
+
+  // The amount on a white panel with a gold edge (as the calculator's
+  // answer card), only when the visitor asked for it. The figure shrinks
+  // until it fits on one line.
+  function amountPanel(ctx, words, layout, width) {
+    var edge = 10, padIn = layout.amount * 0.45;
+    var labelSize = layout.amount * 0.42;
+    var size = layout.amount;
+    ctx.font = font(800, size, FONT.body);
+    while (size > 24 && ctx.measureText(words.amount).width > width - edge - padIn * 2) {
+      size -= 2;
+      ctx.font = font(800, size, FONT.body);
+    }
+    var height = padIn * 2 + labelSize * 1.3 + size * 1.15;
+    return {
+      height: height,
+      draw: function (x, y) {
+        ctx.fillStyle = C.white;
+        roundRect(ctx, x, y, width, height, 18);
+        ctx.fill();
+        ctx.strokeStyle = C.line;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = C.goldDeep;
+        ctx.fillRect(x, y + 10, edge, height - 20);
+        ctx.font = font(700, labelSize, FONT.body);
+        ctx.fillStyle = C.goldInk;
+        ctx.fillText(words.amountLabel, x + edge + padIn, y + padIn);
+        ctx.font = font(800, size, FONT.body);
+        ctx.fillStyle = C.ink;
+        ctx.fillText(words.amount, x + edge + padIn, y + padIn + labelSize * 1.3);
+      }
+    };
+  }
+
+  // Draws one zakat picture and gives back the canvas.
+  // sizeName: 'wide', 'square' or 'story'. amountWords: the amount as the
+  // page writes it ("₹2,500", or "₹1,800 to ₹2,500"). showAmount: true
+  // only when "Show my amount" is on.
+  function drawZakatPicture(sizeName, amountWords, showAmount) {
+    var size = ShareCardWords.ZAKAT_SIZES[sizeName] || ShareCardWords.ZAKAT_SIZES.wide;
+    var base = ZAKAT_LAYOUT[sizeName] || ZAKAT_LAYOUT.wide;
+    // A copy, so dropping a row of squares (below) never changes the
+    // settings for the next picture.
+    var layout = JSON.parse(JSON.stringify(base));
+    var words = ShareCardWords.zakatWords(amountWords, showAmount);
+    var W2 = size.width, H2 = size.height, pad = layout.pad;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W2;
+    canvas.height = H2;
+    var ctx = canvas.getContext('2d');
+    ctx.textBaseline = 'top';
+
+    // The cream page, and a pale gold circle in the top right corner.
+    ctx.fillStyle = C.bone;
+    ctx.fillRect(0, 0, W2, H2);
+    ctx.fillStyle = C.goldTint;
+    ctx.beginPath();
+    ctx.arc(W2 - pad * 0.6, pad * 0.6, Math.min(W2, H2) * 0.42, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // The logo and name, top left.
+    drawBrand(ctx, pad, layout.top, layout.brand);
+    var brandBottom = layout.top + 56 * layout.brand;
+
+    // The address at the bottom, with a thin line above it.
+    var addressSize = Math.round(layout.title * 0.4);
+    var addressY = H2 - layout.bottom - addressSize * 1.2;
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, addressY - addressSize * 0.8);
+    ctx.lineTo(W2 - pad, addressY - addressSize * 0.8);
+    ctx.stroke();
+    ctx.font = font(700, addressSize, FONT.body);
+    ctx.fillStyle = C.greenDeep;
+    ctx.fillText(words.address, pad, addressY);
+
+    // The width the words may take: beside the squares on a wide
+    // picture, the whole width otherwise.
+    var wide = sizeName === 'wide';
+    var textWidth = wide ? W2 - pad * 3 - squaresWidth(layout) : W2 - pad * 2;
+
+    // The two lines, each wrapped to that width.
+    ctx.font = font(800, layout.title, FONT.display);
+    var lineH = layout.title * 1.08;
+    var first = wrap(ctx, words.firstLine, textWidth);
+    var second = wrap(ctx, words.secondLine, textWidth);
+    var titleH = (first.length + second.length) * lineH;
+
+    var panel = words.amount ? amountPanel(ctx, words, layout, Math.min(textWidth, W2 - pad * 2)) : null;
+    var gap = layout.title * 0.5;
+
+    // Everything between the logo and the address is centred in that
+    // space, top to bottom.
+    var spaceTop = brandBottom + gap;
+    var spaceBottom = addressY - addressSize * 0.8 - gap;
+    var room = spaceBottom - spaceTop;
+    var blockH = titleH + (panel ? gap + panel.height : 0);
+    if (!wide) {
+      // With the amount there may be too little room: the squares give
+      // way, a row at a time (one row always stays).
+      while (layout.squares.down > 1 && blockH + squaresHeight(layout) + gap * 1.4 > room) {
+        layout.squares.down -= 1;
+      }
+      blockH += squaresHeight(layout) + gap * 1.4;
+    }
+    var y = spaceTop + Math.max(0, (room - blockH) / 2);
+
+    if (wide) {
+      var sqY = spaceTop + Math.max(0, (spaceBottom - spaceTop - squaresHeight(layout)) / 2);
+      drawSquares(ctx, W2 - pad - squaresWidth(layout), sqY, layout);
+    } else {
+      drawSquares(ctx, pad, y, layout);
+      y += squaresHeight(layout) + gap * 1.4;
+    }
+
+    ctx.font = font(800, layout.title, FONT.display);
+    ctx.fillStyle = C.ink;
+    first.forEach(function (line) { ctx.fillText(line, pad, y); y += lineH; });
+    ctx.fillStyle = C.green;
+    second.forEach(function (line) { ctx.fillText(line, pad, y); y += lineH; });
+
+    if (panel) panel.draw(pad, y + gap);
+    return canvas;
+  }
+
+  // Shares one zakat picture (or downloads it on a computer). Call it
+  // straight from a tap: a phone opens the share sheet only then.
+  function shareZakatPicture(sizeName, amountWords, showAmount) {
+    var canvas = drawZakatPicture(sizeName, amountWords, showAmount);
+    var file = canvasToFile(canvas, 'purevesting-zakat-' + sizeName + '.png');
+    shareFile(file, 'Zakat calculator', 'I worked out my zakat. Have you? https://purevesting.com/zakat');
+  }
+
+  // What the zakat calculator's screen code may use.
+  window.PurevestingShare = {
+    canShareFiles: CAN_SHARE_FILES,
+    whenReady: function (then) { allReady.then(then); },
+    drawZakatPicture: drawZakatPicture,
+    shareZakatPicture: shareZakatPicture
+  };
 })();

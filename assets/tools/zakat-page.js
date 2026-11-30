@@ -22,7 +22,8 @@
      7.  Quick and full: "Add more", one group at a time on a phone
      8.  More rows: gold, silver, loans
      9.  Units, and Indian commas when a box loses focus
-     10. Save, Clear, Share, What next, Print
+     10. Save, Clear, Share (the share picture, since step 1.4), What
+         next, Print
      11. The running total at the bottom of the screen
      12. Start: saved numbers, fresh rates, the first answer
    ========================================================================== */
@@ -467,6 +468,7 @@
   ];
 
   var countedUpOnce = false;    // the amount counts up only the first time
+  var amountWords = '';         // the answer as written ("₹2,500"), for the share picture
   var countFrame = null;
 
   function rupees(amount) {
@@ -491,6 +493,7 @@
     drawNisab(answer);
     drawDiffer(answer);
     drawRunningTotal(answer);
+    drawPreview();             // the share picture, if its panel is open
   }
 
   function setText(id, words) {
@@ -509,8 +512,10 @@
       setText('range-low', rupees(answer.low.zakat));
       setText('range-high', rupees(answer.high.zakat));
       show('zakat-status', false);
+      amountWords = rupees(answer.low.zakat) + ' to ' + rupees(answer.high.zakat);
       return;
     }
+    amountWords = typedSomething ? rupees(answer.zakat) : '';
 
     showAmount(byId('zakat-amount'), answer.zakat);
     show('zakat-status', true);
@@ -818,6 +823,7 @@
       units: {}
     };
     document.querySelectorAll('#zakat-form input, #answer input').forEach(function (input) {
+      if (input.closest('.share-panel')) return;     // the share picture's choices are never kept
       if (input.type === 'radio') {
         if (input.checked) state.picks[input.name] = input.value;
       } else if (input.type === 'checkbox') {
@@ -910,9 +916,9 @@
     draw();
   }
 
-  // The phone's share sheet, with the link and one line, never the
-  // amount. A computer with no share sheet copies them instead.
-  function share() {
+  // The link and one line, never the amount: the phone's share sheet,
+  // or, on a computer with no share sheet, copied instead.
+  function shareLink() {
     var words = SHARE_WORDS + ' ' + PAGE_ADDRESS;
     if (navigator.share) {
       navigator.share({ title: 'Zakat calculator', text: SHARE_WORDS, url: PAGE_ADDRESS })
@@ -927,6 +933,52 @@
     }
     showNote(words, 0);
   }
+
+  // THE SHARE PICTURE (step 1.4). Share opens the panel: the picture's
+  // preview, its three sizes, "Show my amount" (off at the start) and the
+  // Share button. assets/share-card.js draws it. Without it (an old
+  // browser), Share sends the link, as before.
+  var sharer = window.PurevestingShare;
+  var sharePanel = byId('share-panel');
+  var amountSwitch = byId('share-amount');
+
+  function shareSize() {
+    return picked('share-size') || 'wide';
+  }
+
+  // The preview: the picture itself, shrunk to fit the panel.
+  function drawPreview() {
+    if (!sharer || !sharePanel || sharePanel.hidden) return;
+    var picture = sharer.drawZakatPicture(shareSize(), amountWords, amountSwitch.checked);
+    var preview = byId('share-preview');
+    preview.width = picture.width;
+    preview.height = picture.height;
+    preview.src = picture.toDataURL('image/png');
+    preview.alt = amountSwitch.checked && amountWords
+      ? 'The picture: I worked out my zakat. Have you? My zakat ' + amountWords + '. purevesting.com/zakat'
+      : 'The picture: I worked out my zakat. Have you? purevesting.com/zakat';
+  }
+
+  function toggleSharePanel() {
+    if (!sharer) {
+      shareLink();
+      return;
+    }
+    var button = byId('share-button');
+    var open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    show('share-panel', open);
+    if (open) sharer.whenReady(drawPreview);
+  }
+
+  function sharePicture() {
+    sharer.shareZakatPicture(shareSize(), amountWords, amountSwitch.checked);
+  }
+
+  if (sharer) {
+    byId('share-picture').textContent = sharer.canShareFiles ? 'Share the picture' : 'Download the picture';
+  }
+  amountSwitch.checked = false;       // off every time the page opens
 
   function toggleWhatNext() {
     var button = byId('next-button');
@@ -943,7 +995,13 @@
   }
 
   byId('save-button').addEventListener('click', save);
-  byId('share-button').addEventListener('click', share);
+  byId('share-button').addEventListener('click', toggleSharePanel);
+  byId('share-picture').addEventListener('click', sharePicture);
+  byId('share-link').addEventListener('click', shareLink);
+  amountSwitch.addEventListener('change', drawPreview);
+  document.querySelectorAll('input[name="share-size"]').forEach(function (input) {
+    input.addEventListener('change', drawPreview);
+  });
   byId('next-button').addEventListener('click', toggleWhatNext);
   byId('clear-button').addEventListener('click', clearNumbers);
   byId('print-button').addEventListener('click', function () {

@@ -19,27 +19,27 @@
   ],
   "shortcuts": [
     {
-      "name": "Compare India's six Shariah mutual funds",
-      "short_name": "Compare funds",
-      "url": "/compare/shariah-mutual-funds/",
+      "name": "Is my stock halal? The stock screener",
+      "short_name": "Stock screener",
+      "url": "/screener/",
       "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "How many Indian stocks are halal?",
-      "short_name": "Halal stocks",
-      "url": "/halal-stocks/",
+      "name": "How much zakat do I owe? The zakat calculator",
+      "short_name": "Zakat calculator",
+      "url": "/zakat-calculator/",
       "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Purification calculator",
-      "short_name": "Purification",
-      "url": "/purification-calculator/",
+      "name": "What does my loan really cost? The loan calculator",
+      "short_name": "Loan calculator",
+      "url": "/loan-calculator/",
       "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "EPF, PPF, NPS and gold, checked one by one",
-      "short_name": "Instruments",
-      "url": "/instruments/",
+      "name": "SIP calculator",
+      "short_name": "SIP calculator",
+      "url": "/sip-calculator/",
       "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ],

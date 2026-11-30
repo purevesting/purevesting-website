@@ -199,7 +199,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The home page: the stock search, the question tiles, the 500 squares, the videos, "Ask me", the newsletter. |
+| `index.html` | The home page: the stock search, the question tiles, the 500 squares, the videos, "Ask me", the newsletter. In Ramadan, the season banner and the season tile (see "The Ramadan switch", below). |
 | `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. |
 | `halal-stocks/` | How many Indian stocks are halal: the squares, by companies or by market value. |
 | `methodology/` | How a stock is checked: the two-step drawing and "Try it". |
@@ -207,8 +207,8 @@ purevesting.com/ask/.
 | `compare/shariah-mutual-funds/` | The six Shariah mutual funds, as cards. |
 | `sip-calculator/`, `loan-calculator/` | The two calculators. |
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
-| `tools/`, `learn/`, `videos/` | The hub pages. |
-| `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). |
+| `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan. |
+| `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
 | `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. |
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
@@ -218,6 +218,7 @@ purevesting.com/ask/.
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
 | `zakat/` | "Zakat and giving": the zakat room's front page. Seven tiles (the zakat calculator, Nisab today, the three answer pages, Interest to give away, the purification calculator), then one card, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. Linked from /learn/. Since 30 Nov 2026 (step 1.3). |
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above). Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
+| `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). Tick boxes on screen; on paper one A4 page with lines to write on (site.css, section 37). A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
@@ -226,19 +227,19 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 36 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Each section says where it shows on the site. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 37 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Each section says where it shows on the site. |
 | `assets/site.js` | The polish: rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note. The site works without it. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. |
 | `assets/tools/` | The screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). |
-| `assets/share-card.js` | The "Share as image" button under an article's answer. |
+| `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Its words are in section 0, tested by `tests/share-card.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
 | `assets/fonts/` | The two fonts, plus two tiny files with just the ₹ sign. |
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -256,7 +257,7 @@ purevesting.com/ask/.
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `plan/`, `data/`, `partials/`, `templates/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
@@ -492,6 +493,49 @@ it works with no internet after one visit.
 **The words** on where the money goes are the rulings' own (Sources).
 Change them only with MAS.
 
+### The Ramadan switch
+
+Small changes, switched on before Ramadan and off after Eid each year
+(step 1.4, 30 Nov 2026). The yearly job, with the date, is in
+`TODO.md`, section 0b, "Every year".
+
+**The parts.** The season banner — "Ramadan: work out your zakat →", a
+thin gold strip under the header — on the home page, /tools/ and /learn/,
+between `<!-- SEASON BANNER START -->` and `<!-- SEASON BANNER END -->`.
+The season tile — "How much zakat do I owe?", the home page's first
+question tile — between `<!-- SEASON TILE START -->` and
+`<!-- SEASON TILE END -->`. The line "Join and get the zakat checklist."
+on /join/. All three are switched **off** until about two weeks before
+Ramadan.
+
+**Off** means the block is inside comment marks: a line `<!--` just
+under the START line and a line `-->` just above the END line:
+
+    <!-- SEASON BANNER START -->
+    <!--
+    <div class="season-banner" id="season-banner">
+    …
+    -->
+    <!-- SEASON BANNER END -->
+
+**On**: delete those two lines (`<!--` and `-->`), on all three pages for
+the banner. Then run the checker.
+
+**After Eid, putting the home page's tiles back** (three lines):
+1. In `index.html`, find `<!-- SEASON TILE START -->`.
+2. Under it, add a line `<!--`; above `<!-- SEASON TILE END -->`, add a line `-->`.
+3. Run `python3 scripts/check_site.py`, then push: the six usual tiles are back, "Is my stock halal?" first.
+
+The ✕ on the banner: a visitor who closes it doesn't see it again on
+that phone for 180 days (the phone remembers; nothing is sent anywhere),
+so next Ramadan it shows again by itself. While the banner shows, the
+gaps at the top of the home page are a little smaller on a phone, so the
+banner and the season tile both fit on the first screen of a 360px
+phone. Without JavaScript the banner shows, without its ✕.
+
+What stays all year: the app's four shortcuts, the zakat share picture
+and /zakat/checklist/.
+
 ### Building blocks, and their names in the HTML
 
 Copy from the page named in brackets.
@@ -628,3 +672,29 @@ Copy from the page named in brackets.
 - **A bank statement, drawn** (`interest-to-give-away/`): `<div
   class="statement">` with one `<p>` per line (date, details, credit);
   `is-interest` marks a line in gold; `statement-sum` is the total.
+- **The season banner** (`index.html`, `tools/`, `learn/`; since step
+  1.4): `<div class="season-banner" id="season-banner">` holding a
+  `wrap` with one `season-link` and the `season-close` button (✕), and
+  the small script under it that hides it for a visitor who closed it.
+  Between `<!-- SEASON BANNER START -->` and `<!-- SEASON BANNER END -->`;
+  never put a comment inside it (the switch is a comment). On and off:
+  "The Ramadan switch", above. Gold tint, one line, 44px tall.
+- **The season tile** (`index.html`): `<a class="tile tile-season">`, a
+  gold tile the whole row wide, its icon beside the question. Between
+  `<!-- SEASON TILE START -->` and `<!-- SEASON TILE END -->`.
+- **The share picture's panel** (`zakat-calculator/`): `<div
+  class="share-panel">` with the `share-preview` (the picture itself,
+  shrunk), the sizes as picks in a `share-sizes` fieldset, the switch,
+  and the Share button. `assets/tools/zakat-page.js` fills it, using
+  `window.PurevestingShare` from `assets/share-card.js`.
+- **A switch** (`zakat-calculator/`): `<label class="switch"><input
+  type="checkbox" role="switch"><span class="switch-track"
+  aria-hidden="true"></span><span>Show my amount</span></label>`: an on/off
+  for one thing; off unless the page turns it on.
+- **A printable checklist** (`zakat/checklist/`): `<div
+  class="checklist">` holding `checklist-part`s (`checklist-part-wide`
+  for one that spans both columns), each a heading and a list of
+  `<label class="check-line">` tick boxes with `check-what`, `check-help`
+  and a `write-line` (shown only on paper). `checklist-steps` numbers
+  its lines in gold circles. On paper it is one A4 page, with nothing
+  else from the site.

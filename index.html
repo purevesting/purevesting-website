@@ -205,6 +205,41 @@
 
 <main>
 
+  <!-- ===== THE SEASON BANNER (step 1.4, the Ramadan switch). Shows on:
+       the home page, /tools/ and /learn/, under the header. A thin gold
+       strip, one line and one link; the ✕ closes it, and it stays closed
+       for that visitor for about half a year (their own phone remembers,
+       nothing is sent anywhere), so next Ramadan it shows again.
+       It is switched on and off with comment marks, on all three pages
+       at once: README.md, "The Ramadan switch", shows the exact lines.
+       The home page's season tile has a switch of its own, the same way.
+       ===== -->
+  <!-- SEASON BANNER START -->
+  <!--
+  <div class="season-banner" id="season-banner">
+    <div class="wrap">
+      <a class="season-link" href="/zakat-calculator/">Ramadan: work out your zakat&nbsp;&rarr;</a>
+      <button type="button" class="season-close" aria-label="Close this line">&#x2715;</button>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var banner = document.getElementById('season-banner');
+    var KEY = 'purevesting-season-closed';
+    var HALF_A_YEAR = 180 * 24 * 60 * 60 * 1000;
+    try {
+      var closedAt = Number(window.localStorage.getItem(KEY)) || 0;
+      if (Date.now() - closedAt < HALF_A_YEAR) banner.hidden = true;
+    } catch (problem) { }
+    banner.querySelector('.season-close').addEventListener('click', function () {
+      banner.hidden = true;
+      try { window.localStorage.setItem(KEY, String(Date.now())); } catch (problem) { }
+    });
+  })();
+  </script>
+  -->
+  <!-- SEASON BANNER END -->
+
   <!-- ===== THE TOP: the headline, one short line, and the stock search
        (MAS, 6 Nov 2026). ===== -->
   <section class="hero">
@@ -300,6 +335,21 @@
       <h2>What's your question?</h2>
 
       <div class="tiles" id="tools">
+
+        <!-- THE SEASON TILE (step 1.4, the Ramadan switch): while the
+             season banner is on, the first tile is "How much zakat do I
+             owe?". It spans the whole row, so the six tiles under it stay
+             in even rows. Switched on and off with comment marks, like the
+             banner: README.md, "The Ramadan switch". -->
+        <!-- SEASON TILE START -->
+        <!--
+        <a class="tile tile-season" href="/zakat-calculator/">
+          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+          <span class="tile-question">How much zakat do I owe?</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        -->
+        <!-- SEASON TILE END -->
 
         <a class="tile" href="/screener/">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 16.5l5-5 4 4 7.5-7.5"/><path d="M15 8h5v5"/><path d="M3.5 20.5h17"/></svg></span>

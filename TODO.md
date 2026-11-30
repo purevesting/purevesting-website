@@ -171,7 +171,37 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       on /learn/; sitemap; five link pictures in `assets/og/`; sw.js (v4)
       keeps the tool for use with no internet. Checker: 0 ERROR. Open
       points: section 0, item 37.
-- [ ] **1.4 Ramadan switch**
+- [x] **1.4 Ramadan switch** — done 30 Nov 2026, on branch
+      claude/vibrant-turing-hti8g3 (the branch this session was given);
+      live once MAS says "go live". Small changes switched on and off each
+      year (how: README.md, "The Ramadan switch"; the yearly job: section
+      0b, "Every year"). A season banner — "Ramadan: work out your zakat
+      →", a thin gold strip under the header, closed with ✕ (the phone
+      remembers for about half a year) — on the home page, /tools/ and
+      /learn/, between `<!-- SEASON BANNER START -->` and
+      `<!-- SEASON BANNER END -->`; and on the home page the season tile,
+      "How much zakat do I owe?", first and the whole row wide, between
+      `<!-- SEASON TILE START -->` and `<!-- SEASON TILE END -->`. Both are
+      **switched off** (inside comment marks) until about two weeks before
+      Ramadan. With them on, a 360px phone's first screen shows the
+      banner and the zakat tile (tile at 696–774 px of 800; the top
+      tightens only while the banner shows). The app's four long-press
+      shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP
+      calculator (manifest.json; all year). The zakat calculator's Share
+      now opens a share picture (`assets/share-card.js`, section 7): "I
+      worked out my zakat. Have you?", the logo, a few squares,
+      purevesting.com/zakat, in 1200×630, 1080×1080 and 1080×1920; no
+      amount unless "Show my amount" is on (off every time the page
+      opens; Save never keeps it); "Send the link only" stays. New page
+      /zakat/checklist/, "Zakat checklist": one sheet per person, what to
+      gather, the nine questions where scholars differ (the calculator's
+      own choices), the three steps; prints on one A4 page (checked as a
+      PDF); a tile on /zakat/, sitemap. /join/: "Join and get the zakat
+      checklist." waits inside comment marks. site.css: section 37.
+      Tests: `tests/share-card.test.js` (7 tests); `node --test tests/`:
+      76 of 76 pass. Checker: 0 ERROR (with the banner on and off). sw.js
+      unchanged (its PRECACHE list did not change). Open points: section
+      0, item 38.
 - [ ] **1.5 Scholar's edits and launch**
 
 ---
@@ -187,7 +217,11 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 30 November 2026, step 1.3 of the plan above, live the
+Last updated: 30 November 2026, step 1.4 of the plan above: the Ramadan
+switch — the season banner and the home page's zakat tile (both off until
+about two weeks before Ramadan), the app's four shortcuts, the zakat share
+picture, the printable /zakat/checklist/, and the Ramadan line on /join/
+(what is left for MAS: section 0, item 38). Earlier the same day, step 1.3 of the plan above, live the
 same day: the zakat room's front page /zakat/, three zakat answer pages, and the tool
 /interest-to-give-away/ with its maths in `assets/calc/interest.js` and
 its tests (what is left for MAS: section 0, item 37). Before that, 26
@@ -728,6 +762,47 @@ decision only he can make.
          today's date (the five new ones, the zakat calculator, /tools/,
          /learn/), not the pages where only the menu changed.
 
+- [ ] **38. Step 1.4: look, then switch on before Ramadan (added 30 Nov,
+      step 1.4).**
+      1. **Look on your phone** (once it is live, or on the preview link):
+         on /zakat-calculator/ type 2,00,000 in "Cash and bank balance",
+         tap Share. The picture shows no amount. Turn on "Show my amount":
+         ₹5,000 appears. Try the three sizes, then "Share the picture"
+         (on a computer it says "Download the picture"). Open the page
+         again: the switch is off again.
+      2. **Print /zakat/checklist/** once on paper ("Print this sheet"):
+         it should fill one A4 page.
+      3. **The Beehiiv welcome email**: before you switch on the /join/
+         line "Join and get the zakat checklist.", add a link to
+         purevesting.com/zakat/checklist/ in the welcome email (Beehiiv →
+         Automations, or Settings → Welcome email), so joining really
+         sends it.
+      4. **About 25 January 2027** (Ramadan 2027 is expected to begin
+         around 8 February; check the date nearer the time): do the
+         yearly job in section 0b, "Every year".
+      5. **What I decided where nothing said — say "fine", or change it.**
+         (a) Everything Ramadan is **off** for now: the banner, the season
+         tile and the /join/ line. Switched on in December it would look
+         early. (b) The season tile is added first, as a gold tile the
+         whole row wide, so the other six stay in even rows; nothing is
+         removed. (c) While the banner shows, a phone's top gaps are a
+         little smaller (site.css, section 37), so the banner and the
+         tile both fit on a 360px phone's first screen; a computer is
+         unchanged. (d) A closed banner stays closed on that phone for
+         180 days, so next Ramadan it shows again by itself. (e) The four
+         app shortcuts stay all year (a manifest can't hold comment
+         marks; the zakat calculator is useful all year). Say if you want
+         the old four back after Eid. (f) The picture's three sizes are
+         called "Wide · WhatsApp", "Square · Instagram" and "Tall ·
+         Status"; "Send the link only" shares the link as before. With
+         "Not sure" answers, "Show my amount" shows both numbers
+         ("₹1,800 to ₹2,500"). (g) The checklist uses the zakat room's
+         link picture (`assets/og/zakat.png`); ask the website chat if
+         you want its own. (h) The checklist has no nisab figure (it
+         changes every day): step 3 points to Nisab today. (i) The
+         checklist is not in sw.js's list, so it is saved for offline
+         use only once opened, like any page.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -752,6 +827,33 @@ Each one says what to send or change, and where.
       rates and their date meanwhile. How it works, and the by-hand
       command for the website chat: README.md, "The gold and silver rate
       updates itself". First run: see section 0, item 32.
+
+### Every year
+
+- [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
+      after Eid (since step 1.4).** Ramadan 2027 is expected to begin
+      around 8 February 2027, so switch on around 25 January 2027.
+      **Rates daily:** nothing to do — the gold and silver rates already
+      update by themselves after every working day ("By itself", above).
+      **Switch ON (about two weeks before):**
+      1. `index.html`, `tools/index.html`, `learn/index.html`: just under
+         the line `<!-- SEASON BANNER START -->`, delete the line `<!--`;
+         just above the line `<!-- SEASON BANNER END -->`, delete the
+         line `-->`.
+      2. `index.html`: the same two lines around the season tile — under
+         `<!-- SEASON TILE START -->` delete `<!--`; above
+         `<!-- SEASON TILE END -->` delete `-->`.
+      3. `join/index.html`: delete the line `<!--` just above
+         `<p class="join-season">Join and get the zakat checklist.</p>`
+         and the line `-->` just below it. (First add the checklist link
+         to the Beehiiv welcome email: section 0, item 38.)
+      4. Run `python3 scripts/check_site.py` (0 ERROR), then push.
+      **Switch OFF (the day after Eid):** put the same lines back — a
+      line `<!--` under each START line and a line `-->` above each END
+      line (banner on three pages, tile on the home page), and the two
+      lines around the /join/ line. Run the checker, push. Nothing else
+      changes: the app's shortcuts, the share picture and
+      /zakat/checklist/ stay all year.
 
 ### Every month
 
