@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "source_name": "IBJA",
   "source_url": "https://ibjarates.com/",
-  "gold_24k_per_gram": 12769.5,
-  "silver_999_per_gram": 159.509,
-  "gold_22k_per_gram": 11696.9,
-  "gold_18k_per_gram": 9577.1,
-  "gold_14k_per_gram": 7470.2
+  "gold_24k_per_gram": 12574.7,
+  "silver_999_per_gram": 151.276,
+  "gold_22k_per_gram": 11518.4,
+  "gold_18k_per_gram": 9431,
+  "gold_14k_per_gram": 7356.2
 }
