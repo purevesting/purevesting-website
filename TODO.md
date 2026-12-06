@@ -1003,6 +1003,12 @@ decision only he can make.
          `viewport-fit=cover`, and none has. So today the bar is exactly
          56px, fully on screen. Adding it to every page is a small step of
          its own: say so if you want it.
+      9. **Only five places light a tab.** The green tab is the one for the
+         page you are on: Home (/), Search (the screener), Tools, Learn and
+         Ask, and any page inside the Tools or Learn folders. A room page,
+         a calculator or an answer page lights none, so the bar shows no
+         green there. If you want, say for example "Tools green on every
+         tool page": it is a small change in `assets/site.js`, part 8.
 
 ---
 

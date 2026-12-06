@@ -214,7 +214,9 @@ the bottom bar:
 - **The bottom bar, on a phone only**: five plain links — Home · Search ·
   Tools · Learn · Ask. Each is a 24px line icon over one small word, the
   bar is 56px tall (plus the phone's own safe area), white, with one thin
-  line on top. The tab of the page you are on is green. The bar steps aside
+  line on top. The tab of the page you are on is green: only Home, Search
+  (the screener), Tools, Learn and Ask light up, so a room page, a calculator
+  or an answer page shows no green tab. The bar steps aside
   while a text box has the keyboard open, and comes back after. Every page
   keeps room at the bottom, so nothing hides behind it. Search leads to
   /screener/ until step 2.3 builds /search/.
