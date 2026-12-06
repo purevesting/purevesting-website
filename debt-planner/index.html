@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — only these six lines differ from page to page.
+     ================================================================== -->
+
+<title>Debt planner: the order to close your loans, and when</title>
+<meta name="description" content="Type each loan or card. See the order to close them, the month you are debt-free and how much interest that saves. Free, and it stays on your phone.">
+<link rel="canonical" href="https://purevesting.com/debt-planner/">
+<meta property="og:title" content="When will I be debt-free?">
+<meta property="og:description" content="Type your loans and cards. See the order to close them and the month you are debt-free.">
+<meta property="og:url" content="https://purevesting.com/debt-planner/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<!-- This page's preview image (1200x630), made from og-template.html. -->
+<meta property="og:image" content="https://purevesting.com/assets/og/debt-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of this page written for Google (JSON-LD).
+     Visitors never see it. When the page changes, change "dateModified" below to the same date (year-month-day). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://purevesting.com/debt-planner/#app",
+      "name": "Debt planner",
+      "description": "Type each loan or card. See the order to close them, the month you are debt-free and how much interest that saves. Free, and it stays on your phone.",
+      "url": "https://purevesting.com/debt-planner/",
+      "image": "https://purevesting.com/assets/og/debt-planner.png",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://purevesting.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://purevesting.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://purevesting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://purevesting.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Debt planner"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Fonts load before the stylesheet asks for them, so text doesn't flash.
+     crossorigin is required on font preloads even for your own files. -->
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<!-- Tells the stylesheet JavaScript is available, so section 14 may animate.
+     Without it nothing hides and nothing animates. Keep it in <head>. -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- ==================================================================
+     HEADER — identical in every page. Never edit this per page.
+     ================================================================== -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="/">
+      <img src="/assets/img/logo.svg" width="28" height="28" alt="">
+      Purevesting
+    </a>
+    <!-- THE JOIN PILL for phones: the right end of the logo row. On a
+         computer it hides, and its copy in the menu below shows instead.
+         Both go to /join/, the one place to join the email list (MAS,
+         17 Nov 2026, step 0.3). -->
+    <a class="pill-phone" href="/join/">Join</a>
+    <!-- THE MENU, in the words people use (MAS, 6 Nov 2026): Stocks ·
+         Mutual funds · EPF & more · Tools · Learn — the same five on every
+         screen, on one line even on a 360px phone. On a phone a tap opens
+         the word's own page (no drop-downs). On a computer, pointing at a
+         word (or tabbing to it) opens its list, the "nav-menu". Every link
+         is plain HTML, so Google reads them all. site.js marks the word
+         for the page you are on. To add a page, add one line to the right
+         list — on every page, so the header stays identical. -->
+    <nav class="site-nav" aria-label="Main">
+      <div class="nav-item">
+        <a href="/screener/">Stocks</a>
+        <div class="nav-menu">
+          <a href="/screener/">Is my stock halal?</a>
+          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
+          <a href="/methodology/">How a stock is checked</a>
+          <a href="/purification-calculator/">How much should I purify?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/compare/shariah-mutual-funds/">Mutual funds</a>
+        <div class="nav-menu">
+          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/instruments/">EPF &amp; more</a>
+        <div class="nav-menu">
+          <a href="/instruments/epf/">Is EPF halal?</a>
+          <a href="/instruments/ppf/">Is PPF halal?</a>
+          <a href="/instruments/nps/">Is NPS halal?</a>
+          <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
+          <a href="/instruments/digital-gold/">Is digital gold halal?</a>
+          <a href="/instruments/">All of them, checked</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/tools/">Tools</a>
+        <div class="nav-menu">
+          <a href="/screener/">Halal stock screener</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/loan-calculator/">Loan calculator</a>
+          <a href="/purification-calculator/">Purification calculator</a>
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/debt-planner/">Debt planner</a>
+          <a href="/app/">Install the app</a>
+          <a href="/tools/">All tools</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/learn/">Learn</a>
+        <div class="nav-menu">
+          <a href="/videos/">Videos</a>
+          <a href="/methodology/#disagree">Why halal stock lists disagree</a>
+          <a href="/newsletter/">HalalEdge, the weekly email</a>
+          <a href="/ask/">Ask me a question</a>
+          <a href="/about/">About Purevesting</a>
+          <a href="/corrections/">Corrections log</a>
+        </div>
+      </div>
+      <div class="nav-item nav-desktop nav-subscribe"><a href="/join/">Join</a></div>
+      <div class="nav-item nav-highlight"><a href="/stop-the-genocide/">Stop the genocide</a></div>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= END HEADER =============================== -->
+
+
+<main>
+
+  <!-- WRITING RULES: read the top of README.md before writing a word.
+       Never name a madrasa, school of thought, council or mufti on this
+       page ("a fatwa", "scholars"): the links live in Sources. This page
+       is arithmetic. It never tells anyone to stop paying a loan. -->
+
+  <!-- ============================================================
+       THE TOOL (step 2.5). Shows on: /debt-planner/.
+       One row per loan or card (a name, what is still owed, the yearly
+       rate and what is paid each month), one box for the extra that can
+       be paid each month, and the answer under them: the month of being
+       debt-free, how much less interest than paying only each loan's
+       own payment, the order to close the loans in, and a row of small
+       squares, one per month. On a 360px phone the first row, the extra
+       box and the answer's big text are on the first screen.
+       The screen code is /assets/tools/debt-page.js; the maths is
+       /assets/calc/debt.js. It reuses the shared tool blocks of
+       site.css, section 34 (step fields, the answer card, Save · Share
+       · What next, print); section 38 adds the rest. Nothing typed
+       leaves the phone; Save keeps it on the phone only.
+       Without JavaScript the boxes stay hidden and one note says how to
+       do the sum by hand.
+       ============================================================ -->
+
+  <section class="section calculator-page debt-page">
+    <div class="wrap">
+
+      <h1>When will I be <span class="word-green">debt-free</span>?</h1>
+      <p class="standfirst">Type each loan or card, and any extra.</p>
+
+      <p class="no-js-only zakat-no-js">This planner needs JavaScript, which
+         is switched off here. By hand: every month, add each loan's
+         interest (what you owe × the yearly rate ÷ 12), then pay. Put any
+         extra money, and the payment of every loan you have closed, on the
+         loan with the highest rate. Repeat until nothing is owed.</p>
+
+      <div class="debt-layout">
+
+        <form class="tool-form debt-form" id="debt-form" novalidate>
+
+          <!-- THE LOANS. "Add another loan" copies this row, empties it
+               and numbers it (Loan 2, Loan 3…). The unit (₹ or %) is in
+               each label, so the three boxes fit side by side on a 360px
+               phone. The line under a row is filled in by the script. -->
+          <div class="row-list debt-rows" id="debt-rows">
+            <div class="loan-row debt-row" data-row="debt">
+              <div class="debt-row-head">
+                <label class="loan-name" for="debt-1-kind">Loan 1</label>
+                <select class="debt-kind" id="debt-1-kind" data-field="kind">
+                  <option value="">Name it (if you like)</option>
+                  <option>Credit card</option>
+                  <option>Personal loan</option>
+                  <option>Loan app</option>
+                  <option>Gold loan</option>
+                  <option>Bike or car loan</option>
+                  <option>Home loan</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="debt-fields">
+                <div class="step-field">
+                  <label class="step-label step-label-small" for="debt-1-owed">Still owed (₹)</label>
+                  <div class="unit-box"><input id="debt-1-owed" class="step-input" type="text" inputmode="decimal" autocomplete="off" data-money data-field="owed"></div>
+                </div>
+                <div class="step-field">
+                  <label class="step-label step-label-small" for="debt-1-rate">Rate a year (%)</label>
+                  <div class="unit-box"><input id="debt-1-rate" class="step-input" type="text" inputmode="decimal" autocomplete="off" data-field="rate"></div>
+                </div>
+                <div class="step-field">
+                  <label class="step-label step-label-small" for="debt-1-pay">I pay each month (₹)</label>
+                  <div class="unit-box"><input id="debt-1-pay" class="step-input" type="text" inputmode="decimal" autocomplete="off" data-money data-field="pay"></div>
+                </div>
+              </div>
+              <p class="step-hint debt-hint" data-hint="debt" aria-live="polite"></p>
+            </div>
+          </div>
+          <button type="button" class="add-row" id="add-debt">Add another loan</button>
+
+          <div class="step-field debt-extra">
+            <label class="step-label" for="debt-extra">Extra I can pay each month</label>
+            <div class="unit-box"><span class="unit-chip" aria-hidden="true">₹</span><input id="debt-extra" class="step-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-money></div>
+            <p class="step-help">It can be 0. Your numbers stay on this phone.</p>
+          </div>
+        </form>
+
+        <!-- THE ANSWER: the answer card of section 34, with a blue edge
+             (gold is for zakat). Red is only for what interest costs:
+             the interest amounts, and the warning that a loan never
+             ends. "pv-answer" is MAS's name for an answer block; it only
+             marks this card, it has no style of its own. -->
+        <div class="answer-card debt-answer pv-answer" id="answer">
+          <p class="answer-label" id="debt-label">Your plan</p>
+          <p class="answer-line" id="debt-empty">Type your first loan above. Your plan shows here.</p>
+
+          <div class="debt-result" id="debt-result" hidden>
+
+            <p class="debt-headline" id="debt-headline" aria-live="polite" aria-atomic="true">
+              <span class="debt-headline-words" id="debt-headline-words">Debt-free in</span>
+              <span class="big-number" id="debt-headline-big">October 2028</span>
+            </p>
+            <p class="debt-saved" id="debt-saved" hidden><span class="big-number debt-red" id="debt-saved-amount">₹52,781</span> <span class="debt-saved-words">less interest</span></p>
+            <p class="answer-line" id="debt-compare"></p>
+            <p class="debt-warning" id="debt-warning" role="alert" hidden></p>
+            <p class="answer-line debt-instead" id="debt-instead" hidden></p>
+
+            <h2 class="debt-order-title" id="debt-order-title">Close them in this order</h2>
+            <ol class="debt-order" id="debt-order"></ol>
+            <p class="answer-line">On the loan with the highest rate, each rupee you owe costs you the most every month.</p>
+            <p class="answer-line debt-calm">Keep paying every loan on time. This page only shows the arithmetic.</p>
+
+            <div class="debt-squares" id="debt-squares" role="img" aria-label=""></div>
+            <p class="answer-line debt-squares-note" id="debt-squares-note"></p>
+            <p class="answer-line" id="debt-interest-line"></p>
+          </div>
+
+          <!-- SAVE · SHARE · WHAT NEXT, always in this order. Save keeps
+               the numbers on this phone only. Share opens the share
+               picture (below); it never shows an amount. -->
+          <div class="tool-actions" id="debt-actions" hidden>
+            <button type="button" class="tool-action" id="save-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9.5L19.5 7.5V20a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M8.5 3.5V8h6V3.5M8.5 20.5v-6h7v6"/></svg>
+              Save
+            </button>
+            <button type="button" class="tool-action" id="share-button" aria-expanded="false" aria-controls="share-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>
+              Share
+            </button>
+            <button type="button" class="tool-action" id="next-button" aria-expanded="false" aria-controls="what-next">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              What next
+            </button>
+          </div>
+
+          <!-- THE SHARE PICTURE. Shows on: this page, when Share is
+               tapped. "I made my plan to be debt-free", our logo, a few
+               squares and purevesting.com/debt-planner, drawn on the
+               phone by assets/share-card.js. Three sizes. It has NO
+               amount, and no switch to add one. -->
+          <div class="share-panel" id="share-panel" hidden>
+            <div class="share-preview"><img id="share-preview" src="data:," width="1200" height="630" alt="The picture: I made my plan to be debt-free. purevesting.com/debt-planner"></div>
+            <fieldset class="share-sizes">
+              <legend>Size</legend>
+              <div class="choice-options">
+                <label class="pick"><input type="radio" name="share-size" value="wide" checked><span>Wide · WhatsApp</span></label>
+                <label class="pick"><input type="radio" name="share-size" value="square"><span>Square · Instagram</span></label>
+                <label class="pick"><input type="radio" name="share-size" value="story"><span>Tall · Status</span></label>
+              </div>
+            </fieldset>
+            <button type="button" class="button" id="share-picture">Share the picture</button>
+            <button type="button" class="link-button" id="share-link">Send the link only</button>
+          </div>
+
+          <p class="tool-note" id="tool-note" role="status" aria-live="polite"></p>
+          <p class="tool-clear" id="clear-line" hidden><button type="button" class="link-button" id="clear-button">Clear my numbers</button></p>
+
+          <!-- WHAT NEXT: your rights with a lender (step 2.5) and the
+               interest tool (step 1.3). -->
+          <ul class="what-next" id="what-next" hidden>
+            <li><a href="/your-rights/">What may a loan recovery agent do?</a></li>
+            <li><a href="/interest-to-give-away/">Interest to give away</a></li>
+          </ul>
+
+          <p class="answer-more" id="print-line" hidden><button type="button" class="link-button" id="print-button">Print my plan</button></p>
+
+          <!-- MAS: remove the comment marks only when the check-up page is live.
+          <div class="answer-call">
+            <p>Want to go through it with me on a call?</p>
+            <a class="button" href="/ask/">Go through it with me on a call</a>
+            <p>A family that has already missed payments never pays for a check-up.</p>
+          </div>
+          -->
+
+          <!-- THE PRINTED PLAN. Hidden on screen; on paper it shows under
+               the order and the squares: the date, and a tick box for
+               every month (up to 30 years), with the loans that close in
+               it. The script fills it in when Print my plan is tapped. -->
+          <div class="print-only debt-printed" id="debt-printed">
+            <p class="answer-printed" id="answer-printed">My plan to be debt-free, made on <span id="printed-date"></span> at purevesting.com/debt-planner</p>
+            <h3>Tick each month when you have paid</h3>
+            <ol class="debt-ticks" id="debt-ticks"></ol>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       READ MORE, then the friendly line and the join line.
+       ============================================================ -->
+
+  <section class="section reveal">
+    <div class="wrap">
+
+      <details class="source zakat-method" id="more">
+        <summary>Read more: how the sum is done</summary>
+        <div class="source-body">
+
+          <h3>Every month, for every loan you still owe</h3>
+          <ol>
+            <li>The month's interest is added: what you owe × the yearly rate ÷ 12.</li>
+            <li>Your payment for that loan is taken off. Never more than what is owed.</li>
+            <li>The extra you typed, the payments of loans that are already closed, and any part of a payment that a loan did not need go to the open loan with the highest rate. If that loan closes, what is left goes to the loan with the next highest rate.</li>
+          </ol>
+          <p>This repeats until nothing is owed. Nothing is rounded on the way; only the figures on the screen are. If money is still owed after 600 months (50 years), the page says this does not end.</p>
+
+          <h3>Where the extra goes</h3>
+          <p>All of it goes to the loan with the highest rate, because on that loan each rupee you owe adds the most interest every month. Two loans with the same rate: the smaller one first.</p>
+
+          <h3>Own payments only</h3>
+          <p>The page also works out the same loans with no extra, and with nothing passed on when a loan closes. The difference between the two is the "sooner" and the "less interest" you see. If the own payments alone never close a loan, the page says so and shows no "less interest" figure, because there is nothing to compare with.</p>
+
+          <h3>Month 1</h3>
+          <p>Month 1 is next month, and the dates count on from there. If your next payment is still due this month, every date will come a month sooner.</p>
+
+          <h3>What is not in the sum</h3>
+          <p>Fees, penalty charges, a rate that changes (a floating rate) and any charge for closing a loan early are not in the sum. Your lender's statement is the figure to trust for what you owe today.</p>
+
+          <h3>An example</h3>
+          <p data-src="src-debt-sum">A credit card with ₹60,000 owed at 42% a year, paying ₹3,000 a month. A personal loan with ₹2,00,000 at 16%, paying ₹7,000. A bike loan with ₹80,000 at 11%, paying ₹3,500. With ₹5,000 extra each month the card closes in month 9, the personal loan in month 21 and the bike loan in month 22: debt-free in 22 months, with ₹55,857 of interest still to pay. With only their own payments: 37 months and ₹1,08,638 of interest. That is 15 months sooner and ₹52,781 less interest. These are example numbers, not anyone's own.</p>
+
+        </div>
+      </details>
+
+      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
+      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOURCES — one closed list (README.md, rule 5). The sum is the
+       only thing this page rests on.
+       ============================================================ -->
+
+  <section class="section">
+    <div class="wrap">
+      <details class="source sources" id="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            <li id="src-debt-sum">The sum: each month the interest is what is owed × the yearly rate ÷ 12, and then the payment is taken off. It is worked out the same way as in <a href="/loan-calculator/">the loan calculator</a>. The example is worked out by the same sum (as of 6 December 2026). Your own plan is worked out on your phone, from the numbers you type.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ==================================================================
+     FOOTER — identical in every page. Never edit this per page.
+     The disclaimer is required on every page, including the home page.
+     ================================================================== -->
+
+<footer class="site-footer">
+  <div class="wrap">
+
+    <!-- THE NEWSLETTER SIGN-UP. Signing up happens on /join/ (Beehiiv's own
+         box), so nobody types their email twice. The stylesheet hides this
+         one on the home page, which has a sign-up of its own, and on /join/
+         itself. -->
+    <div class="footer-news">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
+      <div>
+        <h2>HalalEdge, one email a week</h2>
+        <p>One real money question, worked through with its sources. Free.</p>
+      </div>
+      <a class="button" href="/join/">Join free</a>
+    </div>
+
+    <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The menu
+         above, the Learn page and the About page link the rest. "Official
+         channels" opens /official/: Purevesting's only official places,
+         and what to do about a fake (MAS, 17 Nov 2026, step 0.2). -->
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/screener/">Stocks</a>
+      <a href="/compare/shariah-mutual-funds/">Mutual funds</a>
+      <a href="/instruments/">EPF &amp; more</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/videos/">Videos</a>
+      <a href="/ask/">Ask me</a>
+      <a href="/about/">About</a>
+      <a href="/official/">Official channels</a>
+      <a href="/app/">Install the app</a>
+      <a href="/stop-the-genocide/">Stop the genocide</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+
+    <p class="footer-social">
+      <a href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path class="solid" d="m10.2 9.3 4.6 2.7-4.6 2.7z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/purevesting/" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="solid" cx="17.3" cy="6.7" r="1"/></svg>Instagram</a>
+      <a href="mailto:salam@purevesting.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>salam@purevesting.com</a>
+    </p>
+
+    <!-- What Purevesting is, in one line. The same words open the About
+         page and sit in the home page's structured data, so Google and
+         its AI answers describe the site the same way everywhere. It
+         covers all of finance, not only investing (MAS, 6 Nov 2026). -->
+    <p class="footer-about"><strong>Purevesting</strong> is a startup building
+       India's one-stop destination for halal finance: investing, saving and
+       borrowing.</p>
+
+    <!-- THE ONE DISCLAIMER LINE (MAS, 6 Nov 2026). Outside /disclaimer/,
+         this is the only place the site says it: never repeat it on a
+         page (README.md, writing rules). -->
+    <p class="disclaimer">Educational content, not investment advice.
+       <a href="/disclaimer/">Read the disclaimer</a></p>
+
+  </div>
+</footer>
+
+<!-- ======================= END FOOTER =============================== -->
+
+<script src="/assets/site.js"></script>
+<script src="/assets/share-card.js"></script>
+
+<!-- THE DEBT PLANNER: the maths first, then the screen code (a test in
+     tests/debt.test.js checks this order). Shows on: /debt-planner/ only. -->
+<script src="/assets/calc/debt.js"></script>
+<script src="/assets/tools/debt-page.js"></script>
+
+<!-- Visitor counting: Cloudflare Web Analytics is switched on in the
+     Cloudflare dashboard ("automatic setup") and adds its script to every
+     page by itself. Nothing needs pasting here. -->
+
+</body>
+</html>

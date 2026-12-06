@@ -28,6 +28,9 @@
      are saved the same way, so it works in flight mode too.
    - Nisab today (since step 1.5): the page is saved the same way, with
      the two small fonts for the ₹ sign, so it works in flight mode too.
+   - The debt planner (since step 2.5): the page and its two scripts are
+     saved the same way, so it works in flight mode too. Its numbers never
+     leave the phone, so there is nothing else to fetch.
    - Fonts and images: the saved copy at once (they almost never change),
      and a fresh copy is fetched quietly in the background for next time.
    - Anything on another website (YouTube thumbnails, Beehiiv, the form
@@ -39,7 +42,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v5';
+var VERSION = 'v6';
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -47,17 +50,20 @@ var RATES_URL = '/assets/data/prices.json';   // the gold and silver rates (step
 var ZAKAT_URL = '/zakat-calculator/';         // the zakat calculator (step 1.2)
 var INTEREST_URL = '/interest-to-give-away/';  // interest to give away (step 1.3)
 var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
+var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
 
 // Saved the moment the app is installed (or the site is first visited), so
 // the home page, the "you're offline" page, the zakat calculator (with
-// its scripts and the rates), the interest tool (with its scripts) and
-// Nisab today open even with no internet.
+// its scripts and the rates), the interest tool (with its scripts),
+// Nisab today and the debt planner (with its scripts) open even with no
+// internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
   ZAKAT_URL,
   INTEREST_URL,
   NISAB_URL,
+  DEBT_URL,
   '/assets/site.css',
   '/assets/site.js',
   '/assets/share-card.js',
@@ -66,6 +72,8 @@ var PRECACHE = [
   '/assets/tools/zakat-page.js',
   '/assets/calc/interest.js',
   '/assets/tools/interest-page.js',
+  '/assets/calc/debt.js',
+  '/assets/tools/debt-page.js',
   RATES_URL,
   '/assets/fonts/bricolage-grotesque-latin-wght.woff2',
   '/assets/fonts/plus-jakarta-sans-latin-wght.woff2',
@@ -76,7 +84,7 @@ var PRECACHE = [
 ];
 
 // The pages in that list; they go in the pages store.
-var PRECACHE_PAGES = ['/', OFFLINE_URL, ZAKAT_URL, INTEREST_URL, NISAB_URL];
+var PRECACHE_PAGES = ['/', OFFLINE_URL, ZAKAT_URL, INTEREST_URL, NISAB_URL, DEBT_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

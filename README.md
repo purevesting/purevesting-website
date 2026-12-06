@@ -113,9 +113,11 @@ other tappable thing stays at least `--tap` (44px).
 
 The blues were checked against the green with a colour-blindness test
 (they stay far apart for people who can't tell red from green) and for
-contrast. Red is only for two things: the cost of a loan, on the loan
-calculator, and the screener's "✗ Not halal" (MAS, 17 Nov 2026). Any
-other "doesn't pass" is grey. Never colour a real fund's returns.
+contrast. Red is only for three things: the cost of a loan, on the loan
+calculator; the screener's "✗ Not halal" (MAS, 17 Nov 2026); and, on the
+debt planner (step 2.5), the interest amounts and the warning "At this
+payment this loan never ends." (`debt-red`). Any other "doesn't pass" is
+grey. Never colour a real fund's returns.
 
 ### What that means in practice
 
@@ -220,6 +222,8 @@ purevesting.com/ask/.
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above). Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
 | `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). Tick boxes on screen; on paper one A4 page with lines to write on (site.css, section 37). A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
+| `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools menu, on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
+| `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. Linked from the debt planner's What next. Not in the menu. Since 6 Dec 2026 (step 2.5). |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -227,19 +231,19 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 37 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Each section says where it shows on the site. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 38 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
 | `assets/site.js` | The polish: rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note. The site works without it. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
-| `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. |
-| `assets/tools/` | The screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). |
-| `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Its words are in section 0, tested by `tests/share-card.test.js`. |
+| `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. |
+| `assets/tools/` | The screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). |
+| `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Its words are in section 0, tested by `tests/share-card.test.js` and `tests/debt.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
 | `assets/fonts/` | The two fonts, plus two tiny files with just the ₹ sign. |
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool and Nisab today (with their scripts, the rates and the fonts) on the first visit to any page, so those three tools work in flight mode (step 1.5; raise VERSION by one whenever its PRECACHE list changes). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5, VERSION v6; raise VERSION by one whenever its PRECACHE list changes). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -259,7 +263,7 @@ purevesting.com/ask/.
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `plan/`, `data/`, `partials/`, `templates/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
@@ -497,6 +501,89 @@ it works with no internet after one visit.
 **The words** on where the money goes are the rulings' own (Sources).
 Change them only with MAS.
 
+### How the debt planner works
+
+/debt-planner/ (step 2.5, 6 Dec 2026).
+
+**The files.** `debt-planner/index.html` (the page: the rows, the answer,
+"Read more", Sources) · `assets/calc/debt.js` (the maths: `plan`,
+`neverEndsAlone`, `readRows`, `monthName`, `formatRupees`…) ·
+`assets/tools/debt-page.js` (the screen code) · `tests/debt.test.js` (the
+tests) · section 34 of `assets/site.css` (the shared tool blocks) and
+section 38 (its own layout) · `assets/share-card.js` (the share picture).
+
+**The sum, in plain words.** Every month, for every loan that still has
+money owed: the month's interest is added (owed × yearly rate ÷ 12); the
+loan's own payment is paid, never more than is owed; then the extra, the
+payments of loans already closed and any unused part of a payment go to
+the open loan with the highest rate. It repeats until nothing is owed.
+Nothing is rounded along the way, only what is shown. After 600 months
+(50 years) the plan "does not end". The same loans are worked out again
+with their own payments only (no extra, nothing passed on), so the page
+can say how much sooner and how much less interest the plan gives. Month
+1 is the next month.
+
+**The screen.** One row to start; "Add another loan" adds more (up to
+20). Each row: a name from a short list (credit card, personal loan, loan
+app, gold loan, bike or car loan, home loan, other), what is still owed,
+the yearly rate in % and the monthly payment. Under the rows, "Extra I can
+pay each month". On a 360px phone the first row, the extra box and the
+answer show on the first screen. The answer: "Debt-free in [month
+year]", how much less interest than paying only the monthly payments,
+"Close them in this order" (one numbered card per loan, highest rate
+first, with the month it closes and this month's interest), and a row of
+small squares, one per month (one per year after 10 years). Then Save ·
+Share · What next (to /your-rights/ and /interest-to-give-away/) and
+"Print my plan": the order, the months and one tick box per month, up to
+30 years. If a loan's interest is more than its payment, the card says
+"At this payment this loan never ends." in red.
+
+**Red** is only for the interest amounts and that warning (CLAUDE.md and
+the colours above).
+
+**The words.** The planner is arithmetic, not advice. It never tells
+anyone to stop paying a loan; the page says "Keep paying every loan on
+time. This page only shows the arithmetic."
+
+**Saved, and offline.** Save keeps the rows on the phone only
+(`purevesting-debt-v1`); "Clear my numbers" deletes them. Nothing typed
+ever leaves the phone. The share picture says "I made my plan to be
+debt-free." and never shows an amount. `sw.js` (v6) keeps the page and its
+two scripts, so it works in flight mode after one visit. Without
+JavaScript the rows hide and a note says so.
+
+**The call block.** "Go through it with me on a call" sits inside comment
+marks on the page, with a note to MAS. Remove the comment marks only when
+the check-up page is live. A family that has already missed payments never
+pays for a check-up.
+
+### How /your-rights/ is kept right
+
+/your-rights/ (step 2.5, 6 Dec 2026). It was built from RBI's own pages
+and nothing else: the rulebooks of 28 November 2025 (the rules in force
+now) and the amendment directions of 6 August 2026 (in force from 1
+January 2027), for banks of every kind, finance companies and housing
+finance companies, plus RBI's rules on digital lending, its public
+cautions and its complaint pages. Every card says which lenders it
+covers and has RBI's date; the Sources part (closed) has the links.
+
+**The rule for new cards.** A rule goes on the page only if it can be read
+on RBI's own pages. If it cannot, leave it out. Write what RBI says, not
+what it means; do not add a name that is not RBI's. RBI calls two kinds of
+lender "co-operative banks"; the site never calls a co-operative a bank
+(CLAUDE.md), so the page says "co-operative lenders that RBI regulates".
+
+**After 1 January 2027** the new rules are in force. Then: rewrite the
+page in the present tense, take off the "In force now" and "Starts 1 Jan
+2027" markers, and read RBI's pages again for changes (TODO.md, the
+repeating jobs). Change the "Last updated" date, `dateModified` and the
+date in `sitemap.xml` together.
+
+**Complaints.** The page links RBI's complaint system and its toll-free
+number and explains that the lender comes first. Which lenders RBI's
+complaint system covers is written the way RBI's own explanation says it
+(a short list in "Read more").
+
 ### The Ramadan switch
 
 Small changes, switched on before Ramadan and off after Eid each year
@@ -662,7 +749,8 @@ Copy from the page named in brackets.
   class="nisab-sum-lines">`, one `<li>` per line with `sum-sign` (× or
   =), `sum-value` and `sum-what`; the last line `sum-answer`.
 - **A green or red word in a heading**: `word-green` (only in an H1 or
-  H2); `word-red` only for the cost of a loan.
+  H2); `word-red` only for the cost of a loan. On the debt planner the
+  interest amounts take `debt-red` (site.css, section 38, part 3).
 - **Buttons**: `button` (solid green), `button-quiet` (outlined),
   `button-light` (white, on a dark band).
 - **A step field** (`zakat-calculator/`, since step 1.2): `<div
@@ -744,3 +832,25 @@ Copy from the page named in brackets.
   and a `write-line` (shown only on paper). `checklist-steps` numbers
   its lines in gold circles. On paper it is one A4 page, with nothing
   else from the site.
+- **A loan row** (`debt-planner/`, since step 2.5): `<div class="loan-row
+  debt-row">` in `<div class="row-list debt-rows">`: a `debt-row-head`
+  with the name ("Loan 1") and a `debt-kind` list, then `debt-fields`
+  holding three `step-field`s (owed, yearly rate, monthly payment), then a
+  `debt-hint` line the script fills in. "Add another loan" is `add-row`.
+- **The debt answer** (`debt-planner/`): `<div class="answer-card
+  debt-answer pv-answer">` — the answer card of section 34 with a blue
+  edge. `pv-answer` is only a name: it marks an answer block and has no
+  style of its own. Inside: `debt-headline` (the big month), `debt-order`
+  (a numbered card per loan), `debt-squares` (one `<i>` per month),
+  `debt-warning` (the red "never ends" line).
+- **A rule card** (`your-rights/`): `<div class="card rule-card">` with
+  `<h3 class="rule-title">` (a `sign` and the rule in a few words), one or
+  two sentences, and `<p class="rule-meta">` — who it covers, then RBI and
+  the date; `rule-now` makes "In force now" green. Cards sit in `<div
+  class="grid grid-2 rule-grid">`. A "Do this instead" box is `<p
+  class="rule-instead">` (`rule-instead-wide` on its own).
+- **Numbered steps as cards** (`your-rights/`): `<ol class="rule-steps">`;
+  the numbers sit in blue circles.
+- **A wide tile to the next tool** (`your-rights/`, `loan-calculator/`):
+  `<a class="tile next-tool">` with an icon, a `tile-text` holding
+  `tile-question` and `tile-name`, and the `tile-arrow`.
