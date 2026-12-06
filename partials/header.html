@@ -5,37 +5,36 @@
       Purevesting
     </a>
     <!-- THE JOIN PILL for phones: the right end of the logo row. On a
-         computer it hides, and its copy in the menu below shows instead.
-         Both go to /join/, the one place to join the email list (MAS,
-         17 Nov 2026, step 0.3). -->
+         phone the header is only the logo and this pill (MAS, step 2.2):
+         the way around the site is the bottom bar, and the four room chips
+         on /tools/ and /learn/. On a computer the pill hides, and its copy
+         in the menu below shows instead. Both go to /join/, the one place
+         to join the email list (MAS, 17 Nov 2026, step 0.3). -->
     <a class="pill-phone" href="/join/">Join</a>
-    <!-- THE MENU, in the words people use (MAS, 6 Nov 2026): Stocks ·
-         Mutual funds · EPF & more · Tools · Learn — the same five on every
-         screen, on one line even on a 360px phone. On a phone a tap opens
-         the word's own page (no drop-downs). On a computer, pointing at a
-         word (or tabbing to it) opens its list, the "nav-menu". Every link
-         is plain HTML, so Google reads them all. site.js marks the word
-         for the page you are on. To add a page, add one line to the right
-         list — on every page, so the header stays identical. -->
+    <!-- THE MENU, for a computer (736px and wider; MAS, step 2.2). Four
+         rooms, then Tools and Learn: Loans & riba · Save & bank · Invest ·
+         Zakat · Tools · Learn, and the Join button. Pointing at a word (or
+         tabbing to it) opens its list, the "nav-menu"; the word itself is a
+         link to the room's own page. A phone does not show this menu at all
+         (site.css, sections 7 and 15). Every link is plain HTML, so Google
+         reads them all.
+         site.js marks the word for the page you are on: the FIRST word
+         whose list holds the page. That is why the four rooms come before
+         Tools, and why a page that sits in two rooms (the purification
+         calculator, interest to give away) shows the first room listed.
+         To add a page: add one line to the right list in THIS file, and
+         add the page's tile to its room page (/riba/, /save/, /invest/,
+         /zakat/). Then run the page maker. -->
     <nav class="site-nav" aria-label="Main">
       <div class="nav-item">
-        <a href="/screener/">Stocks</a>
+        <a href="/riba/">Loans &amp; riba</a>
         <div class="nav-menu">
-          <a href="/screener/">Is my stock halal?</a>
-          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
-          <a href="/methodology/">How a stock is checked</a>
-          <a href="/purification-calculator/">How much should I purify?</a>
+          <a href="/loan-calculator/">What does my loan really cost?</a>
+          <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
         </div>
       </div>
       <div class="nav-item">
-        <a href="/compare/shariah-mutual-funds/">Mutual funds</a>
-        <div class="nav-menu">
-          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
-          <a href="/sip-calculator/">SIP calculator</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="/instruments/">EPF &amp; more</a>
+        <a href="/save/">Save &amp; bank</a>
         <div class="nav-menu">
           <a href="/instruments/epf/">Is EPF halal?</a>
           <a href="/instruments/ppf/">Is PPF halal?</a>
@@ -43,6 +42,30 @@
           <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
           <a href="/instruments/digital-gold/">Is digital gold halal?</a>
           <a href="/instruments/">All of them, checked</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/invest/">Invest</a>
+        <div class="nav-menu">
+          <a href="/screener/">Is my stock halal?</a>
+          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
+          <a href="/methodology/">How a stock is checked</a>
+          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/purification-calculator/">How much should I purify?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/zakat/">Zakat</a>
+        <div class="nav-menu">
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/zakat/nisab-today/">Nisab today</a>
+          <a href="/zakat/gold/">Zakat on gold and jewellery</a>
+          <a href="/zakat/shares-mutual-funds/">Zakat on shares and mutual funds</a>
+          <a href="/zakat/pf-ppf-nps/">Zakat on PF, PPF and NPS</a>
+          <a href="/zakat/checklist/">Zakat checklist</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/purification-calculator/">Purification calculator</a>
         </div>
       </div>
       <div class="nav-item">

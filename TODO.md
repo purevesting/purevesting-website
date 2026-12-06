@@ -265,12 +265,110 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       steps 0.2, 0.3 and 1.3 the header or footer changed on every page,
       and only the few pages whose own words changed got a new date; see
       item 37, (h)). Open points: section 0, item 40.
-- [ ] **2.2 Rooms, menu and bottom bar**
-- [ ] **2.3 New home and the one box**
+- [x] **2.2 Rooms, menu and bottom bar** — done 6 Dec 2026, on branch
+      claude/trusting-einstein-iy6y8m (the branch this session was given);
+      live once MAS says "go live". Built on step 2.1: the page maker now
+      copies three parts, not two. The bottom bar is the third: one new
+      line in the list `SHARED_PARTS` at the top of
+      `scripts/build_site.py`, and a third pair of marker lines in every
+      page.
+      **The rooms.** /riba/, /save/ and /invest/ are new pages; /zakat/
+      now has the same shape. Each has: the room's name with one simple
+      line; "Start with these 3" (numbered tiles; /riba/ has two and says
+      "2" until step 2.5); "Everything in this room" (a tile for every
+      page of the room: 2, 6, 6 and 8 tiles); the Ask line and the Join
+      line. Counted without the footer, which is the same on every page,
+      they are 1.3, 1.8, 1.8 and 2.4 screens of a 360 × 800 phone (with
+      the footer: 2.5, 2.9, 3.0 and 3.6; see item 42, D6). On /zakat/,
+      "Where should I give?" is now a closed part: open, the page was
+      over three screens.
+      **The room link.** On 20 pages the small blue line above the H1 is
+      a link to the page's room (the interest tool goes to /riba/, the
+      purification calculator to /invest/). No page had that line, so it
+      was added; its tap area is 44px tall, and it is hidden on paper.
+      **The menu.** On a computer (736px and wider): Loans & riba · Save &
+      bank · Invest · Zakat · Tools · Learn on one line, then Join; each
+      word opens its list when the pointer rests on it. On a phone the
+      header is only the logo and Join.
+      **The bottom bar** (phones only): Home · Search · Tools · Learn ·
+      Ask; 56px; 24px line icons (Lucide); the tab of the page you are on
+      is green; it steps aside while the keyboard is open. The zakat
+      calculator's running total and the offline note sit above it.
+      **The footer:** the four rooms first. **/tools/ and /learn/:** four
+      small chips, one for each room.
+      **The files.** site.css sections 38 and 39 (39 in all); site.js part
+      8; sw.js v6 (the four room pages are saved for offline); sitemap.xml
+      (three new pages; /zakat/, /tools/ and /learn/ re-dated); three link
+      pictures, `assets/og/riba.jpg`, `save.jpg` and `invest.jpg`;
+      `tests/build-site.test.js` (10 tests); README.md ("The look", "The
+      page maker", the file tables, the building blocks).
+      **What changed in the pages.** Outside the header, the footer and
+      the bottom bar, 15 of the 38 older pages are byte for byte as
+      they were; 20 have only added lines (the room link and its
+      comment); /tools/ and /learn/ have the four chips added; /zakat/ has
+      the new shape and a new date. Nothing was taken out of any other
+      page. No figure and no source was changed; on /zakat/ the three
+      steps under "Where should I give?" and "Purevesting never collects
+      zakat" are word for word as before.
+      **Checked.** `node --test tests/`: 89 of 89 pass (79, and 10 for the
+      page maker with its third part, the menu, the bar and the footer).
+      The checker: 0 ERROR, the same 4 WARN (item 16). `build_site.py
+      --check`: nothing waiting; a second run changes no file. All 41
+      pages at 360, 390 and 1280px: nothing slides sideways, the bar shows
+      on phones only and the menu on computers only, tap areas 44px or
+      more. The bar: five tabs, the right one green, hidden while typing,
+      and right at the 735 / 736px edge. The menu: one line at every width
+      from 736 to 1440px. The calculators' first screens still hold (the
+      big answers end above the bar: the lowest, the purification
+      calculator, at 740 of 744px). Print: the zakat checklist is still
+      one A4 page; the bar, the room link and the chips do not print.
+      Open points: section 0, item 42.
+- [x] **2.3 New home and the one box** — done 6 Dec 2026, on branch
+      claude/quirky-hypatia-tmxl7p (the branch this session was given);
+      live once MAS says "go live". Built on steps 2.1 and 2.2.
+      **The one box.** A round white bar, 56px tall. On the home page and
+      on the new /search/. Its grey hint changes every 3 seconds ("Is
+      Infosys halal?", "EPF", "home loan", "zakat on gold"), stops when
+      tapped, and does not move for a phone set to less motion. On the
+      first tap it loads `assets/data/answers.json`; up to six answers
+      drop down (sign, the question or company, a short answer, the
+      room). Arrow keys and Enter work; Escape closes. A company says
+      "Halal — on NSE's Shariah list" or "Not on NSE's Shariah list" and
+      opens the screener; a word with no answer says "We don't have this
+      yet. Ask me →" and opens /ask/ with the typed words in the question
+      box. Without JavaScript the box sends the words to /search/.
+      **The answers.** Every hand-written page has one hidden line in its
+      head, `pv-answer` (the question, 2 to 5 words copied from the
+      page's own answer card, a sign, a room and the other words people
+      type). 39 pages. The page maker reads them and writes
+      `assets/data/answers.json`, with the 501 companies of the newest
+      month, old names from the new `data/stock-names.csv` (30 lines:
+      Zomato→Eternal and so on) and extra words from the new
+      `data/search-words.csv` (byaj, sood, karz, zakaat, pf, sona, bima…).
+      A page with no `pv-answer` stops the page maker.
+      **The pages.** The new home page: the headline and its line, the
+      box, four room tiles (2 × 2), "New here? Start with 3 steps", the
+      honest strip and the 500 squares, videos, Ask me, Join. The old
+      stock-only search card and question tiles are gone. On a 360px
+      phone the headline, the box and all four tiles fill the first
+      screen. /search/ (new, noindex), /start/ (new: for the Instagram
+      bio). The home page's SearchAction (JSON-LD) points at /search/?q=.
+      The bottom bar's Search tab opens /search/.
+      **The files.** `assets/tools/answer-box.js`; `site.js` part 9;
+      site.css sections 40 to 43 (43 in all); `sw.js` v7 (answers fresh
+      when online, last copy offline; /search/, /start/ and the box saved);
+      `sitemap.xml` (/start/ added; /search/ left out, it is noindex);
+      `tests/answer-box.test.js` (new) and more tests in
+      `tests/build-site.test.js`; README.md ("How the one box works").
+      **Kept as they were:** every update-script marker on the home page
+      (GRID START/END, `data-screener-in`/`-all`, the dates, the SEASON
+      BANNER and SEASON TILE lines); the update scripts were run on a copy
+      and still work. No fact, figure or fatwa word was changed.
+      Open points: section 0, item 43.
 - [x] **2.4 What people do instead** — done 6 Dec 2026, on branch
       claude/dreamy-wozniak-8g7opm (the branch this session was given,
-      built on main with step 2.1). Not live yet: it waits for MAS's "go
-      live". The rule "after every 'no', a way forward": a block "What
+      built on main with steps 2.1, 2.2 and 2.3). Not live yet: it waits for
+      MAS's "go live". The rule "after every 'no', a way forward": a block "What
       people do instead" sits right under the answer card on eight pages:
       /instruments/epf/, /ppf/, /nps/, /sukanya-samriddhi/,
       /digital-gold/, /compare/shariah-mutual-funds/, /loan-calculator/
@@ -278,11 +376,12 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       Not halal"). 15 cards in all, one to three a page: an icon, three
       to five words, one link, a green edge. Every link goes to our own
       pages; no card names a fund, a company or a product. The block is
-      site.css section 38 (README.md: "Building blocks", and "Added by
+      site.css section 44 (README.md: "Building blocks", and "Added by
       MAS for step 2.4"). sitemap.xml: the eight pages dated 6 Dec. The
       pages' own "Last updated" dates did not move (no fact changed).
-      The page maker (step 2.1) was run on top: nothing to change.
-      Checker 0 ERROR (the same 4 WARN, item 16); tests 79 of 79 pass.
+      Steps 2.2 and 2.3 were merged in (this is why the block is
+      section 44, not 38). The page maker finds nothing to change.
+      Checker 0 ERROR (the same 4 WARN, item 16); tests 127 of 127 pass.
       What is left for MAS: section 0, item 41.
 - [ ] **2.5 Debt planner and your rights**
 - [ ] **2.6 Check-up page**
@@ -303,13 +402,22 @@ Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
 Last updated: 6 December 2026, step 2.4 of the plan above: "What people do
-instead" under the answer on eight pages (site.css section 38; what is
-left for MAS: section 0, item 41). Before that, the same day, step 2.1 of
-the plan above, the page maker: one copy of the header and one of the
-footer (`partials/`), `scripts/build_site.py` to copy them into every page,
-make pages from data and write `sitemap.xml`, and a new checker ERROR if
-you forget to run it (what is left for MAS: section 0, item 40). Before
-that, 30 November 2026, step 1.5 of the plan above, the launch
+instead" under the answer on eight pages (site.css section 44; what is
+left for MAS: section 0, item 41). Before that, the same day, step 2.3 of
+the plan above, the new
+home page and the one box that answers any money question: the box,
+/search/, /start/, one hidden answer line in every page, the answers
+file the page maker writes (what is left for MAS: section 0, item 43).
+Before that, the same day, step 2.2 of the plan above, the four
+rooms: the new pages /riba/, /save/ and /invest/, /zakat/ in the same
+shape, the new menu, the bottom bar for phones and the room link above
+the heading of 20 pages (what is left for MAS: section 0, item 42).
+Before that, the same day, step 2.1 of the plan above, the page
+maker: one copy of the header and one of the footer (`partials/`),
+`scripts/build_site.py` to copy them into every page, make pages from data
+and write `sitemap.xml`, and a new checker ERROR if you forget to run it
+(what is left for MAS: section 0, item 40). Before that, 30 November 2026,
+step 1.5 of the plan above, the launch
 check — all nine checks ✓, and **phase 1 finished on 30 November 2026**
 (what is left for MAS: section 0, item 39). Earlier the same day, step
 1.4 of the plan above: the Ramadan
@@ -970,7 +1078,8 @@ decision only he can make.
       2. In the left list open **partials** → **footer.html**. Change one
          word: for example "Read the disclaimer" → "Read the
          disclaimers". Press **Ctrl+S** to save.
-      3. Run the same command again. You see "Changed 39 files". Open
+      3. Run the same command again. You see "Changed 42 files" (one for
+         each page of the site; 42 today). Open
          **about** → **index.html**, press **Ctrl+F**, type
          "disclaimers": the new word is in the footer. It is on every
          page. (`sitemap.xml` is not in the list: no page's own words
@@ -1009,19 +1118,23 @@ decision only he can make.
       the page maker"), and the menu comment inside
       `partials/header.html` ("add one line to the right list — on every
       page": it should say "once, here"). Say if you want them fixed.
+      (Step 2.2 fixed the second one: the menu comment inside
+      `partials/header.html` now says "once, here", because the menu
+      changed. The banners are as they were.)
 
 - [ ] **41. Step 2.4: look, read the cards, decide (added 6 Dec, step
       2.4).**
-      1. **Steps 2.2 and 2.3 are not here.** You said steps 2.1 to 2.3
-         are done. Step 2.1 (the page maker) reached main while I was
-         working, and I put 2.4 on top of it. Steps 2.2 (rooms, menu
-         and bottom bar) and 2.3 (new home and the one box) are still
-         unticked in the list above, and no branch on GitHub holds
-         them. If they are done somewhere else, Git may show a clash
-         when they meet this step. The likely places: the menu (now
-         `partials/header.html`) and `assets/site.css` (the new
-         section 38 may need another number). Tell the website chat;
-         it fixes it.
+      1. **Built on top of steps 2.1, 2.2 and 2.3.** When I first
+         looked, only 2.1 was in main. You said 2.2 and 2.3 were
+         pushed, and they were. I merged all three into this step (a
+         merge, not a rewrite: nothing was forced). So my part of
+         `assets/site.css` is **section 44** (2.2 and 2.3 took 38 to
+         43). The pages have the new menu, the bottom bar and the
+         hidden answer line; the block sits under the answer card as
+         before. On a 360px phone the bottom bar covers the lowest
+         56px: on NPS, the loan calculator and the screener the
+         block's heading shows on the first screen and its cards on
+         the second.
       2. **Look on your phone** (once it is live, or on the preview
          link, item 15). On each page the block "What people do
          instead" is on the first or second screen:
@@ -1038,12 +1151,12 @@ decision only he can make.
          every card's words, page by page, with your words beside mine.
       4. **What I decided where nothing said — say "fine", or change
          it.**
-         (a) **"Run the page maker":** I ran step 2.1's
-         `python3 scripts/build_site.py` after putting 2.4 on top of
-         it: "Nothing to change", and the eight dates I set in
+         (a) **"Run the page maker":** I ran `python3
+         scripts/build_site.py` after merging 2.1 to 2.3 into this
+         step: "Nothing to change", and the eight dates I set in
          `sitemap.xml` stayed (a date changed by hand stays). I also
-         ran the screener's monthly script on a copy of the site: the
-         new block stays as it is.
+         ran the screener's monthly script on a copy of the merged
+         site: the new block stays as it is.
          (b) **"Not on NSE's Shariah list"** is the screener's red "✗
          Not halal" answer (the page does not use the first words). A
          company that is on NSE but not in the Nifty 500 ("? Don't know
@@ -1074,6 +1187,159 @@ decision only he can make.
          (digital gold page) and "Stop or avoid VPF" (EPF page). The
          task was the cards, so I left the page's own words as they
          are. Say if you want them reworded.
+
+- [ ] **42. Step 2.2: look on a real phone, then say "go live" (added 6
+      Dec, step 2.2).**
+      **A. Look at it on your phone.** The work is on the branch
+      claude/trusting-einstein-iy6y8m (item 15 says how to see a branch
+      before it is live). Then:
+      1. Open **/riba/**: the name "Loans & riba", one line, two numbered
+         tiles, then "Everything in this room".
+      2. At the bottom of every page: five tabs, **Home · Search · Tools ·
+         Learn · Ask**. The tab of the page you are on is green.
+      3. Tap the search box on **/screener/**: the keyboard opens and the
+         bar goes away. Close the keyboard: the bar comes back.
+      4. Tap **Tools**, then one of the four chips at the top: any room is
+         two taps from any page.
+      5. On a computer, at full width: the menu shows six words on one
+         line, then Join. Rest the pointer on a word: its list opens.
+      **B. Say "go live"** in the website chat. It merges the branch into
+      main as ONE commit, "Step 2.2" (a squash merge: the branch itself
+      has several commits, see D1), and Cloudflare publishes the site
+      within a minute or two. Nothing else to click.
+      **C. When it is live, send the sitemap to Google again** (the same
+      five clicks as item 39, A). It now has /riba/, /save/ and /invest/.
+      **D. Things the website chat decided for you. Say if you want any of
+      them the other way:**
+      1. **Your page maker has a third part.** The bottom bar is copied
+         into every page like the header and the footer. For that,
+         `scripts/build_site.py` got one new line in its list
+         `SHARED_PARTS`, and new words in its comments and in what it
+         prints ("Header, footer and bottom bar"); every page got a third
+         pair of marker lines, BOTTOM BAR START and BOTTOM BAR END, just
+         before `</body>`. In item 40, C(f): the menu comment inside
+         `partials/header.html` is now fixed (the menu changed, so it was
+         rewritten: it says "once, here"). The banners above each header
+         and footer are as they were. **The branch has several commits,
+         not one:** the first two were made before your step 2.1 was in
+         my copy of the site, so they carry a small page maker of my
+         own; the next one (a merge) replaces it with yours; the last
+         ones only fix words. History already on GitHub is not
+         rewritten, so the "go live" merge puts them all into main as
+         one.
+      2. **"Stop the genocide" stays in the footer**, between "Install the
+         app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
+         footer list in the task did not name it. To take it out, say so.
+      3. **Search opens the stock screener** until step 2.3 builds
+         /search/. (Done in step 2.3: the Search tab now opens /search/.)
+      4. **/riba/ says "Start with these 2"** until step 2.5 adds the third
+         question. Then add its tile and change "2" to "3" (a comment on
+         the page says where).
+      5. **"Where should I give?" on /zakat/ is closed** until tapped. Open,
+         it made the page over three screens.
+      6. **How I counted "three screens".** The way the README counted
+         /zakat/ in step 1.3: without the footer, which is the same on
+         every page. Your /zakat/ then was 2.3 screens of a 360 × 800
+         phone (3.4 with the footer), and the README says "under three
+         phone screens". Counted the same way, /riba/ is 1.3, /save/ 1.8,
+         /invest/ 1.8 and the new /zakat/ 2.4 screens. With the footer
+         they are 2.5, 2.9, 3.0 and 3.6.
+      7. **The room link was added** to 20 pages, because none of them had
+         a small blue line above the heading.
+      8. **On a phone the header is slimmer** (49px, was 101px): the logo
+         and Join. That makes room for the room link and the bar.
+      9. **The bar's safe area.** The bar is 56px plus the phone's own safe
+         area (the strip some phones keep at the bottom). A page only
+         gives a safe area to the bar when its viewport line has
+         `viewport-fit=cover`, and none has. So today the bar is exactly
+         56px, fully on screen. Adding it to every page is a small step of
+         its own: say so if you want it.
+      10. **Only five places light a tab.** The green tab is the one for
+         the page you are on: Home (/), Search (the screener), Tools,
+         Learn and Ask, and any page inside the Tools or Learn folders. A
+         room page, a calculator or an answer page lights none, so the bar
+         shows no green there. If you want, say for example "Tools green
+         on every tool page": it is a small change in `assets/site.js`,
+         part 8.
+      11. **Dates in `sitemap.xml`.** The 20 pages that only got the small
+         room link keep their date: I counted the link as navigation, not
+         as the page's own words (item 40, C(a)). /zakat/ (the new shape),
+         /tools/ and /learn/ (the four chips) have a new date, 6 Dec, and
+         so do the three new pages.
+
+- [ ] **43. Step 2.3: look on a real phone, then say "go live" (added 6
+      Dec, step 2.3).**
+      **A. Look at it on your phone.** The work is on the branch
+      claude/quirky-hypatia-tmxl7p (item 15 says how to see a branch
+      before it is live). Then:
+      1. Open the **home page**. The first screen shows the headline, the
+         round box and the four room tiles. Nothing slides sideways.
+      2. Tap the box and type **zomato**: "Zomato is now Eternal", with a
+         green ✓. Try **infosys**, **pf**, **byaj**, **zakaat**, **home
+         loan** and **nisab**: each should show a right answer.
+      3. Type a word nobody has, like **xyzzy**: "We don't have this yet.
+         Ask me →". Tap it: /ask/ opens with your words in the question
+         box.
+      4. Tap **Search** in the bottom bar: /search/ opens. Open
+         /search/?q=zakat: all the answers, grouped by room.
+      5. Open **/start/** (the page for your Instagram bio): the logo, one
+         line, big buttons, then your newest video.
+      **B. Check the answers.** The one line each page shows in the box was
+      copied from that page's own answer card. Read them once, in the
+      table in the website chat's hand-over (or search for `pv-answer` in
+      a page's `<head>`; the file `assets/data/answers.json` lists all
+      of them). If one is wrong, say so: it is a wrong fact, and
+      it goes in /corrections/.
+      **C. Say "go live"** in the website chat. It merges the branch into
+      main, and Cloudflare publishes the site within a minute or two.
+      Nothing else to click.
+      **D. When it is live, send the sitemap to Google again** (item 39,
+      A). It now has /start/.
+      **E. Add the link to your Instagram bio:** purevesting.com/start/
+      (Instagram → Edit profile → Links → Add link).
+      **F. Things the website chat decided for you. Say if you want any of
+      them the other way:**
+      1. **The season tile** (Ramadan) now sits under the four room tiles,
+         not first, so Ramadan never pushes the rooms off the first
+         screen. All its marker lines are unchanged.
+      2. **The answers file is rebuilt by the page maker.** The monthly
+         screener update re-runs it, so a new month's companies are in the
+         box at once. If you edit a page's `pv-answer`, run
+         `python3 scripts/build_site.py` (README.md, "How the one box
+         works").
+      3. **The honest strip's link** goes to /corrections/. The other two
+         lines ("Every number has a source and a date", "We never hold
+         your money") are plain text.
+      4. **The box and the screener use different words for a company
+         that is not on the list.** The box says "✗ Not on NSE's Shariah
+         list" (your 2.3 brief); the screener says "✗ Not halal" in red
+         (your change of 17 Nov, step 0.2-fix). Both say "✓ Halal" for a
+         company that is on the list (the box adds "on NSE's Shariah
+         list"). **Tell the website chat which words you want, in both
+         places.** A company's source line ("Companies: NSE's Nifty500
+         Shariah index, as of 30 October 2026") is under the box's answers.
+      5. **Old names** (data/stock-names.csv) are the same 30 old names
+         the screener already knows (in `screener/index.html`), each with
+         the symbol the screener gives it; every symbol is among the 501
+         companies. Add a line when NSE renames a company.
+      6. **Search words** (data/search-words.csv) are exactly your 12. To
+         add one, README.md says how. **"bima" finds nothing yet:** no page
+         is about insurance, so the box offers "Ask me". It will find the
+         page when one exists with the word "insurance".
+      7. **Each page's short answer** was copied from its own answer card
+         (the first words of the card, or the card's label and answer).
+         Three are judgement calls: PPF says "The interest: Riba" (the
+         card's one-word answer is too short on its own); digital gold says
+         "Raises Shariah concerns"; the shares page says "Yes. How much
+         depends" (the start of the card's line). The tool and hub
+         pages (sign "none") say what the page does ("Your real loan
+         cost"). Change any of them in the page's `pv-answer` line.
+      8. **Branch name:** CLAUDE.md asks for a branch named after the step
+         (step-2-3). This session was given claude/quirky-hypatia-tmxl7p, so
+         the work is there.
+      9. **The disclaimer page's answer** is "Education, not advice", so it
+         shows in search results. Say if that counts as repeating the "not
+         advice" line (CLAUDE.md, rule 7).
 
 ---
 
@@ -1280,6 +1546,12 @@ Each one says what to send or change, and where.
       opens, or has moved, tell the website chat: the quote must stay
       word for word, so a moved ruling gets its new link, and a lost one
       is taken off the page.
+- [ ] **The four room pages (since step 2.2).** Open /riba/, /save/,
+      /invest/ and /zakat/. Does "Everything in this room" have a tile for
+      every page of the room? Are the "Start with" tiles still the
+      questions people ask most? A page added or taken away is changed on
+      its room page the same day (README.md, "How to add a page"); this is
+      the check that nothing was forgotten.
 - [ ] **Digital gold storage terms.** Providers change these without
       notice. Re-open the three terms pages linked in the gold page's
       Sources part and check the free periods (2 / 5 / 5 years) and the
@@ -1311,14 +1583,22 @@ Each one says what to send or change, and where.
 
 ### Whenever you change a shared part (since step 2.1)
 
+- [ ] **A new company name, or a new word people type (since step 2.3).**
+      Add a line to `data/stock-names.csv` (old name, new symbol) or
+      `data/search-words.csv` (the word, what it means), then run
+      `python3 scripts/build_site.py`: it rewrites
+      `assets/data/answers.json`. Test it in the box on /search/.
+
 - [ ] **Run the page maker** after you change `partials/header.html`,
-      `partials/footer.html`, a file in `templates/` or a data file for
-      made pages, and after you add or remove a page. In VS Code:
+      `partials/footer.html`, `partials/bottom-bar.html`, a file in
+      `templates/` or a data file for made pages, and after you add or
+      remove a page. In VS Code:
       **Terminal** → **New Terminal**, then type
       `python3 scripts/build_site.py` and press Enter. It copies the
-      header and the footer into every page, writes `sitemap.xml` and runs
-      the checker. If you forget, the checker says ERROR "You forgot to
-      run the page maker" and names each page it would change.
+      header, the footer and the bottom bar into every page, writes
+      `sitemap.xml` and runs the checker. If you forget, the checker says
+      ERROR "You forgot to run the page maker" and names each page it
+      would change.
       `update_screener.py` and `update_prices.py` run it by themselves.
       (README.md, "The page maker".)
 

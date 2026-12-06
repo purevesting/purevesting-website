@@ -4,8 +4,8 @@
      file is right. Don't add or remove lines by hand. It lists every page
      that goes live, except pages marked noindex, 404.html and offline/. A
      page keeps its date here. A new page gets today's date, and so does a
-     page made from data when its own words change. A new header or footer
-     moves no date. A date you change by hand is kept. -->
+     page made from data when its own words change. A new header, footer or
+     bottom bar moves no date. A date you change by hand is kept. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://purevesting.com/</loc>
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/tools/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/zakat/nisab-today/</loc>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/zakat/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/zakat/gold/</loc>
@@ -137,7 +137,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/learn/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/videos/</loc>
@@ -150,5 +150,21 @@
   <url>
     <loc>https://purevesting.com/links/</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/invest/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/riba/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/save/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/start/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
