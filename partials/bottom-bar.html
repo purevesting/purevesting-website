@@ -1,0 +1,36 @@
+<!-- THE BOTTOM BAR — the same on every page. It is made from
+     partials/bottom-bar.html by scripts/build_site.py (README.md, "The page
+     maker"). Never edit it inside a page: edit this file, then run
+     python3 scripts/build_site.py
+     Shows on: phones only (under 736px), at the bottom of every page, the
+     way around the site now that the phone's header holds only the logo and
+     Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
+     site.js turns the tab of the page you are on green, and hides the bar
+     while a text box has the keyboard open (site.css, section 39).
+     SEARCH: the page /search/ arrives in step 2.3. Until then the Search
+     tab opens the stock screener, which has the search box. When /search/
+     exists, change only that one address below.
+     The icons are from Lucide (https://lucide.dev), free under the ISC
+     licence: pasted in as they are, 24px, 2px lines, round ends. -->
+<nav class="bottom-bar" aria-label="Quick links">
+  <a class="bottom-tab" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="bottom-tab" href="/screener/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span>Search</span>
+  </a>
+  <a class="bottom-tab" href="/tools/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+    <span>Tools</span>
+  </a>
+  <a class="bottom-tab" href="/learn/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+    <span>Learn</span>
+  </a>
+  <a class="bottom-tab" href="/ask/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
+    <span>Ask</span>
+  </a>
+</nav>

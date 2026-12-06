@@ -234,6 +234,67 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       Nisab today dated 30 Nov. What is left for MAS: section 0, item 39.
       **Phase 1 finished on 30 November 2026.**
 
+**Phase 2 — the four rooms (set by MAS, 6 December 2026).** Purevesting
+covers all of a family's money, in four rooms: Loans & riba, Save & bank,
+Invest, Zakat & giving.
+
+- [x] **2.1 The page maker** — **it was missing, so it was built at the
+      start of step 2.2** (6 Dec 2026). The task for step 2.2 said "the
+      page maker exists (step 2.1)". But `partials/` was empty, there was
+      no script, and the header and footer were typed by hand into every
+      page. So the smallest page maker was built, and nothing more:
+      `partials/header.html`, `partials/footer.html` and
+      `partials/bottom-bar.html`; `scripts/build_site.py`
+      (`python3 scripts/build_site.py` fills the three marker pairs,
+      HEADER, FOOTER and BOTTOM BAR, in all 42 pages; `--check` changes
+      nothing; it is all or nothing; a second run changes nothing;
+      Windows line endings are kept); 10 tests in
+      `tests/build-site.test.js`; README.md, "The page maker". 15 pages
+      changed only inside those three parts. Open point: section 0, item
+      40, D1.
+- [x] **2.2 Four rooms, the new menu and a bottom bar for phones** — done
+      6 Dec 2026, on branch claude/trusting-einstein-iy6y8m (the branch
+      this session was given); live once MAS says "go live".
+      **The rooms.** /riba/, /save/ and /invest/ are new pages; /zakat/
+      now has the same shape. Each has: the room's name with one simple
+      line; "Start with these 3" (numbered tiles; /riba/ has two and says
+      "2" until step 2.5); "Everything in this room" (a tile for every
+      page of the room: 2, 6, 6 and 8 tiles); the Ask line and the Join
+      line. Each is under three phone screens (1.3, 1.8, 1.8 and 2.4
+      screens of a 360 × 800 phone, the shared footer not counted). On
+      /zakat/, "Where should I give?" is now a closed part: with it open
+      the page was over three screens.
+      **The room link.** On 20 pages the small blue line above the H1 is
+      a link to the page's room (the interest tool goes to /riba/, the
+      purification calculator to /invest/). No page had that line, so it
+      was added; its tap area is 44px tall, and it is hidden on paper.
+      **The menu.** On a computer (736px and wider): Loans & riba · Save &
+      bank · Invest · Zakat · Tools · Learn on one line, then Join; each word
+      opens its list when the pointer rests on it. On a phone the header is
+      only the logo and Join.
+      **The bottom bar** (phones only): Home · Search · Tools · Learn ·
+      Ask; 56px; 24px line icons (Lucide); the tab of the page you are on
+      is green; it steps aside while the keyboard is open. The zakat
+      calculator's running total and the offline note sit above it.
+      **The footer:** the four rooms first. **/tools/ and /learn/:** four
+      small chips, one for each room.
+      **The files.** site.css sections 38 and 39 (39 in all); site.js part
+      8; sw.js v6 (the four room pages are saved for offline); sitemap.xml
+      (three new pages; /zakat/, /tools/ and /learn/ re-dated); three link
+      pictures, `assets/og/riba.jpg`, `save.jpg` and `invest.jpg`;
+      README.md ("The page maker", "The look", the file tables, the
+      building blocks).
+      **Checked.** `node --test tests/`: 89 of 89 pass (79, and 10 for the
+      page maker). The checker: 0 ERROR, the same 4 WARN (item 16).
+      `build_site.py --check`: nothing waiting. All 41 pages at 360, 390
+      and 1280px: nothing slides sideways, the bar shows on phones only and
+      the menu on computers only, tap areas 44px or more. The bar: five
+      tabs, the right one green, hidden while typing, and right at the
+      735 / 736px edge. The menu: one line at every width from 736 to
+      1440px. The calculators' first screens still hold (the big answers
+      end above the bar). Print: the zakat checklist is still one A4 page.
+      Open points: section 0, item 40.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -247,7 +308,12 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 30 November 2026, step 1.5 of the plan above, the launch
+Last updated: 6 December 2026, step 2.2 of the plan above, the four
+rooms: the new pages /riba/, /save/ and /invest/, /zakat/ in the same
+shape, the new menu, the bottom bar for phones and, because step 2.1 was
+missing, the page maker `scripts/build_site.py` (what is left for MAS:
+section 0, item 40). Before that, 30 November 2026, step 1.5 of the plan
+above, the launch
 check — all nine checks ✓, and **phase 1 finished on 30 November 2026**
 (what is left for MAS: section 0, item 39). Earlier the same day, step
 1.4 of the plan above: the Ramadan
@@ -891,6 +957,52 @@ decision only he can make.
          silver rate did not update", and emails you; ask the website
          chat to fix it. The page keeps the last rates, with their date,
          meanwhile.
+- [ ] **40. Step 2.2: look on a real phone, then say "go live" (added 6
+      Dec, step 2.2).**
+      **A. Look at it on your phone.** The work is on the branch
+      claude/trusting-einstein-iy6y8m (item 15 says how to see a branch
+      before it is live). Then:
+      1. Open **/riba/**: the name "Loans & riba", one line, two numbered
+         tiles, then "Everything in this room".
+      2. At the bottom of every page: five tabs, **Home · Search · Tools ·
+         Learn · Ask**. The tab of the page you are on is green.
+      3. Tap the search box on **/screener/**: the keyboard opens and the
+         bar goes away. Close the keyboard: the bar comes back.
+      4. Tap **Tools**, then one of the four chips at the top: any room is
+         two taps from any page.
+      5. On a computer, at full width: the menu shows six words on one
+         line, then Join. Rest the pointer on a word: its list opens.
+      **B. Say "go live"** in the website chat. It merges the branch into
+      main, and Cloudflare publishes the site within a minute or two.
+      Nothing else to click.
+      **C. When it is live, send the sitemap to Google again** (the same
+      five clicks as item 39, A). It now has /riba/, /save/ and /invest/.
+      **D. Things the website chat decided for you. Say if you want any of
+      them the other way:**
+      1. **Step 2.1 was missing.** The task said the page maker existed.
+         It did not, so the smallest one was built (plan list, 2.1). If
+         you meant step 2.1 to be something else, or bigger, say so.
+      2. **"Stop the genocide" stays in the footer**, between "Install the
+         app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
+         footer list in the task did not name it. To take it out, say so.
+      3. **Search opens the stock screener** until step 2.3 builds
+         /search/. Then one address changes, in `partials/bottom-bar.html`,
+         and you run the page maker.
+      4. **/riba/ says "Start with these 2"** until step 2.5 adds the third
+         question. Then add its tile and change "2" to "3" (a comment on
+         the page says where).
+      5. **"Where should I give?" on /zakat/ is closed** until tapped. Open,
+         it made the page over three screens.
+      6. **The room link was added** to 20 pages, because none of them had
+         a small blue line above the heading.
+      7. **On a phone the header is slimmer** (49px, was 101px): the logo
+         and Join. That makes room for the room link and the bar.
+      8. **The bar's safe area.** The bar is 56px plus the phone's own safe
+         area (the strip some phones keep at the bottom). A page only
+         gives a safe area to the bar when its viewport line has
+         `viewport-fit=cover`, and none has. So today the bar is exactly
+         56px, fully on screen. Adding it to every page is a small step of
+         its own: say so if you want it.
 
 ---
 
@@ -1097,6 +1209,12 @@ Each one says what to send or change, and where.
       opens, or has moved, tell the website chat: the quote must stay
       word for word, so a moved ruling gets its new link, and a lost one
       is taken off the page.
+- [ ] **The four room pages (since step 2.2).** Open /riba/, /save/,
+      /invest/ and /zakat/. Does "Everything in this room" have a tile for
+      every page of the room? Are the three "Start with" tiles still the
+      questions people ask most? A page added or taken away is changed on
+      its room page the same day (README.md, "How to add a page"); this is
+      the check that nothing was forgotten.
 - [ ] **Digital gold storage terms.** Providers change these without
       notice. Re-open the three terms pages linked in the gold page's
       Sources part and check the free periods (2 / 5 / 5 years) and the

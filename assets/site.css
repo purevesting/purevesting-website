@@ -51,6 +51,10 @@
          size, "Where should I give?", the interest rows, a statement drawn
      37. The Ramadan switch — the season banner, the season tile, the
          share picture's panel, the printable zakat checklist
+     38. The four rooms — the room pages, the small blue link above a
+         heading, the four room chips (step 2.2)
+     39. The bottom bar — the phone's five tabs, and the things that sit
+         above it (step 2.2)
    ========================================================================== */
 
 
@@ -197,6 +201,7 @@
   --space-7: 3rem;      /* 48px */
   --space-8: 4.5rem;    /* 72px */
   --tap-main: 48px;     /* the main box or button of a tool: bigger than --tap */
+  --bottom-bar: 56px;   /* the phone's bottom bar (section 39), without the phone's safe area */
 
   /* --- Motion: quick, and settling gently at the end --- */
   --ease:  cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -497,9 +502,14 @@ input:focus-visible {
 
 /* 7. HEADER ===============================================================
    Shows on: the top of every page: the logo, the Join pill and the menu.
-   Pasted identically into every page. No menu button and no JavaScript
-   needed: Google and a screen reader always see the links. site.js only
-   marks the menu word for the page you are on.
+   Made from partials/header.html and put into every page by the page maker
+   (scripts/build_site.py). No menu button and no JavaScript needed: Google
+   and a screen reader always see the links. site.js only marks the menu
+   word for the page you are on.
+   On a PHONE (under 736px) the header is only the logo and the Join pill,
+   49px tall (MAS, step 2.2); the way around the site is the bottom bar
+   (section 39). On a computer the menu shows beside the logo (section 15):
+   Loans & riba · Save & bank · Invest · Zakat · Tools · Learn, and Join.
    ========================================================================== */
 
 .site-header {
@@ -512,8 +522,8 @@ input:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1.25rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.25rem;
+  padding-top: 0.125rem;       /* the logo row is a 44px tap target, so this is a phone's */
+  padding-bottom: 0.125rem;    /* whole header: 2 + 44 + 2, and its 1px line */
 }
 
 /* The icon is the real logo file, /assets/img/logo.svg. The word
@@ -553,29 +563,11 @@ input:focus-visible {
   transform: translateY(0.18em);
 }
 
-/* On a phone the five menu words get a row of their own under the logo,
-   spread across it, on one line. If they ever don't fit (a narrower phone,
-   or text made bigger in the phone's settings), this row scrolls sideways
-   by itself — the page never does. Section 15 puts the words beside the
-   logo on wider screens. */
-.site-nav {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0 0.25rem;
-  width: 100%;
-  justify-content: space-between;
-  overflow-x: auto;
-  scrollbar-width: none;       /* no scroll bar drawn under the words */
-}
-
-.site-nav::-webkit-scrollbar { display: none; }
-
-/* A phone narrower than 360px gets slightly smaller menu words, so the
-   five still fit on one line. */
-@media (max-width: 22.4em) {
-  .site-nav { gap: 0 0.15rem; }
-  .site-nav a { font-size: 0.72rem; }
-}
+/* The menu is for a computer, 736px and wider (MAS, step 2.2). A phone
+   shows none of it: its way around the site is the bottom bar (section 39)
+   and the four room chips on /tools/ and /learn/ (section 38). Section 15
+   turns the menu on. */
+.site-nav { display: none; }
 
 .site-nav a {
   position: relative;
@@ -583,7 +575,7 @@ input:focus-visible {
   flex: none;                  /* a word never squashes or breaks */
   align-items: center;
   min-height: var(--tap);
-  font-size: 0.8125rem;        /* 13px on phones; 15px from tablets up */
+  font-size: 0.9rem;           /* a little bigger from laptops up (section 15) */
   font-weight: 700;
   color: var(--ink-2);
   text-decoration: none;
@@ -608,14 +600,11 @@ input:focus-visible {
   background: var(--sky);
 }
 
-/* In a row that can scroll, an outline drawn outside a link would be cut
-   off, so on a phone the keyboard outline sits just inside the link. */
-.site-nav a:focus-visible { outline-offset: -2px; }
-
-/* The drop-down lists. On a phone the wrapper around each word disappears
-   ("display: contents"), so the words sit in one row, and the lists and
-   the computer-only items stay hidden: a tap opens the word's own page.
-   Section 15 switches the lists on for screens with a mouse. */
+/* The drop-down lists. The wrapper around each word disappears ("display:
+   contents"), so the words sit in one row, and the lists and the Join
+   button stay hidden until section 15 switches them on: the lists for
+   screens with a mouse, where a tap on a word just opens the word's own
+   page. */
 .nav-item { display: contents; }
 .nav-menu,
 .nav-item.nav-desktop { display: none; }
@@ -1580,19 +1569,16 @@ td:first-child { font-weight: 600; }
   .tile .icon svg { width: 1.75rem; height: 1.75rem; }
   .tile-question { font-size: 1.1rem; }
 
-  /* Wide enough for the menu to sit beside the logo again. It no longer
-     needs to scroll, and must not: the drop-down lists hang below it. */
-  .site-header .wrap { padding-bottom: 0.5rem; }
+  /* Wide enough for the menu to show, beside the logo. It never scrolls:
+     the drop-down lists hang below it. The header gets its roomier
+     padding back (a phone's is slim, section 7). */
+  .site-header .wrap { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 
   .site-nav {
-    width: auto;
-    gap: 0 0.8rem;
-    justify-content: flex-start;
+    display: flex;
     flex-wrap: wrap;
-    overflow: visible;
+    gap: 0 0.8rem;
   }
-  .site-nav a { font-size: 0.9rem; }
-  .site-nav a:focus-visible { outline-offset: 2px; }
 
   /* The Join pill moves from the logo row into the menu. */
   .pill-phone { display: none; }
@@ -1611,6 +1597,12 @@ td:first-child { font-weight: 600; }
      which would turn its word dark. It stays white on the green. */
   .site-nav .nav-subscribe.is-current > a { color: var(--white); }
 
+}
+
+/* The narrowest computer width, 736px to 767px: the six words and the Join
+   button need slightly closer spacing to stay on one line beside the logo. */
+@media (min-width: 46em) and (max-width: 47.99em) {
+  .site-nav { gap: 0 0.6rem; }
 }
 
 @media (min-width: 64em) {          /* laptops and up */
@@ -1672,6 +1664,12 @@ td:first-child { font-weight: 600; }
   }
 
   .site-nav .nav-menu a:hover { background: var(--sky-tint); color: var(--sky-ink); }
+}
+
+/* In a window narrower than a laptop (736px to 1023px) the Zakat list, the
+   widest, opens towards the left as well, so it never runs off screen. */
+@media (min-width: 46em) and (max-width: 63.99em) and (hover: hover) {
+  .nav-item:nth-last-child(5) .nav-menu { left: auto; right: -0.75rem; }
 }
 
 
@@ -5581,9 +5579,30 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 /* 3. ONE CARD ON ITS OWN. */
 .narrow-card { max-width: 40rem; }
 
-/* 4. THE FRONT PAGE: "Where should I give?" */
-.give-card { max-width: 44rem; }
-.give-card h2 { margin: var(--space-2) 0 var(--space-2); font-size: 1.3rem; }
+/* 4. THE ZAKAT ROOM: "Where should I give?" It is a closed part (<details
+   class="source give-details">) under the room's tiles, so that the room
+   stays within three phone screens (step 2.2; before, it was a card). Its
+   three numbered steps keep their gold circles. */
+.give-details {
+  max-width: 44rem;
+  margin-bottom: 0;
+  padding: 0.25rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--sky-soft);
+  border-radius: var(--radius);
+}
+
+/* On the room's blue band the box is white, so the circle in front of the
+   words stays blue and the opened text needs no second box. */
+.band .give-details > summary::before { background-color: var(--sky-tint); }
+
+.band .give-details > .source-body {
+  margin: 0 0 0.85rem;
+  padding: 0.25rem 0 0;
+  background: none;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
 
 .give-steps {
   display: grid;
@@ -5618,14 +5637,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   background: var(--gold-tint);
 }
 
-.give-card .give-never { margin: 0; font-weight: 700; color: var(--gold-ink); }
-
-/* On a phone the card's numbered steps use the whole card's width, not
-   only the column beside the icon. */
-@media (max-width: 45.99em) {
-  .card.card-icon.give-card > .give-steps,
-  .card.card-icon.give-card > p { grid-column: 1 / -1; }
-}
+.give-details .give-never { margin: 0; font-weight: 700; color: var(--gold-ink); }
 
 /* 5. THE INTEREST TOOL. */
 .interest-page h1 { margin-bottom: var(--space-2); }
@@ -6051,6 +6063,268 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .checklist-foot { margin-top: 2mm; font-size: 8pt; }
+}
+
+
+/* 38. THE FOUR ROOMS =====================================================
+   Shows on: /riba/, /save/, /invest/ and /zakat/ (the four room pages);
+   the small blue link above the heading of every page that belongs to a
+   room; the four chips at the top of /tools/ and /learn/ (MAS, step 2.2).
+   Purevesting covers all of a family's money in four rooms: Loans & riba,
+   Save & bank, Invest, Zakat & giving. A room page is short, three phone
+   screens at most: the room's name and one line, "Start with these 3"
+   (numbered tiles), "Everything in this room" (a tile for every page that
+   belongs to it), then the ask line and the join line.
+
+   1. THE ROOM LINK: the small blue line above a heading, a link back to
+      its room.
+   2. START WITH THESE 3: numbered tiles, one under another on a phone.
+   3. EVERYTHING IN THIS ROOM: the ordinary tiles of section 9, on a blue
+      band.
+   4. THE FOUR ROOM CHIPS: four small round links at the top of /tools/
+      and /learn/.
+   ========================================================================== */
+
+/* 1. THE ROOM LINK. <p class="eyebrow room-link"><a href="/save/">Save
+   &amp; bank</a></p> goes just above the H1 of every page that belongs to a
+   room (a page in two rooms links the first one: Loans & riba, Save & bank,
+   Invest, Zakat & giving). It is the small blue eyebrow (.eyebrow, near
+   the top of this file), made a link, and a block of its own so that it
+   takes only its own height (about 15px) and not a whole line of body
+   text. It looks small but its tap target is 44px tall: the ::after makes
+   the target bigger without taking any room on the page. It never prints. */
+.room-link {
+  display: block;
+  margin: 0 0 var(--space-1);
+  line-height: 1.2;
+}
+
+.room-link a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.room-link a::after {            /* the bigger tap target */
+  content: "";
+  position: absolute;
+  inset: -15px -10px;
+}
+
+.room-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* A calculator page keeps its heading high, so that the whole answer ends
+   above the bottom bar on the first screen of a 360x800 phone (README.md,
+   "Calculators"): it has only 16px above the heading. The link is pulled up
+   into that space, and the heading moves down by only about 11px. */
+.calculator-page .room-link,
+.nisab-page .room-link { margin-top: calc(0px - var(--space-2)); }
+
+@media print {
+  .room-link,
+  .room-chips { display: none !important; }
+}
+
+/* 2. START WITH THESE 3. <ol class="room-start">: three (or two) numbered
+   tiles, one under another on a phone, side by side on a computer. Each is
+   an ordinary tile (section 9) with its number in the circle where a tile
+   keeps its icon (<span class="icon">1</span>; a gold circle on the zakat
+   room, <span class="icon icon-gold">), then the question, and a small
+   grey line under it. */
+.room-page .wrap > h2 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: 1.35rem;
+}
+
+.room-start {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-start .tile {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 4.75rem;
+  padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);   /* room for the arrow */
+}
+
+/* The number in its circle: the heading font, like the answer's figures. */
+.room-start .icon {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The question and the grey line under it sit in a <span class="tile-text">
+   (section 36 makes them a column). Here the grey line needs no pull-up. */
+.room-start .tile-name { margin-top: 0; }
+
+/* The arrow sits in the middle of a row-shaped tile, not in its corner. */
+.room-start .tile-arrow { top: calc(50% - 0.625rem); }
+
+/* 3. EVERYTHING IN THIS ROOM. The ordinary tiles (section 9) on a blue
+   band. Their heading is the same small H2 as "Start with these 3". */
+.room-all .wrap > h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.35rem;
+}
+
+/* The zakat room's closed part, "Where should I give?" (section 36), sits
+   under the tiles. */
+.room-all .give-details { margin-top: var(--space-6); }
+
+/* The ask line and the join line end the band, with room above them. */
+.room-all .ask-line { margin-top: var(--space-6); }
+
+/* 4. THE FOUR ROOM CHIPS. <nav class="room-chips" aria-label="The four
+   rooms"> holding four <a class="room-chip">: small round links that lead
+   to the four rooms, under the heading of /tools/ and /learn/. Each is 44px
+   tall to tap. */
+.room-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.room-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sky-ink);
+  background: var(--white);
+  border: 1px solid var(--sky-soft);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.room-chip:hover { background: var(--sky-tint); border-color: var(--sky); }
+
+@media (min-width: 46em) {
+  .room-page .wrap > h2,
+  .room-all .wrap > h2 { font-size: 1.6rem; }
+  .room-start .tile { min-height: 5.25rem; }
+}
+
+
+/* 39. THE BOTTOM BAR =====================================================
+   Shows on: every page, on a PHONE only (under 736px; MAS, step 2.2). Its
+   five tabs come from partials/bottom-bar.html, put in by the page maker
+   just before </body>: Home · Search · Tools · Learn · Ask. They are plain
+   links, so the bar works without JavaScript.
+
+   1. THE BAR: fixed to the bottom of the screen, 56px tall plus the
+      phone's safe area (the strip a phone keeps for its own gestures bar:
+      env(safe-area-inset-bottom), zero on most phones). White, with a thin
+      line on top.
+   2. A TAB: a 24px line icon above a small word. The tab of the page you
+      are on is green: site.js adds is-current.
+   3. WHILE YOU TYPE: the bar steps aside while a text box has the
+      keyboard open, and comes back after.
+   4. ROOM FOR THE BAR: the footer gets padding, so nothing hides behind it.
+   5. THINGS THAT SIT ABOVE THE BAR: the running total of the zakat
+      calculator and the offline note.
+   ========================================================================== */
+
+/* 1. THE BAR. */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  height: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--white);
+  box-shadow: 0 -1px 0 var(--line);       /* the thin line on top */
+}
+
+/* A computer has no bottom bar: it has the menu. */
+@media (min-width: 46em) {
+  .bottom-bar { display: none; }
+}
+
+/* 2. A TAB. Five of the same width; each is the full 56px tall. */
+.bottom-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 0;
+  height: var(--bottom-bar);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.bottom-tab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-tab:active { background: var(--sky-tint); }
+
+/* The tab of the page you are on: green, icon and word. */
+.bottom-tab.is-current { color: var(--green-deep); }
+
+/* Inside a short bar, an outline drawn outside the tab would be cut off. */
+.bottom-tab:focus-visible { outline-offset: -4px; }
+
+/* 3. WHILE YOU TYPE. site.js adds "keyboard-open" to the page while a text
+   box has the cursor, and takes it away after. The second rule does the same
+   with no JavaScript, in browsers that know :has(). (They are two rules on
+   purpose: a browser that doesn't know :has() would drop a rule that held
+   both.) Only boxes that bring up the keyboard count: not a tick box, a
+   round pick or a button. */
+.keyboard-open .bottom-bar { display: none; }
+
+body:has(textarea:focus, input:is(:not([type]), [type="text"], [type="search"], [type="email"], [type="tel"], [type="url"], [type="number"], [type="password"]):focus) .bottom-bar { display: none; }
+
+/* 4 and 5. ROOM FOR THE BAR, and what sits above it. Phones only, on a
+   screen (a printout has no bar). */
+@media screen and (max-width: 45.99em) {
+
+  /* The footer's dark colour runs on under the bar, so nothing at the end
+     of a page hides behind it. */
+  .site-footer { padding-bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px)); }
+
+  /* The zakat calculator's running total sits on top of the bar, and drops
+     to the bottom of the screen while the bar is away. The bar already
+     covers the phone's safe area, so the total needs none then. */
+  .running-total {
+    bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--space-2);
+  }
+  .keyboard-open .running-total {
+    bottom: 0;
+    padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* The section that shows the running total leaves room for the bar too. */
+  .has-running-total { padding-bottom: calc(var(--section) + var(--tap-main) + var(--bottom-bar)); }
+
+  /* The note shown when a page is read offline. */
+  .offline-note { bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + 0.75rem); }
+  .keyboard-open .offline-note { bottom: 0.75rem; }
+}
+
+@media print {
+  .bottom-bar { display: none !important; }
 }
 
 
