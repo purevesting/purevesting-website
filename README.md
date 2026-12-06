@@ -774,6 +774,13 @@ Share · What next (to /your-rights/ and /interest-to-give-away/) and
 **Red** is only for the interest amounts and that warning (CLAUDE.md and
 the colours above).
 
+**Where it is linked.** The "Loans & riba" and Tools lists of the menu
+(`partials/header.html`), /riba/ (one of the three "start" tiles), /tools/,
+and /loan-calculator/ (the second card of "What people do instead"). The
+page's short answer for the search box is its `pv-answer` line in the
+head ("Your debt-free month"); its words are debt words only, so "loan" and
+"home loan" still find the loan calculator first.
+
 **The words.** The planner is arithmetic, not advice. It never tells
 anyone to stop paying a loan; the page says "Keep paying every loan on
 time. This page only shows the arithmetic."
@@ -811,6 +818,12 @@ page in the present tense, take off the "In force now" and "Starts 1 Jan
 2027" markers, and read RBI's pages again for changes (TODO.md, the
 repeating jobs). Change the "Last updated" date, `dateModified` and the
 date in `sitemap.xml` together.
+
+**Where it is linked.** The "Loans & riba" list of the menu, /riba/ (under
+"Everything in this room") and the debt planner's "What next". Its
+`pv-answer` line says "Contact you, politely", the first words of its
+answer card. If the answer card changes, change that line and run the page
+maker.
 
 **Complaints.** The page links RBI's complaint system and its toll-free
 number and explains that the lender comes first. Which lenders RBI's
@@ -1158,6 +1171,6 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
   class="rule-instead">` (`rule-instead-wide` on its own).
 - **Numbered steps as cards** (`your-rights/`): `<ol class="rule-steps">`;
   the numbers sit in blue circles.
-- **A wide tile to the next tool** (`your-rights/`, `loan-calculator/`):
+- **A wide tile to the next tool** (`your-rights/`):
   `<a class="tile next-tool">` with an icon, a `tile-text` holding
   `tile-question` and `tile-name`, and the `tile-arrow`.

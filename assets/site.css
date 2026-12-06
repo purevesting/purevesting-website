@@ -7273,15 +7273,20 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   from { opacity: 0; transform: scale(0.5); }
 }
 
-/* 7. A PHONE'S FIRST SCREEN. */
+/* 7. A PHONE'S FIRST SCREEN. On a 360 x 640 phone the header (49px), the
+   room link, the first row, the extra box, and the big answer with its
+   "less interest" line all sit above the bottom bar (56px, section 39).
+   The tighter gaps below are what make that fit. */
 @media (max-width: 45.99em) {
   .debt-page { padding-top: var(--space-4); }
   .debt-page h1 { font-size: 1.6rem; }              /* one line on a 360px phone */
-  .debt-page .standfirst { margin-bottom: var(--space-3); line-height: 1.45; }
-  .js .debt-layout { gap: var(--space-3); }
+  .debt-page .standfirst { margin-bottom: var(--space-2); line-height: 1.45; }
+  .js .debt-layout { gap: var(--space-2); }
   .debt-form,
   .debt-rows { gap: var(--space-2); }
   .debt-answer { padding-top: var(--space-2); }
+  .debt-headline { gap: 0; }
+  .debt-headline-words { line-height: 1.25; }
 }
 
 @media (min-width: 46em) {
@@ -7452,8 +7457,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .legal-line { margin: var(--space-5) 0 0; font-weight: 700; color: var(--sky-ink); }
 
 /* A link to the debt planner, as one wide tile in a row: the end of
-   /your-rights/ and the "Do this instead" of /loan-calculator/.
-   Shows on: /your-rights/, /loan-calculator/. */
+   /your-rights/.
+   Shows on: /your-rights/. */
 .next-tool {
   flex-direction: row;
   align-items: center;

@@ -60,7 +60,7 @@
 
   // Fills an element with words and red amounts, such as
   // ['Interest still to pay: ', { red: '₹55,857' }, '.']. Red is only for
-  // what interest costs (site.css, section 38).
+  // what interest costs (site.css, section 45).
   function setParts(id, parts) {
     var element = byId(id);
     element.textContent = '';
