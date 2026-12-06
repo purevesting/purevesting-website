@@ -178,10 +178,12 @@ Added by MAS for step 1.3 (30 November 2026):
 
 - **The answer-page pattern** (the zakat answer pages, /zakat/gold/,
   /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/), top to bottom: the
-  answer card first (the answer drawn, with its signs) · what scholars
-  say, as short cards · what people do in practice, as icon cards · one
-  link to the tool · "Still have a doubt? Ask me" and the join line ·
-  Read more · Sources, closed.
+  answer card first (the answer drawn, with its signs) · where the
+  answer is "no" or "scholars differ", "What people do instead", as
+  green-edged cards (step 2.4, below) · what scholars say, as short
+  cards · what people do in practice, as icon cards · one link to the
+  tool · "Still have a doubt? Ask me" and the join line · Read more ·
+  Sources, closed.
 - **Every Shariah point is quoted from the ruling itself**, and the
   ruling is in Sources. A ruling we could not open is not used.
 - **Where scholars differ, both views sit in two cards of the same size**

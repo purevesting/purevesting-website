@@ -1157,10 +1157,15 @@ decision only he can make.
          `sitemap.xml` stayed (a date changed by hand stays). I also
          ran the screener's monthly script on a copy of the merged
          site: the new block stays as it is.
-         (b) **"Not on NSE's Shariah list"** is the screener's red "✗
-         Not halal" answer (the page does not use the first words). A
-         company that is on NSE but not in the Nifty 500 ("? Don't know
-         yet") gets no block: that answer is not a "no".
+         (b) **"Not on NSE's Shariah list"** is what the one box (home
+         page and /search/) says for a company that is not on the
+         list. Tapping it opens /screener/ with that company, where
+         the answer is the red "✗ Not halal", and there the block
+         shows (I tested: type ABB in the one box, tap the answer).
+         The block is on the screener, as your list says; the one
+         box's own answer shows no cards. Say if you want them there
+         too. A company that is on NSE but not in the Nifty 500 ("?
+         Don't know yet") gets no block: that answer is not a "no".
          (c) **Card words I changed** (more than five words, or they
          sounded like a promise, or said more than the page does):
          "See what a monthly SIP grows to" → "Try the SIP calculator";
