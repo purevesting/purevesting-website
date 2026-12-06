@@ -452,13 +452,15 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       46; README.md ("How the check-up page works") and sitemap.xml. The
       zakat calculator's call box stays switched off: MAS left the YES or
       NO empty. `sw.js` unchanged (no new file is kept for flight mode).
-      Checks: tests 172 of 172 pass (one new, one rewritten); checker 0
+      Checks: tests 175 of 175 pass (one rewritten, three new for the search); checker 0
       ERROR (the same 4 WARN, item 16); the page maker finds nothing to
       change; no sideways scrolling at 360, 390 and 1280 px on any of the
       46 pages; on a 360 × 640 phone the price, the button and the exact
-      line sit above the bottom bar, and the page's `<main>` is about
-      3,100px tall (five screens is 3,200). What is left for MAS: section
-      0, item 45.
+      line sit above the bottom bar. The page's `<main>` is about 3,100px
+      tall: 3.9 screens of a 360 × 800 phone (4.2 with the 56px bottom
+      bar counted off each screen) and 4.8 screens of a 360 × 640 phone
+      (5.3 with the bar). So "at most five" holds on 800px phones and just
+      misses on small 640px ones. What is left for MAS: section 0, item 45.
 - [ ] **2.7 Ask with automatic reply**
 - [ ] **2.8 Trust pages**
 
@@ -1524,6 +1526,15 @@ decision only he can make.
          with the name exactly as a payer's UPI app shows it when they pay
          you. A customer may pay only to that name, so it must match
          letter for letter.
+      4. **Build your Google Form so it matches the page** (it is yours,
+         not part of the website). Ask only for how to reach the person
+         and the rough numbers: what they owe, what they own, their
+         monthly income. No box for account or card numbers, PAN, Aadhaar,
+         statements or passwords, and no file-upload question (it would
+         let people send statements). Keep the answers sheet private to
+         you (Google Sheets → Share → General access: Restricted). Delete
+         each row 12 months after it came (section 0b, "Every month").
+         /privacy/ and "What I need from you" promise exactly this.
       Then **Commit changes**. Or tell the website chat the three and it
       does it. After "go live", tap the green button once: your form must
       open.
@@ -1589,9 +1600,11 @@ decision only he can make.
       names. (j) "What I never ask for" says "Account or card numbers"
       (CLAUDE.md, rule 5, says both). (k) The debt planner's call box shows
       only after a plan is shown, so an empty planner does not offer a
-      call. (l) The search box finds the page for "check-up", "book a
-      call", "consultation" and "one to one", and not for "money", "loan"
-      or "riba". (m) "Since July 2024 I have explained halal money on
+      call. (l) The search box finds the page for "check-up", "checkup",
+      "book a call" and "consultation", and not for "money", "loan",
+      "riba", "one" or "with". The plain word "check" shows the stock-check
+      answer first and /check-up/ second: with more search words the paid
+      page came first, so I took them out (README, "The one box"). (m) "Since July 2024 I have explained halal money on
       YouTube" comes from /about/.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /check-up/.

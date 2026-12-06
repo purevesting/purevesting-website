@@ -7498,7 +7498,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 /* 1. THE TOP. The page is "check-page" (the class on its <main>): its
    sections sit closer together than the usual 3rem, so the whole page
-   stays within five phone screens. */
+   stays short: about four screens of a 360 x 800 phone (README, "How long
+   the page is"). */
 .check-page > .section {
   padding-top: var(--space-5);
   padding-bottom: var(--space-5);

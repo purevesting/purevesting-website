@@ -5,7 +5,7 @@
 {"url":"/about/","q":"What is Purevesting?","a":"Halal finance for India","sign":"none","room":"help","words":["about","about us","who runs this","kaun hai","founder","mas"]},
 {"url":"/app/","q":"How do I install the app?","a":"Free, no app store","sign":"none","room":"help","words":["app","install","download","add to home screen","pwa","apk"]},
 {"url":"/ask/","q":"How do I ask a question?","a":"I read every message","sign":"none","room":"help","words":["ask","question","sawal","puchna","doubt","contact","feedback","report a mistake"]},
-{"url":"/check-up/","q":"What is the check-up?","a":"A 30-minute call with me","sign":"none","room":"help","words":["check-up","checkup","check up","one to one","book a call","consultation"]},
+{"url":"/check-up/","q":"What is the check-up?","a":"A 30-minute call","sign":"none","room":"help","words":["checkup","book a call","consultation"]},
 {"url":"/compare/shariah-mutual-funds/","q":"Which halal mutual funds are there?","a":"Six Shariah funds in India","sign":"none","room":"invest","words":["mutual fund","mutual funds","mf","halal fund","shariah fund","etf","index fund","fund comparison"]},
 {"url":"/corrections/","q":"Where are mistakes fixed?","a":"Every fix, in public","sign":"none","room":"help","words":["correction","corrections","mistake","galti","error","wrong","fix"]},
 {"url":"/debt-planner/","q":"When will I be debt-free?","a":"Your debt-free month","sign":"none","room":"riba","words":["debt","debt free","debt-free","debt planner","loan payoff","pay off loans","pay off debt","close loans","many loans","multiple loans","credit card debt","qarz"]},

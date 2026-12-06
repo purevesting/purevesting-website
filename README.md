@@ -884,8 +884,12 @@ that'", where they say what the check-up is not.
 no names of real companies, and nothing in them is advice. The tag "Sample
 — not a real person" stays on the drawing.
 
-**The page is five phone screens or fewer.** On a 360 × 640 phone `<main>`
-is about 3,100px tall (five screens is 3,200px). The price, the button and
+**How long the page is.** At 360 wide, `<main>` (the page without the
+footer, the way earlier steps counted) is about 3,100px tall. On a 360 × 800
+phone that is 3.9 screens, or 4.2 once the 56px bottom bar is taken off
+each screen. On a small 360 × 640 phone it is 4.8 screens, or 5.3 with the
+bottom bar. You asked for at most five: it holds on a 360 × 800 phone and
+just misses on a small 360 × 640 one. On both, the price, the button and
 the exact line show on the first screen, above the bottom bar. If you add
 to the page, measure again: `<main class="check-page">` has tighter gaps
 than the rest of the site (site.css, section 46, part 1).
@@ -910,10 +914,21 @@ its `og:title` and its structured data (search all files for `Riba
 Check-up`). The page's own words and the link picture do not use it, so a
 new name never needs a new picture.
 
-**The one box.** The page's `pv-answer` is `room: help`, with specific
-words only ("check-up", "checkup", "book a call", "consultation",
-"one to one"). They are not generic words like "money", "loan" or
-"riba", so the page never comes up for those.
+**The one box.** The page's `pv-answer` is `room: help`: the question
+"What is the check-up?", the answer "A 30-minute call", and only three
+extra words ("checkup", "book a call", "consultation"). They are not
+generic words like "money", "loan", "riba", "one" or "with", so the page
+never comes up for those. "check-up" is left out of the extra words on
+purpose: the question already holds it, so typing "check-up" still finds
+the page. Why it matters: the box ranks pages by points, and a tie goes
+to the page whose address comes first in the alphabet. With "check-up" in
+the extra words, the plain word "check" scored the same as the stock-check
+answer, and /check-up/ won the tie, so "how to check" showed the paid page
+above "How do I check if a stock is halal?". Without it, the free answer
+comes first and /check-up/ is second. After any change to those words, type
+"check", "how to check", "call", "one" and "with" into the search box on
+/search/: the stock-check answer must come first for "check" and "how to
+check", and /check-up/ must not show for "one" or "with".
 
 ### The Ramadan switch
 

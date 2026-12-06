@@ -188,6 +188,31 @@ test('real file: nisab → nisab today', () => {
   assert.equal(found.answer, '612.36 g of silver');
 });
 
+// The check-up is a paid page. It must be found by its own words, and must
+// never beat a free answer for a plain word (step 2.6). A tie between two
+// pages goes to the one whose address comes first, which is /check-up/, so
+// its extra search words are kept few. README, "The one box".
+test('real file: check-up, checkup and book a call find the check-up first', () => {
+  ['check-up', 'check up', 'checkup', 'book a call', 'consultation'].forEach((typed) => {
+    assert.equal(AnswerBox.search(real, typed, 6)[0].url, '/check-up/', typed);
+  });
+});
+
+test('real file: "check" and "how to check" show the stock-check answer before the check-up', () => {
+  ['check', 'how to check'].forEach((typed) => {
+    const urls = AnswerBox.search(real, typed, 6).map((found) => found.url);
+    assert.equal(urls[0], '/methodology/', typed);
+    assert.ok(urls.indexOf('/check-up/') > 0, typed);
+  });
+});
+
+test('real file: plain words do not find the check-up (money, loan, riba, one, with)', () => {
+  ['money', 'loan', 'riba', 'map', 'one', 'with'].forEach((typed) => {
+    const urls = AnswerBox.search(real, typed, 6).map((found) => found.url);
+    assert.ok(urls.indexOf('/check-up/') === -1, typed);
+  });
+});
+
 test('real file: a word with no answer finds nothing, so the box offers "Ask me"', () => {
   assert.deepEqual(AnswerBox.search(real, 'bima', 6), []);
   assert.deepEqual(AnswerBox.search(real, 'xyzzyq', 6), []);
