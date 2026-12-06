@@ -1,5 +1,5 @@
 """
-THE PAGE MAKER — keeps the header and the footer the same on every page,
+THE PAGE MAKER — keeps the header, the footer and the bottom bar the same on every page,
 makes pages from data, and writes sitemap.xml. Since step 2.1 (6 Dec 2026).
 
     python3 scripts/build_site.py            does the work, then runs the checker
@@ -9,9 +9,10 @@ makes pages from data, and writes sitemap.xml. Since step 2.1 (6 Dec 2026).
 not found, type "python" or "py" instead of "python3".)
 
 WHAT IT DOES, IN FIVE LINES
-  1. The header and the footer of every page come from ONE copy each:
-     partials/header.html and partials/footer.html. The page maker copies
-     them into every page, between that page's marker comments.
+  1. The header, the footer and (since step 2.2) the bottom bar a phone
+     shows come from ONE copy each: partials/header.html,
+     partials/footer.html and partials/bottom-bar.html. The page maker
+     copies them into every page, between that page's marker comments.
   2. A page can be made from data: one template + one data file make many
      pages. The list is at the top of this file (PAGES_FROM_DATA).
   3. It rewrites sitemap.xml from the pages that exist. A page keeps its
@@ -22,12 +23,14 @@ WHAT IT DOES, IN FIVE LINES
      nothing the second time. It never deletes a file.
   5. It ends by running scripts/check_site.py (the checker).
 
-THE MARKERS. Every page has two pairs of comment lines, each on a line of
-its own, with the header and the footer between them: a HEADER START and a
-HEADER END line around the header, a FOOTER START and a FOOTER END line
-around the footer (_template.html shows them). Everything between a pair is
-replaced by the partial, so never edit a header or a footer inside a page:
-edit the partial, then run the page maker. The page maker stops, changing
+THE MARKERS. Every page has three pairs of comment lines, each on a line of
+its own, with the header, the footer and the bottom bar between them: a
+HEADER START and a HEADER END line around the header, a FOOTER START and a
+FOOTER END line around the footer, and (since step 2.2) a BOTTOM BAR START
+and a BOTTOM BAR END line just before </body> (_template.html shows them).
+Everything between a pair is replaced by the partial, so never edit a
+header, a footer or a bottom bar inside a page: edit the partial, then run
+the page maker. The page maker stops, changing
 nothing, if a page has more or fewer than one line of each kind.
 
 --check is for the checker (scripts/check_site.py): it prints one line,
@@ -75,7 +78,7 @@ PAGES_FROM_DATA = [
     # templates/company.html is a page with holes in it, written for
     # Jinja2, like  <h1>{{ name }}</h1>.  Start it from _template.html:
     # its marker comments are already there, and the page maker puts the
-    # header and the footer between them.
+    # header, the footer and the bottom bar between them.
     # data/companies.json is a list, one item for each page, written as
     # JSON:   [ {"slug": "tcs", "name": "TCS"}, {"slug": "infosys", "name": "Infosys"} ]
     # The third part is where each page goes; {slug} is filled in from the
@@ -92,11 +95,13 @@ PAGES_FROM_DATA = [
 # The purevesting-website folder: the folder above scripts/.
 SITE = Path(__file__).resolve().parent.parent
 
-# The header and the footer: the name in their marker comments, and the
-# file that holds the one copy of each.
+# The header, the footer and the bottom bar: the name in their marker
+# comments, and the file that holds the one copy of each. (The bottom bar,
+# the five tabs a phone shows, was added in step 2.2.)
 SHARED_PARTS = [
     ("HEADER", "partials/header.html"),
     ("FOOTER", "partials/footer.html"),
+    ("BOTTOM BAR", "partials/bottom-bar.html"),
 ]
 
 # The first line of every page this script makes from data. A page that
@@ -110,8 +115,8 @@ SITEMAP_COMMENT = """<!-- SITEMAP — the list of pages Google should read on pu
      file is right. Don't add or remove lines by hand. It lists every page
      that goes live, except pages marked noindex, 404.html and offline/. A
      page keeps its date here. A new page gets today's date, and so does a
-     page made from data when its own words change. A new header or footer
-     moves no date. A date you change by hand is kept. -->"""
+     page made from data when its own words change. A new header, footer or
+     bottom bar moves no date. A date you change by hand is kept. -->"""
 
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
@@ -156,8 +161,9 @@ def write_page(path, text, line_break):
 
 
 # ==========================================================================
-# THE PARTIALS — the one copy of the header and the one of the footer.
-# Shows on: every page (the header at the top, the footer at the bottom).
+# THE PARTIALS — the one copy of the header, of the footer and of the bottom bar.
+# Shows on: every page (the header at the top, the footer at the bottom, the
+# bottom bar on a phone only).
 # ==========================================================================
 
 def start_line(name):
@@ -169,8 +175,9 @@ def end_line(name):
 
 
 def read_partials():
-    """The text of partials/header.html and partials/footer.html, as
-    {"HEADER": text, "FOOTER": text}. The line breaks around the text are
+    """The text of partials/header.html, partials/footer.html and
+    partials/bottom-bar.html, as {"HEADER": text, "FOOTER": text,
+    "BOTTOM BAR": text}. The line breaks around the text are
     dropped (an editor adds one at the end when you save); the text itself
     is copied exactly."""
     partials = {}
@@ -192,10 +199,10 @@ def read_partials():
 
 
 def without_shared_parts(text):
-    """The page's text with its header and its footer left out (everything
-    between each START line and END line). What is left is the page's own
-    words. It tells whether a page's words changed, because a new header or
-    a new footer is not that."""
+    """The page's text with its header, its footer and its bottom bar left
+    out (everything between each START line and END line). What is left is
+    the page's own words. It tells whether a page's words changed, because a
+    new header, footer or bottom bar is not that."""
     lines = text.split("\n")
     for name, _ in SHARED_PARTS:
         starts = [i for i, line in enumerate(lines) if line.strip() == start_line(name)]
@@ -206,9 +213,9 @@ def without_shared_parts(text):
 
 
 def put_partials_in(text, partials, rel_path):
-    """The page's text with the header and the footer replaced by the
-    partials: everything between the START line and the END line of each
-    pair. Raises Stop if the page does not have exactly one of each line."""
+    """The page's text with the header, the footer and the bottom bar
+    replaced by the partials: everything between the START line and the
+    END line of each pair. Raises Stop if the page does not have exactly one of each line."""
     lines = text.split("\n")
     for name, _ in SHARED_PARTS:
         starts = [i for i, line in enumerate(lines) if line.strip() == start_line(name)]
@@ -381,8 +388,8 @@ def work_out_everything():
     hand_written = 0
 
     # The pages written by hand: every page that goes live, and _template.html.
-    # The page maker changes only their header and footer, so it never moves
-    # their date in sitemap.xml.
+    # The page maker changes only their header, footer and bottom bar, so it
+    # never moves their date in sitemap.xml.
     names = set(check_site.published_pages())
     if (SITE / "_template.html").is_file():
         names.add("_template.html")
@@ -467,8 +474,8 @@ def main():
         sys.stdout.reconfigure(errors="replace")
 
     parser = argparse.ArgumentParser(
-        description="Keeps the header and footer the same on every page, makes pages from data, "
-                    "and writes sitemap.xml.")
+        description="Keeps the header, footer and bottom bar the same on every page, "
+                    "makes pages from data, and writes sitemap.xml.")
     parser.add_argument("--check", action="store_true",
                         help="change nothing; print a line for each file that would change")
     args = parser.parse_args()
@@ -501,7 +508,7 @@ def main():
         write_page(SITE / rel_path, text, line_break)
 
     print("THE PAGE MAKER")
-    print(f"  Header and footer: {counts['hand_written'] + counts['made']} pages looked at, "
+    print(f"  Header, footer and bottom bar: {counts['hand_written'] + counts['made']} pages looked at, "
           f"{counts['hand_written_changed'] + counts['made_changed']} changed.")
     if PAGES_FROM_DATA:
         print(f"  Pages made from data: {counts['made']} ({counts['made_changed']} new or changed).")

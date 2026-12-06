@@ -187,6 +187,44 @@ Added by MAS for step 1.3 (30 November 2026):
   (`views`, below), then the line "Ask a scholar you trust." We give no
   ruling of our own.
 
+Added by MAS for step 2.2 (6 December 2026) — the four rooms, the menu and
+the bottom bar:
+
+- **Four rooms.** Purevesting covers all of a family's money, in four
+  rooms, always in this order: **Loans & riba** (`/riba/`, riba means
+  interest) · **Save & bank** (`/save/`) · **Invest** (`/invest/`) ·
+  **Zakat & giving** (`/zakat/`). Each page about money belongs to a room;
+  a page that fits two (the interest tool, the purification calculator) is
+  listed in both rooms, and its blue room link goes to the first one.
+- **A room page** is short: at most three phone screens. The H1 is the
+  room's name with one simple line under it. Then "Start with these 3" —
+  three numbered tiles, the questions most people come with. Then
+  "Everything in this room" — a tile for every page of the room. Then the
+  Ask line and the Join line. Until step 2.5 adds the third loan question,
+  /riba/ says "Start with these 2".
+- **The small blue line above a heading** (the "eyebrow") on a room's pages
+  is a link to that room, so a visitor can always step back up to it.
+- **The menu on a computer** (736px wide and more): six words on one line —
+  Loans & riba · Save & bank · Invest · Zakat · Tools · Learn — then the
+  green Join button. Each word opens its list when the pointer rests on it.
+  The amber "Stop the genocide" button stays at the far end from 1024px.
+- **The menu on a phone** (under 736px): the header is the logo and the
+  Join button, nothing else. The words live in the bottom bar and the
+  footer instead.
+- **The bottom bar, on a phone only**: five plain links — Home · Search ·
+  Tools · Learn · Ask. Each is a 24px line icon over one small word, the
+  bar is 56px tall (plus the phone's own safe area), white, with one thin
+  line on top. The tab of the page you are on is green: only Home, Search
+  (the screener), Tools, Learn and Ask light up, so a room page, a
+  calculator or an answer page shows no green tab. The bar steps aside
+  while a text box has the keyboard open, and comes back after. Every page
+  keeps room at the bottom, so nothing hides behind it. Search leads to
+  /screener/ until step 2.3 builds /search/.
+- **Every room is two taps from any page**: on a computer, one tap on the
+  menu; on a phone, Tools or Learn in the bottom bar, then one of the four
+  room chips at the top of those pages. The footer of every page lists the
+  four rooms too.
+
 ## The guide — how the site is built
 
 Plain files, no build step on the server: what is in this folder is what
@@ -210,7 +248,7 @@ purevesting.com/ask/.
 | `compare/shariah-mutual-funds/` | The six Shariah mutual funds, as cards. |
 | `sip-calculator/`, `loan-calculator/` | The two calculators. |
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
-| `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan. |
+| `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. |
 | `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
 | `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. |
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. |
@@ -219,7 +257,8 @@ purevesting.com/ask/.
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
 | `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; how it is worked out, as a drawing; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
-| `zakat/` | "Zakat and giving": the zakat room's front page. Seven tiles (the zakat calculator, Nisab today, the three answer pages, Interest to give away, the purification calculator), then one card, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. Linked from /learn/. Since 30 Nov 2026 (step 1.3). |
+| `riba/`, `save/`, `invest/` | The three new room pages (since step 2.2): "Loans & riba", "Save & bank", "Invest". Each has the room's name and one simple line; "Start with these 3" (numbered tiles; /riba/ says "Start with these 2" until step 2.5); "Everything in this room" (a tile for every page of the room); the Ask line and the Join line. Under three phone screens. In the menu, the footer, /tools/ and /learn/. How to build one: "A room page", under Building blocks. |
+| `zakat/` | "Zakat & giving": the fourth room, in the same shape as the other three (since step 2.2): "Start with these 3" (the zakat calculator, Nisab today, Interest to give away), then "Everything in this room" (eight tiles: the calculator, Nisab today, the three answer pages, the checklist, Interest to give away, the purification calculator), then, closed, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. First made on 30 Nov 2026 (step 1.3). |
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above). Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
 | `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). Tick boxes on screen; on paper one A4 page with lines to write on (site.css, section 37). A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
@@ -230,8 +269,8 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 37 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Each section says where it shows on the site. |
-| `assets/site.js` | The polish: rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note. The site works without it. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 39 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Each section says where it shows on the site. |
+| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). The site works without it. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. |
 | `assets/tools/` | The screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). |
@@ -242,7 +281,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool and Nisab today (with their scripts, the rates and the fonts) on the first visit to any page, so those three tools work in flight mode (step 1.5; raise VERSION by one whenever its PRECACHE list changes). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool and Nisab today (with their scripts, the rates and the fonts) on the first visit to any page, so those three tools work in flight mode (step 1.5). Since step 2.2 it also saves the four room pages. Raise VERSION by one whenever its PRECACHE list changes: it is now `v6`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -253,9 +292,9 @@ purevesting.com/ask/.
 | `CLAUDE.md` | The house rules for anyone, human or AI, who changes the site: who it is for, what never to do, what always to do, and how to hand over a step. Read it after this file. |
 | `fable-website-new-version-check.md` | A short list of everything still left to do (19 Nov 2026), pointing into TODO.md. |
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
-| `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header and the footer. |
-| `partials/header.html`, `partials/footer.html` | **The one copy of the header (with the menu) and of the footer.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". Since step 2.1. |
-| `scripts/build_site.py` | **The page maker.** Copies the two partials into every page, makes pages from data, rewrites `sitemap.xml`, then runs the checker. See "The page maker", below. Since step 2.1. |
+| `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
+| `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. |
+| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, then runs the checker. See "The page maker", below. Since step 2.1. |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
 | `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
@@ -266,7 +305,7 @@ purevesting.com/ask/.
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `plan/`, `data/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, and `partials/` and `templates/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
@@ -318,8 +357,9 @@ and type:
 (On Windows, if it says Python isn't found, type `python` or `py` instead
 of `python3`.) What it does, in five lines:
 
-1. Copies `partials/header.html` and `partials/footer.html` into every
-   page, between that page's marker comments.
+1. Copies `partials/header.html`, `partials/footer.html` and (since step
+   2.2) `partials/bottom-bar.html` into every page, between that page's
+   marker comments.
 2. Makes pages from data: one template + one data file make many pages.
 3. Rewrites `sitemap.xml` from the pages that exist (not noindex pages,
    `404.html` or `offline/`); a page keeps its date unless its own words
@@ -330,8 +370,8 @@ of `python3`.) What it does, in five lines:
 A new page gets today's date in `sitemap.xml`. So does a page made from
 data when its own words change. Every other page keeps the date it has,
 and a date you change by hand is kept. A new header or footer moves no
-date, because those dates say when a page's own words changed. The page
-maker never deletes a file.
+date, because those dates say when a page's own words changed. The same
+holds for a new bottom bar. The page maker never deletes a file.
 
 **Run it every time** you change a partial, a template or a data file, or
 add or remove a page. `scripts/update_screener.py` and
@@ -339,8 +379,8 @@ add or remove a page. `scripts/update_screener.py` and
 `python3 scripts/build_site.py --check` changes nothing and only lists
 the files it would change (the checker uses it).
 
-**The marker comments.** Every page has two pairs of comment lines, each
-on a line of its own, around its header and its footer:
+**The marker comments.** Every page has three pairs of comment lines, each
+on a line of its own, around its header, its footer and its bottom bar:
 
     <!-- HEADER START -->
     <header class="site-header"> … </header>
@@ -350,11 +390,16 @@ on a line of its own, around its header and its footer:
     <footer class="site-footer"> … </footer>
     <!-- FOOTER END -->
 
+    <!-- BOTTOM BAR START -->
+    <nav class="bottom-bar"> … </nav>
+    <!-- BOTTOM BAR END -->
+
 Whatever sits between a pair is written over by the partial each time the
-page maker runs, so a change made inside a page's header or footer is
-lost. If a page has more or fewer than one line of each kind, the page
-maker stops and says which page, and changes nothing. A new page gets the
-four lines when you copy `_template.html`.
+page maker runs, so a change made inside a page's header, footer or bottom
+bar is lost. The bottom bar's pair sits last, just before `</body>`. If a
+page has more or fewer than one line of each kind, the page maker stops
+and says which page, and changes nothing. A new page gets the six lines
+when you copy `_template.html`.
 
 **Pages made from data.** Open the top of `scripts/build_site.py`: a line
 in the list `PAGES_FROM_DATA` says "this template + this data file →
@@ -377,8 +422,9 @@ or the checker, because GitHub's computer does not have Jinja2 yet.
 1. Copy `_template.html` into a new folder, as `index.html`: for
    example `instruments/zakat/index.html` becomes
    purevesting.com/instruments/zakat/. Delete the template's
-   `<meta name="robots" content="noindex">` line. Leave the header and
-   the footer, and the comment lines around them, as they are.
+   `<meta name="robots" content="noindex">` line. Leave the header, the
+   footer and the bottom bar, and the comment lines around them, as they
+   are.
 2. Fill in the per-page block at the top (the title, the description, the
    address three times), the link picture (`og:image`), and the
    structured data under it (the headline, the dates, the last
@@ -388,12 +434,16 @@ or the checker, because GitHub's computer does not have Jinja2 yet.
    line under it, then Sources, closed. Copy any building block you need
    from `_template.html` or from a page that already has it (the list
    below says which).
-4. Add a card for it on its hub page (`/instruments/`, `/tools/` or
+4. Add a tile for it under "Everything in this room" on its room's page
+   (`/riba/`, `/save/`, `/invest/` or `/zakat/`), and make the small blue
+   line above its H1 the room link (`room-link`, under Building blocks).
+   Add a card for it on its hub page (`/instruments/`, `/tools/` or
    `/learn/`). A new menu line is a change to the header: see "How to
    change the menu".
 5. Run the page maker: `python3 scripts/build_site.py`. It puts the
-   current header and footer in, adds the page to `sitemap.xml` with
-   today's date, and runs the checker. Fix every ERROR it shows.
+   current header, footer and bottom bar in, adds the page to
+   `sitemap.xml` with today's date, and runs the checker. Fix every
+   ERROR it shows.
 6. Ask the website chat to make its link picture for `assets/og/`.
 7. Check it on a small phone (360 pixels wide), a normal phone (390) and a
    computer: nothing should slide sideways.
@@ -404,17 +454,21 @@ The menu is part of the header, and the header has one copy:
 `partials/header.html`.
 
 1. Open `partials/header.html`. Add, change or remove a line in the
-   right list (the comment above the menu says which list). Change it
-   once, here: the words "on every page" in that comment are from before
-   the page maker. Never change the menu inside a page.
+   right list (the comment above the menu says which list): the four
+   rooms, Tools and Learn each have one. Change it once, here. Never
+   change the menu inside a page. A page you add to a room also needs
+   its tile on the room's page ("How to add a page").
 2. Run the page maker: `python3 scripts/build_site.py`. It copies the new
    header into every page.
 3. Look at one page on a phone, a normal phone and a computer.
 
-The footer works the same way: change `partials/footer.html`, then run
-the page maker. One word changed there is on every page after the run.
-(A new header or footer moves no date in `sitemap.xml`: those dates say
-when a page's own words changed.)
+The footer and the bottom bar work the same way: change
+`partials/footer.html` or `partials/bottom-bar.html`, then run the page
+maker. One word changed there is on every page after the run. When step
+2.3 builds /search/, the bottom bar's Search tab changes from /screener/
+to /search/: one address in `partials/bottom-bar.html`. (A new header,
+footer or bottom bar moves no date in `sitemap.xml`: those dates say when
+a page's own words changed.)
 
 ### How to change a colour
 
@@ -791,7 +845,9 @@ Copy from the page named in brackets.
   then the `tool-note` line, `tool-clear` and the `what-next` list.
 - **The running total** (`zakat-calculator/`): `<a
   class="running-total">`, a thin bar fixed at the bottom of the
-  screen, shown by the page's script.
+  screen, shown by the page's script. On a phone it sits just above the
+  bottom bar, and drops to the very bottom while the keyboard is open
+  (since step 2.2).
 - **Questions and answers** (`zakat-calculator/`): `<div
   class="faq-list">`, each a `<details class="source faq-item">`.
 - **Print** (`zakat-calculator/`): a page with an `answer-card` prints
@@ -838,3 +894,44 @@ Copy from the page named in brackets.
   and a `write-line` (shown only on paper). `checklist-steps` numbers
   its lines in gold circles. On paper it is one A4 page, with nothing
   else from the site.
+
+Added in step 2.2 (6 December 2026) — the four rooms, the menu and the
+bottom bar:
+
+- **A room page** (`riba/`, `save/`, `invest/`, `zakat/`): first a
+  `<section class="section room-page">` holding the H1 (the room's name,
+  one word in `word-green`), `<p class="standfirst">` (the one simple
+  line) and an H2, "Start with these 3", over `<ol class="room-start">`;
+  then `<section class="section band reveal room-all">` holding an H2,
+  "Everything in this room", a `<div class="tiles">` with one plain tile
+  for every page of the room, and the ask line and join line. At most
+  three phone screens. To put a page in a room, add its tile under
+  "Everything in this room", add it to the list in the page's structured
+  data, and add one line to the room's list in `partials/header.html`.
+- **A numbered start tile** (`riba/`): `<li><a class="tile">` whose icon
+  holds the number (1, 2, 3) instead of a drawing, then `tile-text`
+  holding `tile-question` and `tile-name`, then `tile-arrow`. Number 2 on
+  /riba/ is gold, because it is about giving money away (`icon-gold`).
+- **The room link** (`screener/`, `instruments/epf/`, every page of a
+  room): the small blue line above the H1 is `<p class="eyebrow
+  room-link"><a href="/invest/">Invest</a></p>`. It is block-shaped, and
+  its tap area is 44px tall though the line is small. A page that fits two
+  rooms links the first in this order: Loans & riba, Save & bank, Invest,
+  Zakat & giving. It is hidden on paper.
+- **The four room chips** (`tools/`, `learn/`): `<nav class="room-chips"
+  aria-label="The four rooms">` with four `<a class="room-chip">`, small
+  44px-tall pills, one per room, in the same order. Hidden on paper.
+- **A closed part in a white box** (`zakat/`): `<details class="source
+  give-details" id="where-to-give">`. A "Read more" that looks like a card,
+  with its title in the summary, for something that must stay on the page
+  but should not use up the phone's first screens.
+- **The bottom bar** (`partials/bottom-bar.html`): `<nav
+  class="bottom-bar" aria-label="Quick links">` with five `<a
+  class="bottom-tab">`, each an inline icon (Lucide, free under the ISC
+  licence) over one `<span>` word. `site.js` (part 8) adds `is-current`
+  to the tab of the page you are on, which turns it green. It shows on
+  phones only, never on paper, and steps aside while a text box has the
+  keyboard open (`keyboard-open` on the page, and a style rule that needs
+  no script). Anything else fixed to the bottom of a phone must sit above
+  it: `bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px))`,
+  as `running-total` and `offline-note` do.

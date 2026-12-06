@@ -265,7 +265,64 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       steps 0.2, 0.3 and 1.3 the header or footer changed on every page,
       and only the few pages whose own words changed got a new date; see
       item 37, (h)). Open points: section 0, item 40.
-- [ ] **2.2 Rooms, menu and bottom bar**
+- [x] **2.2 Rooms, menu and bottom bar** — done 6 Dec 2026, on branch
+      claude/trusting-einstein-iy6y8m (the branch this session was given);
+      live once MAS says "go live". Built on step 2.1: the page maker now
+      copies three parts, not two. The bottom bar is the third: one new
+      line in the list `SHARED_PARTS` at the top of
+      `scripts/build_site.py`, and a third pair of marker lines in every
+      page.
+      **The rooms.** /riba/, /save/ and /invest/ are new pages; /zakat/
+      now has the same shape. Each has: the room's name with one simple
+      line; "Start with these 3" (numbered tiles; /riba/ has two and says
+      "2" until step 2.5); "Everything in this room" (a tile for every
+      page of the room: 2, 6, 6 and 8 tiles); the Ask line and the Join
+      line. Counted without the footer, which is the same on every page,
+      they are 1.3, 1.8, 1.8 and 2.4 screens of a 360 × 800 phone (with
+      the footer: 2.5, 2.9, 3.0 and 3.6; see item 42, D6). On /zakat/,
+      "Where should I give?" is now a closed part: open, the page was
+      over three screens.
+      **The room link.** On 20 pages the small blue line above the H1 is
+      a link to the page's room (the interest tool goes to /riba/, the
+      purification calculator to /invest/). No page had that line, so it
+      was added; its tap area is 44px tall, and it is hidden on paper.
+      **The menu.** On a computer (736px and wider): Loans & riba · Save &
+      bank · Invest · Zakat · Tools · Learn on one line, then Join; each
+      word opens its list when the pointer rests on it. On a phone the
+      header is only the logo and Join.
+      **The bottom bar** (phones only): Home · Search · Tools · Learn ·
+      Ask; 56px; 24px line icons (Lucide); the tab of the page you are on
+      is green; it steps aside while the keyboard is open. The zakat
+      calculator's running total and the offline note sit above it.
+      **The footer:** the four rooms first. **/tools/ and /learn/:** four
+      small chips, one for each room.
+      **The files.** site.css sections 38 and 39 (39 in all); site.js part
+      8; sw.js v6 (the four room pages are saved for offline); sitemap.xml
+      (three new pages; /zakat/, /tools/ and /learn/ re-dated); three link
+      pictures, `assets/og/riba.jpg`, `save.jpg` and `invest.jpg`;
+      `tests/build-site.test.js` (10 tests); README.md ("The look", "The
+      page maker", the file tables, the building blocks).
+      **What changed in the pages.** Outside the header, the footer and
+      the bottom bar, 15 of the 38 older pages are byte for byte as
+      they were; 20 have only added lines (the room link and its
+      comment); /tools/ and /learn/ have the four chips added; /zakat/ has
+      the new shape and a new date. Nothing was taken out of any other
+      page. No figure and no source was changed; on /zakat/ the three
+      steps under "Where should I give?" and "Purevesting never collects
+      zakat" are word for word as before.
+      **Checked.** `node --test tests/`: 89 of 89 pass (79, and 10 for the
+      page maker with its third part, the menu, the bar and the footer).
+      The checker: 0 ERROR, the same 4 WARN (item 16). `build_site.py
+      --check`: nothing waiting; a second run changes no file. All 41
+      pages at 360, 390 and 1280px: nothing slides sideways, the bar shows
+      on phones only and the menu on computers only, tap areas 44px or
+      more. The bar: five tabs, the right one green, hidden while typing,
+      and right at the 735 / 736px edge. The menu: one line at every width
+      from 736 to 1440px. The calculators' first screens still hold (the
+      big answers end above the bar: the lowest, the purification
+      calculator, at 740 of 744px). Print: the zakat checklist is still
+      one A4 page; the bar, the room link and the chips do not print.
+      Open points: section 0, item 42.
 - [ ] **2.3 New home and the one box**
 - [ ] **2.4 What people do instead**
 - [ ] **2.5 Debt planner and your rights**
@@ -286,7 +343,11 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.1 of the plan above, the page
+Last updated: 6 December 2026, step 2.2 of the plan above, the four
+rooms: the new pages /riba/, /save/ and /invest/, /zakat/ in the same
+shape, the new menu, the bottom bar for phones and the room link above
+the heading of 20 pages (what is left for MAS: section 0, item 42).
+Before that, the same day, step 2.1 of the plan above, the page
 maker: one copy of the header and one of the footer (`partials/`),
 `scripts/build_site.py` to copy them into every page, make pages from data
 and write `sitemap.xml`, and a new checker ERROR if you forget to run it
@@ -952,7 +1013,8 @@ decision only he can make.
       2. In the left list open **partials** → **footer.html**. Change one
          word: for example "Read the disclaimer" → "Read the
          disclaimers". Press **Ctrl+S** to save.
-      3. Run the same command again. You see "Changed 39 files". Open
+      3. Run the same command again. You see "Changed 42 files" (one for
+         each page of the site; 42 today). Open
          **about** → **index.html**, press **Ctrl+F**, type
          "disclaimers": the new word is in the footer. It is on every
          page. (`sitemap.xml` is not in the list: no page's own words
@@ -991,6 +1053,89 @@ decision only he can make.
       the page maker"), and the menu comment inside
       `partials/header.html` ("add one line to the right list — on every
       page": it should say "once, here"). Say if you want them fixed.
+      (Step 2.2 fixed the second one: the menu comment inside
+      `partials/header.html` now says "once, here", because the menu
+      changed. The banners are as they were.)
+
+- [ ] **42. Step 2.2: look on a real phone, then say "go live" (added 6
+      Dec, step 2.2).**
+      **A. Look at it on your phone.** The work is on the branch
+      claude/trusting-einstein-iy6y8m (item 15 says how to see a branch
+      before it is live). Then:
+      1. Open **/riba/**: the name "Loans & riba", one line, two numbered
+         tiles, then "Everything in this room".
+      2. At the bottom of every page: five tabs, **Home · Search · Tools ·
+         Learn · Ask**. The tab of the page you are on is green.
+      3. Tap the search box on **/screener/**: the keyboard opens and the
+         bar goes away. Close the keyboard: the bar comes back.
+      4. Tap **Tools**, then one of the four chips at the top: any room is
+         two taps from any page.
+      5. On a computer, at full width: the menu shows six words on one
+         line, then Join. Rest the pointer on a word: its list opens.
+      **B. Say "go live"** in the website chat. It merges the branch into
+      main as ONE commit, "Step 2.2" (a squash merge: the branch itself
+      has several commits, see D1), and Cloudflare publishes the site
+      within a minute or two. Nothing else to click.
+      **C. When it is live, send the sitemap to Google again** (the same
+      five clicks as item 39, A). It now has /riba/, /save/ and /invest/.
+      **D. Things the website chat decided for you. Say if you want any of
+      them the other way:**
+      1. **Your page maker has a third part.** The bottom bar is copied
+         into every page like the header and the footer. For that,
+         `scripts/build_site.py` got one new line in its list
+         `SHARED_PARTS`, and new words in its comments and in what it
+         prints ("Header, footer and bottom bar"); every page got a third
+         pair of marker lines, BOTTOM BAR START and BOTTOM BAR END, just
+         before `</body>`. In item 40, C(f): the menu comment inside
+         `partials/header.html` is now fixed (the menu changed, so it was
+         rewritten: it says "once, here"). The banners above each header
+         and footer are as they were. **The branch has several commits,
+         not one:** the first two were made before your step 2.1 was in
+         my copy of the site, so they carry a small page maker of my
+         own; the next one (a merge) replaces it with yours; the last
+         ones only fix words. History already on GitHub is not
+         rewritten, so the "go live" merge puts them all into main as
+         one.
+      2. **"Stop the genocide" stays in the footer**, between "Install the
+         app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
+         footer list in the task did not name it. To take it out, say so.
+      3. **Search opens the stock screener** until step 2.3 builds
+         /search/. Then one address changes, in `partials/bottom-bar.html`,
+         and you run the page maker.
+      4. **/riba/ says "Start with these 2"** until step 2.5 adds the third
+         question. Then add its tile and change "2" to "3" (a comment on
+         the page says where).
+      5. **"Where should I give?" on /zakat/ is closed** until tapped. Open,
+         it made the page over three screens.
+      6. **How I counted "three screens".** The way the README counted
+         /zakat/ in step 1.3: without the footer, which is the same on
+         every page. Your /zakat/ then was 2.3 screens of a 360 × 800
+         phone (3.4 with the footer), and the README says "under three
+         phone screens". Counted the same way, /riba/ is 1.3, /save/ 1.8,
+         /invest/ 1.8 and the new /zakat/ 2.4 screens. With the footer
+         they are 2.5, 2.9, 3.0 and 3.6.
+      7. **The room link was added** to 20 pages, because none of them had
+         a small blue line above the heading.
+      8. **On a phone the header is slimmer** (49px, was 101px): the logo
+         and Join. That makes room for the room link and the bar.
+      9. **The bar's safe area.** The bar is 56px plus the phone's own safe
+         area (the strip some phones keep at the bottom). A page only
+         gives a safe area to the bar when its viewport line has
+         `viewport-fit=cover`, and none has. So today the bar is exactly
+         56px, fully on screen. Adding it to every page is a small step of
+         its own: say so if you want it.
+      10. **Only five places light a tab.** The green tab is the one for
+         the page you are on: Home (/), Search (the screener), Tools,
+         Learn and Ask, and any page inside the Tools or Learn folders. A
+         room page, a calculator or an answer page lights none, so the bar
+         shows no green there. If you want, say for example "Tools green
+         on every tool page": it is a small change in `assets/site.js`,
+         part 8.
+      11. **Dates in `sitemap.xml`.** The 20 pages that only got the small
+         room link keep their date: I counted the link as navigation, not
+         as the page's own words (item 40, C(a)). /zakat/ (the new shape),
+         /tools/ and /learn/ (the four chips) have a new date, 6 Dec, and
+         so do the three new pages.
 
 ---
 
@@ -1197,6 +1342,12 @@ Each one says what to send or change, and where.
       opens, or has moved, tell the website chat: the quote must stay
       word for word, so a moved ruling gets its new link, and a lost one
       is taken off the page.
+- [ ] **The four room pages (since step 2.2).** Open /riba/, /save/,
+      /invest/ and /zakat/. Does "Everything in this room" have a tile for
+      every page of the room? Are the "Start with" tiles still the
+      questions people ask most? A page added or taken away is changed on
+      its room page the same day (README.md, "How to add a page"); this is
+      the check that nothing was forgotten.
 - [ ] **Digital gold storage terms.** Providers change these without
       notice. Re-open the three terms pages linked in the gold page's
       Sources part and check the free periods (2 / 5 / 5 years) and the
@@ -1223,13 +1374,15 @@ Each one says what to send or change, and where.
 ### Whenever you change a shared part (since step 2.1)
 
 - [ ] **Run the page maker** after you change `partials/header.html`,
-      `partials/footer.html`, a file in `templates/` or a data file for
-      made pages, and after you add or remove a page. In VS Code:
+      `partials/footer.html`, `partials/bottom-bar.html`, a file in
+      `templates/` or a data file for made pages, and after you add or
+      remove a page. In VS Code:
       **Terminal** → **New Terminal**, then type
       `python3 scripts/build_site.py` and press Enter. It copies the
-      header and the footer into every page, writes `sitemap.xml` and runs
-      the checker. If you forget, the checker says ERROR "You forgot to
-      run the page maker" and names each page it would change.
+      header, the footer and the bottom bar into every page, writes
+      `sitemap.xml` and runs the checker. If you forget, the checker says
+      ERROR "You forgot to run the page maker" and names each page it
+      would change.
       `update_screener.py` and `update_prices.py` run it by themselves.
       (README.md, "The page maker".)
 
