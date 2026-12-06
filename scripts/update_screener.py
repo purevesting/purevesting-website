@@ -58,13 +58,17 @@ What it does:
      When a search finds no Nifty 500 company, the screener looks there,
      so it can name the company and say "? Don't know yet" (on NSE, but
      not screened). (Since 19 Nov 2026.)
+  6. At the very end, runs the page maker (scripts/build_site.py), which
+     keeps every page's header and footer the same, rewrites sitemap.xml
+     and runs the checker. Since step 2.1. If the page maker is not next
+     to this script, it says so and carries on.
 
 It prints the counts at the end: check they match NSE's two factsheets
 before pushing. Not published on the site (scripts/ and data/ are listed
 in .assetsignore). screener/outside-nifty500.js is published: the page
 needs it.
 """
-import argparse, csv, datetime, html, http.client, io, json, os, re, sys, urllib.request
+import argparse, csv, datetime, html, http.client, io, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
@@ -347,6 +351,20 @@ def keep_copy(n500_text, shariah_text, all_nse_text, as_of):
             f.write(text)
     print(f"Copy: NSE's three files are kept in {os.path.relpath(folder, ROOT)}/ (push them with the rest).")
 
+# Step 6 (since step 2.1): runs scripts/build_site.py, the page maker, and
+# gives back its exit code (0 = fine). If the page maker is not next to
+# this script, says so and carries on.
+def run_page_maker():
+    page_maker = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_site.py')
+    if not os.path.isfile(page_maker):
+        print('The page maker (scripts/build_site.py) is not next to this script, so it was not run.')
+        return 0
+    print()
+    print('Running the page maker (scripts/build_site.py), which also runs the checker:')
+    print()
+    sys.stdout.flush()
+    return subprocess.run([sys.executable, page_maker]).returncode
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(
         description="Updates the screener, the squares, data/shariah-history.csv and "
@@ -367,4 +385,7 @@ if __name__ == '__main__':
     # script on the day the files were saved.)
     write_outside(outside, datetime.date.today())
     keep_copy(n500_text, shariah_text, all_nse_text, as_of)
+    status = run_page_maker()
+    if status != 0:
+        sys.exit(status)
     print("Check the counts against NSE's two factsheets, then set \"dateModified\" in the screener page's structured data to today, and push.")

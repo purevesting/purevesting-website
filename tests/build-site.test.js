@@ -1,5 +1,6 @@
 /* ==========================================================================
-   TESTS FOR THE PAGE MAKER — scripts/build_site.py (step 2.2)
+   TESTS FOR THE PAGE MAKER — scripts/build_site.py (step 2.1; the bottom bar
+   was added to it in step 2.2)
    Run every test with:   node --test tests/
    (Node 18 or newer, and Python 3, which the checker needs anyway.)
 
@@ -10,18 +11,22 @@
      1. The real site is up to date: nothing is waiting to be copied. (If
         this fails, someone changed a partial and forgot to run
         python3 scripts/build_site.py.)
-     2. On a copy with empty marker pairs, it fills all three parts, and
-        leaves everything outside the markers exactly as it was.
+     2. On a copy of the site with empty marker pairs, it fills all three
+        parts, and leaves everything outside the markers exactly as it was.
      3. Running it twice changes nothing the second time. --check changes
-        nothing, and says which pages are out of date.
-     4. All or nothing: if one page has a marker missing or doubled, nothing
+        nothing, and says which pages would change.
+     4. All or nothing: if one page has a marker doubled or missing, nothing
         at all is written, and the message names the page.
      5. A page with Windows line endings stays all Windows line endings.
-     6. A partial that is empty or is the wrong file is refused.
+     6. A partial that is empty or missing is refused.
      7. The menu and the bottom bar say what step 2.2 asked for: six menu
-        words in order, five tabs in order.
+        words in order, five tabs in order, the four rooms first in the
+        footer.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
-   never touched. Not published on the site (tests/ is in .assetsignore).
+   never touched. The page maker ends a normal run by running the checker on
+   that small copy, whose pages are bare on purpose, so these tests read the
+   files and the words it prints, not the checker's verdict. Not published on
+   the site (tests/ is in .assetsignore).
    ========================================================================== */
 
 const test = require('node:test');
@@ -33,7 +38,16 @@ const { spawnSync } = require('node:child_process');
 
 const SITE = path.join(__dirname, '..');
 const SCRIPT = path.join(SITE, 'scripts', 'build_site.py');
-const PARTIALS = ['header.html', 'footer.html', 'bottom-bar.html'];
+
+// What a small copy of the site needs for the page maker to run in it.
+const FILES_IT_NEEDS = [
+  '.assetsignore',
+  'scripts/build_site.py',
+  'scripts/check_site.py',
+  'partials/header.html',
+  'partials/footer.html',
+  'partials/bottom-bar.html',
+];
 
 // A small page with empty marker pairs, like _template.html has.
 const EMPTY_PAGE = `<!doctype html>
@@ -63,18 +77,19 @@ const EMPTY_PAGE = `<!doctype html>
 </html>
 `;
 
-// Runs the page maker on a folder. Returns its exit code and what it said.
+// Runs the page maker of a site folder. Returns its exit code and what it said.
 function run(folder, ...args) {
-  const result = spawnSync('python3', [SCRIPT, '--site', folder, ...args], { encoding: 'utf8' });
+  const script = path.join(folder, 'scripts', 'build_site.py');
+  const result = spawnSync('python3', [script, ...args], { encoding: 'utf8' });
   return { code: result.status, out: result.stdout + result.stderr };
 }
 
-// A temporary site: the real partials, and the pages given as { path: text }.
+// A small site: the files the page maker needs, and the pages given as { path: text }.
 function makeSite(pages) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'build-site-'));
-  fs.mkdirSync(path.join(folder, 'partials'));
-  PARTIALS.forEach((name) => {
-    fs.copyFileSync(path.join(SITE, 'partials', name), path.join(folder, 'partials', name));
+  FILES_IT_NEEDS.forEach((rel) => {
+    fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
+    fs.copyFileSync(path.join(SITE, rel), path.join(folder, rel));
   });
   Object.entries(pages).forEach(([page, text]) => {
     fs.mkdirSync(path.dirname(path.join(folder, page)), { recursive: true });
@@ -92,16 +107,16 @@ function count(text, piece) {
   return text.split(piece).length - 1;
 }
 
-test('the real site is up to date: no page is waiting for the page maker', () => {
-  const result = run(SITE, '--check');
-  assert.equal(result.code, 0, result.out);
-  assert.match(result.out, /already match the partials/);
+test('the real site is up to date: no file is waiting for the page maker', () => {
+  const result = spawnSync('python3', [SCRIPT, '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.ok(!/WOULD CHANGE/.test(result.stdout), result.stdout);
 });
 
 test('it fills the header, footer and bottom bar, and leaves the rest alone', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'about/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.equal(result.code, 0, result.out);
+  assert.match(result.out, /Header, footer and bottom bar: 2 pages looked at, 2 changed/, result.out);
 
   ['index.html', 'about/index.html'].forEach((page) => {
     const text = read(folder, page);
@@ -125,43 +140,43 @@ test('it fills the header, footer and bottom bar, and leaves the rest alone', ()
   });
 });
 
-test('running it twice changes nothing; --check changes nothing and says what is out of date', () => {
+test('running it twice changes nothing; --check changes nothing and says what would change', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'zakat/index.html': EMPTY_PAGE });
 
   const before = read(folder, 'index.html');
   const waiting = run(folder, '--check');
-  assert.equal(waiting.code, 1, '--check says 1 when pages are out of date');
-  assert.match(waiting.out, /OUT OF DATE\s+index\.html/);
-  assert.match(waiting.out, /OUT OF DATE\s+zakat\/index\.html/);
+  assert.equal(waiting.code, 1, '--check answers 1 when files would change');
+  assert.match(waiting.out, /WOULD CHANGE index\.html/);
+  assert.match(waiting.out, /WOULD CHANGE zakat\/index\.html/);
   assert.equal(read(folder, 'index.html'), before, '--check wrote nothing');
 
-  assert.equal(run(folder).code, 0);
+  run(folder);
   const afterFirst = [read(folder, 'index.html'), read(folder, 'zakat/index.html')];
 
   const second = run(folder);
-  assert.equal(second.code, 0, second.out);
-  assert.match(second.out, /already match/);
+  assert.match(second.out, /Nothing to change/, second.out);
   assert.equal(read(folder, 'index.html'), afterFirst[0]);
   assert.equal(read(folder, 'zakat/index.html'), afterFirst[1]);
-  assert.equal(run(folder, '--check').code, 0);
+  assert.equal(run(folder, '--check').code, 0, 'nothing is waiting any more');
 });
 
 test('all or nothing: a page with a doubled marker stops everything, and is named', () => {
   const doubled = EMPTY_PAGE.replace('<!-- FOOTER START -->', '<!-- FOOTER START -->\n<!-- FOOTER START -->');
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'bad/index.html': doubled });
   const result = run(folder);
-  assert.equal(result.code, 2);
+  assert.equal(result.code, 1);
   assert.match(result.out, /bad\/index\.html/);
-  assert.match(result.out, /Nothing was written/);
+  assert.match(result.out, /nothing changed/i);
   assert.equal(read(folder, 'index.html'), EMPTY_PAGE, 'the good page was not touched either');
   assert.equal(read(folder, 'bad/index.html'), doubled);
+  assert.equal(run(folder, '--check').code, 2, '--check says the page maker cannot work it out');
 });
 
-test('all or nothing: a page with a marker missing stops everything', () => {
+test('all or nothing: a page with the bottom bar markers missing stops everything', () => {
   const missing = EMPTY_PAGE.replace('<!-- BOTTOM BAR START -->\n<!-- BOTTOM BAR END -->\n', '');
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'old/index.html': missing });
   const result = run(folder);
-  assert.equal(result.code, 2);
+  assert.equal(result.code, 1);
   assert.match(result.out, /old\/index\.html/);
   assert.match(result.out, /BOTTOM BAR START/);
   assert.equal(read(folder, 'index.html'), EMPTY_PAGE);
@@ -170,7 +185,7 @@ test('all or nothing: a page with a marker missing stops everything', () => {
 test('a page with Windows line endings stays all Windows line endings', () => {
   const windows = EMPTY_PAGE.replace(/\n/g, '\r\n');
   const folder = makeSite({ 'index.html': windows, 'unix/index.html': EMPTY_PAGE });
-  assert.equal(run(folder).code, 0);
+  run(folder);
 
   const text = read(folder, 'index.html');
   assert.ok(text.includes('<header class="site-header">'));
@@ -179,19 +194,20 @@ test('a page with Windows line endings stays all Windows line endings', () => {
   assert.equal(run(folder, '--check').code, 0, 'a second run finds nothing to change');
 });
 
-test('a partial that is empty, or the wrong file, is refused and nothing is written', () => {
+test('a partial that is empty, or missing, is refused and nothing is written', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE });
-  fs.writeFileSync(path.join(folder, 'partials', 'header.html'), '<p>not a header</p>\n');
-  const result = run(folder);
-  assert.equal(result.code, 2);
-  assert.match(result.out, /header\.html does not contain/);
+  fs.writeFileSync(path.join(folder, 'partials', 'bottom-bar.html'), '\n');
+  const empty = run(folder);
+  assert.equal(empty.code, 1);
+  assert.match(empty.out, /partials\/bottom-bar\.html is empty/);
   assert.equal(read(folder, 'index.html'), EMPTY_PAGE);
 
+  fs.copyFileSync(path.join(SITE, 'partials', 'bottom-bar.html'), path.join(folder, 'partials', 'bottom-bar.html'));
   fs.rmSync(path.join(folder, 'partials', 'footer.html'));
-  fs.writeFileSync(path.join(folder, 'partials', 'header.html'), read(SITE, 'partials/header.html'));
   const missingFile = run(folder);
-  assert.equal(missingFile.code, 2);
-  assert.match(missingFile.out, /footer\.html is missing/);
+  assert.equal(missingFile.code, 1);
+  assert.match(missingFile.out, /partials\/footer\.html is missing/);
+  assert.equal(read(folder, 'index.html'), EMPTY_PAGE);
 });
 
 test('the menu has the four rooms, then Tools and Learn, and the Join button', () => {

@@ -1,24 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SITEMAP — the list of pages Google should read on purevesting.com.
-     When a new page goes live, copy one <url> block, change the address
-     in <loc>, and set <lastmod> to the date on that page's
-     "Last updated" line (written year-month-day). -->
+     Written by scripts/build_site.py (the page maker): run it, and this
+     file is right. Don't add or remove lines by hand. It lists every page
+     that goes live, except pages marked noindex, 404.html and offline/. A
+     page keeps its date here. A new page gets today's date, and so does a
+     page made from data when its own words change. A new header, footer or
+     bottom bar moves no date. A date you change by hand is kept. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://purevesting.com/</loc>
     <lastmod>2026-11-17</lastmod>
-  </url>
-  <url>
-    <loc>https://purevesting.com/riba/</loc>
-    <lastmod>2026-12-06</lastmod>
-  </url>
-  <url>
-    <loc>https://purevesting.com/save/</loc>
-    <lastmod>2026-12-06</lastmod>
-  </url>
-  <url>
-    <loc>https://purevesting.com/invest/</loc>
-    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/about/</loc>
@@ -159,5 +150,17 @@
   <url>
     <loc>https://purevesting.com/links/</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/invest/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/riba/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/save/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
