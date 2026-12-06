@@ -386,8 +386,9 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       What is left for MAS: section 0, item 41.
 - [x] **2.5 The debt planner and "Your rights"** — done 6 Dec 2026, on
       branch claude/tender-archimedes-t2yoc9 (the branch this session was
-      given, built on main with steps 2.1 to 2.4). Not live until MAS says
-      "go live". Two new pages:
+      given, built on main with steps 2.1 to 2.4). Live 6 Dec 2026 (MAS:
+      "go live"; one commit on main, a squash of the branch). Two new
+      pages:
       **/debt-planner/**, "When will I be debt-free?": one row per loan or
       card (a name, what is still owed, the yearly rate, the monthly
       payment) and "Extra I can pay each month"; the answer is "Debt-free
@@ -1393,9 +1394,9 @@ decision only he can make.
          advice" line (CLAUDE.md, rule 7).
 
 - [ ] **44. Step 2.5: look, read, decide (added 6 Dec, step 2.5).**
-      **A. Look at the planner.** Item 15 says how to see a branch before
-      it is live; the work is on the branch claude/tender-archimedes-t2yoc9.
-      If you have not set that up, look after "go live".
+      **A. Look at the planner.** It is live: open
+      purevesting.com/debt-planner/ (a branch preview is not needed any
+      more).
       1. Open **/debt-planner/**. In Loan 1 pick **Credit card**, type
          **60000**, **42**, **3000**. Tap **Add another loan**, pick
          **Personal loan**: **200000**, **16**, **7000**. Tap it again,
@@ -1430,7 +1431,7 @@ decision only he can make.
       own pages, with RBI's date, and the Sources part (closed, at the
       bottom) has the links. Tell the website chat anything that reads
       wrong. It explains legal rules, so you may like a lawyer you trust
-      to read it before "go live". Please also tap each RBI link in
+      to read it. Please also tap each RBI link in
       Sources once: the build machine could not open two of them
       (sachet.rbi.org.in and cms.rbi.org.in). Both addresses are written
       exactly as RBI's own pages give them.
@@ -1476,7 +1477,9 @@ decision only he can make.
       stays above the bottom bar.
       **E. Branch name:** CLAUDE.md asks for a branch named after the step
       (step-2-5). This session was given claude/tender-archimedes-t2yoc9,
-      so the work is there.
+      so the work was there. It is now one commit on main.
+      **F. Send the sitemap to Google again** (item 39, A). It now has
+      /debt-planner/ and /your-rights/.
 
 ---
 
