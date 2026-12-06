@@ -498,14 +498,24 @@ test('the page has the words the brief asks for', () => {
   ].forEach((words) => assert.ok(planner.includes(words), words));
 });
 
-test('the call block waits inside comment marks, with MAS\'s note and the family line', () => {
-  const start = planner.indexOf('<!-- MAS: remove the comment marks only when the check-up page is live.');
-  assert.ok(start > 0, 'MAS\'s note is there');
-  const end = planner.indexOf('-->', start);
-  const block = planner.slice(start, end);
+test('the call box is switched on: it opens /check-up/ and keeps the family line', () => {
+  // Switched on in step 2.6. It must sit outside any comment, or nobody sees it.
+  const outsideComments = planner.replace(/<!--[\s\S]*?-->/g, ' ');
+  const start = outsideComments.indexOf('<div class="answer-call">');
+  assert.ok(start > 0, 'the call box is live, not inside comment marks');
+  const end = outsideComments.indexOf('</div>', start);
+  const block = outsideComments.slice(start, end);
   assert.ok(block.toLowerCase().includes('go through it with me on a call'));
+  assert.ok(block.includes('href="/check-up/"'), 'the button opens the check-up page');
+  assert.ok(!block.includes('href="/ask/"'), 'it no longer points at /ask/');
   assert.ok(block.includes('A family that has already missed payments never pays for a check-up.'));
-  assert.ok(!block.includes('<!--', 5), 'no comment inside the comment');
+});
+
+test('the call box stays hidden until a plan shows, and does not print (site.css)', () => {
+  const css = fs.readFileSync(path.join(SITE, 'assets', 'site.css'), 'utf8');
+  assert.ok(css.includes('#debt-result[hidden] ~ .answer-call { display: none; }'));
+  const printStart = css.indexOf('@media print {\n  .answer-call { display: none; }');
+  assert.ok(printStart > 0, 'the call box has a print rule that hides it');
 });
 
 test('Share offers sizes but no "Show my amount" switch', () => {

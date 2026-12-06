@@ -427,7 +427,38 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       interest" line sit above the bottom bar; the "never ends" warning
       is red; the planner works with the internet off. What is left for
       MAS: section 0, item 44.
-- [ ] **2.6 Check-up page**
+- [x] **2.6 The check-up page** — built 6 Dec 2026, on branch
+      claude/tender-archimedes-t2yoc9. **Not live** until MAS fills three
+      blanks and says "go live" (section 0, item 45). One new page,
+      **/check-up/** (working name "Riba Check-up"), for MAS's first paid
+      offer: the headline and one line, then a white card with the price,
+      the green "Book my check-up" button and MAS's exact line (all on the
+      first screen of a 360px phone); the Money Map drawn, six boxes,
+      marked "Sample — not a real person"; "How it works", the four steps
+      as numbered cards; "What it is not", four ✗ cards each with a "Do
+      this instead"; "What I need from you", "What I never ask for" and the
+      free seat; MAS's photo and three lines; five closed questions and the
+      "Ask me" line. The frame is built and MAS writes the main words: every
+      place where the website chat wrote words for him is marked `MAS: say
+      this your way`. **Also:** one card on /official/ ("The only paid thing
+      is the check-up"); the debt planner's call box switched on (its button
+      opens /check-up/; it shows once a plan is shown and does not print);
+      the card "The check-up form" and the 12-month rule on /privacy/; a
+      wide tile under "Ask me" on the home page; "Check-up" in the footer of
+      every page (`partials/footer.html`, so the page maker changed all 45
+      other pages); a `pv-answer` line (room: help; its words are specific,
+      so "money", "loan" and "riba" still find what they found); the link
+      picture `assets/og/check-up.png` (no price in it); site.css section
+      46; README.md ("How the check-up page works") and sitemap.xml. The
+      zakat calculator's call box stays switched off: MAS left the YES or
+      NO empty. `sw.js` unchanged (no new file is kept for flight mode).
+      Checks: tests 172 of 172 pass (one new, one rewritten); checker 0
+      ERROR (the same 4 WARN, item 16); the page maker finds nothing to
+      change; no sideways scrolling at 360, 390 and 1280 px on any of the
+      46 pages; on a 360 × 640 phone the price, the button and the exact
+      line sit above the bottom bar, and the page's `<main>` is about
+      3,100px tall (five screens is 3,200). What is left for MAS: section
+      0, item 45.
 - [ ] **2.7 Ask with automatic reply**
 - [ ] **2.8 Trust pages**
 
@@ -1436,15 +1467,9 @@ decision only he can make.
       (sachet.rbi.org.in and cms.rbi.org.in). Both addresses are written
       exactly as RBI's own pages give them.
       **C. Two things to decide.**
-      1. **The "go through it with me on a call" block** on the planner is
-         switched off, inside comment marks, until the check-up page is
-         live. Easiest: ask the website chat "switch on the call block".
-         By hand: on github.com open **debt-planner/index.html** → the
-         pencil → find "MAS: remove the comment marks" → delete that whole
-         line and, a few lines below, the line that says only `-->` → in
-         the block, change the button's address `/ask/` to the check-up
-         page's address → **Commit changes**. "A family that has already
-         missed payments never pays for a check-up." stays in the block.
+      1. **The "go through it with me on a call" block** on the planner
+         was switched off until the check-up page existed. **Done in step
+         2.6** (item 45): it is on, and its button opens /check-up/.
       2. **/your-rights/ is not on /learn/.** It is in the "Loans & riba"
          list of the menu, on /riba/ and linked from the planner's "What
          next". Say if you want a card on /learn/ too.
@@ -1463,8 +1488,8 @@ decision only he can make.
       has tick boxes for 30 years, then "and so on". (e) Red is also used
       for "less interest" and "interest still to pay", because they are
       interest amounts. (f) A loan with no name is "Loan 1", "Loan 2"…
-      (g) The call block's button points to /ask/ until the check-up page
-      exists. (h) On /loan-calculator/ the planner is the second card of
+      (g) The call block's button pointed to /ask/ until the check-up page
+      existed; since step 2.6 it points to /check-up/. (h) On /loan-calculator/ the planner is the second card of
       "What people do instead" (step 2.4 left room for it), not a separate
       "Do this instead" box. (i) The planner's words in the one box are
       "debt", "pay off loans", "credit card debt", "qarz" and a few more;
@@ -1480,6 +1505,98 @@ decision only he can make.
       so the work was there. It is now one commit on main.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /debt-planner/ and /your-rights/.
+
+- [ ] **45. Step 2.6, the check-up page: fill three blanks, write your words, then say "go live" (added 6 Dec, step 2.6).**
+      **The page is built and NOT live.** It waits on the branch
+      claude/tender-archimedes-t2yoc9. Do not say "go live" before A is
+      done. Until then the page shows `₹[PRICE]` and `[UPI NAME]`, and the
+      green button opens a form that does not exist.
+      **A. Three blanks only you can fill** (they were empty in your
+      brief). On github.com open **check-up/index.html** → the pencil →
+      Ctrl+F (Cmd+F on a Mac) → type `FILL IN (` → three finds:
+      1. **The price** (1 of 3, about line 258): replace `₹[PRICE]` with
+         your price, for example `₹1,999`. It is the only place the price
+         is written.
+      2. **The form link** (2 of 3, about line 269): replace the address
+         `https://forms.gle/FORM-LINK-GOES-HERE` with your Google Form's
+         link (Google Forms → **Send** → the link tab → **Copy**).
+      3. **Your UPI name** (3 of 3, about line 490): replace `[UPI NAME]`
+         with the name exactly as a payer's UPI app shows it when they pay
+         you. A customer may pay only to that name, so it must match
+         letter for letter.
+      Then **Commit changes**. Or tell the website chat the three and it
+      does it. After "go live", tap the green button once: your form must
+      open.
+      **B. The zakat call box.** "ZAKAT CHECK-UP LIVE: YES / NO" was
+      empty, so I took it as NO. The call box on /zakat-calculator/ stays
+      switched off. Its comment also says your lawyer must say yes. When
+      both are yes, tell the website chat "switch on the zakat call box".
+      **C. Write your words.** In check-up/index.html search for `MAS: say
+      this your way` (ten finds; the first is the note at the top). Each
+      one is a part I wrote for you: the headline and the line under it;
+      the heading "The one page you get" and the six sample lines; the "Do
+      this instead" lines of the four ✗ cards; "What I need from you"
+      (check it matches your form); the free seat's heading; your three
+      lines; the five answers; the Ask line. Your own facts are word for
+      word as you wrote them: the four steps, the six part names, "Not
+      useful? Money back, no questions.", the two free-seat lines, the five
+      things you never ask for, and the exact line. If you change the
+      headline, ask the website chat for a new link picture (it shows the
+      headline).
+      **D. Things I found and did NOT change (CLAUDE.md, "Never" rule 8).
+      Please read.**
+      1. **Your exact line is a second "not advice" line.** README.md and
+         CLAUDE.md allow that kind of line only in the footer and on
+         /disclaimer/. You asked for it next to the button, so it is on
+         /check-up/ once, word for word, and nowhere else. The README now
+         says so. Say if you want it the other way.
+      2. **Buy, sell and hold.** The exact line and the card "No 'buy this,
+         sell that'" use words that "Never" rule 2 bans. They say what the
+         check-up is not, as you asked. The checker does not flag them.
+      3. **/disclaimer/** says "Personal questions like 'should I buy this
+         share?' aren't answered" and that Purevesting is not registered
+         with SEBI as an adviser. The check-up is a personal, one-to-one
+         look at someone's money. It gives no buy or sell advice, but
+         /disclaimer/ does not mention it. I left /disclaimer/ alone.
+         Please have a lawyer you trust read the check-up page and that
+         part of /disclaimer/ before "go live".
+      4. **"Free, and never a sales pitch"** is on /newsletter/ and on the
+         home page, about HalalEdge. It stays true while no issue talks
+         about the check-up. If you mention the check-up in an issue,
+         change that line first.
+      5. **/official/** says "We never message you first about investing."
+         The one message after 30 days goes only to someone who booked, and
+         it is not about investing, so I left it.
+      6. **The free seat.** The page does not say how a family asks for it
+         (the form? an email?). I did not invent that. Tell the website
+         chat and it goes in.
+      7. **"Money back, no questions."** The page does not say how the
+         money goes back. Say if it should.
+      **E. What I assumed.** (a) "Riba Check-up" stays your working name,
+      in the page's title and structured data only; the page's own words
+      and the link picture do not use it. (b) The form asks how to reach
+      you and rough numbers: what you owe, what you own, your monthly
+      income. That is on /privacy/ and in "What I need from you". Check it
+      matches your form. (c) The 12 months count from the day the form is
+      sent. (d) /privacy/ says the form is a Google Form, so Google also
+      receives what is typed. (e) The booking button is a plain link to
+      your form: a Google embed would break "Never" rule 6. (f) No price in
+      the structured data or the link picture. (g) The check-up is not in
+      the menu, the rooms or a hub page: you did not ask. (h) On /official/
+      the card says "It is booked only on this page: purevesting.com/check-up"
+      as you wrote it; there "this page" points at the address after the
+      colon. (i) The Money Map's sample lines have no figures and no company
+      names. (j) "What I never ask for" says "Account or card numbers"
+      (CLAUDE.md, rule 5, says both). (k) The debt planner's call box shows
+      only after a plan is shown, so an empty planner does not offer a
+      call. (l) The search box finds the page for "check-up", "book a
+      call", "consultation" and "one to one", and not for "money", "loan"
+      or "riba". (m) "Since July 2024 I have explained halal money on
+      YouTube" comes from /about/.
+      **F. Send the sitemap to Google again** (item 39, A). It now has
+      /check-up/.
+      **G. A job that repeats:** delete each check-up answer 12 months
+      after it came (section 0b, "Every month").
 
 ---
 
@@ -1532,6 +1649,15 @@ Each one says what to send or change, and where.
 
 ### Every month
 
+- [ ] **Check-up answers: delete after 12 months (since step 2.6).** The
+      check-up form's answers are kept in one private sheet and deleted 12
+      months after the form was sent (/privacy/, the card "The check-up
+      form"; the page says the same). Once a month, open the sheet and
+      delete every row older than 12 months. Keep no copy anywhere else
+      (a phone note, a saved Money Map): if you do, delete it too, or the
+      line on the page is not true. If someone emails to have their answers
+      deleted sooner, delete them and write back. **Next due:** 12 months
+      after the first form comes in. Nothing is due until then.
 - [ ] **New video? One line in `videos/list.js` (since 24 Oct).** Every
       time a video goes up, add a line at the TOP of that file: the link,
       a `|`, then the title (the top of the file shows an example). The

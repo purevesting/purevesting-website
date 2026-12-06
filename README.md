@@ -42,6 +42,12 @@ in TODO.md, or in a comment in the code, that says something different.
 - **One disclaimer line, in one place.** "Not investment advice", "we never
   recommend", "not a recommendation", "not a ruling" appear only in the one
   short line in the footer and on the /disclaimer/ page. Nowhere else.
+  **One exception, MAS's own (6 Dec 2026, step 2.6):** /check-up/ carries
+  one more line, word for word, small, under its booking button: "Education
+  only. I am not SEBI-registered. I give no buy or sell advice, and I never
+  take or hold your money." It stays there once and on no other page, and no
+  answer on that page adds a second "not advice" line. The checker does not
+  flag it (it matches none of the checker's lists).
 - **No long notes in the middle of a page.** If a note has a fact the
   visitor needs, say it in one short sentence in the text.
 - **Bylines.** On article pages: MAS's photo, name and the date, nothing
@@ -294,6 +300,7 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `check-up/` | **The check-up** (step 2.6, working name "Riba Check-up"): MAS's first paid offer, a one-to-one look at one person's whole money. In this order: the headline and one line, then a white card with the price, the green "Book my check-up" button and MAS's exact line (all on the first screen of a 360px phone) · the Money Map drawn, six boxes, marked "Sample — not a real person" · "How it works" (four numbered cards) · "What it is not" (four ✗ cards, each with a "Do this instead") · "What I need from you" and "What I never ask for" (chips) and the free seat · MAS's photo and three lines · five questions (closed) and the "Ask me" line. It has **three blanks only MAS can fill** (the price, the booking form's address, his UPI name), each marked `MAS: FILL IN (1 of 3)` and so on, and every place where the website chat wrote words for him is marked `MAS: say this your way`. See "How the check-up page works". Linked from the footer of every page ("Check-up"), the home page ("Ask me" part), /official/ and the debt planner's call box. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -301,7 +308,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 45 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 46 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Section 46: the check-up page (the price card, the Money Map drawn, the "never ask" chips, the free seat, MAS's photo) and the call box at the end of the debt planner's answer (since step 2.6). Each section says where it shows on the site. |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). The site works without it. |
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
@@ -792,10 +799,15 @@ debt-free." and never shows an amount. `sw.js` (v8) keeps the page and its
 two scripts, so it works in flight mode after one visit. Without
 JavaScript the rows hide and a note says so.
 
-**The call block.** "Go through it with me on a call" sits inside comment
-marks on the page, with a note to MAS. Remove the comment marks only when
-the check-up page is live. A family that has already missed payments never
-pays for a check-up.
+**The call box.** "Go through it with me on a call" is switched on since
+step 2.6: its button opens /check-up/. It shows only once a plan is shown
+(a CSS rule in site.css, section 46, part 6, hides it while `#debt-result`
+is hidden), and it does not print. A family that has already missed
+payments never pays for a check-up. The zakat calculator has the same box
+waiting inside comment marks until MAS says the zakat check-up is live and
+his lawyer has said yes; switching it on is deleting the two comment lines
+around it and changing its button's address from `/ask/` to `/check-up/`
+(the stylesheet is ready).
 
 ### How /your-rights/ is kept right
 
@@ -829,6 +841,79 @@ maker.
 number and explains that the lender comes first. Which lenders RBI's
 complaint system covers is written the way RBI's own explanation says it
 (a short list in "Read more").
+
+### How the check-up page works
+
+/check-up/ (step 2.6, 6 Dec 2026) is the page for MAS's first paid offer.
+He looks at one person's whole money with them and shows where riba sits
+and what to do first. It is education only. The website chat built the
+frame; MAS writes the main words himself.
+
+**Not live until MAS says "go live" and fills three blanks.** Each blank is
+marked in `check-up/index.html`; search for `FILL IN (`:
+
+1. **The price.** The text `₹[PRICE]` in the white card at the top. It is
+   the only place the price is written (the structured data and the link
+   picture have no price on purpose, so a new price changes one place).
+2. **The booking form.** The button "Book my check-up" has the address
+   `https://forms.gle/FORM-LINK-GOES-HERE`. Paste the Google Form's link
+   in its place. It is a plain link: the form opens on Google's own page,
+   and nothing from Google loads on our page (CLAUDE.md, "Never" rule 6).
+3. **MAS's UPI name.** The answer to "How do I pay?" shows `[UPI NAME]`:
+   the name exactly as a payer's UPI app shows it. It is the one name a
+   customer may pay (the same line is on /official/).
+
+**The words.** Every place where the website chat wrote words for MAS has a
+comment saying `MAS: say this your way` (search for it): the headline and
+the line under it, the headings, the six sample lines of the Money Map,
+the "Do this instead" lines, "What I need from you", the free seat's
+heading, the three lines about MAS, the five answers and the Ask line.
+MAS's own facts are used word for word: the four steps, the six part
+names, "Not useful? Money back, no questions.", the free-seat lines, the
+five "never ask" things and the exact line below.
+
+**The exact line.** "Education only. I am not SEBI-registered. I give no
+buy or sell advice, and I never take or hold your money." is on the page
+once, word for word, small, under the button (`class="check-exact"`). It is
+MAS's own exception to the one-disclaimer-line rule (see "Writing rules").
+Do not add a second "not advice" line to any answer on the page. The words
+"buy" and "sell" appear only there and in the card "No 'buy this, sell
+that'", where they say what the check-up is not.
+
+**Rules for the sample.** The Money Map's sample lines have no figures and
+no names of real companies, and nothing in them is advice. The tag "Sample
+— not a real person" stays on the drawing.
+
+**The page is five phone screens or fewer.** On a 360 × 640 phone `<main>`
+is about 3,100px tall (five screens is 3,200px). The price, the button and
+the exact line show on the first screen, above the bottom bar. If you add
+to the page, measure again: `<main class="check-page">` has tighter gaps
+than the rest of the site (site.css, section 46, part 1).
+
+**What happens to the answers (12 months).** The form's answers sit in one
+private sheet, are never shared, and are deleted 12 months after the form
+was sent (/privacy/, the card "The check-up form"; the monthly job is in
+TODO.md, "Every month"). The three places that say so must always agree:
+the page's answer to "What happens to what I tell you?", /privacy/, and
+the form itself.
+
+**Where it is linked.** The footer of every page ("Check-up"), the home
+page (a wide tile under "Ask me"), /official/ (one card: "The only paid
+thing is the check-up"), the debt planner's call box, and the "How do I
+pay?" and "What if I am in debt and cannot pay?" answers on the page
+itself. It is not in the menu, in the rooms or on a hub page: MAS did not
+ask for that. The zakat calculator's call box waits for MAS (see "How the
+debt planner works", "The call box").
+
+**The name.** "Riba Check-up" is a working name. It is in the page's title,
+its `og:title` and its structured data (search all files for `Riba
+Check-up`). The page's own words and the link picture do not use it, so a
+new name never needs a new picture.
+
+**The one box.** The page's `pv-answer` is `room: help`, with specific
+words only ("check-up", "checkup", "book a call", "consultation",
+"one to one"). They are not generic words like "money", "loan" or
+"riba", so the page never comes up for those.
 
 ### The Ramadan switch
 
@@ -1006,6 +1091,18 @@ Copy from the page named in brackets.
   interest amounts take `debt-red` (site.css, section 45, part 3).
 - **Buttons**: `button` (solid green), `button-quiet` (outlined),
   `button-light` (white, on a dark band).
+- **A call box** (`debt-planner/`, since step 2.6): `<div
+  class="answer-call">` — a line, a green `button` and a small line under
+  it, in a blue box at the end of a tool's answer. It does not print. On
+  the debt planner it stays hidden until a plan is shown.
+- **The Money Map sheet** (`check-up/`, since step 2.6): `<div
+  class="money-map">` with a `map-head` (its name and the `map-tag`
+  "Sample — not a real person") and `map-boxes` holding six `map-box`
+  (an `h3` and one line). **The price card** (`check-up/`): `<div
+  class="check-card">` with `check-price`, a `button` and the
+  `check-exact` line. **The "never ask" chips**: `<ul
+  class="never-chips">` with a grey `sign sign-no` in each `<li>`. **The
+  free seat**: `<div class="seat-card">`.
 - **A step field** (`zakat-calculator/`, since step 1.2): `<div
   class="step-field">` with a `step-label`, a `unit-box` holding a
   `unit-chip` (₹ before the number; g, kg, tola or % after it) and the

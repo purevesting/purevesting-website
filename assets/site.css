@@ -66,6 +66,10 @@
      45. The debt planner and "Your rights" — the loan rows, the answer
          in blue and red, the order, the month squares, print my plan,
          the rule cards (step 2.5)
+     46. The check-up page and the call box — the price card, the Money
+         Map drawn, the ✗ cards, "What I never ask for", the free seat,
+         the photo, and "Want to go through it with me on a call?"
+         (step 2.6)
    ========================================================================== */
 
 
@@ -7471,6 +7475,368 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 .next-tool .tile-arrow { top: 50%; margin-top: -0.625rem; }
 .next-tool .tile-name { margin-top: 0; }
+
+
+/* 46. THE CHECK-UP PAGE, AND THE CALL BOX =================================
+   Shows on: /check-up/ (step 2.6, MAS, 6 Dec 2026), and the "with me on a
+   call" box at the end of the debt planner's answer.
+   Almost everything on /check-up/ is drawn by blocks that already exist:
+   the numbered steps and the ✗ cards are section 45's rule-steps and
+   rule-card, the questions are section 34's faq-list, the "Ask me" line is
+   section 12's. This part adds only what the page needs on top:
+
+   1. THE TOP: the headline and one line, then a white card with the
+      price, the green button and the exact line. On a 360px phone all of
+      it shows without scrolling (the page's own check, in README.md).
+   2. THE MONEY MAP, DRAWN: a sheet with six boxes. It is marked "Sample —
+      not a real person".
+   3. HOW IT WORKS and WHAT IT IS NOT: small changes to section 45's cards.
+   4. WHAT I NEED FROM YOU, WHAT I NEVER ASK FOR, and THE FREE SEAT.
+   5. ME: the photo and three lines.
+   6. THE CALL BOX: "Want to go through it with me on a call?".
+   Phone first. Gaps are section 2's names. Nothing here moves. */
+
+/* 1. THE TOP. The page is "check-page" (the class on its <main>): its
+   sections sit closer together than the usual 3rem, so the whole page
+   stays within five phone screens. */
+.check-page > .section {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.check-page > .check-top {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.check-top h1 {
+  margin-bottom: var(--space-3);
+  font-size: 2rem;
+}
+
+.check-top .standfirst {
+  margin-bottom: var(--space-4);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* The white card: price, button, the exact line. */
+.check-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.check-card > * { margin: 0; }
+
+.check-price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.check-price > * { margin: 0; }
+
+.check-price-main {
+  display: grid;
+  flex: none;
+}
+
+.check-price-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.check-price-amount {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.check-price-note {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.check-card .button {
+  width: 100%;
+  min-height: var(--tap-main);
+}
+
+/* The exact line under the button: small, but still easy to read. */
+.check-exact {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* 2. THE MONEY MAP, DRAWN. A white sheet on the blue band: a head with its
+   name and the "Sample" tag, then six boxes, two across on a phone and
+   three across on a computer. The thin lines between the boxes are the
+   page's own background showing through a 1px gap. */
+.money-map {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--sky-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bone);
+  border-bottom: 1px solid var(--line);
+}
+
+.map-head > * { margin: 0; }
+
+.map-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.map-tag {
+  padding: 0.15rem var(--space-3);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--white);
+  border: 1px dashed var(--ink-3);
+  border-radius: 999px;
+}
+
+.map-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.map-box {
+  padding: var(--space-3);
+  background: var(--white);
+}
+
+.map-box h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--sky-ink);
+}
+
+.map-box p,
+.map-box li {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* "Your next 3 steps": three short numbered lines. */
+.map-steps {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* 3. HOW IT WORKS and WHAT IT IS NOT. The steps are section 45's numbered
+   cards; the ✗ cards are its rule cards, made a little smaller so four of
+   them do not take a whole screen. */
+.how-steps { max-width: none; }
+
+.how-steps > li { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.how-steps > li::before { top: var(--space-3); }
+.how-steps p { margin: 0; }
+
+.not-grid .rule-card { padding: var(--space-3); gap: var(--space-1); }
+.not-grid .rule-title { font-size: 1rem; }
+.not-grid .rule-title .sign { width: 1.5rem; height: 1.5rem; background-size: 0.9rem; }
+
+/* "Do this instead", here as a plain line in blue (no box). */
+.not-grid .rule-instead {
+  padding: 0 0 0 calc(1.5rem + var(--space-3));
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: none;
+}
+
+/* 4. WHAT I NEED FROM YOU, WHAT I NEVER ASK FOR, and THE FREE SEAT. One
+   white card holds the first two. "Never ask" are small chips, each with a
+   grey ✗, so they sit in a few short rows. */
+/* These three small headings are H2s (they open a part of the page) but
+   look like a card's H3: the body font, 1rem. */
+.you-card h2,
+.seat-card h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.you-card h2 + ul + h2 { margin-top: var(--space-4); }
+
+.you-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.never-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.never-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem var(--space-3) 0.15rem 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.never-chips .sign {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-width: 1.5px;
+  background-size: 0.8rem;
+}
+
+/* The free seat: a blue card, an icon, and its two lines. */
+.seat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--sky-tint);
+  border-radius: var(--radius);
+}
+
+.seat-card > .icon { background: var(--white); }
+.seat-card h2 { margin: 0 0 var(--space-1); color: var(--sky-ink); }
+.seat-card p { margin: 0 0 var(--space-1); font-size: 0.95rem; line-height: 1.45; color: var(--sky-ink); }
+.seat-card p:last-child { margin-bottom: 0; }
+
+/* 5. ME. MAS's photo with its blue ring (the same ring as the "Ask me"
+   photo, without the speech bubble), his name, then three lines under both. */
+.check-me {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+}
+
+.check-me img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--sky);
+}
+
+.check-me h2 { margin: 0; font-size: 1.4rem; }
+
+.check-me p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* 6. THE CALL BOX: a blue box at the end of a tool's answer, with a green
+   button. It does not print. On the debt planner it stays hidden until the
+   plan is shown (the plan's own box, #debt-result, is hidden until then).
+   Shows on: /debt-planner/. */
+.answer-call {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  background: var(--sky-tint);
+  border-radius: var(--radius-sm);
+}
+
+.answer-call > p {
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+  color: var(--sky-ink);
+  text-wrap: balance;
+}
+
+.answer-call > p:last-child {
+  margin: var(--space-3) 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.answer-call .button {
+  width: 100%;
+  min-height: var(--tap-main);
+  text-align: center;
+  text-wrap: balance;
+}
+
+#debt-result[hidden] ~ .answer-call { display: none; }
+
+@media print {
+  .answer-call { display: none; }
+}
+
+/* On a computer (46em and wider): the top becomes two columns, the sheet
+   three across, the steps and the ✗ cards two across, and the sections get
+   their usual 3rem again. */
+@media (min-width: 46em) {
+  .check-page > .section { padding-top: var(--section); padding-bottom: var(--section); }
+  .check-page > .check-top { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+
+  .check-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .check-top h1 { font-size: 2.75rem; }
+  .check-top .standfirst { margin-bottom: 0; font-size: 1.15rem; }
+  .check-card { padding: var(--space-5); box-shadow: var(--shadow); }
+  .check-price-amount { font-size: 2.5rem; }
+
+  .map-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .map-box { padding: var(--space-4); }
+  .map-box h3 { font-size: 1rem; }
+  .map-box p { font-size: 0.92rem; }
+
+  .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .check-me { grid-template-columns: auto 1fr; max-width: 44rem; }
+  .check-me img { width: 6rem; height: 6rem; }
+  .check-me h2 { font-size: 1.75rem; }
+  .check-me p { font-size: 1rem; }
+}
 
 
 /* ==========================================================================
