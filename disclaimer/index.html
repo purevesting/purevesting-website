@@ -87,6 +87,8 @@
 <meta name="apple-mobile-web-app-title" content="Purevesting">
 
 <script>document.documentElement.classList.add('js');</script>
+<!-- THE ONE BOX — this page's own short answer, in six parts: q = the question the page answers, a = the answer in 2 to 5 words (the page's own answer card), sign = yes, no, differ, open, note or none, room = riba, save, invest, zakat or help, words = other words people type. Visitors never see it. scripts/build_site.py reads it into assets/data/answers.json. Shows on: the answers that drop down from the search box, and /search/. -->
+<script type="application/json" id="pv-answer">{"q":"Is this financial advice?","a":"Education, not advice","sign":"none","room":"help","words":["disclaimer","advice","investment advice","legal","terms"]}</script>
 </head>
 
 <body>
@@ -439,9 +441,8 @@
      Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
      site.js turns the tab of the page you are on green, and hides the bar
      while a text box has the keyboard open (site.css, section 39).
-     SEARCH: the page /search/ arrives in step 2.3. Until then the Search
-     tab opens the stock screener, which has the search box. When /search/
-     exists, change only that one address below.
+     SEARCH: the Search tab opens /search/, the page with the one box that
+     answers any money question (step 2.3).
      The icons are from Lucide (https://lucide.dev), free under the ISC
      licence: pasted in as they are, 24px, 2px lines, round ends. -->
 <nav class="bottom-bar" aria-label="Quick links">
@@ -449,7 +450,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span>Home</span>
   </a>
-  <a class="bottom-tab" href="/screener/">
+  <a class="bottom-tab" href="/search/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <span>Search</span>
   </a>

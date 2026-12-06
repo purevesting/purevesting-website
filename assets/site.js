@@ -3,7 +3,7 @@
    Save at:  /assets/site.js   (every page loads it, at the bottom)
 
    The site works completely without it: every number, every table and
-   every link is in the HTML. This file only adds polish, in eight parts:
+   every link is in the HTML. This file only adds polish, in nine parts:
 
      0. The menu — marks the menu word for the page you are on.
      1. Rising cards — sections fade in as you scroll to them, and their
@@ -20,6 +20,7 @@
         more), so a link like /screener/#list lands on something open.
      8. The bottom bar — marks the tab of the page you are on, and steps
         the bar aside while the phone's keyboard is open.
+     9. Ask me — puts the words the search box sent into the question box.
 
    All the movement is light and quick, and none of it happens when the
    reader's phone asks for less motion (README.md, "The look").
@@ -565,8 +566,6 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
    a) Marks the tab of the page you are on (green, from site.css). A tab is
       marked when its link is this page, or this page is inside its folder:
       every page under /learn/ marks Learn. Home marks only the home page.
-      (Until the Search page arrives in step 2.3, the Search tab opens the
-      stock screener, so it is marked there.)
    b) Steps the bar aside while a text box has the cursor, which is when the
       phone's keyboard is open, and brings it back after. It does this by
       putting the word keyboard-open on the page; site.css hides the bar
@@ -632,5 +631,23 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   window.addEventListener('pageshow', showTheRightState);
 
   }
+
+})();
+
+
+/* 9. ASK ME, WITH THE WORDS ALREADY IN ===================================
+   Shows on: /ask/ only, when the address ends in ?q=… (the one search box
+   sends the words it found no answer for: "We don't have this yet. Ask
+   me →"). The words go into the question box, ready to send or to change.
+   Nothing is sent anywhere by this: the visitor still presses Send. If the
+   box already has words in it, they are left alone.
+   ========================================================================== */
+
+(function () {
+
+  var box = document.getElementById('q-question');
+  if (!box || box.value) return;
+  var words = new URLSearchParams(location.search).get('q');
+  if (words) box.value = words.slice(0, 300);
 
 })();

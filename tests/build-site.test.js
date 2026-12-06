@@ -1,6 +1,6 @@
 /* ==========================================================================
    TESTS FOR THE PAGE MAKER — scripts/build_site.py (step 2.1; the bottom bar
-   was added to it in step 2.2)
+   was added to it in step 2.2; the answers file in step 2.3)
    Run every test with:   node --test tests/
    (Node 18 or newer, and Python 3, which the checker needs anyway.)
 
@@ -22,6 +22,11 @@
      7. The menu and the bottom bar say what step 2.2 asked for: six menu
         words in order, five tabs in order, the four rooms first in the
         footer.
+   8. (Step 2.3) The answers file, assets/data/answers.json, the one search
+      box reads: made from each page's pv-answer block, the newest month of
+      data/shariah-history.csv, data/stock-names.csv and
+      data/search-words.csv; the same every time; and a page with no
+      pv-answer block, or a wrong one, stops everything and is named.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
    never touched. The page maker ends a normal run by running the checker on
    that small copy, whose pages are bare on purpose, so these tests read the
@@ -49,11 +54,15 @@ const FILES_IT_NEEDS = [
   'partials/bottom-bar.html',
 ];
 
+// A page's own short answer, as every page keeps it in its <head> (step 2.3).
+const ANSWER_BLOCK = '<script type="application/json" id="pv-answer">{"q":"Is EPF halal?","a":"Scholars differ","sign":"differ","room":"save","words":["pf","epf"]}</script>';
+
 // A small page with empty marker pairs, like _template.html has.
 const EMPTY_PAGE = `<!doctype html>
 <html lang="en">
 <head>
 <title>A test page</title>
+${ANSWER_BLOCK}
 </head>
 
 <body>
@@ -77,6 +86,23 @@ const EMPTY_PAGE = `<!doctype html>
 </html>
 `;
 
+// The three small data files the answers file is made from. Two months in
+// the history, so a test can see that only the newest one counts.
+const HISTORY = `month,date_of_data,symbol,company,on_list
+2026-09,2026-09-30,ETERNAL,Eternal Ltd.,0
+2026-10,2026-10-30,ETERNAL,Eternal Ltd.,1
+2026-10,2026-10-30,RELIANCE,Reliance Industries Ltd.,0
+2026-10,2026-10-30,TCS,Tata Consultancy Services Ltd.,1
+`;
+const STOCK_NAMES = `old_name,symbol,note
+Zomato,ETERNAL,
+Gone Ltd,NOSUCHSYMBOL,
+`;
+const SEARCH_WORDS = `word,means
+byaj,riba
+pf,EPF
+`;
+
 // Runs the page maker of a site folder. Returns its exit code and what it said.
 function run(folder, ...args) {
   const script = path.join(folder, 'scripts', 'build_site.py');
@@ -91,6 +117,10 @@ function makeSite(pages) {
     fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
     fs.copyFileSync(path.join(SITE, rel), path.join(folder, rel));
   });
+  fs.mkdirSync(path.join(folder, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(folder, 'data', 'shariah-history.csv'), HISTORY);
+  fs.writeFileSync(path.join(folder, 'data', 'stock-names.csv'), STOCK_NAMES);
+  fs.writeFileSync(path.join(folder, 'data', 'search-words.csv'), SEARCH_WORDS);
   Object.entries(pages).forEach(([page, text]) => {
     fs.mkdirSync(path.dirname(path.join(folder, page)), { recursive: true });
     fs.writeFileSync(path.join(folder, page), text);
@@ -232,7 +262,7 @@ test('the bottom bar has five plain links: Home, Search, Tools, Learn, Ask', () 
     .map((match) => [match[1], match[2]]);
   assert.deepEqual(tabs, [
     ['/', 'Home'],
-    ['/screener/', 'Search'],   // until /search/ arrives in step 2.3
+    ['/search/', 'Search'],     // the one box (step 2.3)
     ['/tools/', 'Tools'],
     ['/learn/', 'Learn'],
     ['/ask/', 'Ask'],
@@ -248,4 +278,131 @@ test('the footer has the four rooms first, then the other links', () => {
   assert.deepEqual(links.slice(0, 4), ['/riba/', '/save/', '/invest/', '/zakat/']);
   assert.deepEqual(links.slice(4, 8), ['/tools/', '/learn/', '/videos/', '/ask/']);
   assert.ok(links.includes('/privacy/'));
+});
+
+
+/* 8. THE ANSWERS FILE (step 2.3) ======================================== */
+
+const ANSWERS = 'assets/data/answers.json';
+
+function answers(folder) {
+  return JSON.parse(read(folder, ANSWERS));
+}
+
+test('answers file: made from each page\'s pv-answer block, with its address', () => {
+  const folder = makeSite({ 'instruments/epf/index.html': EMPTY_PAGE });
+  const result = run(folder);
+  assert.match(result.out, /answers\.json: 1 pages and 3 companies, rewritten/, result.out);
+  const made = answers(folder);
+  assert.deepEqual(made.pages, [{
+    url: '/instruments/epf/', q: 'Is EPF halal?', a: 'Scholars differ', sign: 'differ',
+    room: 'save', words: ['pf', 'epf']
+  }]);
+});
+
+test('answers file: companies come from the NEWEST month only, with names tidied', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  run(folder);
+  const made = answers(folder);
+  assert.equal(made.asOf, '2026-10-30');
+  assert.equal(made.companies.length, 3);
+  // Eternal is off the list in September and on it in October: October counts. "Ltd." is dropped.
+  assert.deepEqual(made.companies[0], ['Eternal', 'ETERNAL', 1, [['Zomato', '']]]);
+  assert.deepEqual(made.companies[1], ['Reliance Industries', 'RELIANCE', 0]);
+});
+
+test('answers file: extra search words are copied; an old name for a missing symbol is a note, not a stop', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  const result = run(folder);
+  assert.deepEqual(answers(folder).extra, { byaj: 'riba', pf: 'epf' });
+  assert.match(result.out, /NOSUCHSYMBOL is not in the newest month/, result.out);
+  assert.ok(fs.existsSync(path.join(folder, ANSWERS)));
+});
+
+test('answers file: {in} and {all} in an answer become the counts of the newest month', () => {
+  const counted = EMPTY_PAGE.replace('"a":"Scholars differ"', '"a":"{in} of {all} pass"');
+  const folder = makeSite({ 'halal-stocks/index.html': counted });
+  run(folder);
+  assert.equal(answers(folder).pages[0].a, '2 of 3 pass');
+});
+
+test('answers file: the same every time. A second run changes nothing, and --check agrees', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE, 'zakat/index.html': EMPTY_PAGE });
+  run(folder);
+  const first = read(folder, ANSWERS);
+  const second = run(folder);
+  assert.match(second.out, /Nothing to change/, second.out);
+  assert.equal(read(folder, ANSWERS), first);
+  assert.equal(run(folder, '--check').code, 0);
+});
+
+test('answers file: --check says it is waiting when the file is missing', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  const waiting = run(folder, '--check');
+  assert.equal(waiting.code, 1);
+  assert.match(waiting.out, /WOULD CHANGE assets\/data\/answers\.json/);
+  assert.ok(!fs.existsSync(path.join(folder, ANSWERS)), '--check wrote nothing');
+});
+
+test('answers file: a page with no pv-answer block stops everything, and is named', () => {
+  const bare = EMPTY_PAGE.replace(ANSWER_BLOCK + '\n', '');
+  const folder = makeSite({ 'index.html': EMPTY_PAGE, 'newpage/index.html': bare });
+  const result = run(folder);
+  assert.equal(result.code, 1);
+  assert.match(result.out, /newpage\/index\.html has no short answer/, result.out);
+  assert.match(result.out, /nothing changed/i);
+  assert.ok(!fs.existsSync(path.join(folder, ANSWERS)));
+  assert.equal(read(folder, 'index.html'), EMPTY_PAGE, 'the good page was not touched either');
+});
+
+test('answers file: 404.html and offline/ need no pv-answer block', () => {
+  const bare = EMPTY_PAGE.replace(ANSWER_BLOCK + '\n', '');
+  const folder = makeSite({ 'index.html': EMPTY_PAGE, '404.html': bare, 'offline/index.html': bare });
+  const result = run(folder);
+  assert.equal(result.code === 0 || result.code === 1, true);
+  assert.equal(answers(folder).pages.length, 1, 'only the page with a block is in the file');
+});
+
+test('answers file: a wrong sign, room, long answer or bad JSON is refused and says which', () => {
+  const cases = [
+    [ANSWER_BLOCK.replace('"sign":"differ"', '"sign":"maybe"'), /"sign" must be one of/],
+    [ANSWER_BLOCK.replace('"room":"save"', '"room":"bank"'), /"room" must be one of/],
+    [ANSWER_BLOCK.replace('Scholars differ', 'Scholars differ about this one a lot'), /"a" is 7 words; it must be 2 to 5/],
+    [ANSWER_BLOCK.replace('"a":"Scholars differ",', ''), /"a" is missing/],
+    [ANSWER_BLOCK.replace('"words":["pf","epf"]', '"words":["pf","epf"'), /is not valid JSON/],
+    [ANSWER_BLOCK.replace('Is EPF halal?', 'What does Deoband say?'), /names "Deoband"/],
+    [ANSWER_BLOCK.replace('Scholars differ', 'Best stocks today'), /advice words "best stocks"/i],
+  ];
+  cases.forEach(([block, expected]) => {
+    const folder = makeSite({ 'bad/index.html': EMPTY_PAGE.replace(ANSWER_BLOCK, block) });
+    const result = run(folder);
+    assert.equal(result.code, 1, block);
+    assert.match(result.out, /bad\/index\.html|pv-answer block of bad\/index\.html/, result.out);
+    assert.match(result.out, expected, result.out);
+    assert.ok(!fs.existsSync(path.join(folder, ANSWERS)), 'nothing was written');
+  });
+});
+
+test('answers file: two pv-answer blocks on one page are refused', () => {
+  const folder = makeSite({ 'bad/index.html': EMPTY_PAGE.replace(ANSWER_BLOCK, ANSWER_BLOCK + '\n' + ANSWER_BLOCK) });
+  const result = run(folder);
+  assert.equal(result.code, 1);
+  assert.match(result.out, /has 2 pv-answer blocks/, result.out);
+});
+
+test('answers file: a missing data file stops it, and says which', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  fs.rmSync(path.join(folder, 'data', 'search-words.csv'));
+  const result = run(folder);
+  assert.equal(result.code, 1);
+  assert.match(result.out, /data\/search-words\.csv is missing/, result.out);
+});
+
+test('the real answers file: made by the page maker from the real pages, every page in it', () => {
+  const real = JSON.parse(read(SITE, ANSWERS));
+  assert.ok(real.pages.length >= 39, 'a page for each hand-written page: ' + real.pages.length);
+  assert.equal(real.companies.length, 501);
+  assert.ok(real.pages.every((page) => page.url.startsWith('/') && page.words.length > 0));
+  // Nothing in it names a school, a council or a board (house rule 1).
+  assert.ok(!/Deoband|Hanafi|Shafi|AAOIFI|Fiqh Academy/i.test(JSON.stringify(real.pages)));
 });
