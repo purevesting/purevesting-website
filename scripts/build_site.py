@@ -78,7 +78,7 @@ PAGES_FROM_DATA = [
     # templates/company.html is a page with holes in it, written for
     # Jinja2, like  <h1>{{ name }}</h1>.  Start it from _template.html:
     # its marker comments are already there, and the page maker puts the
-    # header and the footer between them.
+    # header, the footer and the bottom bar between them.
     # data/companies.json is a list, one item for each page, written as
     # JSON:   [ {"slug": "tcs", "name": "TCS"}, {"slug": "infosys", "name": "Infosys"} ]
     # The third part is where each page goes; {slug} is filled in from the
@@ -388,8 +388,8 @@ def work_out_everything():
     hand_written = 0
 
     # The pages written by hand: every page that goes live, and _template.html.
-    # The page maker changes only their header and footer, so it never moves
-    # their date in sitemap.xml.
+    # The page maker changes only their header, footer and bottom bar, so it
+    # never moves their date in sitemap.xml.
     names = set(check_site.published_pages())
     if (SITE / "_template.html").is_file():
         names.add("_template.html")
@@ -474,8 +474,8 @@ def main():
         sys.stdout.reconfigure(errors="replace")
 
     parser = argparse.ArgumentParser(
-        description="Keeps the header and footer the same on every page, makes pages from data, "
-                    "and writes sitemap.xml.")
+        description="Keeps the header, footer and bottom bar the same on every page, "
+                    "makes pages from data, and writes sitemap.xml.")
     parser.add_argument("--check", action="store_true",
                         help="change nothing; print a line for each file that would change")
     args = parser.parse_args()

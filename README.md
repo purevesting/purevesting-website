@@ -441,8 +441,9 @@ or the checker, because GitHub's computer does not have Jinja2 yet.
    `/learn/`). A new menu line is a change to the header: see "How to
    change the menu".
 5. Run the page maker: `python3 scripts/build_site.py`. It puts the
-   current header and footer in, adds the page to `sitemap.xml` with
-   today's date, and runs the checker. Fix every ERROR it shows.
+   current header, footer and bottom bar in, adds the page to
+   `sitemap.xml` with today's date, and runs the checker. Fix every
+   ERROR it shows.
 6. Ask the website chat to make its link picture for `assets/og/`.
 7. Check it on a small phone (360 pixels wide), a normal phone (390) and a
    computer: nothing should slide sideways.

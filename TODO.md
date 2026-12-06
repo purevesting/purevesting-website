@@ -1013,7 +1013,8 @@ decision only he can make.
       2. In the left list open **partials** → **footer.html**. Change one
          word: for example "Read the disclaimer" → "Read the
          disclaimers". Press **Ctrl+S** to save.
-      3. Run the same command again. You see "Changed 39 files". Open
+      3. Run the same command again. You see "Changed 42 files" (one for
+         each page of the site; 42 today). Open
          **about** → **index.html**, press **Ctrl+F**, type
          "disclaimers": the new word is in the footer. It is on every
          page. (`sitemap.xml` is not in the list: no page's own words
@@ -1052,6 +1053,9 @@ decision only he can make.
       the page maker"), and the menu comment inside
       `partials/header.html` ("add one line to the right list — on every
       page": it should say "once, here"). Say if you want them fixed.
+      (Step 2.2 fixed the second one: the menu comment inside
+      `partials/header.html` now says "once, here", because the menu
+      changed. The banners are as they were.)
 
 - [ ] **42. Step 2.2: look on a real phone, then say "go live" (added 6
       Dec, step 2.2).**
@@ -1069,8 +1073,9 @@ decision only he can make.
       5. On a computer, at full width: the menu shows six words on one
          line, then Join. Rest the pointer on a word: its list opens.
       **B. Say "go live"** in the website chat. It merges the branch into
-      main, and Cloudflare publishes the site within a minute or two.
-      Nothing else to click.
+      main as ONE commit, "Step 2.2" (a squash merge; the branch itself
+      has three commits, see D1), and Cloudflare publishes the site
+      within a minute or two. Nothing else to click.
       **C. When it is live, send the sitemap to Google again** (the same
       five clicks as item 39, A). It now has /riba/, /save/ and /invest/.
       **D. Things the website chat decided for you. Say if you want any of
@@ -1084,7 +1089,12 @@ decision only he can make.
          before `</body>`. In item 40, C(f): the menu comment inside
          `partials/header.html` is now fixed (the menu changed, so it was
          rewritten: it says "once, here"). The banners above each header
-         and footer are as they were.
+         and footer are as they were. **The branch has three commits,
+         not one:** the first two were made before your step 2.1 was in
+         my copy of the site, so they carry a small page maker of my
+         own; the third replaces it with yours. History already on
+         GitHub is not rewritten, so the "go live" merge puts the three
+         into main as one.
       2. **"Stop the genocide" stays in the footer**, between "Install the
          app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
          footer list in the task did not name it. To take it out, say so.
@@ -1096,12 +1106,13 @@ decision only he can make.
          the page says where).
       5. **"Where should I give?" on /zakat/ is closed** until tapped. Open,
          it made the page over three screens.
-      6. **How I counted "three screens".** The footer is the same on every
-         page, so I left it out: from the top of the page to the end of the
-         page's own part, on a 360 × 800 phone, /riba/ is 1.3, /save/ 1.8,
-         /invest/ 1.8 and /zakat/ 2.4 screens. With the footer they are
-         2.5, 2.9, 3.0 and 3.6. If you want the footer counted too, /zakat/
-         needs cutting: say so.
+      6. **How I counted "three screens".** The way the README counted
+         /zakat/ in step 1.3: without the footer, which is the same on
+         every page. Your /zakat/ then was 2.3 screens of a 360 × 800
+         phone (3.4 with the footer), and the README says "under three
+         phone screens". Counted the same way, /riba/ is 1.3, /save/ 1.8,
+         /invest/ 1.8 and the new /zakat/ 2.4 screens. With the footer
+         they are 2.5, 2.9, 3.0 and 3.6.
       7. **The room link was added** to 20 pages, because none of them had
          a small blue line above the heading.
       8. **On a phone the header is slimmer** (49px, was 101px): the logo
@@ -1119,6 +1130,11 @@ decision only he can make.
          shows no green there. If you want, say for example "Tools green
          on every tool page": it is a small change in `assets/site.js`,
          part 8.
+      11. **Dates in `sitemap.xml`.** The 20 pages that only got the small
+         room link keep their date: I counted the link as navigation, not
+         as the page's own words (item 40, C(a)). /zakat/ (the new shape),
+         /tools/ and /learn/ (the four chips) have a new date, 6 Dec, and
+         so do the three new pages.
 
 ---
 
