@@ -1393,22 +1393,38 @@ decision only he can make.
          advice" line (CLAUDE.md, rule 7).
 
 - [ ] **44. Step 2.5: look, read, decide (added 6 Dec, step 2.5).**
-      **A. Look at the planner.** The work is on the branch
-      claude/tender-archimedes-t2yoc9 (item 15 says how to see a branch
-      before it is live); if not, look after "go live".
+      **A. Look at the planner.** Item 15 says how to see a branch before
+      it is live; the work is on the branch claude/tender-archimedes-t2yoc9.
+      If you have not set that up, look after "go live".
       1. Open **/debt-planner/**. In Loan 1 pick **Credit card**, type
          **60000**, **42**, **3000**. Tap **Add another loan**, pick
          **Personal loan**: **200000**, **16**, **7000**. Tap it again,
          pick **Bike or car loan**: **80000**, **11**, **3500**. In
          "Extra I can pay each month" type **5000**.
-      2. You see: debt-free in 22 months, ₹52,781 less interest, and the
-         order Credit card (month 9), Personal loan (month 21), Bike or car
-         loan (month 22).
-      3. Change the card to **100000** owed and look: "At this payment this
-         loan never ends." in red.
-      4. Tap **Share**: the picture says "I made my plan to be debt-free"
+      2. You see "Debt-free in October 2028" (that is what it says if you
+         look in December 2026; the month moves with today's date), then
+         "₹52,781 less interest" and "15 months sooner than paying only
+         each loan's own payment". The order: Credit card (month 9),
+         Personal loan (month 21), Bike or car loan (month 22). The last
+         line says: "Interest still to pay: ₹55,857. With own payments
+         only: ₹1,08,638."
+      3. Now change the card's "Still owed" to **100000**. A red line
+         shows under the card's boxes: "At this payment this loan never
+         ends. The interest alone is ₹3,500 a month." The plan still ends
+         (the last cards say month 26), because your ₹5,000 extra and the
+         other loans' payments go to the card. The answer says so:
+         "Paying only each loan's own payment, this does not end. This
+         plan ends it by moving money between the loans."
+      4. To see a plan that really never ends: open /debt-planner/ again
+         (if your old numbers come back, tap **Clear my numbers**), type
+         only one loan, **Credit card**, **100000**, **42**, **3000**, and
+         leave the extra box empty. The answer says "This does not end",
+         then "Do this instead: pay more than the interest on your Credit
+         card, which is ₹3,500 a month. The extra box can do it." The red
+         line shows under the card's boxes.
+      5. Tap **Share**: the picture says "I made my plan to be debt-free"
          and shows no amount.
-      5. On the home page tap the box and type **debt**: the planner
+      6. On the home page tap the box and type **debt**: the planner
          comes first. Type **recovery agent**: /your-rights/.
       **B. Read /your-rights/ once, slowly.** Every rule comes from RBI's
       own pages, with RBI's date, and the Sources part (closed, at the
