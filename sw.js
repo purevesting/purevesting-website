@@ -28,6 +28,9 @@
      are saved the same way, so it works in flight mode too.
    - Nisab today (since step 1.5): the page is saved the same way, with
      the two small fonts for the ₹ sign, so it works in flight mode too.
+   - The four room pages (since step 2.2: /riba/, /save/, /invest/ and
+     /zakat/): saved the same way, so the way into every tool opens in
+     flight mode too.
    - The debt planner (since step 2.5): the page and its two scripts are
      saved the same way, so it works in flight mode too. Its numbers never
      leave the phone, so there is nothing else to fetch.
@@ -42,7 +45,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v6';
+var VERSION = 'v7';
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -53,13 +56,17 @@ var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
 var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
 
 // Saved the moment the app is installed (or the site is first visited), so
-// the home page, the "you're offline" page, the zakat calculator (with
-// its scripts and the rates), the interest tool (with its scripts),
-// Nisab today and the debt planner (with its scripts) open even with no
-// internet.
+// the home page, the "you're offline" page, the four room pages, the zakat
+// calculator (with its scripts and the rates), the interest tool (with its
+// scripts), Nisab today and the debt planner (with its scripts) open even
+// with no internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
+  '/riba/',
+  '/save/',
+  '/invest/',
+  '/zakat/',
   ZAKAT_URL,
   INTEREST_URL,
   NISAB_URL,
@@ -84,7 +91,7 @@ var PRECACHE = [
 ];
 
 // The pages in that list; they go in the pages store.
-var PRECACHE_PAGES = ['/', OFFLINE_URL, ZAKAT_URL, INTEREST_URL, NISAB_URL, DEBT_URL];
+var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL, DEBT_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

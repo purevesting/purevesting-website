@@ -3,7 +3,7 @@
    Save at:  /assets/site.js   (every page loads it, at the bottom)
 
    The site works completely without it: every number, every table and
-   every link is in the HTML. This file only adds polish, in seven parts:
+   every link is in the HTML. This file only adds polish, in eight parts:
 
      0. The menu — marks the menu word for the page you are on.
      1. Rising cards — sections fade in as you scroll to them, and their
@@ -18,6 +18,8 @@
      6. The offline note — says so when a page is a saved copy.
      7. Links into a closed part — opens it (a "See all" list, a Read
         more), so a link like /screener/#list lands on something open.
+     8. The bottom bar — marks the tab of the page you are on, and steps
+        the bar aside while the phone's keyboard is open.
 
    All the movement is light and quick, and none of it happens when the
    reader's phone asks for less motion (README.md, "The look").
@@ -29,11 +31,14 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
 
 
 /* 0. THE MENU ==============================================================
-   Shows on: the header of every page.
+   Shows on: the header of every page, on a computer (a phone has the
+   bottom bar instead: part 8).
    The header is identical on every page, so the page itself can't say
-   which menu word is "here". This finds the word whose page, or one of
-   whose drop-down pages, is the page you are on, and marks it (a short
-   blue bar under it, from site.css section 7).
+   which menu word is "here". This finds the FIRST word whose page, or one
+   of whose drop-down pages, is the page you are on, and marks it (a short
+   blue bar under it, from site.css section 7). The four rooms come before
+   Tools and Learn in the menu, so a page that sits in two rooms is marked
+   in the first room listed.
    ========================================================================== */
 
 (function () {
@@ -547,5 +552,85 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
 
   openToTheLink();
   window.addEventListener('hashchange', openToTheLink);
+
+})();
+
+
+/* 8. THE BOTTOM BAR ========================================================
+   Shows on: every page, on a phone. The bar itself comes from
+   partials/bottom-bar.html and shows under 736px only (site.css, section
+   39). This does two small jobs. Without JavaScript the bar is plain links,
+   and still works.
+
+   a) Marks the tab of the page you are on (green, from site.css). A tab is
+      marked when its link is this page, or this page is inside its folder:
+      every page under /learn/ marks Learn. Home marks only the home page.
+      (Until the Search page arrives in step 2.3, the Search tab opens the
+      stock screener, so it is marked there.)
+   b) Steps the bar aside while a text box has the cursor, which is when the
+      phone's keyboard is open, and brings it back after. It does this by
+      putting the word keyboard-open on the page; site.css hides the bar
+      while it is there. A tick box, a round pick or a button does not open
+      the keyboard, so those do not count.
+   ========================================================================== */
+
+(function () {
+
+  // The bar sits at the very end of the page, after this script, so wait
+  // until the whole page has been read.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startTheBar);
+  } else {
+    startTheBar();
+  }
+
+  function startTheBar() {
+
+  var bar = document.querySelector('.bottom-bar');
+  if (!bar) return;
+
+  // a) The tab of this page.
+  var here = location.pathname.replace(/index\.html$/, '');
+  var tabs = bar.querySelectorAll('.bottom-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    var address = tabs[i].getAttribute('href');
+    var isHome = address === '/';
+    var isThisPage = here === address || (!isHome && here.indexOf(address) === 0);
+    if (isThisPage) {
+      tabs[i].classList.add('is-current');
+      tabs[i].setAttribute('aria-current', 'page');
+      break;
+    }
+  }
+
+  // b) The keyboard. Is this a box you type words or numbers into?
+  var typingKinds = ['text', 'search', 'email', 'tel', 'url', 'number', 'password'];
+  function isTypingBox(element) {
+    if (!element || !element.tagName) return false;
+    if (element.isContentEditable) return true;
+    if (element.tagName === 'TEXTAREA') return true;
+    if (element.tagName !== 'INPUT') return false;
+    var kind = (element.getAttribute('type') || 'text').toLowerCase();
+    return typingKinds.indexOf(kind) !== -1;
+  }
+
+  function showTheRightState() {
+    document.documentElement.classList.toggle('keyboard-open', isTypingBox(document.activeElement));
+  }
+
+  // A tap into a box, and a tap out of it. When the cursor jumps from one
+  // box straight to the next, the bar does not flicker back for a moment.
+  document.addEventListener('focusin', function (event) {
+    if (isTypingBox(event.target)) document.documentElement.classList.add('keyboard-open');
+  });
+  document.addEventListener('focusout', function (event) {
+    if (!isTypingBox(event.relatedTarget)) document.documentElement.classList.remove('keyboard-open');
+  });
+
+  // A page that comes back with the Back button (the phone keeps a copy)
+  // must not keep a bar that was hidden when the reader left it.
+  window.addEventListener('pageshow', showTheRightState);
+
+  }
 
 })();

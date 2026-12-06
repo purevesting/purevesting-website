@@ -23,8 +23,10 @@ At the end it prints how many it found. If there is any ERROR, it stops
 with an error code (1), so a person or a tool can tell the check failed.
 
 It only reads. It never changes a file. It uses plain Python only:
-nothing to install. Not published on the site (scripts/ is listed in
-.assetsignore).
+nothing to install. (One check asks the page maker, scripts/build_site.py,
+"would you change any file?" with --check, which writes nothing; the page
+maker needs Jinja2 only once a page is made from data.) Not published on
+the site (scripts/ is listed in .assetsignore).
 """
 
 # ==========================================================================
@@ -106,6 +108,7 @@ import json
 import os
 import posixpath
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ElementTree
 from fnmatch import fnmatchcase
@@ -683,10 +686,11 @@ def check_links(page):
 
 # --------------------------------------------------------------------------
 # ERROR — A HEADER OR FOOTER THAT IS NOT THE SAME AS THE ONE IN index.html.
-# The header (logo and menu) and the footer are identical on every page,
-# so one find-and-replace changes them everywhere (README.md, "How to add
-# a page"). The only difference allowed is the mark for the page you are
-# on (is-current, aria-current="page"), which site.js adds by itself.
+# The header (logo and menu) and the footer are identical on every page:
+# the page maker copies them from partials/header.html and
+# partials/footer.html into every page (README.md, "The page maker"). The
+# only difference allowed is the mark for the page you are on
+# (is-current, aria-current="page"), which site.js adds by itself.
 # --------------------------------------------------------------------------
 def without_current_mark(block):
     """The lines of a header or footer, without the "you are here" mark."""
@@ -707,7 +711,9 @@ def check_header_footer(page, reference):
         if not found:
             report("ERROR", page.file, 1,
                    f'This page has no {name} (<{name} class="site-{name}">). '
-                   f"Copy the whole {name} from index.html.")
+                   f"Put its two {name.upper()} marker lines where the {name} goes "
+                   f"(copy them from _template.html), then run the page maker: "
+                   f"python3 scripts/build_site.py")
             continue
         first_line = page.source.count("\n", 0, found.start()) + 1
         mine = without_current_mark(found.group(0))
@@ -721,7 +727,9 @@ def check_header_footer(page, reference):
                 report("ERROR", page.file, first_line + number,
                        f"The {name} is not the same as in index.html. Here it "
                        f'says "{my_line.strip()}"; index.html says '
-                       f'"{their_line.strip()}". Copy the whole {name} from index.html.')
+                       f'"{their_line.strip()}". Run the page maker (python3 '
+                       f"scripts/build_site.py): it copies the {name} from "
+                       f"partials/{name}.html into every page.")
                 break
 
 
@@ -729,7 +737,8 @@ def check_header_footer(page, reference):
 # ERROR — A PAGE MISSING FROM sitemap.xml, OR A SITEMAP LINE WITH NO PAGE.
 # sitemap.xml is the list of pages Google reads. Every page that goes live
 # must be in it, except 404.html, offline/ and pages marked noindex. And
-# every address in it must have a page behind it.
+# every address in it must have a page behind it. The page maker writes
+# the file from the pages that exist (python3 scripts/build_site.py).
 # --------------------------------------------------------------------------
 def check_sitemap(pages):
     sitemap = SITE / "sitemap.xml"
@@ -760,7 +769,8 @@ def check_sitemap(pages):
         if file is None:
             report("ERROR", "sitemap.xml", line,
                    f"sitemap.xml lists {address}, but there is no page there. "
-                   f"Delete its <url> block, or fix the address.")
+                   f"Run the page maker (python3 scripts/build_site.py): it writes "
+                   f"sitemap.xml from the pages that exist.")
         else:
             listed.add(file)
     for page in pages:
@@ -768,8 +778,9 @@ def check_sitemap(pages):
             continue
         if page.file not in listed:
             report("ERROR", page.file, 1,
-                   f"This page is not in sitemap.xml. Copy a <url> block there "
-                   f"and change its address to {OUR_SITE}{page.address}")
+                   f"This page is not in sitemap.xml ({OUR_SITE}{page.address}). "
+                   f"Run the page maker (python3 scripts/build_site.py): it adds "
+                   f"every page to sitemap.xml.")
 
 
 # --------------------------------------------------------------------------
@@ -801,6 +812,43 @@ def check_json_ld(page):
                f"The structured data (JSON-LD) is broken here ({message}), so "
                f"Google ignores all of it. Look for a missing comma, quote or "
                f"bracket on this line or the one before.")
+
+
+# --------------------------------------------------------------------------
+# ERROR — YOU FORGOT TO RUN THE PAGE MAKER.
+# scripts/build_site.py (the page maker) copies partials/header.html and
+# partials/footer.html into every page, makes the pages built from data,
+# and writes sitemap.xml. If running it would change any file, someone
+# changed a partial, a template, a data file, a page or the sitemap and
+# did not run it. This asks the page maker with --check, which writes
+# nothing and prints "WOULD CHANGE <file>" for each file it would change.
+# --------------------------------------------------------------------------
+def check_page_maker():
+    page_maker = SITE / "scripts" / "build_site.py"
+    if not page_maker.is_file():
+        report("ERROR", "scripts/build_site.py", 1,
+               "The page maker is missing. It keeps the header and footer the "
+               "same on every page and writes sitemap.xml.")
+        return
+    answer = subprocess.run(
+        [sys.executable, str(page_maker), "--check"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    said_something = False
+    for line in answer.stdout.splitlines():
+        if line.startswith("WOULD CHANGE "):
+            said_something = True
+            report("ERROR", line[len("WOULD CHANGE "):].strip(), 1,
+                   "You forgot to run the page maker: it would change this file. "
+                   "Type:  python3 scripts/build_site.py")
+        elif line.startswith("PROBLEM "):
+            said_something = True
+            report("ERROR", "scripts/build_site.py", 1,
+                   "The page maker cannot work: " + line[len("PROBLEM "):])
+    if answer.returncode != 0 and not said_something:
+        last_words = (answer.stderr.strip().splitlines() or ["(it said nothing)"])[-1]
+        report("ERROR", "scripts/build_site.py", 1,
+               f"The page maker stopped by itself (exit code {answer.returncode}): {last_words}")
 
 
 # --------------------------------------------------------------------------
@@ -954,6 +1002,7 @@ def main():
         check_colour_codes(page)
         check_images(page)
     check_sitemap(pages)
+    check_page_maker()
 
     # ERRORs first, then WARNs; each group by file, then by line.
     order = {"ERROR": 0, "WARN": 1}

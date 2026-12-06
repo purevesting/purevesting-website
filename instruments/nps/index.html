@@ -116,6 +116,7 @@
      HEADER — identical in every page. Never edit this per page.
      ================================================================== -->
 
+<!-- HEADER START -->
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -123,37 +124,36 @@
       Purevesting
     </a>
     <!-- THE JOIN PILL for phones: the right end of the logo row. On a
-         computer it hides, and its copy in the menu below shows instead.
-         Both go to /join/, the one place to join the email list (MAS,
-         17 Nov 2026, step 0.3). -->
+         phone the header is only the logo and this pill (MAS, step 2.2):
+         the way around the site is the bottom bar, and the four room chips
+         on /tools/ and /learn/. On a computer the pill hides, and its copy
+         in the menu below shows instead. Both go to /join/, the one place
+         to join the email list (MAS, 17 Nov 2026, step 0.3). -->
     <a class="pill-phone" href="/join/">Join</a>
-    <!-- THE MENU, in the words people use (MAS, 6 Nov 2026): Stocks ·
-         Mutual funds · EPF & more · Tools · Learn — the same five on every
-         screen, on one line even on a 360px phone. On a phone a tap opens
-         the word's own page (no drop-downs). On a computer, pointing at a
-         word (or tabbing to it) opens its list, the "nav-menu". Every link
-         is plain HTML, so Google reads them all. site.js marks the word
-         for the page you are on. To add a page, add one line to the right
-         list — on every page, so the header stays identical. -->
+    <!-- THE MENU, for a computer (736px and wider; MAS, step 2.2). Four
+         rooms, then Tools and Learn: Loans & riba · Save & bank · Invest ·
+         Zakat · Tools · Learn, and the Join button. Pointing at a word (or
+         tabbing to it) opens its list, the "nav-menu"; the word itself is a
+         link to the room's own page. A phone does not show this menu at all
+         (site.css, sections 7 and 15). Every link is plain HTML, so Google
+         reads them all.
+         site.js marks the word for the page you are on: the FIRST word
+         whose list holds the page. That is why the four rooms come before
+         Tools, and why a page that sits in two rooms (the purification
+         calculator, interest to give away) shows the first room listed.
+         To add a page: add one line to the right list in THIS file, and
+         add the page's tile to its room page (/riba/, /save/, /invest/,
+         /zakat/). Then run the page maker. -->
     <nav class="site-nav" aria-label="Main">
       <div class="nav-item">
-        <a href="/screener/">Stocks</a>
+        <a href="/riba/">Loans &amp; riba</a>
         <div class="nav-menu">
-          <a href="/screener/">Is my stock halal?</a>
-          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
-          <a href="/methodology/">How a stock is checked</a>
-          <a href="/purification-calculator/">How much should I purify?</a>
+          <a href="/loan-calculator/">What does my loan really cost?</a>
+          <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
         </div>
       </div>
       <div class="nav-item">
-        <a href="/compare/shariah-mutual-funds/">Mutual funds</a>
-        <div class="nav-menu">
-          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
-          <a href="/sip-calculator/">SIP calculator</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="/instruments/">EPF &amp; more</a>
+        <a href="/save/">Save &amp; bank</a>
         <div class="nav-menu">
           <a href="/instruments/epf/">Is EPF halal?</a>
           <a href="/instruments/ppf/">Is PPF halal?</a>
@@ -161,6 +161,30 @@
           <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
           <a href="/instruments/digital-gold/">Is digital gold halal?</a>
           <a href="/instruments/">All of them, checked</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/invest/">Invest</a>
+        <div class="nav-menu">
+          <a href="/screener/">Is my stock halal?</a>
+          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
+          <a href="/methodology/">How a stock is checked</a>
+          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/purification-calculator/">How much should I purify?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/zakat/">Zakat</a>
+        <div class="nav-menu">
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/zakat/nisab-today/">Nisab today</a>
+          <a href="/zakat/gold/">Zakat on gold and jewellery</a>
+          <a href="/zakat/shares-mutual-funds/">Zakat on shares and mutual funds</a>
+          <a href="/zakat/pf-ppf-nps/">Zakat on PF, PPF and NPS</a>
+          <a href="/zakat/checklist/">Zakat checklist</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/purification-calculator/">Purification calculator</a>
         </div>
       </div>
       <div class="nav-item">
@@ -193,6 +217,7 @@
     </nav>
   </div>
 </header>
+<!-- HEADER END -->
 
 <!-- ======================= END HEADER =============================== -->
 
@@ -208,6 +233,11 @@
 
   <section class="section">
     <div class="wrap">
+
+      <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
+           heading (README.md, "Building blocks"). A page that sits in two rooms
+           links the first one listed in the menu. -->
+      <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
 
       <h1>Is <span class="word-green">NPS</span> halal?</h1>
 
@@ -645,6 +675,7 @@
      FOOTER — identical in every page. Never edit this per page.
      ================================================================== -->
 
+<!-- FOOTER START -->
 <footer class="site-footer">
   <div class="wrap">
 
@@ -661,14 +692,17 @@
       <a class="button" href="/join/">Join free</a>
     </div>
 
-    <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The menu
-         above, the Learn page and the About page link the rest. "Official
-         channels" opens /official/: Purevesting's only official places,
-         and what to do about a fake (MAS, 17 Nov 2026, step 0.2). -->
+    <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
+         rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the
+         rest. "Official channels" opens /official/: Purevesting's only
+         official places, and what to do about a fake (MAS, 17 Nov 2026,
+         step 0.2). "Stop the genocide" stays here, where MAS put it back on
+         17 Nov 2026 (step 0.2 fix). -->
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/screener/">Stocks</a>
-      <a href="/compare/shariah-mutual-funds/">Mutual funds</a>
-      <a href="/instruments/">EPF &amp; more</a>
+      <a href="/riba/">Loans &amp; riba</a>
+      <a href="/save/">Save &amp; bank</a>
+      <a href="/invest/">Invest</a>
+      <a href="/zakat/">Zakat &amp; giving</a>
       <a href="/tools/">Tools</a>
       <a href="/learn/">Learn</a>
       <a href="/videos/">Videos</a>
@@ -702,6 +736,7 @@
 
   </div>
 </footer>
+<!-- FOOTER END -->
 
 <!-- ======================= END FOOTER =============================== -->
 
@@ -711,6 +746,45 @@
 <!-- Visitor counting: Cloudflare Web Analytics is switched on in the
      Cloudflare dashboard ("automatic setup") and adds its script to every
      page by itself. Nothing needs pasting here. -->
+
+<!-- BOTTOM BAR START -->
+<!-- THE BOTTOM BAR — the same on every page. It is made from
+     partials/bottom-bar.html by scripts/build_site.py (README.md, "The page
+     maker"). Never edit it inside a page: edit this file, then run
+     python3 scripts/build_site.py
+     Shows on: phones only (under 736px), at the bottom of every page, the
+     way around the site now that the phone's header holds only the logo and
+     Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
+     site.js turns the tab of the page you are on green, and hides the bar
+     while a text box has the keyboard open (site.css, section 39).
+     SEARCH: the page /search/ arrives in step 2.3. Until then the Search
+     tab opens the stock screener, which has the search box. When /search/
+     exists, change only that one address below.
+     The icons are from Lucide (https://lucide.dev), free under the ISC
+     licence: pasted in as they are, 24px, 2px lines, round ends. -->
+<nav class="bottom-bar" aria-label="Quick links">
+  <a class="bottom-tab" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="bottom-tab" href="/screener/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span>Search</span>
+  </a>
+  <a class="bottom-tab" href="/tools/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+    <span>Tools</span>
+  </a>
+  <a class="bottom-tab" href="/learn/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+    <span>Learn</span>
+  </a>
+  <a class="bottom-tab" href="/ask/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
+    <span>Ask</span>
+  </a>
+</nav>
+<!-- BOTTOM BAR END -->
 
 </body>
 </html>

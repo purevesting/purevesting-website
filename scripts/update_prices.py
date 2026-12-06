@@ -44,6 +44,10 @@ WHAT IT DOES
   4. On each page it changed, sets "dateModified" in the structured data,
      and the page's <lastmod> in sitemap.xml, to today.
   5. Prints the rates and the new nisab.
+  6. At the very end, runs the page maker (scripts/build_site.py), which
+     keeps every page's header and footer the same, rewrites sitemap.xml
+     and runs the checker. Since step 2.1. It runs only if everything
+     above went well, and only if the page maker is next to this script.
 
 The maths is the same as in assets/calc/nisab.js, which the pages use;
 tests/nisab.test.js checks that the two always give the same figures.
@@ -60,6 +64,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -469,6 +474,27 @@ def write_text(path, text):
 
 
 # ==========================================================================
+# THE PAGE MAKER — the last thing this script does (since step 2.1).
+# Shows on: nothing you can see. It keeps every page's header and footer
+# the same, and sitemap.xml right.
+# ==========================================================================
+
+def run_page_maker():
+    """Runs scripts/build_site.py, the page maker, and gives back its exit
+    code (0 = fine). If the page maker is not next to this script, it says
+    so and carries on: the tests run a copy of this script on its own."""
+    page_maker = Path(__file__).resolve().parent / "build_site.py"
+    if not page_maker.is_file():
+        print("The page maker (scripts/build_site.py) is not next to this script, so it was not run.")
+        return 0
+    print()
+    print("Running the page maker (scripts/build_site.py), which also runs the checker:")
+    print()
+    sys.stdout.flush()
+    return subprocess.run([sys.executable, str(page_maker)]).returncode
+
+
+# ==========================================================================
 # RUN IT
 # ==========================================================================
 
@@ -627,4 +653,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    status = main()
+    if status == 0:
+        status = run_page_maker()
+    sys.exit(status)
