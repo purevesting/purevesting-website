@@ -1073,8 +1073,8 @@ decision only he can make.
       5. On a computer, at full width: the menu shows six words on one
          line, then Join. Rest the pointer on a word: its list opens.
       **B. Say "go live"** in the website chat. It merges the branch into
-      main as ONE commit, "Step 2.2" (a squash merge; the branch itself
-      has three commits, see D1), and Cloudflare publishes the site
+      main as ONE commit, "Step 2.2" (a squash merge: the branch itself
+      has several commits, see D1), and Cloudflare publishes the site
       within a minute or two. Nothing else to click.
       **C. When it is live, send the sitemap to Google again** (the same
       five clicks as item 39, A). It now has /riba/, /save/ and /invest/.
@@ -1089,12 +1089,13 @@ decision only he can make.
          before `</body>`. In item 40, C(f): the menu comment inside
          `partials/header.html` is now fixed (the menu changed, so it was
          rewritten: it says "once, here"). The banners above each header
-         and footer are as they were. **The branch has three commits,
+         and footer are as they were. **The branch has several commits,
          not one:** the first two were made before your step 2.1 was in
          my copy of the site, so they carry a small page maker of my
-         own; the third replaces it with yours. History already on
-         GitHub is not rewritten, so the "go live" merge puts the three
-         into main as one.
+         own; the next one (a merge) replaces it with yours; the last
+         ones only fix words. History already on GitHub is not
+         rewritten, so the "go live" merge puts them all into main as
+         one.
       2. **"Stop the genocide" stays in the footer**, between "Install the
          app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
          footer list in the task did not name it. To take it out, say so.
