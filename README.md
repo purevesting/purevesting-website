@@ -696,7 +696,9 @@ its question. For a word only one page needs, add it to that page's
 `pv-answer` `words` instead, in small letters. Old company names go in
 `data/stock-names.csv`: `old_name,symbol,note`. Then run the page maker.
 Never put a school of thought, a council or a board in these words (rule
-1), and none of the advice words: the page maker refuses them.
+1), and none of the advice words (rule 2). The page maker refuses them in
+a page's `pv-answer`; in the two CSV files you must watch for them
+yourself.
 
 **Fixing an answer.** A page's answer in the box is copied from the page's
 own answer card. If the card changes, change the `pv-answer` line in the

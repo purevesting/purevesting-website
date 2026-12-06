@@ -10,11 +10,11 @@
 {"url":"/disclaimer/","q":"Is this financial advice?","a":"Education, not advice","sign":"none","room":"help","words":["disclaimer","advice","investment advice","legal","terms"]},
 {"url":"/halal-stocks/","q":"How many Indian stocks are halal?","a":"204 of 501 pass","sign":"none","room":"invest","words":["halal stocks","how many","nifty 500","nifty500","nifty","shariah stocks","list of halal stocks","kitne stocks halal"]},
 {"url":"/","q":"Where do I start?","a":"Four rooms, three steps","sign":"none","room":"help","words":["home","start","start here","shuru","begin","new here"]},
-{"url":"/instruments/digital-gold/","q":"Is digital gold halal?","a":"Indian apps raise concerns","sign":"note","room":"save","words":["digital gold","gold","gold app","sona","dhanteras","paytm gold","phonepe gold"]},
+{"url":"/instruments/digital-gold/","q":"Is digital gold halal?","a":"Raises Shariah concerns","sign":"note","room":"save","words":["digital gold","gold","gold app","sona","dhanteras","paytm gold","phonepe gold"]},
 {"url":"/instruments/epf/","q":"Is EPF halal?","a":"Scholars differ","sign":"differ","room":"save","words":["pf","epf","vpf","provident fund","employee provident fund","employees provident fund","pf halal"]},
 {"url":"/instruments/","q":"Which schemes are halal?","a":"Checked one by one","sign":"none","room":"save","words":["instruments","schemes","savings schemes","is it halal","halal or haram","kya halal hai"]},
 {"url":"/instruments/nps/","q":"Is NPS halal?","a":"Three separate questions","sign":"none","room":"save","words":["nps","national pension","national pension system","pension","retirement","kya nps halal hai"]},
-{"url":"/instruments/ppf/","q":"Is PPF halal?","a":"The interest is riba","sign":"no","room":"save","words":["ppf","public provident fund","ppf interest","public provident"]},
+{"url":"/instruments/ppf/","q":"Is PPF halal?","a":"The interest: Riba","sign":"no","room":"save","words":["ppf","public provident fund","ppf interest","public provident"]},
 {"url":"/instruments/sukanya-samriddhi/","q":"Is Sukanya Samriddhi halal?","a":"Against Shariah","sign":"no","room":"save","words":["sukanya","sukanya samriddhi","sukanya samridhi","ssy","beti","girl child","daughter"]},
 {"url":"/interest-to-give-away/","q":"How much bank interest do I give away?","a":"Your interest, added up","sign":"none","room":"riba","words":["bank interest","savings interest","give away interest","donate","charity","interest credited","byaj"]},
 {"url":"/invest/","q":"Which investing answers are here?","a":"Stocks, funds and SIP","sign":"none","room":"invest","words":["invest","investing","investment","stocks","shares","share market","stock market","nivesh"]},
@@ -40,7 +40,7 @@
 {"url":"/zakat/","q":"How do I work out zakat?","a":"Work out your zakat","sign":"none","room":"zakat","words":["zakat","zakaat","giving","charity","sadaqa","sadqa","donate"]},
 {"url":"/zakat/nisab-today/","q":"What is the nisab today?","a":"612.36 g of silver","sign":"none","room":"zakat","words":["nisab","nisaab","nisab today","nisab silver","nisab gold","minimum for zakat","silver"]},
 {"url":"/zakat/pf-ppf-nps/","q":"Is there zakat on PF, PPF and NPS?","a":"Compulsory PF: not yet","sign":"note","room":"zakat","words":["pf","epf","vpf","ppf","nps","provident fund","pension","zakat on pf"]},
-{"url":"/zakat/shares-mutual-funds/","q":"Is there zakat on my shares and SIP?","a":"Yes, it depends on why","sign":"note","room":"zakat","words":["shares","stocks","mutual fund","mutual funds","sip","zakat on shares","zakat on sip","zakat on stocks"]}
+{"url":"/zakat/shares-mutual-funds/","q":"Is there zakat on my shares and SIP?","a":"Yes. How much depends","sign":"note","room":"zakat","words":["shares","stocks","mutual fund","mutual funds","sip","zakat on shares","zakat on sip","zakat on stocks"]}
 ],
 "companies": [
 ["360 ONE WAM","360ONE",0],

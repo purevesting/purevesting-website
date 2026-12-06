@@ -1201,7 +1201,8 @@ decision only he can make.
       **B. Check the answers.** The one line each page shows in the box was
       copied from that page's own answer card. Read them once, in the
       table in the website chat's hand-over (or search for `pv-answer` in
-      a page's `<head>`). If one is wrong, say so: it is a wrong fact, and
+      a page's `<head>`; the file `assets/data/answers.json` lists all
+      of them). If one is wrong, say so: it is a wrong fact, and
       it goes in /corrections/.
       **C. Say "go live"** in the website chat. It merges the branch into
       main, and Cloudflare publishes the site within a minute or two.
@@ -1223,14 +1224,36 @@ decision only he can make.
       3. **The honest strip's link** goes to /corrections/. The other two
          lines ("Every number has a source and a date", "We never hold
          your money") are plain text.
-      4. **The box says "Halal" and "Not on NSE's Shariah list"** for
-         companies, the same words as the screener. A company's source line
-         ("Companies: NSE's Nifty500 Shariah index, as of 30 October
-         2026") is under the answers.
-      5. **Old names** (data/stock-names.csv) are the 30 the
-         website chat knew. Check them once, and add a line for any more.
+      4. **The box and the screener use different words for a company
+         that is not on the list.** The box says "✗ Not on NSE's Shariah
+         list" (your 2.3 brief); the screener says "✗ Not halal" in red
+         (your change of 17 Nov, step 0.2-fix). Both say "✓ Halal" for a
+         company that is on the list (the box adds "on NSE's Shariah
+         list"). **Tell the website chat which words you want, in both
+         places.** A company's source line ("Companies: NSE's Nifty500
+         Shariah index, as of 30 October 2026") is under the box's answers.
+      5. **Old names** (data/stock-names.csv) are the same 30 old names
+         the screener already knows (in `screener/index.html`), each with
+         the symbol the screener gives it; every symbol is among the 501
+         companies. Add a line when NSE renames a company.
       6. **Search words** (data/search-words.csv) are exactly your 12. To
-         add one, README.md says how.
+         add one, README.md says how. **"bima" finds nothing yet:** no page
+         is about insurance, so the box offers "Ask me". It will find the
+         page when one exists with the word "insurance".
+      7. **Each page's short answer** was copied from its own answer card
+         (the first words of the card, or the card's label and answer).
+         Three are judgement calls: PPF says "The interest: Riba" (the
+         card's one-word answer is too short on its own); digital gold says
+         "Raises Shariah concerns"; the shares page says "Yes. How much
+         depends" (the start of the card's line). The tool and hub
+         pages (sign "none") say what the page does ("Your real loan
+         cost"). Change any of them in the page's `pv-answer` line.
+      8. **Branch name:** CLAUDE.md asks for a branch named after the step
+         (step-2-3). This session was given claude/quirky-hypatia-tmxl7p, so
+         the work is there.
+      9. **The disclaimer page's answer** is "Education, not advice", so it
+         shows in search results. Say if that counts as repeating the "not
+         advice" line (CLAUDE.md, rule 7).
 
 ---
 
