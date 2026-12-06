@@ -323,8 +323,67 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       calculator, at 740 of 744px). Print: the zakat checklist is still
       one A4 page; the bar, the room link and the chips do not print.
       Open points: section 0, item 42.
-- [ ] **2.3 New home and the one box**
-- [ ] **2.4 What people do instead**
+- [x] **2.3 New home and the one box** — done 6 Dec 2026, on branch
+      claude/quirky-hypatia-tmxl7p (the branch this session was given);
+      live once MAS says "go live". Built on steps 2.1 and 2.2.
+      **The one box.** A round white bar, 56px tall. On the home page and
+      on the new /search/. Its grey hint changes every 3 seconds ("Is
+      Infosys halal?", "EPF", "home loan", "zakat on gold"), stops when
+      tapped, and does not move for a phone set to less motion. On the
+      first tap it loads `assets/data/answers.json`; up to six answers
+      drop down (sign, the question or company, a short answer, the
+      room). Arrow keys and Enter work; Escape closes. A company says
+      "Halal — on NSE's Shariah list" or "Not on NSE's Shariah list" and
+      opens the screener; a word with no answer says "We don't have this
+      yet. Ask me →" and opens /ask/ with the typed words in the question
+      box. Without JavaScript the box sends the words to /search/.
+      **The answers.** Every hand-written page has one hidden line in its
+      head, `pv-answer` (the question, 2 to 5 words copied from the
+      page's own answer card, a sign, a room and the other words people
+      type). 39 pages. The page maker reads them and writes
+      `assets/data/answers.json`, with the 501 companies of the newest
+      month, old names from the new `data/stock-names.csv` (30 lines:
+      Zomato→Eternal and so on) and extra words from the new
+      `data/search-words.csv` (byaj, sood, karz, zakaat, pf, sona, bima…).
+      A page with no `pv-answer` stops the page maker.
+      **The pages.** The new home page: the headline and its line, the
+      box, four room tiles (2 × 2), "New here? Start with 3 steps", the
+      honest strip and the 500 squares, videos, Ask me, Join. The old
+      stock-only search card and question tiles are gone. On a 360px
+      phone the headline, the box and all four tiles fill the first
+      screen. /search/ (new, noindex), /start/ (new: for the Instagram
+      bio). The home page's SearchAction (JSON-LD) points at /search/?q=.
+      The bottom bar's Search tab opens /search/.
+      **The files.** `assets/tools/answer-box.js`; `site.js` part 9;
+      site.css sections 40 to 43 (43 in all); `sw.js` v7 (answers fresh
+      when online, last copy offline; /search/, /start/ and the box saved);
+      `sitemap.xml` (/start/ added; /search/ left out, it is noindex);
+      `tests/answer-box.test.js` (new) and more tests in
+      `tests/build-site.test.js`; README.md ("How the one box works").
+      **Kept as they were:** every update-script marker on the home page
+      (GRID START/END, `data-screener-in`/`-all`, the dates, the SEASON
+      BANNER and SEASON TILE lines); the update scripts were run on a copy
+      and still work. No fact, figure or fatwa word was changed.
+      Open points: section 0, item 43.
+- [x] **2.4 What people do instead** — done 6 Dec 2026, on branch
+      claude/dreamy-wozniak-8g7opm (the branch this session was given,
+      built on main with steps 2.1, 2.2 and 2.3). Live 6 Dec 2026 (MAS: "go
+      live"; one commit on main, a squash of the branch). The rule "after
+      every 'no', a way forward": a block "What people do instead" sits
+      right under the answer card on eight pages:
+      /instruments/epf/, /ppf/, /nps/, /sukanya-samriddhi/,
+      /digital-gold/, /compare/shariah-mutual-funds/, /loan-calculator/
+      and /screener/ (the screener shows it only when the answer is "✗
+      Not halal"). 15 cards in all, one to three a page: an icon, three
+      to five words, one link, a green edge. Every link goes to our own
+      pages; no card names a fund, a company or a product. The block is
+      site.css section 44 (README.md: "Building blocks", and "Added by
+      MAS for step 2.4"). sitemap.xml: the eight pages dated 6 Dec. The
+      pages' own "Last updated" dates did not move (no fact changed).
+      Steps 2.2 and 2.3 were merged in (this is why the block is
+      section 44, not 38). The page maker finds nothing to change.
+      Checker 0 ERROR (the same 4 WARN, item 16); tests 127 of 127 pass.
+      What is left for MAS: section 0, item 41.
 - [ ] **2.5 Debt planner and your rights**
 - [ ] **2.6 Check-up page**
 - [ ] **2.7 Ask with automatic reply**
@@ -343,7 +402,14 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.2 of the plan above, the four
+Last updated: 6 December 2026, step 2.4 of the plan above: "What people do
+instead" under the answer on eight pages (site.css section 44; what is
+left for MAS: section 0, item 41). Before that, the same day, step 2.3 of
+the plan above, the new
+home page and the one box that answers any money question: the box,
+/search/, /start/, one hidden answer line in every page, the answers
+file the page maker writes (what is left for MAS: section 0, item 43).
+Before that, the same day, step 2.2 of the plan above, the four
 rooms: the new pages /riba/, /save/ and /invest/, /zakat/ in the same
 shape, the new menu, the bottom bar for phones and the room link above
 the heading of 20 pages (what is left for MAS: section 0, item 42).
@@ -1057,6 +1123,77 @@ decision only he can make.
       `partials/header.html` now says "once, here", because the menu
       changed. The banners are as they were.)
 
+- [ ] **41. Step 2.4: look, read the cards, decide (added 6 Dec, step
+      2.4).**
+      1. **Built on top of steps 2.1, 2.2 and 2.3.** When I first
+         looked, only 2.1 was in main. You said 2.2 and 2.3 were
+         pushed, and they were. I merged all three into this step (a
+         merge, not a rewrite: nothing was forced). So my part of
+         `assets/site.css` is **section 44** (2.2 and 2.3 took 38 to
+         43). The pages have the new menu, the bottom bar and the
+         hidden answer line; the block sits under the answer card as
+         before. On a 360px phone the bottom bar covers the lowest
+         56px: on NPS, the loan calculator and the screener the
+         block's heading shows on the first screen and its cards on
+         the second.
+      2. **Look on your phone** (it is live now). On each page the
+         block "What people do instead" is on the first or second
+         screen:
+         - purevesting.com/instruments/epf/ , /ppf/ , /nps/ ,
+           /sukanya-samriddhi/ , /digital-gold/ and
+           /compare/shariah-mutual-funds/ : right under the answer.
+         - purevesting.com/loan-calculator/ : under the answer (the red
+           and grey bar). Scroll a little.
+         - purevesting.com/screener/ : type **ABB**. The red "✗ Not
+           halal" answer shows the block. Tap "See the halal
+           companies": the long list opens with "Halal" on. Now type
+           **ACC** (a halal one): no block.
+      3. **Read the cards.** The hand-over message of step 2.4 lists
+         every card's words, page by page, with your words beside mine.
+      4. **What I decided where nothing said — say "fine", or change
+         it.**
+         (a) **"Run the page maker":** I ran `python3
+         scripts/build_site.py` after merging 2.1 to 2.3 into this
+         step: "Nothing to change", and the eight dates I set in
+         `sitemap.xml` stayed (a date changed by hand stays). I also
+         ran the screener's monthly script on a copy of the merged
+         site: the new block stays as it is.
+         (b) **"Not on NSE's Shariah list"** is what the one box (home
+         page and /search/) says for a company that is not on the
+         list. Tapping it opens /screener/ with that company, where
+         the answer is the red "✗ Not halal", and there the block
+         shows (I tested: type ABB in the one box, tap the answer).
+         The block is on the screener, as your list says; the one
+         box's own answer shows no cards. Say if you want them there
+         too. A company that is on NSE but not in the Nifty 500 ("?
+         Don't know yet") gets no block: that answer is not a "no".
+         (c) **Card words I changed** (more than five words, or they
+         sounded like a promise, or said more than the page does):
+         "See what a monthly SIP grows to" → "Try the SIP calculator";
+         "Find the interest the bank gave you" → "Interest the bank
+         gave you"; "See the companies on the list" → "See the halal
+         companies"; "See how a fund is checked" → "How a Shariah
+         screen works" (the methodology page is about stocks, not
+         funds); "No Shariah pension scheme exists yet" → "No
+         Shariah-screened NPS scheme yet" (the words the NPS page
+         itself uses). The gold page's three cards are the page's own
+         three items, made shorter.
+         (d) The three zakat answer pages (/zakat/gold/,
+         /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/) were not in
+         your list, so they have no block. Say if you want one there.
+         (e) On the loan calculator there is one card now. The debt
+         planner card comes in step 2.5, in the same block.
+         (f) The digital gold page's three "what people do" items are
+         now the three cards under the answer. Each card links to its
+         longer card lower down on the same page, which stays where it
+         was (I only gave those three cards names, so the links can
+         reach them).
+      5. **Two old headings use words the house rules call advice
+         words: noticed, not changed.** "Buy physical gold instead"
+         (digital gold page) and "Stop or avoid VPF" (EPF page). The
+         task was the cards, so I left the page's own words as they
+         are. Say if you want them reworded.
+
 - [ ] **42. Step 2.2: look on a real phone, then say "go live" (added 6
       Dec, step 2.2).**
       **A. Look at it on your phone.** The work is on the branch
@@ -1100,8 +1237,7 @@ decision only he can make.
          app" and "Privacy". You put it back on 17 Nov (step 0.2), and the
          footer list in the task did not name it. To take it out, say so.
       3. **Search opens the stock screener** until step 2.3 builds
-         /search/. Then one address changes, in `partials/bottom-bar.html`,
-         and you run the page maker.
+         /search/. (Done in step 2.3: the Search tab now opens /search/.)
       4. **/riba/ says "Start with these 2"** until step 2.5 adds the third
          question. Then add its tile and change "2" to "3" (a comment on
          the page says where).
@@ -1136,6 +1272,80 @@ decision only he can make.
          as the page's own words (item 40, C(a)). /zakat/ (the new shape),
          /tools/ and /learn/ (the four chips) have a new date, 6 Dec, and
          so do the three new pages.
+
+- [ ] **43. Step 2.3: look on a real phone, then say "go live" (added 6
+      Dec, step 2.3).**
+      **A. Look at it on your phone.** The work is on the branch
+      claude/quirky-hypatia-tmxl7p (item 15 says how to see a branch
+      before it is live). Then:
+      1. Open the **home page**. The first screen shows the headline, the
+         round box and the four room tiles. Nothing slides sideways.
+      2. Tap the box and type **zomato**: "Zomato is now Eternal", with a
+         green ✓. Try **infosys**, **pf**, **byaj**, **zakaat**, **home
+         loan** and **nisab**: each should show a right answer.
+      3. Type a word nobody has, like **xyzzy**: "We don't have this yet.
+         Ask me →". Tap it: /ask/ opens with your words in the question
+         box.
+      4. Tap **Search** in the bottom bar: /search/ opens. Open
+         /search/?q=zakat: all the answers, grouped by room.
+      5. Open **/start/** (the page for your Instagram bio): the logo, one
+         line, big buttons, then your newest video.
+      **B. Check the answers.** The one line each page shows in the box was
+      copied from that page's own answer card. Read them once, in the
+      table in the website chat's hand-over (or search for `pv-answer` in
+      a page's `<head>`; the file `assets/data/answers.json` lists all
+      of them). If one is wrong, say so: it is a wrong fact, and
+      it goes in /corrections/.
+      **C. Say "go live"** in the website chat. It merges the branch into
+      main, and Cloudflare publishes the site within a minute or two.
+      Nothing else to click.
+      **D. When it is live, send the sitemap to Google again** (item 39,
+      A). It now has /start/.
+      **E. Add the link to your Instagram bio:** purevesting.com/start/
+      (Instagram → Edit profile → Links → Add link).
+      **F. Things the website chat decided for you. Say if you want any of
+      them the other way:**
+      1. **The season tile** (Ramadan) now sits under the four room tiles,
+         not first, so Ramadan never pushes the rooms off the first
+         screen. All its marker lines are unchanged.
+      2. **The answers file is rebuilt by the page maker.** The monthly
+         screener update re-runs it, so a new month's companies are in the
+         box at once. If you edit a page's `pv-answer`, run
+         `python3 scripts/build_site.py` (README.md, "How the one box
+         works").
+      3. **The honest strip's link** goes to /corrections/. The other two
+         lines ("Every number has a source and a date", "We never hold
+         your money") are plain text.
+      4. **The box and the screener use different words for a company
+         that is not on the list.** The box says "✗ Not on NSE's Shariah
+         list" (your 2.3 brief); the screener says "✗ Not halal" in red
+         (your change of 17 Nov, step 0.2-fix). Both say "✓ Halal" for a
+         company that is on the list (the box adds "on NSE's Shariah
+         list"). **Tell the website chat which words you want, in both
+         places.** A company's source line ("Companies: NSE's Nifty500
+         Shariah index, as of 30 October 2026") is under the box's answers.
+      5. **Old names** (data/stock-names.csv) are the same 30 old names
+         the screener already knows (in `screener/index.html`), each with
+         the symbol the screener gives it; every symbol is among the 501
+         companies. Add a line when NSE renames a company.
+      6. **Search words** (data/search-words.csv) are exactly your 12. To
+         add one, README.md says how. **"bima" finds nothing yet:** no page
+         is about insurance, so the box offers "Ask me". It will find the
+         page when one exists with the word "insurance".
+      7. **Each page's short answer** was copied from its own answer card
+         (the first words of the card, or the card's label and answer).
+         Three are judgement calls: PPF says "The interest: Riba" (the
+         card's one-word answer is too short on its own); digital gold says
+         "Raises Shariah concerns"; the shares page says "Yes. How much
+         depends" (the start of the card's line). The tool and hub
+         pages (sign "none") say what the page does ("Your real loan
+         cost"). Change any of them in the page's `pv-answer` line.
+      8. **Branch name:** CLAUDE.md asks for a branch named after the step
+         (step-2-3). This session was given claude/quirky-hypatia-tmxl7p, so
+         the work is there.
+      9. **The disclaimer page's answer** is "Education, not advice", so it
+         shows in search results. Say if that counts as repeating the "not
+         advice" line (CLAUDE.md, rule 7).
 
 ---
 
@@ -1381,8 +1591,20 @@ Each one says what to send or change, and where.
       loan-calculator/index.html, and in the closed "Read more: the typical
       rates, and what is left out" under the answer (the comment above the
       calculator says the same).
+- [ ] **"No halal option exists yet" (since step 2.4).** The NPS page's
+      first card says no Shariah-screened NPS scheme was found, with "Tell
+      me when it exists" leading to /join/. Every few months, look
+      whether one exists now. If it does, tell the website chat: the
+      NPS page's answer and its cards change. Say so in HalalEdge too,
+      because the card tells people they will hear.
 
 ### Whenever you change a shared part (since step 2.1)
+
+- [ ] **A new company name, or a new word people type (since step 2.3).**
+      Add a line to `data/stock-names.csv` (old name, new symbol) or
+      `data/search-words.csv` (the word, what it means), then run
+      `python3 scripts/build_site.py`: it rewrites
+      `assets/data/answers.json`. Test it in the box on /search/.
 
 - [ ] **Run the page maker** after you change `partials/header.html`,
       `partials/footer.html`, `partials/bottom-bar.html`, a file in

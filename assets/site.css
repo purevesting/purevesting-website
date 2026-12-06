@@ -55,7 +55,15 @@
          heading, the four room chips (step 2.2)
      39. The bottom bar — the phone's five tabs, and the things that sit
          above it (step 2.2)
-     40. The debt planner and "Your rights" — the loan rows, the answer
+     40. The one box — the round search bar and the answers under it
+         (step 2.3)
+     41. The new home page — the four room tiles, "Start with 3 steps", the
+         honest strip (step 2.3)
+     42. The search page — every answer, grouped by room (/search/, step 2.3)
+     43. The start page — the page for the Instagram bio (/start/, step 2.3)
+     44. What people do instead — after every "no", a way forward: one to
+         three small green-edged cards right under the answer (step 2.4)
+     45. The debt planner and "Your rights" — the loan rows, the answer
          in blue and red, the order, the month squares, print my plan,
          the rule cards (step 2.5)
    ========================================================================== */
@@ -6333,7 +6341,660 @@ body:has(textarea:focus, input:is(:not([type]), [type="text"], [type="search"], 
 }
 
 
-/* 40. THE DEBT PLANNER AND "YOUR RIGHTS" ==================================
+/* 40. THE ONE BOX =========================================================
+   Shows on: the home page and /search/ (step 2.3). The markup is
+   <form class="one-box" data-one-box> with a round white bar inside it and
+   an empty <ul class="one-box-list" hidden> under the bar. The words and
+   the keys are in /assets/tools/answer-box.js; this part only draws them.
+
+   1. THE BAR: 56px tall, fully round, white. The search button sits inside
+      its right end (44px, so a thumb hits it). Tapping the bar rings it in
+      blue. The text is 16px, so a phone does not zoom in on it.
+   2. THE ANSWERS: up to 6 white rows under the bar, each 56px or taller:
+      the sign, the question or the company's name, and under it the short
+      answer in grey with the room as a small blue label beside it. The row
+      the arrow keys are on turns pale blue (is-active).
+   3. THE NOTE: one small grey line under the rows when a company is among
+      them (its source and date).
+   ========================================================================== */
+
+/* 1. THE BAR. */
+.one-box {
+  position: relative;
+  max-width: 34rem;
+  margin: 0;
+}
+
+.one-box-field {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.one-box-field:focus-within {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft), var(--shadow-sm);
+}
+
+.one-box-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2) 0 var(--space-5);
+  font: 500 1rem var(--font-body);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  outline: none;               /* the bar's blue ring (above) shows the focus instead */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* The bar's own blue ring shows the focus, so the input draws none of its own
+   (section 6's green outline would show as a square inside the round bar). */
+.one-box-input:focus-visible { outline: none; border-radius: 999px; }
+
+.one-box-input::placeholder { color: var(--ink-3); opacity: 1; }
+.one-box-input::-webkit-search-cancel-button { display: none; }
+
+.one-box-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: 0.375rem;
+  padding: 0;
+  color: var(--white);
+  background: var(--green-deep);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
+}
+
+.one-box-go:hover { background: var(--green-ink); }
+.one-box-go:active { transform: scale(0.94); }
+
+.one-box-go svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 2. THE ANSWERS. */
+.one-box-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.one-box-list[hidden] { display: none; }
+
+.one-box-li { margin: 0; padding: 0; list-style: none; }
+
+.one-box-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.one-box-item:hover,
+.one-box-item.is-active { background: var(--sky-tint); }
+
+.one-box-item .sign {
+  width: 1.75rem;
+  height: 1.75rem;
+  background-size: 1rem;
+}
+
+.one-box-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.one-box-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* A company's NSE symbol, small and grey after its name. */
+.one-box-symbol {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* The short answer, and the room beside it (or under it, when too long). */
+.one-box-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.one-box-answer {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.one-box-room {
+  flex: none;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--sky-ink);
+  background: var(--sky-tint);
+  border-radius: 999px;
+}
+
+.one-box-item:hover .one-box-room,
+.one-box-item.is-active .one-box-room { background: var(--white); }
+
+/* "We don't have this yet. Ask me →" */
+.one-box-ask {
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.one-box-item:focus-visible { outline-offset: -2px; }
+
+/* 3. THE NOTE under the rows. */
+.one-box-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  list-style: none;
+}
+
+
+/* 41. THE NEW HOME PAGE ===================================================
+   Shows on: the home page only (step 2.3). Its order: the headline and the
+   one box (section 40) · four room tiles · "New here? Start with 3 steps" ·
+   the honest strip and the 500 squares · videos · ask me · join.
+
+   1. THE TOP: a little tighter on a phone, so the headline, the box and all
+      four room tiles fill the first screen of a 360px phone. The blocks
+      under it are tighter on a phone too, to stay at about six screens.
+   2. THE FOUR ROOM TILES: ordinary tiles (section 9) made shorter: the
+      icon and the room's name side by side, the one line under them, the
+      arrow in the corner. Two by two on a phone, four in a row on a
+      computer.
+   3. START WITH 3 STEPS: the numbered tiles of section 38.
+   4. THE HONEST STRIP: three short lines, each with a small icon in a
+      white circle, on the blue band above the 500 squares.
+   ========================================================================== */
+
+/* 1. THE TOP. */
+.home-hero .hero-line { margin-bottom: var(--space-4); }
+
+@media (max-width: 45.99em) {
+  .home-hero { padding: var(--space-4) 0 0; }
+  .home-hero h1 { font-size: 2.1rem; }
+  .home-hero .hero-line { font-size: 1rem; }
+}
+
+/* A TIGHTER PHONE. Every block under the rooms keeps 2rem of air above and
+   below, not 3rem, so the whole home page stays at about six phone screens.
+   (The "has" part makes it apply to the home page only.) */
+@media (max-width: 45.99em) {
+  body:has(.home-hero) .section { padding-block: var(--space-6); }
+  body:has(.home-hero) .home-rooms { padding-block: var(--space-4) var(--space-3); }
+  body:has(.home-hero) .home-steps { padding-block: var(--space-4) var(--space-5); }
+}
+
+/* 2. THE FOUR ROOM TILES. */
+.home-rooms { padding-block: var(--space-4) var(--space-3); }
+
+.room-tiles { gap: var(--space-3); }
+
+.room-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-3);
+}
+
+.room-tile .icon { width: 2.25rem; height: 2.25rem; }
+.room-tile .icon svg { width: 1.25rem; height: 1.25rem; }
+
+/* The name leaves room for the arrow in the corner. */
+.room-tile .tile-question { padding-right: 1.1rem; }
+
+/* The one line runs under both the icon and the name. */
+.room-tile .tile-name {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.room-tile .tile-arrow { top: calc(var(--space-3) + 0.5rem); right: var(--space-3); }
+
+/* The season tile (section 37) sits under the four rooms, across the row. */
+.home-season .tile-season { margin-top: var(--space-3); }
+
+@media (min-width: 46em) {
+  .home-rooms { padding-block: var(--space-5) var(--space-4); }
+  .room-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .room-tile { padding: var(--space-4); }
+  .room-tile .tile-arrow { top: calc(var(--space-4) + 0.5rem); right: var(--space-4); }
+  .room-tile .icon { width: 2.75rem; height: 2.75rem; }
+  .room-tile .icon svg { width: 1.5rem; height: 1.5rem; }
+  .room-tile .tile-question { font-size: 1.05rem; }
+}
+
+/* 3. START WITH 3 STEPS. */
+.home-steps { padding-block: var(--space-4) var(--space-5); }
+
+.home-steps h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.35rem;
+}
+
+@media (min-width: 46em) {
+  .home-steps h2 { font-size: 1.6rem; }
+}
+
+/* 4. THE HONEST STRIP. */
+.honest-strip {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.honest-strip li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+}
+
+.honest-strip .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--white);
+}
+
+.honest-strip .icon svg { width: 1.25rem; height: 1.25rem; }
+
+.honest-words {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sky-ink);
+}
+
+/* The last line is a link to the corrections log. */
+.honest-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.honest-link:hover .honest-words { text-decoration: underline; }
+
+.honest-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--sky-deep);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 46em) {
+  .honest-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+
+/* 42. THE SEARCH PAGE =====================================================
+   Shows on: /search/ (step 2.3), the page the one box sends its words to,
+   and the page the bottom bar's Search tab opens.
+
+   1. THE TOP: the heading and the one box (section 40).
+   2. THE ANSWERS: grouped by room. A small blue room name, then white
+      rows (the same rows as the box's drop-down, but plain links).
+   3. NOTHING FOUND: one big green "Ask me" button.
+   4. THE FOUR ROOMS: always under the answers, so a visitor without
+      JavaScript, or without a question, still has somewhere to go.
+   ========================================================================== */
+
+.search-page { padding-top: var(--space-6); }
+
+.search-page h1 {
+  margin: 0 0 var(--space-4);
+  font-size: 2rem;
+}
+
+/* The box is the wide one here, so a long drop-down never sits on text. */
+.search-page .one-box { max-width: 40rem; }
+
+.search-groups { margin-top: var(--space-5); }
+
+.search-heading {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: 1.15rem;
+}
+
+.search-heading[hidden] { display: none; }
+
+.search-group { margin: 0 0 var(--space-5); }
+
+.search-group-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sky-deep);
+}
+
+.search-list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-list .one-box-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-list .one-box-item:hover { border-color: var(--sky); background: var(--sky-tint); }
+
+.search-note { max-width: 40rem; }
+
+/* 3. NOTHING FOUND. */
+.search-none { margin: 0 0 var(--space-5); }
+
+.search-ask {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-main);
+  padding: 0 var(--space-5);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--green-deep);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.search-ask:hover { background: var(--green-ink); }
+
+/* 4. THE FOUR ROOMS. */
+.search-rooms { margin-top: var(--space-6); }
+
+.search-rooms h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.35rem;
+}
+
+@media (min-width: 46em) {
+  .search-page { padding-top: var(--space-7); }
+  .search-page h1 { font-size: 2.5rem; }
+}
+
+
+/* 43. THE START PAGE ======================================================
+   Shows on: /start/ (step 2.3), the page for the Instagram bio. It is the
+   links page (section 35): a logo, one line, big buttons in one column.
+   This part adds only the small heading and the box for the newest video
+   under the buttons.
+   ========================================================================== */
+
+/* The three steps are whole questions, so their names are a little smaller
+   than the links page's one-word names and still fit in two lines. */
+.start-page .link-name { font-size: 1.05rem; }
+
+.start-video {
+  max-width: 30rem;
+  margin: var(--space-6) auto 0;
+}
+
+/* One video, so its card takes the whole width (section 28's row is for a
+   swipe of several). */
+.start-video .video-row {
+  grid-auto-columns: 100%;
+  margin: 0;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.start-video h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+
+/* 44. WHAT PEOPLE DO INSTEAD ==============================================
+   Shows on: right under the answer of /instruments/epf/, /ppf/, /nps/,
+   /sukanya-samriddhi/ and /digital-gold/, of /compare/shariah-mutual-funds/
+   and of /loan-calculator/; and on /screener/, under a "✗ Not halal"
+   answer.
+   AFTER EVERY "NO", A WAY FORWARD (MAS, step 2.4, 6 Dec 2026). An answer
+   page whose answer is "no" or "scholars differ" has this block right
+   under the answer card: a small heading, then one to three small cards.
+   A card is an icon, three to five words and one link, with a green edge
+   like the answer card's. It says what exists and where to look. It never
+   says "you should", never names one fund, company or product as the
+   choice, never promises a return, and only links to our own pages and
+   tools.
+
+     <div class="do-instead" id="do-instead">
+       <h2 class="do-instead-title">What people do instead</h2>
+       <ul class="do-instead-list">
+         <li><a class="do-card" href="/compare/shariah-mutual-funds/">
+           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">…</svg></span>
+           <span class="do-card-words">Compare the Shariah-screened funds</span>
+           <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+         </a></li>
+       </ul>
+     </div>
+
+   Where no halal option exists yet, the card is not a link: it says so,
+   and holds one link of its own, "Tell me when it exists" (to /join/):
+
+         <li><div class="do-card do-card-none">
+           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">…</svg></span>
+           <span class="do-card-text">
+             <span class="do-card-words">No Shariah-screened NPS scheme yet</span>
+             <a class="do-card-link" href="/join/">Tell me when it exists …</a>
+           </span>
+         </div></li>
+   ========================================================================== */
+
+/* 1. THE BLOCK: a small heading, then the cards. As wide as the answer card
+   above it. One column on a phone. */
+.do-instead {
+  max-width: 44rem;
+  margin: 0 0 var(--space-5);
+}
+
+/* On /screener/ the block is in the page all the time but hidden; the
+   page's script shows it after a "✗ Not halal" answer only. */
+.do-instead[hidden] { display: none; }
+
+.do-instead-title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.do-instead-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A flex item, so every card in a row is as tall as the tallest. */
+.do-instead-list > li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+/* 2. A CARD. White, with the green edge of the answer card (5px, inset
+   from the top and the bottom). The whole card is the link and at least
+   56px tall, so it is easy to tap. The underline every other link gets is
+   switched off here: the arrow says "link". */
+.do-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: calc(var(--tap) + var(--space-3));
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: transform 150ms var(--ease), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.do-card::before {              /* the green edge */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  width: 5px;
+  border-radius: 0 5px 5px 0;
+  background: var(--green);
+}
+
+a.do-card:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+a.do-card:active { transform: scale(0.97); }
+
+/* The global focus ring squares a link's corners; a card keeps its own. */
+a.do-card:focus-visible { border-radius: var(--radius); }
+
+/* The icon is the site's blue one (section 9), a little smaller. */
+.do-card .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.do-card-words {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;     /* "Shariah-screened" can never push the page sideways */
+  text-wrap: balance;
+}
+
+/* The small arrow at the end: it says "this goes somewhere". */
+.do-card-arrow {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--sky);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 150ms var(--ease);
+}
+
+a.do-card:hover .do-card-arrow { transform: translateX(3px); }
+
+/* 3. THE CARD WHERE NOTHING EXISTS YET. Not a link itself: its words say
+   so, and its one link, "Tell me when it exists", sits under them. Its
+   icon is a dashed circle, as dashed means "not there yet" on the "No
+   fatwa found" mark (section 32). */
+.do-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.do-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+.do-card-link .do-card-arrow { width: 1rem; height: 1rem; }
+
+/* 4. A TABLET OR A COMPUTER: side by side, as many as fit in a row. */
+@media (min-width: 46em) {
+  .do-instead-title { font-size: 1.4rem; }
+  .do-instead-list { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+}
+
+/* 5. UNDER THE SCREENER'S ANSWER: as wide as the answer there. */
+.do-instead-search {
+  max-width: 40rem;
+  margin-top: var(--space-4);
+}
+/* 45. THE DEBT PLANNER AND "YOUR RIGHTS" ==================================
    Shows on: /debt-planner/ and /your-rights/ (step 2.5, MAS, 6 Dec 2026).
    They reuse section 34 (the tool blocks: step fields, the answer card,
    Save · Share · What next, print) and sections 32 and 36 (the answer

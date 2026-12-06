@@ -143,8 +143,9 @@ Added by MAS on 6 November 2026 (part 3):
   screener shows ✓ Halal (green), ✗ Not halal (red) or ? Don't know yet,
   big, with one small line under it: "Source: NSE's Nifty500 Shariah
   index, [its date]. Other lists can differ — see why", where "see why"
-  links to /methodology/#disagree (the home page's search box has the
-  same line). Its 501 companies, and the boycott list, open with one
+  links to /methodology/#disagree (the home page's 500 squares have the
+  same line, and the one box adds "Companies: NSE's Nifty500 Shariah
+  index, as of [its date]" under a company's answer). Its 501 companies, and the boycott list, open with one
   "See all" button. The list stays in the page, so Google reads it.
 - **Three answers, three meanings (MAS, 17 November 2026).** ✓ Halal: in
   NSE's Shariah index. ✗ Not halal, in red: a Nifty 500 company that was
@@ -179,10 +180,12 @@ Added by MAS for step 1.3 (30 November 2026):
 
 - **The answer-page pattern** (the zakat answer pages, /zakat/gold/,
   /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/), top to bottom: the
-  answer card first (the answer drawn, with its signs) · what scholars
-  say, as short cards · what people do in practice, as icon cards · one
-  link to the tool · "Still have a doubt? Ask me" and the join line ·
-  Read more · Sources, closed.
+  answer card first (the answer drawn, with its signs) · where the
+  answer is "no" or "scholars differ", "What people do instead", as
+  green-edged cards (step 2.4, below) · what scholars say, as short
+  cards · what people do in practice, as icon cards · one link to the
+  tool · "Still have a doubt? Ask me" and the join line · Read more ·
+  Sources, closed.
 - **Every Shariah point is quoted from the ruling itself**, and the
   ruling is in Sources. A ruling we could not open is not used.
 - **Where scholars differ, both views sit in two cards of the same size**
@@ -217,15 +220,38 @@ the bottom bar:
   Tools · Learn · Ask. Each is a 24px line icon over one small word, the
   bar is 56px tall (plus the phone's own safe area), white, with one thin
   line on top. The tab of the page you are on is green: only Home, Search
-  (the screener), Tools, Learn and Ask light up, so a room page, a
+  (the search page), Tools, Learn and Ask light up, so a room page, a
   calculator or an answer page shows no green tab. The bar steps aside
   while a text box has the keyboard open, and comes back after. Every page
   keeps room at the bottom, so nothing hides behind it. Search leads to
-  /screener/ until step 2.3 builds /search/.
+  /search/, the page of the one box (since step 2.3).
 - **Every room is two taps from any page**: on a computer, one tap on the
   menu; on a phone, Tools or Learn in the bottom bar, then one of the four
   room chips at the top of those pages. The footer of every page lists the
   four rooms too.
+
+Added by MAS for step 2.4 (6 December 2026):
+
+- **After every "no", a way forward.** An answer page whose answer is
+  "no" or "scholars differ" has, right under the answer card, a block
+  titled "What people do instead" (`do-instead`, below): one to three
+  small cards, each an icon, three to five words and one link, with a
+  green edge. It goes in the answer-page pattern straight after the
+  answer card, before what scholars say.
+- **A card says what exists and where to look.** It never says "you
+  should", never names one fund, one company or one product as the
+  choice, never promises a return, and links only to our own pages and
+  tools. It uses only facts already on our pages; a card that needs a
+  new fact waits until MAS has said yes to the fact.
+- **It is not a second "what people do in practice" part.** It moves
+  the best one to three items of that part up under the answer, as
+  cards. The longer part stays where it is.
+- **Where no halal option exists in India, a card says so:** "No halal
+  option exists yet", with the link "Tell me when it exists" → /join/.
+- **Where it is today:** EPF, PPF, NPS, Sukanya Samriddhi, digital gold,
+  the Shariah fund comparison, the loan calculator, and the screener
+  (only for "✗ Not halal"). The three zakat answer pages were not part
+  of step 2.4, so they do not have the block yet.
 
 ## The guide — how the site is built
 
@@ -242,8 +268,10 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The home page: the stock search, the question tiles, the 500 squares, the videos, "Ask me", the newsletter. In Ramadan, the season banner and the season tile (see "The Ramadan switch", below). |
-| `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. |
+| `index.html` | The home page (new in step 2.3), in this order: the headline and its line · **the one box** · the four room tiles (two by two on a phone) · "New here? Start with 3 steps" · the honest strip (three short promises) and the 500 squares · my videos · "Ask me" · the newsletter. In Ramadan, the season banner and (under the four room tiles) the season tile (see "The Ramadan switch", below). On a 360px phone the headline, the box and all four tiles fill the first screen. |
+| `search/` | The Search page (step 2.3): the one box, and every answer for the words in the address (`/search/?q=zakat`), grouped by room. Without JavaScript the box is a plain form and the four rooms are links. Marked noindex, so Google does not list it. The bottom bar's Search tab opens it. |
+| `start/` | The page for MAS's Instagram bio (step 2.3): the logo, one line, big buttons (the three first steps, Ask me, Join), then his newest video. Nothing else. It looks like `/links/`. |
+| `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. Since 6 Dec 2026 (step 2.4) a "What people do instead" block shows under the answer, only when the answer is "✗ Not halal" (the page's own script shows and hides it). It sits outside the `SCREENER ROWS` marks, so the monthly script never touches it. |
 | `halal-stocks/` | How many Indian stocks are halal: the squares, by companies or by market value. |
 | `methodology/` | How a stock is checked: the two-step drawing and "Try it". |
 | `purification-calculator/` | How much to give away from share income. |
@@ -264,8 +292,8 @@ purevesting.com/ask/.
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above). Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
 | `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). Tick boxes on screen; on paper one A4 page with lines to write on (site.css, section 37). A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
-| `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools menu, on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
-| `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. Linked from the debt planner's What next. Not in the menu. Since 6 Dec 2026 (step 2.5). |
+| `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
+| `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -273,11 +301,12 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 40 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 45 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). The site works without it. |
+| `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. |
-| `assets/tools/` | The screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). |
+| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Its words are in section 0, tested by `tests/share-card.test.js` and `tests/debt.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
@@ -285,7 +314,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Raise VERSION by one whenever its PRECACHE list changes: it is now `v7`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). Raise VERSION by one whenever its PRECACHE list changes: it is now `v8`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -298,7 +327,7 @@ purevesting.com/ask/.
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. |
-| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, then runs the checker. See "The page maker", below. Since step 2.1. |
+| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
 | `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
@@ -310,6 +339,8 @@ purevesting.com/ask/.
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
+| `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `plan/`, `data/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, and `partials/` and `templates/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
@@ -359,7 +390,7 @@ and type:
     python3 scripts/build_site.py
 
 (On Windows, if it says Python isn't found, type `python` or `py` instead
-of `python3`.) What it does, in five lines:
+of `python3`.) What it does, in six lines:
 
 1. Copies `partials/header.html`, `partials/footer.html` and (since step
    2.2) `partials/bottom-bar.html` into every page, between that page's
@@ -368,8 +399,11 @@ of `python3`.) What it does, in five lines:
 3. Rewrites `sitemap.xml` from the pages that exist (not noindex pages,
    `404.html` or `offline/`); a page keeps its date unless its own words
    changed.
-4. Changes only what needs changing: a second run changes nothing.
-5. Ends by running the checker.
+4. Writes `assets/data/answers.json`, what the one search box looks in
+   (since step 2.3; see "How the one box works"). A page with no short
+   answer (no `pv-answer` block) stops it.
+5. Changes only what needs changing: a second run changes nothing.
+6. Ends by running the checker.
 
 A new page gets today's date in `sitemap.xml`. So does a page made from
 data when its own words change. Every other page keeps the date it has,
@@ -432,7 +466,9 @@ or the checker, because GitHub's computer does not have Jinja2 yet.
 2. Fill in the per-page block at the top (the title, the description, the
    address three times), the link picture (`og:image`), and the
    structured data under it (the headline, the dates, the last
-   breadcrumb).
+   breadcrumb). Also fill in the page's short answer for the search box,
+   the `pv-answer` line just before `</head>` (see "How the one box
+   works"): without it the page maker stops.
 3. Write the page with the rules above: the answer first, the byline (on
    an article), the sections, "Still have a doubt? Ask me" with the join
    line under it, then Sources, closed. Copy any building block you need
@@ -468,9 +504,8 @@ The menu is part of the header, and the header has one copy:
 
 The footer and the bottom bar work the same way: change
 `partials/footer.html` or `partials/bottom-bar.html`, then run the page
-maker. One word changed there is on every page after the run. When step
-2.3 builds /search/, the bottom bar's Search tab changes from /screener/
-to /search/: one address in `partials/bottom-bar.html`. (A new header,
+maker. One word changed there is on every page after the run. (The bottom
+bar's Search tab opens /search/ since step 2.3.) (A new header,
 footer or bottom bar moves no date in `sitemap.xml`: those dates say when
 a page's own words changed.)
 
@@ -649,6 +684,56 @@ it works with no internet after one visit.
 **The words** on where the money goes are the rulings' own (Sources).
 Change them only with MAS.
 
+### How the one box works
+
+Since step 2.3 (6 Dec 2026). The one box is the round white search bar on
+the home page and on /search/. In six lines:
+
+1. Every page keeps its own short answer in a `pv-answer` block in its
+   `<head>`: the question (`q`), the answer in 2 to 5 words copied from
+   the page's own answer card (`a`), a sign (`sign`: yes, no, differ,
+   open, note or none), a room (`room`: riba, save, invest, zakat or
+   help) and other words people type (`words`).
+2. The page maker (`python3 scripts/build_site.py`) reads those blocks
+   and writes `assets/data/answers.json`. It adds every company of the
+   newest month in `data/shariah-history.csv`, the old names in
+   `data/stock-names.csv` and the extra words in `data/search-words.csv`.
+   Run it after changing any of them; the monthly screener update runs it
+   by itself, so a new month's companies are in the box at once.
+3. `assets/tools/answer-box.js` loads that file the first time the box is
+   tapped, matches what is typed on the phone (nothing typed leaves it),
+   and drops up to six answers under the box. A word it cannot find
+   offers "We don't have this yet. Ask me →", which opens /ask/ with the
+   typed words in the question box.
+4. A company's answer is "Halal — on NSE's Shariah list" or "Not on NSE's
+   Shariah list" and opens the screener; a page's answer is the one the
+   page wrote itself. Without JavaScript the form sends the words to
+   /search/, which lists the four rooms as links.
+5. How a word is matched: capitals, accents and a plural "s" don't
+   matter; "is", "my", "kya", "hai" are left out; a word can mean
+   another (`search-words.csv`); one letter wrong still finds it
+   ("infosis"); exact beats "starts with".
+6. The tests (`tests/answer-box.test.js`, and the answers-file ones in
+   `tests/build-site.test.js`) type zomato, infosys, pf, byaj, zakaat,
+   home loan and nisab, and a word with no answer.
+
+**How to add search words.** Open `data/search-words.csv` (it opens in
+Excel). Each line is a word people type and what it means: `byaj,riba`
+makes "byaj" find the riba pages, because those pages list "riba". What
+it means must be a word the right page already lists in its `words` or
+its question. For a word only one page needs, add it to that page's
+`pv-answer` `words` instead, in small letters. Old company names go in
+`data/stock-names.csv`: `old_name,symbol,note`. Then run the page maker.
+Never put a school of thought, a council or a board in these words (rule
+1), and none of the advice words (rule 2). The page maker refuses them in
+a page's `pv-answer`; in the two CSV files you must watch for them
+yourself.
+
+**Fixing an answer.** A page's answer in the box is copied from the page's
+own answer card. If the card changes, change the `pv-answer` line in the
+same step, then run the page maker. A wrong answer is a wrong fact: tell
+MAS, and it goes in /corrections/.
+
 ### How the debt planner works
 
 /debt-planner/ (step 2.5, 6 Dec 2026).
@@ -658,7 +743,7 @@ Change them only with MAS.
 `neverEndsAlone`, `readRows`, `monthName`, `formatRupees`…) ·
 `assets/tools/debt-page.js` (the screen code) · `tests/debt.test.js` (the
 tests) · section 34 of `assets/site.css` (the shared tool blocks) and
-section 38 (its own layout) · `assets/share-card.js` (the share picture).
+section 45 (its own layout) · `assets/share-card.js` (the share picture).
 
 **The sum, in plain words.** Every month, for every loan that still has
 money owed: the month's interest is added (owed × yearly rate ÷ 12); the
@@ -696,7 +781,7 @@ time. This page only shows the arithmetic."
 **Saved, and offline.** Save keeps the rows on the phone only
 (`purevesting-debt-v1`); "Clear my numbers" deletes them. Nothing typed
 ever leaves the phone. The share picture says "I made my plan to be
-debt-free." and never shows an amount. `sw.js` (v6) keeps the page and its
+debt-free." and never shows an amount. `sw.js` (v8) keeps the page and its
 two scripts, so it works in flight mode after one visit. Without
 JavaScript the rows hide and a note says so.
 
@@ -750,8 +835,8 @@ morning's run puts it back to what the dates say.
 **The parts.** The season banner — "Ramadan: work out your zakat →", a
 thin gold strip under the header — on the home page, /tools/ and /learn/,
 between `<!-- SEASON BANNER START -->` and `<!-- SEASON BANNER END -->`.
-The season tile — "How much zakat do I owe?", the home page's first
-question tile — between `<!-- SEASON TILE START -->` and
+The season tile — "How much zakat do I owe?", shown under the four room
+tiles on the home page (since step 2.3) — between `<!-- SEASON TILE START -->` and
 `<!-- SEASON TILE END -->`. The line "Join and get the zakat checklist."
 on /join/, between `<!-- SEASON JOIN LINE START -->` and
 `<!-- SEASON JOIN LINE END -->`. All three are **off** until about two
@@ -777,13 +862,13 @@ nothing else.)
 automatic switch is broken (three lines):
 1. In `index.html`, find `<!-- SEASON TILE START -->`.
 2. Under it, add a line `<!--`; above `<!-- SEASON TILE END -->`, add a line `-->`.
-3. Run `python3 scripts/check_site.py`, then push: the six usual tiles are back, "Is my stock halal?" first.
+3. Run `python3 scripts/check_site.py`, then push: the season tile is gone, and the four room tiles are alone again.
 
 The ✕ on the banner: a visitor who closes it doesn't see it again on
 that phone for 180 days (the phone remembers; nothing is sent anywhere),
 so next Ramadan it shows again by itself. While the banner shows, the
 gaps at the top of the home page are a little smaller on a phone, so the
-banner and the season tile both fit on the first screen of a 360px
+banner and the four room tiles both fit on the first screen of a 360px
 phone. Without JavaScript the banner shows, without its ✕.
 
 What stays all year: the app's four shortcuts, the zakat share picture
@@ -828,6 +913,13 @@ Copy from the page named in brackets.
   part — `part-what` (what it is), `part-word` (a sign and the answer in a
   word or two), `part-why` (one line). Add `three-parts` for three.
   `data-share-text` holds the same answer in sentences, for the picture.
+- **The one box** (`index.html`, `search/index.html`): `<form class="one-box"
+  id="one-box" action="/search/" method="get" role="search" data-one-box>` with
+  a `one-box-field` (the input and the button) and an empty `<ul
+  class="one-box-list" hidden>`. `assets/tools/answer-box.js` does the rest.
+  The four room tiles: `<a class="tile room-tile">` in a `<div class="tiles
+  room-tiles">`. The honest strip: `<ul class="honest-strip">`. The start
+  page's buttons are the links page's (`links/`).
 - **Signs**: `<span class="sign sign-yes">` ✓ green, "you may";
   `sign-no` ✗ grey, riba; `sign-differ` scales, scholars differ;
   `sign-open` ? no fatwa found; `sign-note` ! good to know; `sign-none` –
@@ -898,7 +990,7 @@ Copy from the page named in brackets.
   =), `sum-value` and `sum-what`; the last line `sum-answer`.
 - **A green or red word in a heading**: `word-green` (only in an H1 or
   H2); `word-red` only for the cost of a loan. On the debt planner the
-  interest amounts take `debt-red` (site.css, section 38, part 3).
+  interest amounts take `debt-red` (site.css, section 45, part 3).
 - **Buttons**: `button` (solid green), `button-quiet` (outlined),
   `button-light` (white, on a dark band).
 - **A step field** (`zakat-calculator/`, since step 1.2): `<div
@@ -1024,6 +1116,26 @@ bottom bar:
   it: `bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px))`,
   as `running-total` and `offline-note` do.
 
+Added in step 2.4 (6 December 2026) — after every "no", a way forward:
+
+- **What people do instead** (`instruments/epf/`, since step 2.4): `<div
+  class="do-instead" id="do-instead">` holding `<h2
+  class="do-instead-title">` and a `<ul class="do-instead-list">`, one
+  `<li>` per card (one to three). A card is `<a class="do-card"
+  href="…">`: an `icon`, `do-card-words` (three to five words) and a
+  `do-card-arrow`; the whole card is the link. Wrap "Shariah-screened"
+  in `<span class="nowrap">` so it never breaks at the hyphen. Where no
+  halal option exists, the card is a `<div class="do-card
+  do-card-none">` with `do-card-text` holding the words and one
+  `do-card-link` ("Tell me when it exists" → /join/; `instruments/nps/`).
+  Put it straight after the answer card, never inside it ("Share as
+  image" sits between the two). On a phone the cards stack, each at
+  least 44px tall; on a computer they sit side by side. Hidden until a
+  script needs it: add `hidden`, and `do-instead-search` for the gap
+  above (`screener/`, which shows it only for "✗ Not halal"). A link to
+  the long list with `data-open-halal` opens the list with the Halal
+  filter on (`screener/`).
+
 Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
 
 - **A loan row** (`debt-planner/`, since step 2.5): `<div class="loan-row
@@ -1032,9 +1144,10 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
   holding three `step-field`s (owed, yearly rate, monthly payment), then a
   `debt-hint` line the script fills in. "Add another loan" is `add-row`.
 - **The debt answer** (`debt-planner/`): `<div class="answer-card
-  debt-answer pv-answer">` — the answer card of section 34 with a blue
-  edge. `pv-answer` is only a name: it marks an answer block and has no
-  style of its own. Inside: `debt-headline` (the big month), `debt-order`
+  debt-answer">` — the answer card of section 34 with a blue edge. (The
+  page's short answer for the search box is the `pv-answer` line in its
+  head, like every page's; the card itself has no such name.) Inside:
+  `debt-headline` (the big month), `debt-order`
   (a numbered card per loan), `debt-squares` (one `<i>` per month),
   `debt-warning` (the red "never ends" line).
 - **A rule card** (`your-rights/`): `<div class="card rule-card">` with

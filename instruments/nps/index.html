@@ -108,6 +108,8 @@
 <meta name="apple-mobile-web-app-title" content="Purevesting">
 
 <script>document.documentElement.classList.add('js');</script>
+<!-- THE ONE BOX — this page's own short answer, in six parts: q = the question the page answers, a = the answer in 2 to 5 words (the page's own answer card), sign = yes, no, differ, open, note or none, room = riba, save, invest, zakat or help, words = other words people type. Visitors never see it. scripts/build_site.py reads it into assets/data/answers.json. Shows on: the answers that drop down from the search box, and /search/. -->
+<script type="application/json" id="pv-answer">{"q":"Is NPS halal?","a":"Three separate questions","sign":"none","room":"save","words":["nps","national pension","national pension system","pension","retirement","kya nps halal hai"]}</script>
 </head>
 
 <body>
@@ -260,6 +262,36 @@
           <p class="part-word"><span class="sign sign-open" aria-hidden="true"></span>No fatwa found</p>
           <p class="part-why">NPS can make you buy one when you leave.</p>
         </div>
+      </div>
+
+      <!-- WHAT PEOPLE DO INSTEAD (MAS, step 2.4, 6 Dec 2026): after every "no",
+           a way forward. The first card says what the page says further down: no
+           Shariah-screened NPS scheme was found. It is not a link; its one link
+           is "Tell me when it exists" (to /join/). The second card goes with "Pay
+           only what is compulsory" in "What people do" below, which stays as it
+           is. A card never says "you should", never names one fund or product as
+           the choice, and links only to our own pages (site.css, section 44).
+           Shows on: this page, right under the answer. -->
+      <div class="do-instead" id="do-instead">
+        <h2 class="do-instead-title">What people do instead</h2>
+        <ul class="do-instead-list">
+          <li>
+            <div class="do-card do-card-none">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .8-1 1.5v.7"/><path d="M12 18h.01"/></svg></span>
+              <span class="do-card-text">
+                <span class="do-card-words">No <span class="nowrap">Shariah-screened</span> NPS scheme yet</span>
+                <a class="do-card-link" href="/join/">Tell me when it exists<svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+              </span>
+            </div>
+          </li>
+          <li>
+            <a class="do-card" href="/compare/shariah-mutual-funds/">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.9A8.5 8.5 0 0 1 20.1 9H15z"/></svg></span>
+              <span class="do-card-words">Compare the <span class="nowrap">Shariah-screened</span> funds</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="byline">
@@ -757,9 +789,8 @@
      Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
      site.js turns the tab of the page you are on green, and hides the bar
      while a text box has the keyboard open (site.css, section 39).
-     SEARCH: the page /search/ arrives in step 2.3. Until then the Search
-     tab opens the stock screener, which has the search box. When /search/
-     exists, change only that one address below.
+     SEARCH: the Search tab opens /search/, the page with the one box that
+     answers any money question (step 2.3).
      The icons are from Lucide (https://lucide.dev), free under the ISC
      licence: pasted in as they are, 24px, 2px lines, round ends. -->
 <nav class="bottom-bar" aria-label="Quick links">
@@ -767,7 +798,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span>Home</span>
   </a>
-  <a class="bottom-tab" href="/screener/">
+  <a class="bottom-tab" href="/search/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <span>Search</span>
   </a>

@@ -1,6 +1,7 @@
 """
 THE PAGE MAKER — keeps the header, the footer and the bottom bar the same on every page,
-makes pages from data, and writes sitemap.xml. Since step 2.1 (6 Dec 2026).
+makes pages from data, writes sitemap.xml, and (since step 2.3) writes the
+answers file the search box reads. Since step 2.1 (6 Dec 2026).
 
     python3 scripts/build_site.py            does the work, then runs the checker
     python3 scripts/build_site.py --check    changes nothing; says what it would change
@@ -8,7 +9,7 @@ makes pages from data, and writes sitemap.xml. Since step 2.1 (6 Dec 2026).
 (Run it from the purevesting-website folder. On Windows, if "python3" is
 not found, type "python" or "py" instead of "python3".)
 
-WHAT IT DOES, IN FIVE LINES
+WHAT IT DOES, IN SIX LINES
   1. The header, the footer and (since step 2.2) the bottom bar a phone
      shows come from ONE copy each: partials/header.html,
      partials/footer.html and partials/bottom-bar.html. The page maker
@@ -19,9 +20,15 @@ WHAT IT DOES, IN FIVE LINES
      date unless its own words changed (a new header or footer is not
      that); a new page gets today's date. It leaves out pages marked
      noindex, 404.html and offline/.
-  4. It changes only what needs changing, so running it twice changes
+  4. It writes assets/data/answers.json (since step 2.3): what the one
+     search box looks in. It is made from the short answer every page
+     keeps in its own pv-answer block, from every company in the newest
+     month of data/shariah-history.csv, from the old company names in
+     data/stock-names.csv and from the extra search words in
+     data/search-words.csv. README.md, "How the one box works", says more.
+  5. It changes only what needs changing, so running it twice changes
      nothing the second time. It never deletes a file.
-  5. It ends by running scripts/check_site.py (the checker).
+  6. It ends by running scripts/check_site.py (the checker).
 
 THE MARKERS. Every page has three pairs of comment lines, each on a line of
 its own, with the header, the footer and the bottom bar between them: a
@@ -117,6 +124,23 @@ SITEMAP_COMMENT = """<!-- SITEMAP — the list of pages Google should read on pu
      page keeps its date here. A new page gets today's date, and so does a
      page made from data when its own words change. A new header, footer or
      bottom bar moves no date. A date you change by hand is kept. -->"""
+
+# THE ANSWERS FILE (step 2.3). The one search box reads it.
+ANSWERS_FILE = "assets/data/answers.json"
+HISTORY_FILE = "data/shariah-history.csv"      # every Nifty 500 company, month by month
+STOCK_NAMES_FILE = "data/stock-names.csv"      # old company names: old_name, symbol, note
+SEARCH_WORDS_FILE = "data/search-words.csv"    # extra search words: word, means
+ANSWER_BLOCK_ID = "pv-answer"                  # the id of the block each page keeps
+
+# The words a pv-answer block may use (README.md, "Signs" and "The four rooms").
+ANSWER_SIGNS = ("yes", "no", "differ", "open", "note", "none")
+ANSWER_ROOMS = ("riba", "save", "invest", "zakat", "help")
+ANSWER_WORDS_MIN, ANSWER_WORDS_MAX = 2, 5      # "a" is 2 to 5 words
+ANSWER_QUESTION_MAX = 80                       # letters in "q"
+
+# Pages that need no pv-answer block: nobody searches for them. (A block on
+# one of them is still read.)
+NO_ANSWER_NEEDED = ("404.html", "offline/index.html", "search/index.html", "start/index.html")
 
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
@@ -369,6 +393,220 @@ def work_out_sitemap(new_pages, pages_with_new_words, old_sitemap):
 
 
 # ==========================================================================
+# THE ANSWERS FILE — what the one search box looks in (step 2.3).
+# Shows on: the answers that drop down from the search box on the home page,
+# on /search/ and on /start/-style pages; the file is assets/data/answers.json.
+#
+# It is made from four things:
+#   1. Each page's own short answer: the block <script type="application/json"
+#      id="pv-answer"> in the page's <head> (see _template.html).
+#   2. Every company in the NEWEST month of data/shariah-history.csv: its
+#      name, its NSE symbol, and whether it is on NSE's Shariah list.
+#   3. Old company names (data/stock-names.csv), so "Zomato" finds Eternal.
+#   4. Extra search words (data/search-words.csv), so "byaj" finds riba.
+# Running this twice gives the same file: there is no date or time inside.
+# ==========================================================================
+
+ANSWER_BLOCK = re.compile(
+    r'<script\s+type="application/json"\s+id="' + ANSWER_BLOCK_ID + r'"\s*>(.*?)</script>', re.S)
+
+
+def read_answer_block(rel_path, text):
+    """The short answer a page keeps in its pv-answer block, as a dict of
+    cleaned-up values, or None if the page has no block. Anything wrong
+    with the block is added to `problems`, saying which page and what."""
+    blocks = ANSWER_BLOCK.findall(text)
+    if not blocks:
+        if rel_path not in NO_ANSWER_NEEDED:
+            problems.append(f'{rel_path} has no short answer for the search box. Add a line like '
+                            f'<script type="application/json" id="{ANSWER_BLOCK_ID}">{{"q":"Is EPF halal?",'
+                            f'"a":"Scholars differ","sign":"differ","room":"save","words":["pf"]}}</script> '
+                            f'just before </head> (_template.html shows it).')
+        return None
+    if len(blocks) > 1:
+        problems.append(f'{rel_path} has {len(blocks)} pv-answer blocks. A page keeps exactly one.')
+        return None
+    try:
+        data = json.loads(blocks[0])
+    except json.JSONDecodeError as problem:
+        problems.append(f'The pv-answer block of {rel_path} is not valid JSON ({problem.msg}). '
+                        f'Look for a missing comma or quote. Inside the words, a quote mark must be written \\".')
+        return None
+    if not isinstance(data, dict):
+        problems.append(f'The pv-answer block of {rel_path} must be written like {{"q":"…","a":"…","sign":"…","room":"…","words":[…]}}.')
+        return None
+
+    # Each page's values, checked one by one. `fine` turns False at the first problem found in this block.
+    fine = True
+
+    def complain(sentence):
+        nonlocal fine
+        fine = False
+        problems.append(f"The pv-answer block of {rel_path}: {sentence}")
+
+    for key in ("q", "a", "sign", "room", "words"):
+        if key not in data:
+            complain(f'"{key}" is missing.')
+    if not fine:
+        return None
+    for key in ("q", "a"):
+        if not isinstance(data[key], str) or not data[key].strip():
+            complain(f'"{key}" must be some words.')
+    if not fine:
+        return None
+    question, answer = data["q"].strip(), data["a"].strip()
+    if len(question) > ANSWER_QUESTION_MAX:
+        complain(f'"q" is {len(question)} letters; the most is {ANSWER_QUESTION_MAX}. Make it a short question.')
+    count = len(answer.split())
+    if not ANSWER_WORDS_MIN <= count <= ANSWER_WORDS_MAX:
+        complain(f'"a" is {count} word{"s" if count != 1 else ""}; it must be {ANSWER_WORDS_MIN} to {ANSWER_WORDS_MAX}. '
+                 f'Copy the short answer from the page\'s own answer card.')
+    if data["sign"] not in ANSWER_SIGNS:
+        complain(f'"sign" must be one of {", ".join(ANSWER_SIGNS)} (it is "{data["sign"]}").')
+    if data["room"] not in ANSWER_ROOMS:
+        complain(f'"room" must be one of {", ".join(ANSWER_ROOMS)} (it is "{data["room"]}").')
+    words = data["words"]
+    if not isinstance(words, list) or not all(isinstance(w, str) and w.strip() for w in words):
+        complain('"words" must be a list of words, like ["pf","provident fund"].')
+        words = []
+    words = [w.strip().lower() for w in words]
+
+    # The house rules, for what the box says (CLAUDE.md "Never" rules 1 and 2). The
+    # checker does the same for a page's own text; the box's words need it too.
+    shown = " ".join([question, answer] + words)
+    for name, match in check_site.find_phrases(shown, check_site.BANNED_NAMES):
+        complain(f'it names "{match.group(0)}". Never name a school of thought, council or board: say "a fatwa" or "scholars".')
+    for phrase, match in check_site.find_phrases(shown, check_site.ADVICE_WORDS):
+        complain(f'it uses the advice words "{match.group(0)}". We explain, calculate and compare facts.')
+    if not fine:
+        return None
+    return {"q": question, "a": answer, "sign": data["sign"], "room": data["room"], "words": words}
+
+
+def read_csv_table(rel_file, columns):
+    """The rows of a small CSV file, as a list of (line number, {column: text}).
+    Raises Stop when the file or a column is missing."""
+    import csv
+    path = SITE / rel_file
+    if not path.is_file():
+        raise Stop(f"{rel_file} is missing.")
+    text, _ = read_page(path)
+    reader = csv.DictReader(text.lstrip("﻿").split("\n"))
+    missing = [c for c in columns if c not in (reader.fieldnames or [])]
+    if missing:
+        raise Stop(f"{rel_file} must have the columns {', '.join(columns)} on its first line "
+                   f"({', '.join(missing)} {'is' if len(missing) == 1 else 'are'} missing).")
+    rows = []
+    for row in reader:
+        if not any((value or "").strip() for value in row.values()):
+            continue                      # an empty line
+        rows.append((reader.line_num, {c: (row.get(c) or "").strip() for c in columns}))
+    return rows
+
+
+def read_newest_companies():
+    """(month, date of the data, companies) from the NEWEST month in
+    data/shariah-history.csv. companies is [(name, symbol, on_list)] in the
+    file's order; on_list is 1 or 0."""
+    rows = read_csv_table(HISTORY_FILE, ["month", "date_of_data", "symbol", "company", "on_list"])
+    if not rows:
+        raise Stop(f"{HISTORY_FILE} has no rows.")
+    newest = max(row["month"] for _, row in rows)
+    companies, dates = [], set()
+    for line, row in rows:
+        if row["month"] != newest:
+            continue
+        if row["on_list"] not in ("0", "1"):
+            raise Stop(f'{HISTORY_FILE}, line {line}: on_list must be 1 or 0 (it is "{row["on_list"]}").')
+        dates.add(row["date_of_data"])
+        companies.append((row["company"], row["symbol"], int(row["on_list"])))
+    return newest, max(dates), companies
+
+
+def short_company_name(name):
+    """A company's name without its legal ending, for the box: "Infosys
+    Ltd." -> "Infosys"."""
+    return re.sub(r"\s+(Ltd\.?|Limited)\s*$", "", name, flags=re.I).strip() or name
+
+
+def work_out_answers(new_pages):
+    """The new text of assets/data/answers.json. new_pages: every page's
+    text, as it will be. Gives back (text, number of pages, number of
+    companies)."""
+    month, as_of, companies = read_newest_companies()
+    on_list = sum(1 for _, _, flag in companies if flag)
+    numbers = {"{in}": str(on_list), "{all}": str(len(companies))}
+
+    # 1. The pages. The order is the pages' order by address, so the file is
+    #    the same every time. "{in}" and "{all}" in an answer become today's counts
+    #    from the newest month (halal-stocks/ says "{in} of {all} pass").
+    pages = []
+    for rel_path in sorted(new_pages):
+        if rel_path == "_template.html":
+            continue                       # the template is not a page
+        found = read_answer_block(rel_path, new_pages[rel_path])
+        if not found:
+            continue
+        for placeholder, value in numbers.items():
+            found["a"] = found["a"].replace(placeholder, value)
+        if "{" in found["a"] or "}" in found["a"]:
+            problems.append(f'The pv-answer block of {rel_path}: "a" has a curly bracket that is not {{in}} or {{all}}.')
+            continue
+        found["url"] = check_site.page_address(rel_path)
+        pages.append({"url": found["url"], "q": found["q"], "a": found["a"], "sign": found["sign"],
+                      "room": found["room"], "words": found["words"]})
+
+    # 2. The old names of companies (data/stock-names.csv): {symbol: [[old name, note]]}.
+    symbols = {symbol for _, symbol, _ in companies}
+    old_names = {}
+    for line, row in read_csv_table(STOCK_NAMES_FILE, ["old_name", "symbol", "note"]):
+        if not row["old_name"] or not row["symbol"]:
+            problems.append(f"{STOCK_NAMES_FILE}, line {line}: each line needs an old_name and a symbol.")
+        elif row["symbol"] not in symbols:
+            notes.append(f"{STOCK_NAMES_FILE}, line {line}: {row['symbol']} is not in the newest month of "
+                         f"{HISTORY_FILE}, so \"{row['old_name']}\" is left out of the search box.")
+        else:
+            old_names.setdefault(row["symbol"], []).append([row["old_name"], row["note"]])
+
+    # 3. The extra search words (data/search-words.csv): {word: what it means}.
+    extra = {}
+    for line, row in read_csv_table(SEARCH_WORDS_FILE, ["word", "means"]):
+        word = row["word"].lower()
+        if not word or not row["means"]:
+            problems.append(f"{SEARCH_WORDS_FILE}, line {line}: each line needs a word and what it means.")
+        elif word in extra:
+            problems.append(f'{SEARCH_WORDS_FILE}, line {line}: "{word}" is there twice.')
+        else:
+            extra[word] = row["means"].lower()
+
+    # 4. The file: one page or one company on each line, so a change
+    #    shows up clearly in git.
+    def line_of(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    company_lines = []
+    for name, symbol, flag in companies:
+        entry = [short_company_name(name), symbol, flag]
+        if symbol in old_names:
+            entry.append(old_names[symbol])
+        company_lines.append(line_of(entry))
+    text = "\n".join([
+        "{",
+        '"madeBy": "scripts/build_site.py (the page maker). Change a page\'s pv-answer block or a file in data/, then run it. Never edit this file.",',
+        f'"asOf": {line_of(as_of)},',
+        '"pages": [',
+        ",\n".join(line_of(page) for page in pages),
+        "],",
+        '"companies": [',
+        ",\n".join(company_lines),
+        "],",
+        f'"extra": {line_of(extra)}',
+        "}",
+    ])
+    return text, len(pages), len(companies)
+
+
+# ==========================================================================
 # WORKING IT ALL OUT — in memory first. Nothing is written until everything
 # is known to be fine.
 # Shows on: every page, and sitemap.xml.
@@ -439,6 +677,14 @@ def work_out_everything():
     if new_sitemap != old_sitemap:
         changes[SITEMAP_FILE] = (new_sitemap, sitemap_break)
 
+    # The answers file the one search box reads (step 2.3).
+    old_answers, answers_break = None, "\n"
+    if (SITE / ANSWERS_FILE).is_file():
+        old_answers, answers_break = read_page(SITE / ANSWERS_FILE)
+    new_answers, answer_pages, answer_companies = work_out_answers(new_pages)
+    if new_answers != old_answers:
+        changes[ANSWERS_FILE] = (new_answers, answers_break)
+
     counts = {
         "hand_written": hand_written,
         "hand_written_changed": sum(1 for f in changes if f in new_pages and f not in made),
@@ -446,6 +692,9 @@ def work_out_everything():
         "made_changed": sum(1 for f in changes if f in made),
         "sitemap_pages": sitemap_pages,
         "sitemap_changed": SITEMAP_FILE in changes,
+        "answer_pages": answer_pages,
+        "answer_companies": answer_companies,
+        "answers_changed": ANSWERS_FILE in changes,
     }
     return changes, counts
 
@@ -515,6 +764,8 @@ def main():
     else:
         print("  Pages made from data: none (the list PAGES_FROM_DATA at the top of this script is empty).")
     print(f"  sitemap.xml: {counts['sitemap_pages']} pages, " + ("rewritten." if counts["sitemap_changed"] else "no change."))
+    print(f"  {ANSWERS_FILE}: {counts['answer_pages']} pages and {counts['answer_companies']} companies, "
+          + ("rewritten." if counts["answers_changed"] else "no change."))
     for note in notes:
         print("  Note: " + note)
     print()

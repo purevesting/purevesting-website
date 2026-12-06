@@ -87,6 +87,8 @@
 <meta name="apple-mobile-web-app-title" content="Purevesting">
 
 <script>document.documentElement.classList.add('js');</script>
+<!-- THE ONE BOX — this page's own short answer, in six parts: q = the question the page answers, a = the answer in 2 to 5 words (the page's own answer card), sign = yes, no, differ, open, note or none, room = riba, save, invest, zakat or help, words = other words people type. Visitors never see it. scripts/build_site.py reads it into assets/data/answers.json. Shows on: the answers that drop down from the search box, and /search/. -->
+<script type="application/json" id="pv-answer">{"q":"Is my stock halal?","a":"Halal or not, per company","sign":"none","room":"invest","words":["screener","stock screener","check stock","stock","stocks","share","shares","company","nse list","shariah list"]}</script>
 </head>
 
 <body>
@@ -224,6 +226,8 @@
            the Nifty 500, so not screened. Since 19 Nov 2026 (MAS), a
            company outside the Nifty 500 that is listed on NSE is named in
            the answer too: "Don't know yet — Dreamfolks Services Limited".
+           Under a "✗ Not halal" answer, "What people do instead" shows
+           (MAS, step 2.4, 6 Dec 2026): the block just below.
            A tools page: no byline. The
            search needs JavaScript, so it stays hidden without it; the list below opens
            either way. A search from the home page arrives here as ?q=...,
@@ -239,6 +243,36 @@
       </div>
 
       <div class="search-answer" id="screener-answer" aria-live="polite" hidden></div>
+
+      <!-- WHAT PEOPLE DO INSTEAD (MAS, step 2.4, 6 Dec 2026): after every "no",
+           a way forward. It is in the page all the time, but hidden: the script
+           below shows it under a "✗ Not halal" answer, and under no other. The
+           first card opens the long list with the Halal button on (the script
+           does that; without it the link goes to the list). The second leads to
+           why halal lists differ. Links only to our own pages (site.css, section
+           44). It has no date or count marked data-screener-…, and sits outside
+           the "SCREENER ROWS" markers, so scripts/update_screener.py leaves it
+           alone.
+           Shows on: this page, under a "✗ Not halal" answer. -->
+      <div class="do-instead do-instead-search" id="do-instead" hidden>
+        <h2 class="do-instead-title">What people do instead</h2>
+        <ul class="do-instead-list">
+          <li>
+            <a class="do-card" href="#list" data-open-halal>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
+              <span class="do-card-words">See the halal companies</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="do-card" href="/methodology/#disagree">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13a2.5 2.5 0 0 0 5 0zM19 7.5 16.5 13a2.5 2.5 0 0 0 5 0z"/></svg></span>
+              <span class="do-card-words">Why lists disagree</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
 
       <!-- EVERY COMPANY, behind one button (MAS, 6 Nov 2026, part 3): two
            columns, the company and the answer (✓ Halal or ✗ Not halal),
@@ -958,6 +992,11 @@
 
   var asOf = document.querySelector('[data-screener-date]').textContent;
 
+  // THE WAY FORWARD (step 2.4): "What people do instead" is already in the
+  // page, hidden. It shows under a "✗ Not halal" answer, and under no other.
+  var wayForward = document.getElementById('do-instead');
+  function showWayForward(show) { if (wayForward) wayForward.hidden = !show; }
+
   // Names people use that differ from NSE's — brands, old names, short
   // forms — pointing to the NSE symbol. Written without spaces or
   // punctuation. Add a line whenever a search for a well-known name finds
@@ -1204,6 +1243,7 @@
   // `picked` is set only when a company was tapped in a list of matches:
   // that company becomes the answer.
   function update(picked) {
+    showWayForward(false);   // hidden first; shown again below for a "Not halal" answer only
     var typed = box.value.trim();
     var cleaned = typed.replace(/^(nse|bse)\s*:\s*/i, '').replace(/\.(ns|bo)$/i, '');
     var q = { c: compact(cleaned), w: words(cleaned) };
@@ -1268,6 +1308,7 @@
     if (!rest.length || top.s > rest[0].s) {
       result.innerHTML = verdict(top.r, typed, top.s < 60, q) + (rest.length
         ? '<p class="search-also">Also matching:</p>' + picks(rest.slice(0, 5)) : '');
+      showWayForward(top.r.answer === 'out');
     } else {
       result.innerHTML = '<p class="search-lead">' + matches.length + ' companies match “' + safeText(typed) + '”. Which one?</p>' +
         picks(matches.slice(0, 10)) +
@@ -1308,6 +1349,24 @@
     });
   }
 
+  // THE FIRST CARD of "What people do instead", "See the halal companies":
+  // opens the long list and turns its Halal button on. It presses the
+  // button itself (click), so the button and the rows stay right, as for a
+  // visitor's own tap. If the list or the button is missing, the link
+  // simply goes to the list.
+  var halalCard = document.querySelector('[data-open-halal]');
+  if (halalCard) {
+    halalCard.addEventListener('click', function (e) {
+      var list = document.getElementById('list');
+      var halalButton = document.querySelector('[data-show="in"]');
+      if (!list || !halalButton) return;
+      e.preventDefault();
+      list.open = true;
+      halalButton.click();
+      list.scrollIntoView();
+    });
+  }
+
   var fromHome = new URLSearchParams(location.search).get('q');
   if (fromHome) { box.value = fromHome; update(); }
 })();
@@ -1327,9 +1386,8 @@
      Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
      site.js turns the tab of the page you are on green, and hides the bar
      while a text box has the keyboard open (site.css, section 39).
-     SEARCH: the page /search/ arrives in step 2.3. Until then the Search
-     tab opens the stock screener, which has the search box. When /search/
-     exists, change only that one address below.
+     SEARCH: the Search tab opens /search/, the page with the one box that
+     answers any money question (step 2.3).
      The icons are from Lucide (https://lucide.dev), free under the ISC
      licence: pasted in as they are, 24px, 2px lines, round ends. -->
 <nav class="bottom-bar" aria-label="Quick links">
@@ -1337,7 +1395,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span>Home</span>
   </a>
-  <a class="bottom-tab" href="/screener/">
+  <a class="bottom-tab" href="/search/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <span>Search</span>
   </a>

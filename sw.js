@@ -31,6 +31,11 @@
    - The four room pages (since step 2.2: /riba/, /save/, /invest/ and
      /zakat/): saved the same way, so the way into every tool opens in
      flight mode too.
+   - The one box (since step 2.3): its answers, /assets/data/answers.json,
+     are fetched fresh while the phone is online, the same way as the
+     rates, and the last saved copy is used only offline. The Search page
+     (/search/), the start page (/start/) and the box's script are saved
+     the first time anyone visits, so the box answers in flight mode too.
    - The debt planner (since step 2.5): the page and its two scripts are
      saved the same way, so it works in flight mode too. Its numbers never
      leave the phone, so there is nothing else to fetch.
@@ -45,7 +50,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v7';
+var VERSION = 'v8';
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -54,12 +59,16 @@ var ZAKAT_URL = '/zakat-calculator/';         // the zakat calculator (step 1.2)
 var INTEREST_URL = '/interest-to-give-away/';  // interest to give away (step 1.3)
 var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
 var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
+var ANSWERS_URL = '/assets/data/answers.json';  // what the one search box looks in (step 2.3)
+var SEARCH_URL = '/search/';                   // the Search page (step 2.3)
+var START_URL = '/start/';                     // the page for the Instagram bio (step 2.3)
 
 // Saved the moment the app is installed (or the site is first visited), so
 // the home page, the "you're offline" page, the four room pages, the zakat
 // calculator (with its scripts and the rates), the interest tool (with its
-// scripts), Nisab today and the debt planner (with its scripts) open even
-// with no internet.
+// scripts), Nisab today, the debt planner (with its scripts), and (since step
+// 2.3) the Search page and the start page, with the one box's script and
+// answers, open even with no internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
@@ -71,6 +80,8 @@ var PRECACHE = [
   INTEREST_URL,
   NISAB_URL,
   DEBT_URL,
+  SEARCH_URL,
+  START_URL,
   '/assets/site.css',
   '/assets/site.js',
   '/assets/share-card.js',
@@ -81,7 +92,9 @@ var PRECACHE = [
   '/assets/tools/interest-page.js',
   '/assets/calc/debt.js',
   '/assets/tools/debt-page.js',
+  '/assets/tools/answer-box.js',
   RATES_URL,
+  ANSWERS_URL,
   '/assets/fonts/bricolage-grotesque-latin-wght.woff2',
   '/assets/fonts/plus-jakarta-sans-latin-wght.woff2',
   '/assets/fonts/bricolage-grotesque-rupee-wght.woff2',
@@ -91,7 +104,8 @@ var PRECACHE = [
 ];
 
 // The pages in that list; they go in the pages store.
-var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL, DEBT_URL];
+var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL,
+                      DEBT_URL, SEARCH_URL, START_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */
@@ -149,6 +163,13 @@ self.addEventListener('fetch', function (event) {
   // only offline. "no-cache" makes the browser ask the site every time,
   // even if it kept a copy of its own.
   if (url.pathname === RATES_URL) {
+    event.respondWith(freshFirst(new Request(request, { cache: 'no-cache' })));
+    return;
+  }
+
+  // The one box's answers (step 2.3): the same way as the rates. The page
+  // asks for them with fetch(), so they have no "kind" of their own below.
+  if (url.pathname === ANSWERS_URL) {
     event.respondWith(freshFirst(new Request(request, { cache: 'no-cache' })));
     return;
   }
