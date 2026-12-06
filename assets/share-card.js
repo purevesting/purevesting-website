@@ -39,18 +39,27 @@
      5. Sharing — share sheet on phones, download everywhere else
      6. Start-up — waits for the fonts and logo, then adds the button
      7. The zakat picture — drawn in three sizes, for the zakat calculator
+     8. The debt picture — the same three sizes, for the debt planner
 
-   Section 0, before them all, holds the zakat picture's words: plain
-   code with no page in it, so the tests can load it in Node.
+   THE DEBT PICTURE (step 2.5, MAS, 6 Dec 2026): "I made my plan to be
+   debt-free", with our logo, a few squares that fill with green as loans
+   close, and purevesting.com/debt-planner, in the same three sizes. It
+   shows NO amount, ever, and has no switch to add one. The debt planner's
+   screen code (assets/tools/debt-page.js) asks for it through
+   window.PurevestingShare (section 8). Its words are in section 0 too.
+
+   Section 0, before them all, holds the pictures' words: plain code with
+   no page in it, so the tests can load it in Node.
    ========================================================================== */
 
 
-/* 0. THE ZAKAT PICTURE'S WORDS ===========================================
-   Shows on: the zakat calculator's share picture.
-   What the picture says, and its three sizes. zakatWords() gives back the
-   words for one picture: the amount is there ONLY when "Show my amount"
-   is on and there is an amount; otherwise it is null and the picture
-   has no amount at all. */
+/* 0. THE PICTURES' WORDS =================================================
+   Shows on: the zakat calculator's share picture, and the debt planner's.
+   What each picture says, and the three sizes. zakatWords() gives back
+   the words for one zakat picture: the amount is there ONLY when "Show
+   my amount" is on and there is an amount; otherwise it is null and the
+   picture has no amount at all. debtWords() is the debt picture's: it
+   takes nothing and has no amount to show, so none can ever get in. */
 
 var ShareCardWords = (function () {
   'use strict';
@@ -73,7 +82,40 @@ var ShareCardWords = (function () {
     };
   }
 
-  return { ZAKAT_SIZES: ZAKAT_SIZES, zakatWords: zakatWords };
+  // The debt picture (step 2.5): "I made my plan to be debt-free", over
+  // two lines. No amount, no figure of any kind: it takes no input.
+  // shareText is what the phone's share sheet sends with the picture.
+  function debtWords() {
+    return {
+      firstLine: 'I made my plan',
+      secondLine: 'to be debt-free.',
+      address: 'purevesting.com/debt-planner',
+      shareText: 'I made my plan to be debt-free. https://purevesting.com/debt-planner'
+    };
+  }
+
+  // The squares of the debt picture, in reading order, for `count`
+  // squares: l grey until the first loan closes (about a third of the
+  // way), t pale green after it, and G green on the squares where a loan
+  // closes (a third, two thirds, and the last one). It fills as loans
+  // close, like the planner's own row of squares.
+  function debtSquares(count) {
+    var firstClose = Math.round(count * 0.35);
+    var secondClose = Math.round(count * 0.7);
+    var colours = '';
+    for (var i = 0; i < count; i++) {
+      if (i === firstClose || i === secondClose || i === count - 1) colours += 'G';
+      else colours += i < firstClose ? 'l' : 't';
+    }
+    return colours;
+  }
+
+  return {
+    ZAKAT_SIZES: ZAKAT_SIZES,
+    zakatWords: zakatWords,
+    debtWords: debtWords,
+    debtSquares: debtSquares
+  };
 })();
 
 // Lets the tests (in Node) load this same file. In a browser this line
@@ -112,7 +154,8 @@ if (typeof module !== 'undefined' && module.exports) {
     bone: '#FAF7F0', white: '#FFFFFF', ink: '#1A1814', ink2: '#5B5951',
     ink3: '#6E6B60', line: '#E7E1D4', green: '#0E9E6E',
     greenDeep: '#0A7F58', greenTint: '#D7F2E6', greenInk: '#0A5B41',
-    goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF4D9'
+    goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF4D9',
+    skyDeep: '#0B6FAA', skyInk: '#0C4766', skyTint: '#E4F2FB'
   };
 
   var FONT = {                // the fonts from site.css
@@ -985,11 +1028,122 @@ if (typeof module !== 'undefined' && module.exports) {
     shareFile(file, 'Zakat calculator', 'I worked out my zakat. Have you? https://purevesting.com/zakat');
   }
 
-  // What the zakat calculator's screen code may use.
+
+  /* 8. THE DEBT PICTURE ==================================================
+     Shows on: the debt planner, when Share is tapped.
+     One picture, never with an amount: the cream page, a pale blue circle,
+     the logo and name, "I made my plan" and, in green, "to be
+     debt-free.", a few squares that fill with green as loans close (grey,
+     then pale green, then green), and purevesting.com/debt-planner at the
+     bottom. The same three sizes and the same places as the zakat picture
+     (section 7), so it sits the same way in WhatsApp, Instagram and
+     Stories. It takes no amount, so none can get in. */
+
+  function drawDebtSquares(ctx, x, y, layout) {
+    var sq = layout.squares;
+    var colours = ShareCardWords.debtSquares(sq.across * sq.down);
+    var paint = { l: C.line, t: C.greenTint, G: C.green };
+    for (var row = 0; row < sq.down; row++) {
+      for (var col = 0; col < sq.across; col++) {
+        ctx.fillStyle = paint[colours.charAt(row * sq.across + col)];
+        roundRect(ctx, x + col * (sq.size + sq.gap), y + row * (sq.size + sq.gap), sq.size, sq.size, sq.size * 0.2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Draws one debt picture and gives back the canvas.
+  // sizeName: 'wide', 'square' or 'story'.
+  function drawDebtPicture(sizeName) {
+    var size = ShareCardWords.ZAKAT_SIZES[sizeName] || ShareCardWords.ZAKAT_SIZES.wide;   // the same three sizes
+    var layout = ZAKAT_LAYOUT[sizeName] || ZAKAT_LAYOUT.wide;
+    var words = ShareCardWords.debtWords();
+    var W2 = size.width, H2 = size.height, pad = layout.pad;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W2;
+    canvas.height = H2;
+    var ctx = canvas.getContext('2d');
+    ctx.textBaseline = 'top';
+
+    // The cream page, and a pale blue circle in the top right corner.
+    ctx.fillStyle = C.bone;
+    ctx.fillRect(0, 0, W2, H2);
+    ctx.fillStyle = C.skyTint;
+    ctx.beginPath();
+    ctx.arc(W2 - pad * 0.6, pad * 0.6, Math.min(W2, H2) * 0.42, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // The logo and name, top left.
+    drawBrand(ctx, pad, layout.top, layout.brand);
+    var brandBottom = layout.top + 56 * layout.brand;
+
+    // The address at the bottom, with a thin line above it.
+    var addressSize = Math.round(layout.title * 0.4);
+    var addressY = H2 - layout.bottom - addressSize * 1.2;
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, addressY - addressSize * 0.8);
+    ctx.lineTo(W2 - pad, addressY - addressSize * 0.8);
+    ctx.stroke();
+    ctx.font = font(700, addressSize, FONT.body);
+    ctx.fillStyle = C.greenDeep;
+    ctx.fillText(words.address, pad, addressY);
+
+    // The width the words may take: beside the squares on a wide picture,
+    // the whole width otherwise.
+    var wide = sizeName === 'wide';
+    var textWidth = wide ? W2 - pad * 3 - squaresWidth(layout) : W2 - pad * 2;
+
+    // The two lines, each wrapped to that width.
+    ctx.font = font(800, layout.title, FONT.display);
+    var lineH = layout.title * 1.08;
+    var first = wrap(ctx, words.firstLine, textWidth);
+    var second = wrap(ctx, words.secondLine, textWidth);
+    var titleH = (first.length + second.length) * lineH;
+    var gap = layout.title * 0.5;
+
+    // Everything between the logo and the address is centred in that
+    // space, top to bottom.
+    var spaceTop = brandBottom + gap;
+    var spaceBottom = addressY - addressSize * 0.8 - gap;
+    var room = spaceBottom - spaceTop;
+    var blockH = titleH + (wide ? 0 : squaresHeight(layout) + gap * 1.4);
+    var y = spaceTop + Math.max(0, (room - blockH) / 2);
+
+    if (wide) {
+      var sqY = spaceTop + Math.max(0, (room - squaresHeight(layout)) / 2);
+      drawDebtSquares(ctx, W2 - pad - squaresWidth(layout), sqY, layout);
+    } else {
+      drawDebtSquares(ctx, pad, y, layout);
+      y += squaresHeight(layout) + gap * 1.4;
+    }
+
+    ctx.font = font(800, layout.title, FONT.display);
+    ctx.fillStyle = C.ink;
+    first.forEach(function (line) { ctx.fillText(line, pad, y); y += lineH; });
+    ctx.fillStyle = C.green;
+    second.forEach(function (line) { ctx.fillText(line, pad, y); y += lineH; });
+
+    return canvas;
+  }
+
+  // Shares one debt picture (or downloads it on a computer). Call it
+  // straight from a tap: a phone opens the share sheet only then.
+  function shareDebtPicture(sizeName) {
+    var canvas = drawDebtPicture(sizeName);
+    var file = canvasToFile(canvas, 'purevesting-debt-plan-' + sizeName + '.png');
+    shareFile(file, 'Debt planner', ShareCardWords.debtWords().shareText);
+  }
+
+  // What the zakat calculator's and the debt planner's screen code may use.
   window.PurevestingShare = {
     canShareFiles: CAN_SHARE_FILES,
     whenReady: function (then) { allReady.then(then); },
     drawZakatPicture: drawZakatPicture,
-    shareZakatPicture: shareZakatPicture
+    shareZakatPicture: shareZakatPicture,
+    drawDebtPicture: drawDebtPicture,
+    shareDebtPicture: shareDebtPicture
   };
 })();

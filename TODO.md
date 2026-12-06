@@ -384,7 +384,49 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       section 44, not 38). The page maker finds nothing to change.
       Checker 0 ERROR (the same 4 WARN, item 16); tests 127 of 127 pass.
       What is left for MAS: section 0, item 41.
-- [ ] **2.5 Debt planner and your rights**
+- [x] **2.5 The debt planner and "Your rights"** — done 6 Dec 2026, on
+      branch claude/tender-archimedes-t2yoc9 (the branch this session was
+      given, built on main with steps 2.1 to 2.4). Live 6 Dec 2026 (MAS:
+      "go live"; one commit on main, a squash of the branch). Two new
+      pages:
+      **/debt-planner/**, "When will I be debt-free?": one row per loan or
+      card (a name, what is still owed, the yearly rate, the monthly
+      payment) and "Extra I can pay each month"; the answer is "Debt-free
+      in [month year]" and how much less interest than paying only the
+      monthly payments, then "Close them in this order" (highest rate
+      first, the month each loan closes), a row of squares, Save · Share ·
+      What next and "Print my plan". Red only for the interest amounts and
+      for "At this payment this loan never ends." The sum is in
+      `assets/calc/debt.js` (tested in `tests/debt.test.js`: MAS's three
+      loans give 22 months, ₹55,857 interest and months 9, 21, 22 with
+      ₹5,000 extra; 37 months and ₹1,08,638 on their own payments; 15
+      months sooner and ₹52,781 less), the screen code in
+      `assets/tools/debt-page.js`. **/your-rights/**, "What may a loan
+      recovery agent do?": the answer first, then one card per rule (what
+      an agent may do, what an agent may not, loan apps, "Nobody can
+      waive your loan for a fee"), each with the lenders it covers and
+      RBI's source and date, and "If a rule is broken" (the lender's
+      complaint desk, then RBI's complaint system). Every rule was read on
+      RBI's own pages; two of them start only on 1 January 2027 and are
+      marked so. **Where they are linked:** both in the "Loans & riba" list
+      of the menu (`partials/header.html`; the planner also in the Tools
+      list), a third "start" tile and two "Everything in this room" tiles
+      on /riba/, a tile on /tools/, and the planner as the second card of
+      "What people do instead" on /loan-calculator/ ("Plan all your loans
+      together"). Both pages have the room link "Loans & riba" above the
+      heading and a `pv-answer` line, so the one box finds them (type
+      "debt" or "recovery agent"); both are in sitemap.xml (the page maker
+      wrote it). Also: two link pictures in `assets/og/`, the planner's
+      share picture (`assets/share-card.js`, never an amount), site.css
+      section 45, and `sw.js` v8, so the planner works in flight mode
+      after one visit. Checks: tests 171 of 171 pass (44 of them new);
+      checker 0 ERROR (the same 4 WARN, item 16); the page maker finds
+      nothing to change; no sideways scrolling at 360 px on any of the 45
+      pages, and at 390 and 1280 px on the two new ones; on a 360 × 640
+      phone the first row, the extra box and the answer with its "less
+      interest" line sit above the bottom bar; the "never ends" warning
+      is red; the planner works with the internet off. What is left for
+      MAS: section 0, item 44.
 - [ ] **2.6 Check-up page**
 - [ ] **2.7 Ask with automatic reply**
 - [ ] **2.8 Trust pages**
@@ -402,7 +444,11 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.4 of the plan above: "What people do
+Last updated: 6 December 2026, step 2.5 of the plan above: the debt planner
+at /debt-planner/ and the answer page /your-rights/, with the planner's
+maths in `assets/calc/debt.js` and its tests (site.css section 45; what is
+left for MAS: section 0, item 44). Before that, the same day, step 2.4 of
+the plan above: "What people do
 instead" under the answer on eight pages (site.css section 44; what is
 left for MAS: section 0, item 41). Before that, the same day, step 2.3 of
 the plan above, the new
@@ -1347,6 +1393,94 @@ decision only he can make.
          shows in search results. Say if that counts as repeating the "not
          advice" line (CLAUDE.md, rule 7).
 
+- [ ] **44. Step 2.5: look, read, decide (added 6 Dec, step 2.5).**
+      **A. Look at the planner.** It is live: open
+      purevesting.com/debt-planner/ (a branch preview is not needed any
+      more).
+      1. Open **/debt-planner/**. In Loan 1 pick **Credit card**, type
+         **60000**, **42**, **3000**. Tap **Add another loan**, pick
+         **Personal loan**: **200000**, **16**, **7000**. Tap it again,
+         pick **Bike or car loan**: **80000**, **11**, **3500**. In
+         "Extra I can pay each month" type **5000**.
+      2. You see "Debt-free in October 2028" (that is what it says if you
+         look in December 2026; the month moves with today's date), then
+         "₹52,781 less interest" and "15 months sooner than paying only
+         each loan's own payment". The order: Credit card (month 9),
+         Personal loan (month 21), Bike or car loan (month 22). The last
+         line says: "Interest still to pay: ₹55,857. With own payments
+         only: ₹1,08,638."
+      3. Now change the card's "Still owed" to **100000**. A red line
+         shows under the card's boxes: "At this payment this loan never
+         ends. The interest alone is ₹3,500 a month." The plan still ends
+         (the last cards say month 26), because your ₹5,000 extra and the
+         other loans' payments go to the card. The answer says so:
+         "Paying only each loan's own payment, this does not end. This
+         plan ends it by moving money between the loans."
+      4. To see a plan that really never ends: open /debt-planner/ again
+         (if your old numbers come back, tap **Clear my numbers**), type
+         only one loan, **Credit card**, **100000**, **42**, **3000**, and
+         leave the extra box empty. The answer says "This does not end",
+         then "Do this instead: pay more than the interest on your Credit
+         card, which is ₹3,500 a month. The extra box can do it." The red
+         line shows under the card's boxes.
+      5. Tap **Share**: the picture says "I made my plan to be debt-free"
+         and shows no amount.
+      6. On the home page tap the box and type **debt**: the planner
+         comes first. Type **recovery agent**: /your-rights/.
+      **B. Read /your-rights/ once, slowly.** Every rule comes from RBI's
+      own pages, with RBI's date, and the Sources part (closed, at the
+      bottom) has the links. Tell the website chat anything that reads
+      wrong. It explains legal rules, so you may like a lawyer you trust
+      to read it. Please also tap each RBI link in
+      Sources once: the build machine could not open two of them
+      (sachet.rbi.org.in and cms.rbi.org.in). Both addresses are written
+      exactly as RBI's own pages give them.
+      **C. Two things to decide.**
+      1. **The "go through it with me on a call" block** on the planner is
+         switched off, inside comment marks, until the check-up page is
+         live. Easiest: ask the website chat "switch on the call block".
+         By hand: on github.com open **debt-planner/index.html** → the
+         pencil → find "MAS: remove the comment marks" → delete that whole
+         line and, a few lines below, the line that says only `-->` → in
+         the block, change the button's address `/ask/` to the check-up
+         page's address → **Commit changes**. "A family that has already
+         missed payments never pays for a check-up." stays in the block.
+      2. **/your-rights/ is not on /learn/.** It is in the "Loans & riba"
+         list of the menu, on /riba/ and linked from the planner's "What
+         next". Say if you want a card on /learn/ too.
+      **D. Words I chose — say if you want any the other way.**
+      (a) The brief's line "The loan with the highest rate costs you the
+      most each month." is not true in rupees for your own example (the
+      personal loan's ₹2,667 is more than the card's ₹2,100), so the page
+      says "On the loan with the highest rate, each rupee you owe costs
+      you the most every month." (b) RBI's list of lending apps is not an
+      approval and RBI says it does not check it, so the page says "run
+      by a lender RBI regulates" and links RBI's list. (c) RBI calls two
+      kinds of lender "co-operative banks"; the house rule says never call
+      a co-operative a bank, so the page says "co-operative lenders that
+      RBI regulates". (d) Month 1 is the next month. The row of squares has
+      one square a month up to 10 years, then one a year; the printed plan
+      has tick boxes for 30 years, then "and so on". (e) Red is also used
+      for "less interest" and "interest still to pay", because they are
+      interest amounts. (f) A loan with no name is "Loan 1", "Loan 2"…
+      (g) The call block's button points to /ask/ until the check-up page
+      exists. (h) On /loan-calculator/ the planner is the second card of
+      "What people do instead" (step 2.4 left room for it), not a separate
+      "Do this instead" box. (i) The planner's words in the one box are
+      "debt", "pay off loans", "credit card debt", "qarz" and a few more;
+      it does not use "loan" or "home loan", so those still find the loan
+      calculator first. (j) The planner's short answer in the box is "Your
+      debt-free month" (a tool says what it works out); /your-rights/
+      says "Contact you, politely", the first words of its answer card.
+      (k) On a 360 × 640 phone the planner's gaps are a little tighter
+      (site.css, section 45, part 7) so that the "less interest" line
+      stays above the bottom bar.
+      **E. Branch name:** CLAUDE.md asks for a branch named after the step
+      (step-2-5). This session was given claude/tender-archimedes-t2yoc9,
+      so the work was there. It is now one commit on main.
+      **F. Send the sitemap to Google again** (item 39, A). It now has
+      /debt-planner/ and /your-rights/.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -1546,6 +1680,17 @@ Each one says what to send or change, and where.
 
 ### Every few months
 
+- [ ] **/your-rights/ against RBI's own pages (since step 2.5).** Open
+      each link in the Sources part of /your-rights/. If one no longer
+      opens, or RBI has published a newer direction on how lenders
+      recover loans, tell the website chat: a rule goes on the page only
+      if it can be read on RBI's own pages, and each card keeps its RBI
+      date. **On or after 1 January 2027** (when RBI's amendment
+      directions of 6 August 2026 start) say "rewrite /your-rights/ in
+      the present tense": it drops the "In force now" and "Starts 1 Jan
+      2027" markers, says "from 1 January 2027" only where it still
+      helps, and changes the "Last updated" date, `dateModified` and the
+      sitemap date together.
 - [ ] **The zakat pages' rulings still open (since step 1.3).** Open each
       link in the Sources part of /zakat/gold/, /zakat/shares-mutual-funds/,
       /zakat/pf-ppf-nps/ and /interest-to-give-away/. If one no longer

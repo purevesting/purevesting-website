@@ -63,6 +63,9 @@
      43. The start page — the page for the Instagram bio (/start/, step 2.3)
      44. What people do instead — after every "no", a way forward: one to
          three small green-edged cards right under the answer (step 2.4)
+     45. The debt planner and "Your rights" — the loan rows, the answer
+         in blue and red, the order, the month squares, print my plan,
+         the rule cards (step 2.5)
    ========================================================================== */
 
 
@@ -171,7 +174,9 @@
   --amber-soft: #FDE1AE;  /* the highlighter wash behind a word */
 
   /* --- Red: for the cost of a loan, on /loan-calculator/ (MAS, 6 Oct),
-     and for the screener's "✗ Not halal" (MAS, 17 Nov 2026). Never on
+     for the screener's "✗ Not halal" (MAS, 17 Nov 2026), and for what
+     interest costs on /debt-planner/: its interest amounts and the
+     warning that a loan never ends (MAS, 6 Dec 2026). Never on
      investment figures or returns. --- */
   --danger:      #C2362B;
   --danger-tint: #FCE4E1;
@@ -6989,6 +6994,483 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   max-width: 40rem;
   margin-top: var(--space-4);
 }
+/* 45. THE DEBT PLANNER AND "YOUR RIGHTS" ==================================
+   Shows on: /debt-planner/ and /your-rights/ (step 2.5, MAS, 6 Dec 2026).
+   They reuse section 34 (the tool blocks: step fields, the answer card,
+   Save · Share · What next, print) and sections 32 and 36 (the answer
+   drawn, signs, cards). This part adds only what they need on top:
+
+   1. THE PLANNER'S LAYOUT: the rows and the answer, one under the other
+      on a phone, side by side on a computer. Hidden without JavaScript (a
+      plain note shows instead).
+   2. A LOAN ROW: "Loan 1" and its name on one line, then three boxes side
+      by side, even on a 360px phone (the ₹ and % sit in the labels, so
+      the boxes keep their room). The line under a row is grey; "is-never"
+      makes it red.
+   3. RED, only for what interest costs, as in the loan calculator: the
+      interest amounts ("debt-red") and the warning that a loan never ends
+      (MAS, step 2.5). Never for anything else on these pages.
+   4. THE ANSWER: a blue edge instead of gold (gold is for zakat), the
+      month of being debt-free big, the "less interest" figure big and red.
+   5. THE ORDER: one numbered card per loan, highest rate first.
+   6. THE SQUARES: one small square per month, the same look as the squares
+      of section 17; the month a loan closes is green and numbered, and
+      the squares after it are tinted.
+   7. A PHONE'S FIRST SCREEN: the first row, the extra box and the answer's
+      big text, even on a 360px phone (less air, a smaller heading).
+   8. PRINT MY PLAN: the printed page's tick boxes, one per month.
+   9. YOUR RIGHTS: one card per rule, with its sign, who it covers and its
+      RBI source and date.
+   ========================================================================== */
+
+/* 1. THE PLANNER'S LAYOUT. */
+.debt-page h1 { margin-bottom: var(--space-2); }
+.debt-page .standfirst { margin-bottom: var(--space-4); }
+
+.debt-layout { display: none; }
+
+.js .debt-layout {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.debt-form,
+.debt-rows { display: grid; gap: var(--space-3); }
+
+/* 2. A LOAN ROW. */
+.debt-row {
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.debt-row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.debt-row-head .loan-name { flex: none; }
+
+.debt-kind {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 1rem;                 /* 16px or more stops iPhones zooming in */
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.debt-kind:focus {
+  border-color: var(--sky-deep);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+  outline: none;
+}
+
+.debt-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.debt-fields .step-input { padding: var(--space-2); }   /* narrow boxes: less air inside */
+
+.debt-row .step-hint {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.debt-row .step-hint.is-never {
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  color: var(--danger-ink);
+  background: var(--danger-tint);
+  border-radius: var(--radius-sm);
+}
+
+/* 3. RED: only for what interest costs. */
+.debt-red {
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* 4. THE ANSWER. */
+.debt-answer::before { background: var(--sky-deep); }
+.debt-answer .answer-label { color: var(--sky-ink); }
+
+/* The links page (section 35) styles every ".link-button" as a big white
+   card, which also catches the small text-link buttons of section 34
+   ("Print my plan", "Clear my numbers", "Send the link only"). In the
+   planner's answer they stay plain text links, as section 34 meant. */
+.debt-answer .link-button {
+  display: inline-flex;
+  min-height: var(--tap);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.debt-answer .link-button:hover { border-color: transparent; box-shadow: none; }
+.debt-answer .link-button:active { transform: none; }
+.debt-answer .answer-more .link-button { color: var(--green-deep); }
+
+.debt-result {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.debt-headline {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.debt-headline-words {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.debt-headline .big-number {
+  font-size: min(2.75rem, 9vw);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.debt-headline .big-number.is-never { font-size: min(1.9rem, 7.2vw); }
+
+.debt-saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+.debt-saved .big-number {
+  font-size: min(2rem, 8vw);
+  line-height: 1.1;
+}
+
+.debt-saved-words {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.debt-warning {
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  color: var(--danger-ink);
+  background: var(--danger-tint);
+  border-radius: var(--radius-sm);
+}
+
+.debt-instead,
+.debt-calm {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 5. THE ORDER. */
+.debt-order-title {
+  margin: var(--space-3) 0 0;
+  font-size: 1.05rem;
+  color: var(--sky-ink);
+}
+
+.debt-order {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.debt-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  background: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.debt-step-number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--sky-deep);
+  border-radius: 50%;
+}
+
+.debt-step-name {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.debt-step-rate {
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;          /* "· 16% a year" wraps as one piece */
+}
+
+.debt-step-line {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.debt-step-line strong { color: var(--ink); }
+
+/* 6. THE SQUARES. */
+.debt-squares {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(1.45rem, 1fr));
+  gap: 3px;
+  margin-top: var(--space-2);
+}
+
+.debt-squares:empty { display: none; }
+
+.debt-squares i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--white);
+  background: var(--line);
+  border-radius: 3px;
+  transition: background-color 300ms ease;
+}
+
+.debt-squares i.is-after { background: var(--green-tint); }
+.debt-squares i.is-closing { background: var(--green-deep); }
+
+/* A new square pops in; the ones already there only change colour. */
+.debt-squares i.is-new { animation: debt-square-in 260ms var(--ease) var(--d, 0ms) both; }
+
+@keyframes debt-square-in {
+  from { opacity: 0; transform: scale(0.5); }
+}
+
+/* 7. A PHONE'S FIRST SCREEN. On a 360 x 640 phone the header (49px), the
+   room link, the first row, the extra box, and the big answer with its
+   "less interest" line all sit above the bottom bar (56px, section 39).
+   The tighter gaps below are what make that fit. */
+@media (max-width: 45.99em) {
+  .debt-page { padding-top: var(--space-4); }
+  .debt-page h1 { font-size: 1.6rem; }              /* one line on a 360px phone */
+  .debt-page .standfirst { margin-bottom: var(--space-2); line-height: 1.45; }
+  .js .debt-layout { gap: var(--space-2); }
+  .debt-form,
+  .debt-rows { gap: var(--space-2); }
+  .debt-answer { padding-top: var(--space-2); }
+  .debt-headline { gap: 0; }
+  .debt-headline-words { line-height: 1.25; }
+}
+
+@media (min-width: 46em) {
+  .js .debt-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    max-width: 64rem;
+  }
+}
+
+/* 8. PRINT MY PLAN. The printed page holds the answer card: the date, the
+   order, the squares, then a tick box for every month. */
+.debt-printed h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 1rem;
+}
+
+.debt-ticks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.debt-ticks li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.debt-ticks .debt-tick-more {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  border-bottom: 0;
+}
+
+.debt-tick-box {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  transform: translateY(0.12rem);
+}
+
+@media print {
+  .js .debt-layout { display: block; }
+  .debt-squares i,
+  .debt-step-number { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* 9. YOUR RIGHTS (/your-rights/). The answer at the top is section 32's
+   "answer drawn". Under it, one card per rule: a sign (green ✓ or grey ✗)
+   with the rule in a few words, one or two plain sentences, and a small
+   grey foot that says which lenders it covers and where it comes from
+   (RBI, and its date). "In force now" is green; a rule that starts later
+   says when. A card can also hold a "Do this instead" box. */
+.rule-grid { gap: var(--space-3); }
+
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.rule-card > * { margin: 0; }
+
+.rule-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.rule-title .sign {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.05rem;
+  background-size: 1rem;
+}
+
+.rule-card p {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* The foot of a card: who it covers, then its source and date. It sits at
+   the bottom of the card, so a row of cards lines up. */
+.rule-card > .rule-meta {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.rule-now { font-weight: 700; color: var(--green-ink); }
+
+/* "Do this instead": a pale blue box, inside a card or on its own. */
+.rule-instead {
+  padding: var(--space-3);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--sky-ink);
+  background: var(--sky-tint);
+  border-radius: var(--radius-sm);
+}
+
+.rule-card .rule-instead { color: var(--sky-ink); }
+.rule-instead-wide { max-width: 44rem; margin: var(--space-4) 0 0; }
+
+/* The first card: which lenders. */
+.lenders-card { max-width: 44rem; }
+.lenders-card .fatwa-answers { margin: 0; }
+
+/* IF A RULE IS BROKEN: two numbered cards, in order. */
+.rule-steps {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule-step;
+}
+
+.rule-steps > li {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) 3.5rem;
+  counter-increment: rule-step;
+}
+
+.rule-steps > li::before {            /* the step's number in a blue circle */
+  content: counter(rule-step);
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--sky-deep);
+  border-radius: 50%;
+}
+
+.rule-steps h3 { margin: 0 0 var(--space-2); font-size: 1.05rem; }
+.rule-steps p { margin: 0 0 var(--space-2); font-size: 0.95rem; line-height: 1.5; }
+.rule-steps p:last-child { margin-bottom: 0; }
+
+.rule-note { max-width: 44rem; margin: var(--space-4) 0 0; font-size: 0.93rem; color: var(--ink-2); }
+
+/* The one line about lawyers. */
+.legal-line { margin: var(--space-5) 0 0; font-weight: 700; color: var(--sky-ink); }
+
+/* A link to the debt planner, as one wide tile in a row: the end of
+   /your-rights/.
+   Shows on: /your-rights/. */
+.next-tool {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 40rem;
+  min-height: 0;
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-7) var(--space-4) var(--space-4);
+}
+
+.next-tool .tile-arrow { top: 50%; margin-top: -0.625rem; }
+.next-tool .tile-name { margin-top: 0; }
 
 
 /* ==========================================================================
