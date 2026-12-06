@@ -187,6 +187,29 @@ Added by MAS for step 1.3 (30 November 2026):
   (`views`, below), then the line "Ask a scholar you trust." We give no
   ruling of our own.
 
+Added by MAS for step 2.4 (6 December 2026):
+
+- **After every "no", a way forward.** An answer page whose answer is
+  "no" or "scholars differ" has, right under the answer card, a block
+  titled "What people do instead" (`do-instead`, below): one to three
+  small cards, each an icon, three to five words and one link, with a
+  green edge. It goes in the answer-page pattern straight after the
+  answer card, before what scholars say.
+- **A card says what exists and where to look.** It never says "you
+  should", never names one fund, one company or one product as the
+  choice, never promises a return, and links only to our own pages and
+  tools. It uses only facts already on our pages; a card that needs a
+  new fact waits until MAS has said yes to the fact.
+- **It is not a second "what people do in practice" part.** It moves
+  the best one to three items of that part up under the answer, as
+  cards. The longer part stays where it is.
+- **Where no halal option exists in India, a card says so:** "No halal
+  option exists yet", with the link "Tell me when it exists" → /join/.
+- **Where it is today:** EPF, PPF, NPS, Sukanya Samriddhi, digital gold,
+  the Shariah fund comparison, the loan calculator, and the screener
+  (only for "✗ Not halal"). The three zakat answer pages were not part
+  of step 2.4, so they do not have the block yet.
+
 ## The guide — how the site is built
 
 Plain files, no build step on the server: what is in this folder is what
@@ -203,7 +226,7 @@ purevesting.com/ask/.
 | File or folder | What it is |
 |---|---|
 | `index.html` | The home page: the stock search, the question tiles, the 500 squares, the videos, "Ask me", the newsletter. In Ramadan, the season banner and the season tile (see "The Ramadan switch", below). |
-| `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. |
+| `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. Since 6 Dec 2026 (step 2.4) a "What people do instead" block shows under the answer, only when the answer is "✗ Not halal" (the page's own script shows and hides it). It sits outside the `SCREENER ROWS` marks, so the monthly script never touches it. |
 | `halal-stocks/` | How many Indian stocks are halal: the squares, by companies or by market value. |
 | `methodology/` | How a stock is checked: the two-step drawing and "Try it". |
 | `purification-calculator/` | How much to give away from share income. |
@@ -230,7 +253,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 37 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Each section says where it shows on the site. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 38 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Each section says where it shows on the site. |
 | `assets/site.js` | The polish: rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note. The site works without it. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. |
@@ -838,3 +861,20 @@ Copy from the page named in brackets.
   and a `write-line` (shown only on paper). `checklist-steps` numbers
   its lines in gold circles. On paper it is one A4 page, with nothing
   else from the site.
+- **What people do instead** (`instruments/epf/`, since step 2.4): `<div
+  class="do-instead" id="do-instead">` holding `<h2
+  class="do-instead-title">` and a `<ul class="do-instead-list">`, one
+  `<li>` per card (one to three). A card is `<a class="do-card"
+  href="…">`: an `icon`, `do-card-words` (three to five words) and a
+  `do-card-arrow`; the whole card is the link. Wrap "Shariah-screened"
+  in `<span class="nowrap">` so it never breaks at the hyphen. Where no
+  halal option exists, the card is a `<div class="do-card
+  do-card-none">` with `do-card-text` holding the words and one
+  `do-card-link` ("Tell me when it exists" → /join/; `instruments/nps/`).
+  Put it straight after the answer card, never inside it ("Share as
+  image" sits between the two). On a phone the cards stack, each at
+  least 44px tall; on a computer they sit side by side. Hidden until a
+  script needs it: add `hidden`, and `do-instead-search` for the gap
+  above (`screener/`, which shows it only for "✗ Not halal"). A link to
+  the long list with `data-open-halal` opens the list with the Halal
+  filter on (`screener/`).

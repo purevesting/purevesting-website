@@ -267,7 +267,23 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       item 37, (h)). Open points: section 0, item 40.
 - [ ] **2.2 Rooms, menu and bottom bar**
 - [ ] **2.3 New home and the one box**
-- [ ] **2.4 What people do instead**
+- [x] **2.4 What people do instead** — done 6 Dec 2026, on branch
+      claude/dreamy-wozniak-8g7opm (the branch this session was given,
+      built on main with step 2.1). Not live yet: it waits for MAS's "go
+      live". The rule "after every 'no', a way forward": a block "What
+      people do instead" sits right under the answer card on eight pages:
+      /instruments/epf/, /ppf/, /nps/, /sukanya-samriddhi/,
+      /digital-gold/, /compare/shariah-mutual-funds/, /loan-calculator/
+      and /screener/ (the screener shows it only when the answer is "✗
+      Not halal"). 15 cards in all, one to three a page: an icon, three
+      to five words, one link, a green edge. Every link goes to our own
+      pages; no card names a fund, a company or a product. The block is
+      site.css section 38 (README.md: "Building blocks", and "Added by
+      MAS for step 2.4"). sitemap.xml: the eight pages dated 6 Dec. The
+      pages' own "Last updated" dates did not move (no fact changed).
+      The page maker (step 2.1) was run on top: nothing to change.
+      Checker 0 ERROR (the same 4 WARN, item 16); tests 79 of 79 pass.
+      What is left for MAS: section 0, item 41.
 - [ ] **2.5 Debt planner and your rights**
 - [ ] **2.6 Check-up page**
 - [ ] **2.7 Ask with automatic reply**
@@ -286,12 +302,14 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.1 of the plan above, the page
-maker: one copy of the header and one of the footer (`partials/`),
-`scripts/build_site.py` to copy them into every page, make pages from data
-and write `sitemap.xml`, and a new checker ERROR if you forget to run it
-(what is left for MAS: section 0, item 40). Before that, 30 November 2026,
-step 1.5 of the plan above, the launch
+Last updated: 6 December 2026, step 2.4 of the plan above: "What people do
+instead" under the answer on eight pages (site.css section 38; what is
+left for MAS: section 0, item 41). Before that, the same day, step 2.1 of
+the plan above, the page maker: one copy of the header and one of the
+footer (`partials/`), `scripts/build_site.py` to copy them into every page,
+make pages from data and write `sitemap.xml`, and a new checker ERROR if
+you forget to run it (what is left for MAS: section 0, item 40). Before
+that, 30 November 2026, step 1.5 of the plan above, the launch
 check — all nine checks ✓, and **phase 1 finished on 30 November 2026**
 (what is left for MAS: section 0, item 39). Earlier the same day, step
 1.4 of the plan above: the Ramadan
@@ -992,6 +1010,71 @@ decision only he can make.
       `partials/header.html` ("add one line to the right list — on every
       page": it should say "once, here"). Say if you want them fixed.
 
+- [ ] **41. Step 2.4: look, read the cards, decide (added 6 Dec, step
+      2.4).**
+      1. **Steps 2.2 and 2.3 are not here.** You said steps 2.1 to 2.3
+         are done. Step 2.1 (the page maker) reached main while I was
+         working, and I put 2.4 on top of it. Steps 2.2 (rooms, menu
+         and bottom bar) and 2.3 (new home and the one box) are still
+         unticked in the list above, and no branch on GitHub holds
+         them. If they are done somewhere else, Git may show a clash
+         when they meet this step. The likely places: the menu (now
+         `partials/header.html`) and `assets/site.css` (the new
+         section 38 may need another number). Tell the website chat;
+         it fixes it.
+      2. **Look on your phone** (once it is live, or on the preview
+         link, item 15). On each page the block "What people do
+         instead" is on the first or second screen:
+         - purevesting.com/instruments/epf/ , /ppf/ , /nps/ ,
+           /sukanya-samriddhi/ , /digital-gold/ and
+           /compare/shariah-mutual-funds/ : right under the answer.
+         - purevesting.com/loan-calculator/ : under the answer (the red
+           and grey bar). Scroll a little.
+         - purevesting.com/screener/ : type **ABB**. The red "✗ Not
+           halal" answer shows the block. Tap "See the halal
+           companies": the long list opens with "Halal" on. Now type
+           **ACC** (a halal one): no block.
+      3. **Read the cards.** The hand-over message of step 2.4 lists
+         every card's words, page by page, with your words beside mine.
+      4. **What I decided where nothing said — say "fine", or change
+         it.**
+         (a) **"Run the page maker":** I ran step 2.1's
+         `python3 scripts/build_site.py` after putting 2.4 on top of
+         it: "Nothing to change", and the eight dates I set in
+         `sitemap.xml` stayed (a date changed by hand stays). I also
+         ran the screener's monthly script on a copy of the site: the
+         new block stays as it is.
+         (b) **"Not on NSE's Shariah list"** is the screener's red "✗
+         Not halal" answer (the page does not use the first words). A
+         company that is on NSE but not in the Nifty 500 ("? Don't know
+         yet") gets no block: that answer is not a "no".
+         (c) **Card words I changed** (more than five words, or they
+         sounded like a promise, or said more than the page does):
+         "See what a monthly SIP grows to" → "Try the SIP calculator";
+         "Find the interest the bank gave you" → "Interest the bank
+         gave you"; "See the companies on the list" → "See the halal
+         companies"; "See how a fund is checked" → "How a Shariah
+         screen works" (the methodology page is about stocks, not
+         funds); "No Shariah pension scheme exists yet" → "No
+         Shariah-screened NPS scheme yet" (the words the NPS page
+         itself uses). The gold page's three cards are the page's own
+         three items, made shorter.
+         (d) The three zakat answer pages (/zakat/gold/,
+         /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/) were not in
+         your list, so they have no block. Say if you want one there.
+         (e) On the loan calculator there is one card now. The debt
+         planner card comes in step 2.5, in the same block.
+         (f) The digital gold page's three "what people do" items are
+         now the three cards under the answer. Each card links to its
+         longer card lower down on the same page, which stays where it
+         was (I only gave those three cards names, so the links can
+         reach them).
+      5. **Two old headings use words the house rules call advice
+         words: noticed, not changed.** "Buy physical gold instead"
+         (digital gold page) and "Stop or avoid VPF" (EPF page). The
+         task was the cards, so I left the page's own words as they
+         are. Say if you want them reworded.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -1219,6 +1302,12 @@ Each one says what to send or change, and where.
       loan-calculator/index.html, and in the closed "Read more: the typical
       rates, and what is left out" under the answer (the comment above the
       calculator says the same).
+- [ ] **"No halal option exists yet" (since step 2.4).** The NPS page's
+      first card says no Shariah-screened NPS scheme was found, with "Tell
+      me when it exists" leading to /join/. Every few months, look
+      whether one exists now. If it does, tell the website chat: the
+      NPS page's answer and its cards change. Say so in HalalEdge too,
+      because the card tells people they will hear.
 
 ### Whenever you change a shared part (since step 2.1)
 

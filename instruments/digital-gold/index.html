@@ -230,6 +230,40 @@
         </div>
       </div>
 
+      <!-- WHAT PEOPLE DO INSTEAD (MAS, step 2.4, 6 Dec 2026): after every "no",
+           a way forward. The first three cards of "What people do" below, shown
+           shorter, right under the answer. Each links to its own card down there
+           (the ids practice-in-hand, practice-delivery and practice-questions);
+           they stay where they are. A card never says "you should", never names
+           one company or product as the choice (site.css, section 38).
+           Shows on: this page, right under the answer. -->
+      <div class="do-instead" id="do-instead">
+        <h2 class="do-instead-title">What people do instead</h2>
+        <ul class="do-instead-list">
+          <li>
+            <a class="do-card" href="#practice-in-hand">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20 5 15h6l1.5 5z"/><path d="M11.5 20l1.5-5h6l1.5 5z"/><path d="M7.5 13 9 8h6l1.5 5z"/></svg></span>
+              <span class="do-card-words">Gold in hand, same day</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="do-card" href="#practice-delivery">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg></span>
+              <span class="do-card-words">Gold delivered as coins</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="do-card" href="#practice-questions">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
+              <span class="do-card-words">Two questions for the provider</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
       <div class="byline">
         <img src="/assets/img/byline-96.webp"
              srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x"
@@ -540,7 +574,11 @@
 
 
   <!-- ============================================================
-       WHAT PEOPLE DO — icon cards on a blue band.
+       WHAT PEOPLE DO — icon cards on a blue band. The first three are
+       also shown, shorter, right under the answer ("What people do
+       instead", step 2.4); their ids (practice-in-hand,
+       practice-delivery, practice-questions) are what those cards link
+       to — keep them.
        ============================================================ -->
 
   <section class="section band reveal">
@@ -550,7 +588,7 @@
 
       <div class="grid grid-2">
 
-        <div class="card card-icon">
+        <div class="card card-icon" id="practice-in-hand">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20 5 15h6l1.5 5z"/><path d="M11.5 20l1.5-5h6l1.5 5z"/><path d="M7.5 13 9 8h6l1.5 5z"/></svg></span>
           <h3>Buy physical gold instead</h3>
           <p>Paying for coins or bars and taking them home in the same visit
@@ -558,7 +596,7 @@
              storage and purity worries it brings.</p>
         </div>
 
-        <div class="card card-icon">
+        <div class="card card-icon" id="practice-delivery">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg></span>
           <h3>Take delivery of what they hold</h3>
           <p>Turning a digital gold balance into coins ends the shared-vault
@@ -566,7 +604,7 @@
              so it suits bigger balances.</p>
         </div>
 
-        <div class="card card-icon">
+        <div class="card card-icon" id="practice-questions">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
           <h3>Ask the provider two questions first</h3>
           <p>Is my gold tied to a specific, numbered bar? Do I get a
