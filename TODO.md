@@ -233,6 +233,45 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       comments; it now says "intl" (visitors never saw it). sitemap:
       Nisab today dated 30 Nov. What is left for MAS: section 0, item 39.
       **Phase 1 finished on 30 November 2026.**
+- [x] **2.1 The page maker** — done 6 Dec 2026, on branch
+      claude/friendly-galileo-q553f8 (the branch this session was given,
+      not step-2-1); live once MAS says "go live". The header and the
+      footer were copied by hand into every page. Now each has ONE copy,
+      `partials/header.html` and `partials/footer.html`, and the new page
+      maker, `scripts/build_site.py`, copies them into every page,
+      between the marker comments HEADER START / HEADER END and FOOTER
+      START / FOOTER END (four lines added to each of the 37 pages,
+      404.html and _template.html; nothing else in them changed). It
+      also makes pages from data (the list `PAGES_FROM_DATA` at its top
+      is empty, with one example in a comment; templates go in
+      `templates/`; Jinja2 is needed only then, `requirements.txt`),
+      rewrites `sitemap.xml` from the pages that exist, and ends by
+      running the checker. A second run changes no file. The checker has
+      a new ERROR: "You forgot to run the page maker". `update_screener.py`
+      and `update_prices.py` run the page maker at their end.
+      **Nothing a visitor sees changed:** all 41 HTML files in the folder
+      are byte for byte the same as before once the four marker lines are
+      ignored; 30 of 30 screenshot pairs are pixel for pixel the same
+      (home, screener, EPF, zakat calculator and ask, at 360, 390 and
+      1280 px, the first screen and the whole page); tests 79 of 79
+      pass; checker 0 ERROR (4 WARN, item 16). Also tested in copies of
+      the site: a changed footer word is on all 39 pages and nowhere
+      else; changed back, every file is byte for byte as before; made
+      pages (new, changed, removed from the data, one clashing with a
+      page written by hand); a page with Windows line breaks; a missing
+      marker line (it stops and changes nothing). **My assumption, dates
+      in sitemap.xml:** a page's date moves only when the page is new or
+      its own words change; a new header or footer moves no date (in
+      steps 0.2, 0.3 and 1.3 the header or footer changed on every page,
+      and only the few pages whose own words changed got a new date; see
+      item 37, (h)). Open points: section 0, item 40.
+- [ ] **2.2 Rooms, menu and bottom bar**
+- [ ] **2.3 New home and the one box**
+- [ ] **2.4 What people do instead**
+- [ ] **2.5 Debt planner and your rights**
+- [ ] **2.6 Check-up page**
+- [ ] **2.7 Ask with automatic reply**
+- [ ] **2.8 Trust pages**
 
 ---
 
@@ -247,7 +286,12 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 30 November 2026, step 1.5 of the plan above, the launch
+Last updated: 6 December 2026, step 2.1 of the plan above, the page
+maker: one copy of the header and one of the footer (`partials/`),
+`scripts/build_site.py` to copy them into every page, make pages from data
+and write `sitemap.xml`, and a new checker ERROR if you forget to run it
+(what is left for MAS: section 0, item 40). Before that, 30 November 2026,
+step 1.5 of the plan above, the launch
 check — all nine checks ✓, and **phase 1 finished on 30 November 2026**
 (what is left for MAS: section 0, item 39). Earlier the same day, step
 1.4 of the plan above: the Ramadan
@@ -892,6 +936,62 @@ decision only he can make.
          chat to fix it. The page keeps the last rates, with their date,
          meanwhile.
 
+- [ ] **40. The page maker: try it once (added 6 Dec, step 2.1).**
+      **A. Try it on your computer (5 minutes, nothing can break).** Do
+      this after you say "go live" for step 2.1. First get the newest
+      files: in VS Code, click the **Source Control** icon on the left
+      (the one with the branching lines), click the **⋯** at the top of
+      that panel, then **Pull**.
+      1. Click **Terminal** → **New Terminal**. Type
+         `python3 scripts/build_site.py` and press Enter. (If it says
+         Python is not found, type `py scripts\build_site.py` instead.)
+         You see "Nothing to change: every file is already as the page
+         maker writes it". Then the checker's list follows. Its last
+         lines say "0 ERROR, 4 WARN" and "No ERROR." (The 4 WARN are the
+         four long page titles, item 16: nothing to do.)
+      2. In the left list open **partials** → **footer.html**. Change one
+         word: for example "Read the disclaimer" → "Read the
+         disclaimers". Press **Ctrl+S** to save.
+      3. Run the same command again. You see "Changed 39 files". Open
+         **about** → **index.html**, press **Ctrl+F**, type
+         "disclaimers": the new word is in the footer. It is on every
+         page. (`sitemap.xml` is not in the list: no page's own words
+         changed, so no date moved.)
+      4. Change the word back, press **Ctrl+S**, and run the command a
+         third time. Click the **Source Control** icon: it shows no
+         changed file. The pages are exactly as they were.
+      **B. Jinja2: install it only when the first page is made from
+      data.** Nothing needs it today. Jinja2 is the one extra helper the
+      page maker uses to fill a template. When you ask the website chat
+      for the first page made from data, install it once. On Windows, in
+      the terminal, type `py -m pip install -r requirements.txt` and press
+      Enter. At the same time ask the website chat to add the step
+      `pip install -r requirements.txt` to `.github/workflows/update-prices.yml`
+      and `season-switch.yml` (GitHub's computer does not have Jinja2
+      either), before the step that runs the script or the checker.
+      **C. What I decided where nothing said: say "fine", or change it.**
+      (a) **Dates in `sitemap.xml`:** a page's date moves only when the
+      page is new or, for a page made from data, its own words change. A
+      new header or footer moves no date. The old comment in the sitemap
+      said the date is the page's "Last updated" date. In steps 0.2, 0.3
+      and 1.3 the header or footer changed on every page, and only the
+      pages whose own words changed got a new date (item 37, (h)). A date
+      you change by hand is kept: when you change the words of a page,
+      change its date in `sitemap.xml` as before. (b) **The branch** is
+      `claude/friendly-galileo-q553f8`, the one this session was given,
+      not `step-2-1`. (c) **One new line in `.assetsignore`**
+      (`requirements.txt`), so the site does not publish that file; your
+      list did not name it. (d) **Data files are JSON only:** a list, one
+      item for each page. (e) **If an item leaves the data, its page
+      stays** and the page maker says so: it never deletes a file.
+      (f) **Two old comments now say the wrong thing; I did not change
+      them,** because that would change the HTML of all 39 pages: the
+      banner above each header and footer ("identical in every page.
+      Never edit this per page": it should say "edit the partial, then run
+      the page maker"), and the menu comment inside
+      `partials/header.html` ("add one line to the right list — on every
+      page": it should say "once, here"). Say if you want them fixed.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -1119,6 +1219,19 @@ Each one says what to send or change, and where.
       loan-calculator/index.html, and in the closed "Read more: the typical
       rates, and what is left out" under the answer (the comment above the
       calculator says the same).
+
+### Whenever you change a shared part (since step 2.1)
+
+- [ ] **Run the page maker** after you change `partials/header.html`,
+      `partials/footer.html`, a file in `templates/` or a data file for
+      made pages, and after you add or remove a page. In VS Code:
+      **Terminal** → **New Terminal**, then type
+      `python3 scripts/build_site.py` and press Enter. It copies the
+      header and the footer into every page, writes `sitemap.xml` and runs
+      the checker. If you forget, the checker says ERROR "You forgot to
+      run the page maker" and names each page it would change.
+      `update_screener.py` and `update_prices.py` run it by themselves.
+      (README.md, "The page maker".)
 
 ---
 

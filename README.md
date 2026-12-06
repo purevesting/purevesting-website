@@ -189,8 +189,11 @@ Added by MAS for step 1.3 (30 November 2026):
 
 ## The guide — how the site is built
 
-Plain files, no build step: what is in this folder is what goes live.
-Cloudflare publishes it on every push to `main` (it reads `wrangler.jsonc`).
+Plain files, no build step on the server: what is in this folder is what
+goes live. Cloudflare publishes it on every push to `main` (it reads
+`wrangler.jsonc`). One helper runs on your computer before you push: the
+page maker (see "The page maker", below). It only rewrites files in this
+folder.
 
 ### What each file and folder does
 
@@ -240,7 +243,7 @@ purevesting.com/ask/.
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
 | `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool and Nisab today (with their scripts, the rates and the fonts) on the first visit to any page, so those three tools work in flight mode (step 1.5; raise VERSION by one whenever its PRECACHE list changes). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
-| `sitemap.xml`, `robots.txt` | The list of pages for Google. |
+| `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
 
@@ -250,18 +253,22 @@ purevesting.com/ask/.
 | `CLAUDE.md` | The house rules for anyone, human or AI, who changes the site: who it is for, what never to do, what always to do, and how to hand over a step. Read it after this file. |
 | `fable-website-new-version-check.md` | A short list of everything still left to do (19 Nov 2026), pointing into TODO.md. |
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
-| `_template.html` | The starting point for a new page, with every building block in it. |
+| `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header and the footer. |
+| `partials/header.html`, `partials/footer.html` | **The one copy of the header (with the menu) and of the footer.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". Since step 2.1. |
+| `scripts/build_site.py` | **The page maker.** Copies the two partials into every page, makes pages from data, rewrites `sitemap.xml`, then runs the checker. See "The page maker", below. Since step 2.1. |
+| `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
+| `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
-| `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. |
-| `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. |
+| `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. |
+| `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. It runs the page maker at its end (since step 2.1). |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
-| `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. |
+| `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
-| `plan/`, `data/`, `partials/`, `templates/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
+| `plan/`, `data/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, and `partials/` and `templates/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
 
 ### Before anything goes live: run the checker
@@ -284,7 +291,9 @@ Ctrl and click it to jump there.
 - **ERROR — fix it before anything goes live.** A banned name in the page
   text (a madrasa, a board, a standards body); a second "not investment
   advice" line; a link to one of our pages, or an image, that doesn't
-  exist; a header or footer that isn't the same as in `index.html`; a page
+  exist; a header or footer that isn't the same as in `index.html`; a file
+  the page maker would change ("You forgot to run the page maker": run it;
+  since step 2.1); a page
   missing from `sitemap.xml`, or a sitemap line with no page; a figure
   whose `data-src` source isn't on the page; broken structured data
   (JSON-LD).
@@ -298,12 +307,78 @@ The checker only reads: it never changes a file. To add a name or a word
 it looks for, open `scripts/check_site.py` and add a line to the list at
 the top.
 
+### The page maker
+
+Since step 2.1 (6 Dec 2026). One script keeps the pages the same:
+`scripts/build_site.py`. Open a terminal in the purevesting-website folder
+and type:
+
+    python3 scripts/build_site.py
+
+(On Windows, if it says Python isn't found, type `python` or `py` instead
+of `python3`.) What it does, in five lines:
+
+1. Copies `partials/header.html` and `partials/footer.html` into every
+   page, between that page's marker comments.
+2. Makes pages from data: one template + one data file make many pages.
+3. Rewrites `sitemap.xml` from the pages that exist (not noindex pages,
+   `404.html` or `offline/`); a page keeps its date unless its own words
+   changed.
+4. Changes only what needs changing: a second run changes nothing.
+5. Ends by running the checker.
+
+A new page gets today's date in `sitemap.xml`. So does a page made from
+data when its own words change. Every other page keeps the date it has,
+and a date you change by hand is kept. A new header or footer moves no
+date, because those dates say when a page's own words changed. The page
+maker never deletes a file.
+
+**Run it every time** you change a partial, a template or a data file, or
+add or remove a page. `scripts/update_screener.py` and
+`scripts/update_prices.py` run it by themselves at their end.
+`python3 scripts/build_site.py --check` changes nothing and only lists
+the files it would change (the checker uses it).
+
+**The marker comments.** Every page has two pairs of comment lines, each
+on a line of its own, around its header and its footer:
+
+    <!-- HEADER START -->
+    <header class="site-header"> … </header>
+    <!-- HEADER END -->
+
+    <!-- FOOTER START -->
+    <footer class="site-footer"> … </footer>
+    <!-- FOOTER END -->
+
+Whatever sits between a pair is written over by the partial each time the
+page maker runs, so a change made inside a page's header or footer is
+lost. If a page has more or fewer than one line of each kind, the page
+maker stops and says which page, and changes nothing. A new page gets the
+four lines when you copy `_template.html`.
+
+**Pages made from data.** Open the top of `scripts/build_site.py`: a line
+in the list `PAGES_FROM_DATA` says "this template + this data file →
+these pages". The template (in `templates/`) is a page with holes in it
+for Jinja2; the data file is a JSON list with one item for each page;
+the address of each page is made from the item (`company/{slug}/index.html`).
+Every page it makes starts with the comment "MADE BY
+scripts/build_site.py — change the data or the template, not this file".
+It never writes over a page that was written by hand. If an item leaves
+the data, its page stays and the page maker says so: delete the file to
+take it off the site. Install Jinja2 once, only when you add the first such
+page (Windows: `py -m pip install -r requirements.txt`). **When the first
+page is made from data, also add a step `pip install -r requirements.txt`
+to `.github/workflows/update-prices.yml` and `season-switch.yml`**, before
+the step that runs `scripts/update_prices.py`, `scripts/season_switch.py`
+or the checker, because GitHub's computer does not have Jinja2 yet.
+
 ### How to add a page
 
 1. Copy `_template.html` into a new folder, as `index.html`: for
    example `instruments/zakat/index.html` becomes
    purevesting.com/instruments/zakat/. Delete the template's
-   `<meta name="robots" content="noindex">` line.
+   `<meta name="robots" content="noindex">` line. Leave the header and
+   the footer, and the comment lines around them, as they are.
 2. Fill in the per-page block at the top (the title, the description, the
    address three times), the link picture (`og:image`), and the
    structured data under it (the headline, the dates, the last
@@ -313,15 +388,33 @@ the top.
    line under it, then Sources, closed. Copy any building block you need
    from `_template.html` or from a page that already has it (the list
    below says which).
-4. Link to it: add one line to the right menu list in the header — on
-   **every** page, because the header is the same everywhere (a
-   find-and-replace across all files) — and a card on its hub page
-   (`/instruments/`, `/tools/` or `/learn/`).
-5. Add it to `sitemap.xml`: copy a `<url>` block and change the address
-   and the date.
+4. Add a card for it on its hub page (`/instruments/`, `/tools/` or
+   `/learn/`). A new menu line is a change to the header: see "How to
+   change the menu".
+5. Run the page maker: `python3 scripts/build_site.py`. It puts the
+   current header and footer in, adds the page to `sitemap.xml` with
+   today's date, and runs the checker. Fix every ERROR it shows.
 6. Ask the website chat to make its link picture for `assets/og/`.
 7. Check it on a small phone (360 pixels wide), a normal phone (390) and a
    computer: nothing should slide sideways.
+
+### How to change the menu
+
+The menu is part of the header, and the header has one copy:
+`partials/header.html`.
+
+1. Open `partials/header.html`. Add, change or remove a line in the
+   right list (the comment above the menu says which list). Change it
+   once, here: the words "on every page" in that comment are from before
+   the page maker. Never change the menu inside a page.
+2. Run the page maker: `python3 scripts/build_site.py`. It copies the new
+   header into every page.
+3. Look at one page on a phone, a normal phone and a computer.
+
+The footer works the same way: change `partials/footer.html`, then run
+the page maker. One word changed there is on every page after the run.
+(A new header or footer moves no date in `sitemap.xml`: those dates say
+when a page's own words changed.)
 
 ### How to change a colour
 
@@ -345,7 +438,8 @@ Sources part at the bottom, with its date.
    source changed.
 4. Change the page's "Last updated" date (on an article) and
    `dateModified` in its structured data, to the same day, and the
-   page's date in `sitemap.xml`.
+   page's date in `sitemap.xml` (the page maker keeps a date you change
+   there by hand).
 
 The numbers that change on a timetable — the monthly NSE figures, the
 quarterly fund returns and small savings rates — have their own

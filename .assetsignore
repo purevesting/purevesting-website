@@ -18,6 +18,8 @@ fable-website-new-version-check.md
 _template.html
 og-template.html
 scripts/
+# The one line of extras the page maker needs (Jinja2), for "pip install".
+requirements.txt
 
 # Folders for planning, building and testing the site, not for visitors.
 # Some don't exist yet: listing them now means nothing put in them can
