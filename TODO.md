@@ -367,9 +367,10 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       Open points: section 0, item 43.
 - [x] **2.4 What people do instead** — done 6 Dec 2026, on branch
       claude/dreamy-wozniak-8g7opm (the branch this session was given,
-      built on main with steps 2.1, 2.2 and 2.3). Not live yet: it waits for
-      MAS's "go live". The rule "after every 'no', a way forward": a block "What
-      people do instead" sits right under the answer card on eight pages:
+      built on main with steps 2.1, 2.2 and 2.3). Live 6 Dec 2026 (MAS: "go
+      live"; one commit on main, a squash of the branch). The rule "after
+      every 'no', a way forward": a block "What people do instead" sits
+      right under the answer card on eight pages:
       /instruments/epf/, /ppf/, /nps/, /sukanya-samriddhi/,
       /digital-gold/, /compare/shariah-mutual-funds/, /loan-calculator/
       and /screener/ (the screener shows it only when the answer is "✗
@@ -1135,9 +1136,9 @@ decision only he can make.
          56px: on NPS, the loan calculator and the screener the
          block's heading shows on the first screen and its cards on
          the second.
-      2. **Look on your phone** (once it is live, or on the preview
-         link, item 15). On each page the block "What people do
-         instead" is on the first or second screen:
+      2. **Look on your phone** (it is live now). On each page the
+         block "What people do instead" is on the first or second
+         screen:
          - purevesting.com/instruments/epf/ , /ppf/ , /nps/ ,
            /sukanya-samriddhi/ , /digital-gold/ and
            /compare/shariah-mutual-funds/ : right under the answer.
