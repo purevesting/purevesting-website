@@ -56,7 +56,7 @@
         }
       },
       "datePublished": "2026-10-01",
-      "dateModified": "2026-11-08"
+      "dateModified": "2026-12-08"
     },
     {
       "@type": "BreadcrumbList",
@@ -238,14 +238,21 @@
   <!-- ============================================================
        THE TWO FORMS — the question on show, the feedback form behind
        "Send feedback instead" (a link to /ask/#feedback opens it).
-       Both are delivered by Web3Forms, which emails each one to the
-       address that owns the access key (salam@purevesting.com). The key
-       appears twice on this page, once in each form. It is meant to be
-       public: it only lets people send messages to that inbox.
-       THE AUTOMATIC REPLY: Web3Forms can email the asker a short "it
-       arrived" note, to the address in the box named "email". It is
-       switched on in the Web3Forms dashboard, not here — the steps are in
-       TODO.md, section 0.
+
+       THE QUESTION FORM (step 2.7). With JavaScript on and the human check
+       (Cloudflare Turnstile) loaded, it is sent to the helper at /api/ask
+       (worker/index.js): the question is kept with its topic, it reaches
+       salam@purevesting.com by email, and the asker gets an automatic reply
+       (worker/auto-reply.txt). The check is loaded only when someone first
+       taps into the form. Without JavaScript, or if the check cannot load
+       (not set up yet, or blocked), the form still works: the browser sends
+       it to Web3Forms as before, which emails it to salam@purevesting.com.
+       THE FEEDBACK FORM always goes to Web3Forms.
+       The Web3Forms key appears twice on this page, once in each form. It
+       is meant to be public: it only lets people send messages to that inbox.
+       THE TURNSTILE SITE KEY goes in data-turnstile-key on the question
+       form (TODO.md, "What's left for MAS", step 2). It is public, like
+       the Web3Forms key; the secret half stays in Cloudflare.
        ============================================================ -->
 
   <section class="section reveal">
@@ -253,10 +260,10 @@
 
       <h2 id="question">Ask a question</h2>
 
-      <p>Good questions may be answered in public — in a video, the
-         newsletter or on a page — but never with your name.</p>
+      <p>A good question may be answered in public on the site, but only if
+         you tick the box below, and never with your name.</p>
 
-      <form class="form-stack" action="https://api.web3forms.com/submit" method="POST" data-web3forms>
+      <form class="form-stack" id="ask-form" action="https://api.web3forms.com/submit" method="POST" data-web3forms data-turnstile-key="PASTE-THE-TURNSTILE-SITE-KEY-HERE">
         <input type="hidden" name="access_key" value="c8aa73dd-74ef-47e4-b316-bf5d6896a82f">
         <input type="hidden" name="subject" value="New question from purevesting.com">
         <input type="hidden" name="from_name" value="Purevesting website">
@@ -264,26 +271,74 @@
         <div>
           <label for="q-question">Your question</label>
           <textarea id="q-question" name="question" required maxlength="3000"></textarea>
-        </div>
-        <div>
-          <label for="q-name">Your name <span class="optional">(optional)</span></label>
-          <input id="q-name" type="text" name="name" autocomplete="name" maxlength="100">
-        </div>
-        <div>
-          <label for="q-email">Your email <span class="optional">(optional — only if you'd like a reply)</span></label>
-          <input id="q-email" type="email" name="email" autocomplete="email" maxlength="200">
+          <p class="field-hint">Please don't type bank account, card, PAN or Aadhaar numbers.</p>
         </div>
 
-        <!-- A trap for spam robots: people never see this box, so only a
-             robot ticks it, and Web3Forms then throws the message away. -->
+        <!-- THE TOPIC: eight chips, one to pick. The words are the ones the
+             helper accepts (worker/index.js, TOPICS). -->
+        <fieldset class="choice-block choice-plain">
+          <legend class="choice-legend">What is it about?</legend>
+          <div class="choice-options">
+            <label class="pick"><input type="radio" name="topic" value="Loan or debt" required><span>Loan or debt</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Halal bank"><span>Halal bank</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Where to invest"><span>Where to invest</span></label>
+            <label class="pick"><input type="radio" name="topic" value="PF or NPS"><span>PF or NPS</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Insurance"><span>Insurance</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Zakat"><span>Zakat</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Work from home"><span>Work from home</span></label>
+            <label class="pick"><input type="radio" name="topic" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="q-name">Your first name <span class="optional">(optional)</span></label>
+          <input id="q-name" type="text" name="name" autocomplete="given-name" maxlength="60">
+        </div>
+        <div>
+          <label for="q-email">Your email <span class="optional">(I reply here)</span></label>
+          <input id="q-email" type="email" name="email" autocomplete="email" maxlength="200" required>
+        </div>
+
+        <!-- "I am…" (optional). "Rather not say" is picked at first, so
+             nothing is sent unless the visitor chooses. -->
+        <fieldset class="choice-block choice-plain">
+          <legend class="choice-legend">I am… <span class="optional">(optional)</span></legend>
+          <div class="choice-options">
+            <label class="pick"><input type="radio" name="i_am" value="" checked><span>Rather not say</span></label>
+            <label class="pick"><input type="radio" name="i_am" value="salaried"><span>Salaried</span></label>
+            <label class="pick"><input type="radio" name="i_am" value="business"><span>Business</span></label>
+            <label class="pick"><input type="radio" name="i_am" value="student"><span>Student</span></label>
+            <label class="pick"><input type="radio" name="i_am" value="homemaker"><span>Homemaker</span></label>
+            <label class="pick"><input type="radio" name="i_am" value="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="q-city">Your city <span class="optional">(optional)</span></label>
+          <input id="q-city" type="text" name="city" autocomplete="address-level2" maxlength="100">
+        </div>
+
+        <!-- THE TWO TICKS. The second must be ticked: it is the visitor's yes
+             to keeping the question (privacy page, "Questions and feedback"). -->
+        <label class="tick" for="q-may-show"><input id="q-may-show" type="checkbox" name="may_show" value="yes"><span>My question may be shown on the site without my name</span></label>
+        <label class="tick" for="q-agree"><input id="q-agree" type="checkbox" name="agree" value="yes" required><span>I agree that Purevesting keeps this question for up to 12 months to answer it</span></label>
+
+        <!-- THE HUMAN CHECK (Cloudflare Turnstile). Empty and hidden until
+             the script below switches it on. -->
+        <div class="human-check" id="human-check" hidden></div>
+
+        <!-- A trap for spam robots when the form goes to Web3Forms: people
+             never see this box, so only a robot ticks it, and Web3Forms then
+             throws the message away. -->
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
 
         <button class="button" type="submit">Send question</button>
         <p class="form-status" role="status" hidden></p>
       </form>
 
-      <p class="meta form-note">It comes to my inbox, salam@purevesting.com,
-         and is used only to read and answer it — never sold.
+      <p class="meta form-note">It comes to my inbox, salam@purevesting.com.
+         I keep your question and your email for up to 12 months, only to
+         answer it — never sold.
          <a href="/privacy/#forms">Privacy, in plain words</a></p>
 
       <details class="source" id="feedback">
@@ -406,46 +461,178 @@
 <!-- ==================================================================
      FORM SCRIPT — used on this page only.
      Without it, both forms still work: the browser sends them to
-     Web3Forms and shows Web3Forms' own "sent" page. With it, the
-     message is sent without leaving this page, and a line under the
-     button says whether it arrived.
+     Web3Forms and shows Web3Forms' own "sent" page.
+     With it:
+       - THE FEEDBACK FORM is sent to Web3Forms without leaving this page.
+       - THE QUESTION FORM waits for the first tap into it, then loads the
+         human check (Cloudflare Turnstile, the only thing this page loads
+         from another website, and only then). Once the check is showing,
+         Send goes to the helper (/api/ask, worker/index.js): the question is
+         kept and emailed, and the asker gets an automatic reply. If the check
+         is not set up yet, or cannot load, or breaks, the question form is
+         sent to Web3Forms exactly as before.
+     A line under the button always says what happened. A failure says so in
+     plain words and gives the email address.
      ================================================================== -->
 <script>
 (function () {
-  if (!window.fetch || !Object.fromEntries) return;   // old browser: normal send
+  if (!window.fetch || !Object.fromEntries) return;   // old browser: the normal send
 
-  document.querySelectorAll('form[data-web3forms]').forEach(function (form) {
-    var button = form.querySelector('button[type="submit"]');
+  var OUR_EMAIL = 'salam@purevesting.com';
+  var SENT_WORDS = 'Sent. Look for my reply in your inbox.';
+  var FAILED_WORDS = 'That didn\'t go through. Please try again, or email me at ' + OUR_EMAIL + '.';
+
+  // The line under a form's button.
+  function say(form, message) {
     var status = form.querySelector('.form-status');
+    status.hidden = false;
+    status.textContent = message;
+  }
 
-    function say(message) {
-      status.hidden = false;
-      status.textContent = message;
-    }
+  // Sends a form to Web3Forms without leaving the page (the way both forms
+  // went before step 2.7, and the way the question form goes when the
+  // helper is not available). The human check's own field is left out.
+  function sendToWeb3Forms(form, button) {
+    button.disabled = true;
+    say(form, 'Sending…');
+    var fields = Object.fromEntries(new FormData(form));
+    delete fields['cf-turnstile-response'];
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(fields)
+    })
+      .then(function (response) {
+        if (response.status !== 200) throw new Error('not sent');
+        form.reset();
+        say(form, SENT_WORDS);
+      })
+      .catch(function () {
+        say(form, FAILED_WORDS);
+      })
+      .then(function () {
+        button.disabled = false;
+      });
+  }
 
+  // THE FEEDBACK FORM: always Web3Forms.
+  document.querySelectorAll('form[data-web3forms]:not(#ask-form)').forEach(function (form) {
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-
-      button.disabled = true;
-      say('Sending…');
-
-      fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      })
-        .then(function (response) {
-          if (response.status !== 200) throw new Error('not sent');
-          form.reset();
-          say('Thank you — it has been sent.');
-        })
-        .catch(function () {
-          say('That didn\'t go through. Please try again, or email salam@purevesting.com.');
-        })
-        .then(function () {
-          button.disabled = false;
-        });
+      sendToWeb3Forms(form, button);
     });
+  });
+
+  // THE QUESTION FORM.
+  var questionForm = document.getElementById('ask-form');
+  if (!questionForm) return;
+  var questionButton = questionForm.querySelector('button[type="submit"]');
+  var humanBox = document.getElementById('human-check');
+  var siteKey = questionForm.getAttribute('data-turnstile-key') || '';
+
+  var helperIsOn = false;   // true while the human check is showing and sound
+  var humanToken = '';      // what the check gave: "this was a person"
+  var widgetId = null;
+  var started = false;
+
+  // Falls back to the plain Web3Forms send, and hides the check.
+  function switchHelperOff() {
+    helperIsOn = false;
+    humanToken = '';
+    humanBox.hidden = true;
+  }
+
+  // Loads the human check, once, the first time someone taps into the form.
+  function startTheHelper() {
+    if (started) return;
+    started = true;
+    if (!siteKey || /PASTE/i.test(siteKey)) return;   // not set up yet: Web3Forms stays
+
+    window.pvHumanCheckReady = function () {
+      try {
+        humanBox.hidden = false;
+        widgetId = window.turnstile.render(humanBox, {
+          sitekey: siteKey,
+          size: 'flexible',
+          callback: function (token) { humanToken = token; },
+          'expired-callback': function () { humanToken = ''; },
+          'timeout-callback': function () { humanToken = ''; },
+          'error-callback': function () { switchHelperOff(); }
+        });
+        if (widgetId === undefined || widgetId === null) { switchHelperOff(); return; }
+        helperIsOn = true;
+      } catch (problem) {
+        switchHelperOff();
+      }
+    };
+    var script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=pvHumanCheckReady';
+    script.async = true;
+    script.defer = true;
+    script.onerror = switchHelperOff;
+    document.head.appendChild(script);
+  }
+  questionForm.addEventListener('focusin', startTheHelper);
+  questionForm.addEventListener('pointerdown', startTheHelper);
+
+  // Sends the question to the helper.
+  function sendToTheHelper() {
+    if (!humanToken) {
+      say(questionForm, 'One moment: the human check is still running. Please press Send again in a few seconds.');
+      return;
+    }
+    var data = new FormData(questionForm);
+    var body = JSON.stringify({
+      question: data.get('question'),
+      email: data.get('email'),
+      topic: data.get('topic'),
+      name: data.get('name'),
+      who: data.get('i_am'),
+      city: data.get('city'),
+      mayShow: data.get('may_show') === 'yes',
+      agree: data.get('agree') === 'yes',
+      token: humanToken
+    });
+    var stopper = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stopper) stopper.abort(); }, 20000);
+
+    questionButton.disabled = true;
+    say(questionForm, 'Sending…');
+    fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body,
+      signal: stopper ? stopper.signal : undefined
+    })
+      .then(function (response) {
+        return response.json().catch(function () { return null; }).then(function (answer) {
+          if (response.ok && answer && answer.ok) {
+            questionForm.reset();
+            say(questionForm, SENT_WORDS);
+          } else {
+            say(questionForm, answer && answer.message ? answer.message : FAILED_WORDS);
+          }
+        });
+      })
+      .catch(function () {
+        say(questionForm, FAILED_WORDS);
+      })
+      .then(function () {
+        clearTimeout(timer);
+        questionButton.disabled = false;
+        humanToken = '';                                  // a token works once
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      });
+  }
+
+  questionForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (helperIsOn) {
+      sendToTheHelper();
+    } else {
+      sendToWeb3Forms(questionForm, questionButton);
+    }
   });
 })();
 </script>

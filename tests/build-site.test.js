@@ -27,6 +27,12 @@
       data/shariah-history.csv, data/stock-names.csv and
       data/search-words.csv; the same every time; and a page with no
       pv-answer block, or a wrong one, stops everything and is named.
+   9. (Step 2.7) "People asked": data/asked.csv makes /asked/<slug>/ for each
+      line and the list page /asked/; every line also lands in the answers
+      file; the list is newest first and grouped by room; and a bad line
+      (a long question, a school's name, a link to a page that does not
+      exist, a date that is not a date …) stops everything and is named,
+      with its line number.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
    never touched. The page maker ends a normal run by running the checker on
    that small copy, whose pages are bare on purpose, so these tests read the
@@ -52,6 +58,9 @@ const FILES_IT_NEEDS = [
   'partials/header.html',
   'partials/footer.html',
   'partials/bottom-bar.html',
+  // Step 2.7: the "People asked" pages are made from these two templates.
+  'templates/asked.html',
+  'templates/asked-index.html',
 ];
 
 // A page's own short answer, as every page keeps it in its <head> (step 2.3).
@@ -111,7 +120,10 @@ function run(folder, ...args) {
 }
 
 // A small site: the files the page maker needs, and the pages given as { path: text }.
-function makeSite(pages) {
+// The header line of data/asked.csv (step 2.7). A small site starts with no question.
+const ASKED_HEADER = 'slug,question,short_answer,sign,room,full_answer,links,date,video\n';
+
+function makeSite(pages, askedCsv = ASKED_HEADER) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'build-site-'));
   FILES_IT_NEEDS.forEach((rel) => {
     fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
@@ -121,6 +133,7 @@ function makeSite(pages) {
   fs.writeFileSync(path.join(folder, 'data', 'shariah-history.csv'), HISTORY);
   fs.writeFileSync(path.join(folder, 'data', 'stock-names.csv'), STOCK_NAMES);
   fs.writeFileSync(path.join(folder, 'data', 'search-words.csv'), SEARCH_WORDS);
+  fs.writeFileSync(path.join(folder, 'data', 'asked.csv'), askedCsv);
   Object.entries(pages).forEach(([page, text]) => {
     fs.mkdirSync(path.dirname(path.join(folder, page)), { recursive: true });
     fs.writeFileSync(path.join(folder, page), text);
@@ -146,7 +159,7 @@ test('the real site is up to date: no file is waiting for the page maker', () =>
 test('it fills the header, footer and bottom bar, and leaves the rest alone', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'about/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /Header, footer and bottom bar: 2 pages looked at, 2 changed/, result.out);
+  assert.match(result.out, /Header, footer and bottom bar: 3 pages looked at, 3 changed/, result.out);
 
   ['index.html', 'about/index.html'].forEach((page) => {
     const text = read(folder, page);
@@ -292,9 +305,10 @@ function answers(folder) {
 test('answers file: made from each page\'s pv-answer block, with its address', () => {
   const folder = makeSite({ 'instruments/epf/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /answers\.json: 1 pages and 3 companies, rewritten/, result.out);
+  assert.match(result.out, /answers\.json: 2 pages and 3 companies, rewritten/, result.out);
   const made = answers(folder);
-  assert.deepEqual(made.pages, [{
+  // (The list page /asked/ is made in every site, even with no question in it.)
+  assert.deepEqual(made.pages.filter((page) => page.url !== '/asked/'), [{
     url: '/instruments/epf/', q: 'Is EPF halal?', a: 'Scholars differ', sign: 'differ',
     room: 'save', words: ['pf', 'epf']
   }]);
@@ -323,7 +337,7 @@ test('answers file: {in} and {all} in an answer become the counts of the newest 
   const counted = EMPTY_PAGE.replace('"a":"Scholars differ"', '"a":"{in} of {all} pass"');
   const folder = makeSite({ 'halal-stocks/index.html': counted });
   run(folder);
-  assert.equal(answers(folder).pages[0].a, '2 of 3 pass');
+  assert.equal(answers(folder).pages.find((page) => page.url === '/halal-stocks/').a, '2 of 3 pass');
 });
 
 test('answers file: the same every time. A second run changes nothing, and --check agrees', () => {
@@ -360,7 +374,7 @@ test('answers file: 404.html and offline/ need no pv-answer block', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, '404.html': bare, 'offline/index.html': bare });
   const result = run(folder);
   assert.equal(result.code === 0 || result.code === 1, true);
-  assert.equal(answers(folder).pages.length, 1, 'only the page with a block is in the file');
+  assert.equal(answers(folder).pages.filter((page) => page.url !== '/asked/').length, 1, 'only the page with a block is in the file');
 });
 
 test('answers file: a wrong sign, room, long answer or bad JSON is refused and says which', () => {
@@ -405,4 +419,178 @@ test('the real answers file: made by the page maker from the real pages, every p
   assert.ok(real.pages.every((page) => page.url.startsWith('/') && page.words.length > 0));
   // Nothing in it names a school, a council or a board (house rule 1).
   assert.ok(!/Deoband|Hanafi|Shafi|AAOIFI|Fiqh Academy/i.test(JSON.stringify(real.pages)));
+});
+
+
+/* ==========================================================================
+   9. PEOPLE ASKED (step 2.7) — data/asked.csv makes /asked/ and /asked/<slug>/
+   ========================================================================== */
+
+// One good line of data/asked.csv, as a function so a test can change one part.
+function askedLine(change = {}) {
+  const line = Object.assign({
+    slug: 'epf-interest',
+    question: 'Is the interest on my EPF halal?',
+    short_answer: 'Scholars differ',
+    sign: 'differ',
+    room: 'save',
+    full_answer: 'Some fatwas say it is not riba. | Others say it is, so give it away.',
+    links: '/instruments/epf/',
+    date: '2026-12-01',
+    video: ''
+  }, change);
+  const cell = (text) => '"' + String(text).replace(/"/g, '""') + '"';
+  return ['slug', 'question', 'short_answer', 'sign', 'room', 'full_answer', 'links', 'date', 'video']
+    .map((name) => cell(line[name])).join(',') + '\n';
+}
+
+// A small site with the EPF page (so a link to it is real) and these lines.
+function askedSite(...lines) {
+  return makeSite({ 'instruments/epf/index.html': EMPTY_PAGE }, ASKED_HEADER + lines.join(''));
+}
+
+test('people asked: a line makes its own page, in the answer-page pattern', () => {
+  const folder = askedSite(askedLine());
+  const result = run(folder);
+  assert.ok(!/Stopped, nothing changed/.test(result.out), result.out);
+  const page = read(folder, 'asked/epf-interest/index.html');
+  assert.ok(page.startsWith('<!-- MADE BY scripts/build_site.py'), 'it says a script made it');
+  assert.match(page, /<h1>Is the interest on my EPF halal\?<\/h1>/);
+  assert.match(page, /class="sign sign-differ"/);
+  assert.match(page, /<\/span>Scholars differ<\/p>/);
+  // "|" starts a new paragraph.
+  assert.match(page, /<p>Some fatwas say it is not riba\.<\/p>/);
+  assert.match(page, /<p>Others say it is, so give it away\.<\/p>/);
+  // The link is a card, and the closed Sources part names it. Its words are the page's own question.
+  assert.match(page, /class="do-card" href="\/instruments\/epf\/"[\s\S]*Is EPF halal\?/);
+  assert.match(page, /<details class="source sources"/);
+  // The header, footer and bottom bar were put in.
+  assert.equal(count(page, '<header class="site-header">'), 1);
+  assert.equal(count(page, '<nav class="bottom-bar"'), 1);
+  assert.match(page, /<time datetime="2026-12-01">1 December 2026<\/time>/);
+});
+
+test('people asked: every line is also in the answers file, so the one box finds it', () => {
+  const folder = askedSite(askedLine());
+  run(folder);
+  const found = answers(folder).pages.find((page) => page.url === '/asked/epf-interest/');
+  assert.ok(found, 'the question is in answers.json');
+  assert.equal(found.q, 'Is the interest on my EPF halal?');
+  assert.equal(found.a, 'Scholars differ');
+  assert.equal(found.sign, 'differ');
+  assert.equal(found.room, 'save');
+  // Only "asked": a question about EPF must never rank above the EPF page itself (the real-file search tests check that).
+  assert.deepEqual(found.words, ['asked']);
+});
+
+test('people asked: the list page groups by room, in the rooms\' order, newest first', () => {
+  const folder = askedSite(
+    askedLine({ slug: 'old-save', question: 'Old question about saving', date: '2026-11-01' }),
+    askedLine({ slug: 'zakat-one', question: 'A zakat question', room: 'zakat', sign: 'note', date: '2026-11-20' }),
+    askedLine({ slug: 'new-save', question: 'New question about saving', date: '2026-12-02' }));
+  run(folder);
+  const list = read(folder, 'asked/index.html');
+  const place = (words) => list.indexOf(words);
+  assert.ok(place('Save &amp; bank') > 0 && place('Save &amp; bank') < place('Zakat &amp; giving'), 'Save before Zakat');
+  assert.ok(place('New question about saving') < place('Old question about saving'), 'newest first');
+  assert.ok(place('New question about saving') < place('A zakat question'), 'the Save group comes before the Zakat group');
+  assert.equal(count(list, 'class="tile"'), 3);
+  assert.ok(!/<h2 id="riba">/.test(list), 'a room with no question is left out');
+  assert.equal(count(list, '<h2 id='), 2, 'one heading for each room that has a question');
+});
+
+test('people asked: an empty list still makes /asked/, and says so kindly', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  run(folder);
+  assert.match(read(folder, 'asked/index.html'), /No question is answered here yet/);
+});
+
+test('people asked: a line marked EXAMPLE is kept out of Google and out of sitemap.xml', () => {
+  const folder = askedSite(askedLine({ slug: 'example-one', question: 'EXAMPLE — delete: Is EPF halal?' }));
+  const result = run(folder);
+  assert.match(result.out, /still has example rows/, result.out);
+  assert.match(read(folder, 'asked/example-one/index.html'), /<meta name="robots" content="noindex">/);
+  assert.ok(!/asked\/example-one/.test(read(folder, 'sitemap.xml')));
+  assert.match(read(folder, 'sitemap.xml'), /https:\/\/purevesting\.com\/asked\//);
+});
+
+test('people asked: a video link shows as a picture that links to YouTube', () => {
+  const folder = askedSite(askedLine({ video: 'https://youtu.be/dk3aXayWY9Y?si=abc' }));
+  run(folder);
+  const page = read(folder, 'asked/epf-interest/index.html');
+  assert.match(page, /href="https:\/\/www\.youtube\.com\/watch\?v=dk3aXayWY9Y"/);
+  assert.match(page, /src="https:\/\/i\.ytimg\.com\/vi\/dk3aXayWY9Y\/hqdefault\.jpg"/);
+});
+
+test('people asked: after a "no", the cards say what people do instead', () => {
+  const folder = askedSite(askedLine({ sign: 'no', short_answer: 'It is riba' }));
+  run(folder);
+  assert.match(read(folder, 'asked/epf-interest/index.html'), /What people do instead/);
+});
+
+test('people asked: the same every time. A second run changes nothing', () => {
+  const folder = askedSite(askedLine());
+  run(folder);
+  const again = run(folder, '--check');
+  assert.equal(again.code, 0, again.out);
+  assert.ok(!/WOULD CHANGE/.test(again.out), again.out);
+});
+
+// Each bad line stops everything, writes nothing, and says which line and what.
+const BAD_LINES = [
+  ['a question over 80 letters', askedLine({ question: 'Q'.repeat(81) }), /line 2: the question is 81 letters/],
+  ['a short answer of one word', askedLine({ short_answer: 'Differ' }), /line 2: short_answer is 1 word/],
+  ['a short answer of six words', askedLine({ short_answer: 'one two three four five six' }), /line 2: short_answer is 6 words/],
+  ['a sign that does not exist', askedLine({ sign: 'maybe' }), /line 2: sign must be one of/],
+  ['a room that does not exist', askedLine({ room: 'garden' }), /line 2: room must be one of/],
+  ['a full answer over 120 words', askedLine({ full_answer: 'word '.repeat(121) }), /line 2: full_answer is 121 words/],
+  ['a school of thought named', askedLine({ full_answer: 'The Hanafi school says so.' }), /line 2: it names "Hanafi"/],
+  ['an advice word', askedLine({ full_answer: 'We recommend this, and it is guaranteed.' }), /line 2: it uses the advice words/],
+  ['a slug with capitals', askedLine({ slug: 'Epf Interest' }), /line 2: slug "Epf Interest" must be small letters/],
+  ['no link at all', askedLine({ links: '' }), /line 2: links is empty/],
+  ['a link to a page that does not exist', askedLine({ links: '/no-such-page/' }), /line 2: \/no-such-page\/ is not a page of this site/],
+  ['a date that is not a date', askedLine({ date: '8 December' }), /line 2: date must be like 2026-12-08/],
+  ['a date in the future', askedLine({ date: '2099-01-01' }), /line 2: the date 2099-01-01 is in the future/],
+  ['a video that is not YouTube', askedLine({ video: 'https://example.com/v' }), /line 2: video must be a YouTube link/],
+];
+
+BAD_LINES.forEach(([what, line, said]) => {
+  test('people asked: ' + what + ' stops everything and is named', () => {
+    const folder = askedSite(line);
+    const result = run(folder);
+    assert.equal(result.code, 1, result.out);
+    assert.match(result.out, /Stopped, nothing changed/, result.out);
+    assert.match(result.out, said, result.out);
+    assert.ok(!fs.existsSync(path.join(folder, 'asked')), 'nothing was written');
+  });
+});
+
+test('people asked: the same slug twice is refused, on the second line', () => {
+  const folder = askedSite(askedLine(), askedLine());
+  const result = run(folder);
+  assert.equal(result.code, 1, result.out);
+  assert.match(result.out, /line 3: slug "epf-interest" is there twice/, result.out);
+});
+
+test('people asked: a line may link to another question of the list', () => {
+  const folder = askedSite(askedLine(), askedLine({ slug: 'second', question: 'A second question', links: '/asked/epf-interest/' }));
+  const result = run(folder);
+  assert.ok(!/Stopped, nothing changed/.test(result.out), result.out);
+  assert.match(read(folder, 'asked/second/index.html'), /href="\/asked\/epf-interest\/"[\s\S]*Is the interest on my EPF halal\?/);
+});
+
+test('people asked: a missing column in the file stops it, and says which', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE }, 'slug,question\nx,y\n');
+  const result = run(folder);
+  assert.equal(result.code, 1, result.out);
+  assert.match(result.out, /data\/asked\.csv must have the columns/, result.out);
+});
+
+test('people asked: the real list: both example rows make a page, and /learn/ links to /asked/', () => {
+  const real = fs.readFileSync(path.join(SITE, 'data', 'asked.csv'), 'utf8');
+  const lines = real.trim().split('\n');
+  assert.equal(lines[0], 'slug,question,short_answer,sign,room,full_answer,links,date,video');
+  assert.ok(lines.length >= 3, 'the header and the two example rows');
+  assert.ok(fs.existsSync(path.join(SITE, 'asked', 'index.html')));
+  assert.match(read(SITE, 'learn/index.html'), /<a class="tile" href="\/asked\/">/);
 });

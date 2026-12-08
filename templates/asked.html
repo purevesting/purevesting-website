@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+{#
+  THE PAGE OF ONE ANSWERED QUESTION (step 2.7). Made by scripts/build_site.py
+  from one line of data/asked.csv. Never edit a page in asked/ by hand: change
+  the CSV line (or this template), then run the page maker. Every part in
+  double curly brackets is filled in from that line.
+  Shows on: /asked/<slug>/ — one page for each question.
+  It follows the answer-page pattern (README.md): the answer, then the words
+  around it, what people do next, ask and join, Sources closed at the bottom.
+#}
+{% if example %}
+<!-- An example row of data/asked.csv: kept out of Google until it is deleted. -->
+<meta name="robots" content="noindex">
+{% endif %}
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — these six lines change on every page.
+     ================================================================== -->
+
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="https://purevesting.com{{ url }}">
+<meta property="og:title" content="{{ question }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="https://purevesting.com{{ url }}">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/ask.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of the page written for Google (JSON-LD). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://purevesting.com{{ url }}#article",
+      "headline": {{ question|tojson }},
+      "description": {{ description|tojson }},
+      "url": "https://purevesting.com{{ url }}",
+      "mainEntityOfPage": "https://purevesting.com{{ url }}",
+      "image": "https://purevesting.com/assets/og/ask.jpg",
+      "datePublished": "{{ date_iso }}",
+      "dateModified": "{{ date_iso }}",
+      "inLanguage": "en-IN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://purevesting.com/about/#founder",
+        "name": "Moin Ali Syed",
+        "url": "https://purevesting.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://purevesting.com/#organization",
+        "name": "Purevesting",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://purevesting.com/assets/img/logo-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": { "@id": "https://purevesting.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://purevesting.com/" },
+        { "@type": "ListItem", "position": 2, "name": "People asked", "item": "https://purevesting.com/asked/" },
+        { "@type": "ListItem", "position": 3, "name": {{ question|tojson }} }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- THE ONE BOX — this question's short answer, so the search box finds it.
+     It is the question, the short answer, the sign and the room from the
+     line of data/asked.csv. -->
+<script type="application/json" id="pv-answer">{{ pv_answer|tojson }}</script>
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <section class="section">
+    <div class="wrap">
+
+      {% if room_url %}
+      <!-- THE ROOM LINK: the room this question belongs to. -->
+      <p class="eyebrow room-link"><a href="{{ room_url }}">{{ room_name }}</a></p>
+      {% endif %}
+
+      <h1>{{ question }}</h1>
+
+      <!-- THE ANSWER, drawn: the sign, then the short answer in 2 to 5 words. -->
+      <div class="answer">
+        <p class="part-word"><span class="sign sign-{{ sign }}" aria-hidden="true"></span>{{ short_answer }}</p>
+      </div>
+
+      <!-- THE FULL ANSWER: one paragraph for each "|" in the CSV line. -->
+      {% for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+
+      <div class="byline">
+        <img src="/assets/img/byline-96.webp"
+             srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x"
+             width="48" height="48" alt="Moin Ali Syed">
+        <div>
+          <div><strong><a class="byline-name" href="/about/">Moin Ali Syed</a></strong></div>
+          <div class="meta">Answered <time datetime="{{ date_iso }}">{{ date_text }}</time></div>
+        </div>
+      </div>
+
+      {% if video %}
+      <!-- A VIDEO ON THE SAME QUESTION: a plain link to YouTube with its
+           picture. No player loads here (the privacy page says so). -->
+      <a class="video-pick" href="{{ video.url }}">
+        <span class="thumb"><img src="{{ video.picture }}" width="480" height="360" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></span>
+        <span class="video-pick-text">
+          <span class="video-pick-kicker">Video</span>
+          <span class="video-pick-title">Watch my video on this question</span>
+        </span>
+      </a>
+      {% endif %}
+
+      <!-- AFTER A "NO", WHAT PEOPLE DO INSTEAD; after any other answer, where
+           to look next. The cards are the pages named in "links" of the CSV line. -->
+      <div class="do-instead" id="do-instead">
+        <h2 class="do-instead-title">{% if sign == 'no' %}What people do instead{% else %}Where to look next{% endif %}</h2>
+        <ul class="do-instead-list">
+          {% for link in links %}
+          <li>
+            <a class="do-card" href="{{ link.href }}">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h9.5L19.5 7.5V20a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M9 12h6M9 16h6"/></svg></span>
+              <span class="do-card-words">{{ link.label }}</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
+      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+
+    </div>
+  </section>
+
+  <!-- SOURCES, closed: this answer rests on our own pages, and each of them
+       lists its own sources. -->
+  <section class="section">
+    <div class="wrap">
+      <details class="source sources" id="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            {% for link in links %}
+            <li id="src-{{ loop.index }}">The fatwas and figures behind this answer are listed under Sources on
+              <a href="{{ link.href }}">{{ link.label }}</a>, as of
+              <time datetime="{{ date_iso }}">{{ date_text }}</time>.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

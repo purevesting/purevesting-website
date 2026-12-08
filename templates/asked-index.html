@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+{#
+  THE LIST OF ANSWERED QUESTIONS (step 2.7). Made by scripts/build_site.py
+  from every line of data/asked.csv. Never edit asked/index.html by hand:
+  change the CSV (or this template), then run the page maker.
+  Shows on: /asked/ — every question, grouped by room, newest first.
+  It is a hub page: no byline and no line explaining the page (README.md).
+#}
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — these six lines change on every page.
+     ================================================================== -->
+
+<title>People asked: money questions, answered</title>
+<meta name="description" content="Questions Muslims in India sent Purevesting about loans, saving, investing and zakat, with the short answer first. Where scholars differ, both views.">
+<link rel="canonical" href="https://purevesting.com/asked/">
+<meta property="og:title" content="People asked">
+<meta property="og:description" content="Questions Muslims in India sent Purevesting about loans, saving, investing and zakat, answered.">
+<meta property="og:url" content="https://purevesting.com/asked/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/ask.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of the page written for Google (JSON-LD). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://purevesting.com/asked/#page",
+      "name": "People asked",
+      "description": "Questions Muslims in India sent Purevesting about loans, saving, investing and zakat, with the short answer first. Where scholars differ, both views.",
+      "url": "https://purevesting.com/asked/",
+      "image": "https://purevesting.com/assets/og/ask.jpg",
+      "datePublished": "{{ first_date }}",
+      "dateModified": "{{ last_date }}",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://purevesting.com/#website" },
+      "publisher": { "@id": "https://purevesting.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://purevesting.com/" },
+        { "@type": "ListItem", "position": 2, "name": "People asked" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- THE ONE BOX — this page's own short answer, so the search box finds it. -->
+<script type="application/json" id="pv-answer">{"q":"What did people ask?","a":"Questions people sent me","sign":"none","room":"help","words":["asked","people asked","questions","faq","sawal"]}</script>
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <section class="section">
+    <div class="wrap">
+
+      <h1>People <span class="word-green">asked</span></h1>
+
+      {% if rooms %}
+      {# One group for each room that has a question, in the rooms' order. #}
+      {% for room in rooms %}
+      <h2 id="{{ room.key }}">{{ room.name }}</h2>
+
+      <div class="tiles asked-tiles">
+        {% for row in room.rows %}
+        <a class="tile" href="{{ row.url }}">
+          <span class="tile-question">{{ row.question }}</span>
+          <span class="tile-name">{{ row.short_answer }}</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      {% else %}
+      <p>No question is answered here yet.</p>
+      {% endif %}
+
+      <p class="ask-line">Got a question? <a href="/ask/">Ask me</a></p>
+      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

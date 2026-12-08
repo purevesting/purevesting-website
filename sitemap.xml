@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/ask/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/sip-calculator/</loc>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/privacy/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/disclaimer/</loc>
@@ -145,7 +145,7 @@
   </url>
   <url>
     <loc>https://purevesting.com/learn/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://purevesting.com/videos/</loc>
@@ -174,5 +174,9 @@
   <url>
     <loc>https://purevesting.com/start/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://purevesting.com/asked/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

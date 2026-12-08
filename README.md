@@ -280,8 +280,9 @@ purevesting.com/ask/.
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. |
 | `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
-| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. |
-| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. |
+| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. |
+| `asked/` | **People asked** (step 2.7): the questions I answered, grouped by room, newest first (`/asked/`), and one answer page for each (`asked/<slug>/`), in the answer-page pattern: the answer, then the words around it, "Where to look next" (after a "no", "What people do instead"), ask and join, and the closed Sources. **Made by the page maker from `data/asked.csv`; never edit these pages by hand.** A tile on /learn/. See "People asked". |
+| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Since step 2.7 `privacy/` also says what the Ask form keeps, where, who sends the emails, the 12 months, and the counting. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
 | `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). |
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
@@ -302,7 +303,7 @@ purevesting.com/ask/.
 | File or folder | What it is |
 |---|---|
 | `assets/site.css` | The whole look: colours, fonts, cards, charts… in 45 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
-| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). The site works without it. |
+| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. |
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. |
@@ -314,7 +315,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). Raise VERSION by one whenever its PRECACHE list changes: it is now `v8`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). Raise VERSION by one whenever its PRECACHE list changes: it is now `v9` (raised in step 2.7, because `sw.js` now leaves every `/api/` address alone: the export address carries a secret key). A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -327,23 +328,25 @@ purevesting.com/ask/.
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. |
-| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. |
-| `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
-| `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
+| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`. |
+| `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
+| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
 | `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. |
 | `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. It runs the page maker at its end (since step 2.1). |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
-| `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
-| `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
+| `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
-| `plan/`, `data/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, and `partials/` and `templates/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
-| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
+| `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
+| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. |
+| `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. |
 
 ### Before anything goes live: run the checker
 
@@ -733,6 +736,110 @@ yourself.
 own answer card. If the card changes, change the `pv-answer` line in the
 same step, then run the page maker. A wrong answer is a wrong fact: tell
 MAS, and it goes in /corrections/.
+
+### The helper (step 2.7)
+
+The site's first helper is a small Cloudflare Worker, `worker/index.js`. In
+ten lines:
+
+1. Only addresses that start with `/api/` run it. Every page stays a plain
+   file, so if the helper is switched off or broken, every page still loads
+   (`wrangler.jsonc`: `run_worker_first` is `["/api/*"]`).
+2. **`POST /api/ask`** is the Ask form. It checks Cloudflare Turnstile (the
+   free human-check) and that the same internet address waits a minute
+   between questions.
+3. It saves the question in a Cloudflare D1 database, in the table
+   `questions`, with the date and the topic (one of eight).
+4. It sends two emails through Resend: the question to salam@purevesting.com
+   (the topic is in the subject), and the automatic reply to the person.
+5. If anything fails, the visitor sees a plain message with salam@, never a
+   code. Success is shown only when the email to salam@ really went.
+6. **`POST /api/count`** adds one to a counter, by day. It takes only a name
+   from a fixed list (`tool_result`, `share_tap`, `join_tap`, `search_miss`,
+   `want_this`, `ask_sent`) and the page's address. No person, no cookie.
+   `assets/site.js` part 10 sends five of the names; the helper counts
+   `ask_sent` itself when a question arrives.
+7. **`GET /api/export?key=…`** gives the questions as CSV, to paste into your
+   own sheet; add `&table=counts` for the counts. The key is the secret
+   `EXPORT_KEY`; a wrong key answers "Not found".
+8. Once a month (a Cron Trigger, on the 1st at 03:17 UTC) it deletes
+   questions older than 11 months, so a question is never kept longer than
+   the 12 months the visitor ticks ("up to 12 months"): the monthly rhythm
+   can add up to a month. (`KEEP_MONTHS` at the top of `worker/index.js`.)
+   The same clean-up wipes the scrambled address codes of the one-a-minute
+   limit, and does nothing, without a crash, until the database is switched
+   on.
+9. The three secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET`, `EXPORT_KEY`) live
+   only in the Cloudflare dashboard, never in a file. The database is
+   switched on in `wrangler.jsonc` (the block of comment marks near the end:
+   TODO.md, "What's left for MAS", item 45 says exactly how).
+10. With JavaScript off, the Ask form still works the old way, through
+    Web3Forms: it emails salam@, with no automatic reply and no database
+    row. The feedback form never used the helper.
+
+**How to change the automatic reply.** Open `worker/auto-reply.txt` (on
+github.com: the folder `worker`, the file, the pencil). A first line that
+starts `Subject:` is the email's subject. Everything after it is the body.
+Write `[name]` where the person's first name goes: it becomes the name they
+typed, or nothing if they typed none. Save ("Commit changes"). The new
+words go live with the next deploy, a minute or two later. Nothing else
+needs changing.
+
+**Two things to know.** The Resend free plan sends 100 emails a day, and one
+question uses two (check Resend's page for today's limit). And the helper
+needs the Turnstile site key in `ask/index.html`
+(`data-turnstile-key="PASTE-THE-TURNSTILE-SITE-KEY-HERE"`). Until it is
+pasted, the Ask form keeps working the old way, through Web3Forms (no
+automatic reply), so nothing breaks while you set the rest up. **Paste it
+last**, after the database and the three secrets are in place: it is the
+switch that moves the form onto the helper. (If it is pasted before they
+exist, the form says "not working right now" and gives salam@.)
+
+**Testing it without Cloudflare.** `tests/worker.test.js` runs the helper
+against a real small SQLite database, with Resend and Turnstile pretended.
+`node --test tests/` runs it with all the others.
+
+
+### People asked (step 2.7)
+
+`/asked/` lists the questions I answered; each has its own page. They are
+made by the page maker from one file, `data/asked.csv`. Open it in Google
+Sheets, or on github.com, or in Excel (in Excel save with **Save as → CSV
+UTF-8**: a plain "CSV" save breaks the "—" and other letters, and the page
+maker then stops with an error), add a line, save, then run
+`python3 scripts/build_site.py`. One line for each question, in these
+columns:
+
+| Column | What goes in it |
+|---|---|
+| `slug` | The page's address: small letters, numbers and `-`, like `epf-interest`. It makes `/asked/epf-interest/`. |
+| `question` | The question, rewritten by you: **no names, no personal detail**. At most 80 letters. This is also what the one box shows. |
+| `short_answer` | The answer in 2 to 5 words, like "Scholars differ". |
+| `sign` | `yes`, `no`, `differ`, `open`, `note` or `none` (see "Signs"). |
+| `room` | `riba`, `save`, `invest`, `zakat` or `help`. |
+| `full_answer` | Up to 120 words, simple English, **no ruling of our own**. Where scholars differ, give both views. A `|` starts a new paragraph. |
+| `links` | Our own pages the answer comes from, with a space between: `/instruments/epf/ /zakat-calculator/`. At least one. Their Sources hold the proof, and each shows as a card. After a `no` they are "What people do instead". |
+| `date` | The day you answered, like `2026-12-08`. |
+| `video` | A YouTube link. Optional. It shows as a picture that links to YouTube. |
+
+A line with a mistake (a long question, a school's name, an advice word, a
+link to a page that does not exist, a date that is not a date …) stops the
+page maker, changes nothing, and names the line. Every line also goes into
+`assets/data/answers.json`, so the one box finds it: by its question, and by
+the word "asked". It gets no other search words on purpose, so a question
+about EPF never ranks above the EPF page itself.
+
+**The two example rows.** The file starts with two rows whose question begins
+"EXAMPLE — delete". They are marked noindex and are left out of
+`sitemap.xml`. Before the site goes live: delete those two lines, **and**
+delete the folders `asked/example-epf/` and `asked/example-gold-coins/`
+(the page maker never deletes a page; it only tells you in a note that a page
+is no longer made), then run the page maker.
+
+**Why not a Worker or a database for this?** The answers are plain pages, so
+Google reads them, they load with no JavaScript and they work with the helper
+switched off. The database only keeps what people send.
+
 
 ### How the debt planner works
 

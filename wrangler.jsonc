@@ -1,1 +1,70 @@
-{ "name": "purevesting-website", "compatibility_date": "2026-09-13", "assets": { "directory": ".", "not_found_handling": "404-page" } }
+// ==========================================================================
+// WRANGLER.JSONC — Cloudflare's settings for purevesting.com.
+// Cloudflare reads this file every time the site is published (on every push
+// to main). It is not published itself (.assetsignore keeps it off the site).
+//
+// TWO THINGS LIVE HERE:
+//   1. THE SITE. Every page is a plain file, served as it is ("assets").
+//   2. THE HELPER (step 2.7). A small Worker in worker/index.js. It answers
+//      only addresses that start with /api/: the Ask form, the counter, the
+//      export, and a monthly clean-up. Every other address is a plain file
+//      and never wakes the helper, so if the helper is broken, switched off
+//      or not set up yet, every page still loads.
+//
+// THE ONE THING STILL TO SWITCH ON: the database block below ("d1_databases")
+// starts inside comment marks (//). The site publishes fine without it, and
+// the Ask form keeps working the old way (Web3Forms) until the Turnstile site
+// key is pasted into ask/index.html. (If the key is pasted before the
+// database and the secrets exist, the form says "not working right now,
+// email me", and gives the address.) After you have
+// made the database (TODO.md, "What's left for MAS", step 1), the block is
+// switched on by taking the two slashes off its lines and putting the
+// database's ID in place of PASTE-THE-DATABASE-ID-HERE. (Or send the ID to
+// the website chat, and it does this for you.) A block switched on with a
+// wrong ID makes Cloudflare refuse to publish, and the site keeps showing
+// its last version.
+//
+// Shows on: nothing a visitor sees.
+// ==========================================================================
+{
+  // The name must match the Worker's name in the Cloudflare dashboard.
+  "name": "purevesting-website",
+
+  // The helper's code. Not published as a page: worker/ is in .assetsignore.
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-13",
+
+  "assets": {
+    // The whole folder is the site. What stays off it is listed in .assetsignore.
+    "directory": ".",
+    "not_found_handling": "404-page",
+    // ONLY these addresses wake the helper. Everything else is a plain file.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // The helper's database (Cloudflare D1): the questions, and the counts.
+  // "DB" is the name the helper's code uses. SWITCH IT ON (see the top of
+  // this file) by taking the two slashes off each of the next seven lines.
+  // Do NOT also add the database by hand in the dashboard: this file does it,
+  // and a binding added only in the dashboard is removed when the site is
+  // next published.
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "purevesting-helper",
+  //     "database_id": "PASTE-THE-DATABASE-ID-HERE"
+  //   }
+  // ],
+
+  // The monthly clean-up, run by Cloudflare (always in UTC): at 03:17 on the
+  // 1st of every month, it deletes questions older than 11 months, so that a
+  // question is never kept longer than the 12 months the visitor agreed to.
+  "triggers": {
+    "crons": ["17 3 1 * *"]
+  }
+
+  // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY) are NOT here,
+  // on purpose: they are put in the Cloudflare dashboard (TODO.md, step 4). Do
+  // not add a "vars" block with those names: a variable with the same name
+  // would delete the secret the next time the site is published.
+}

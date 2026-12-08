@@ -2597,6 +2597,34 @@ td:first-child { font-weight: 600; }
    a link to /privacy/. Tucked up close under the form it belongs to. */
 .form-note { margin-top: -0.75rem; }
 
+/* Picks (the topic and "I am…" chips) and ticks inside the question form
+   (step 2.7). The form's own rule for a label (bold, one per line, a gap
+   under it) would flatten them, so they get their own shape back. The look
+   itself is section 34's .pick and .tick. */
+.form-stack .pick { display: inline-flex; margin: 0; font-size: inherit; font-weight: inherit; }
+.form-stack .tick { display: flex; margin: 0; font-size: 0.95rem; }
+
+/* The small grey line under a box ("Please don't type account numbers"). */
+.form-stack .field-hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
+
+/* The human check (Cloudflare Turnstile): it keeps its place only once the
+   page's script has switched it on. */
+.form-stack .human-check[hidden] { display: none; }
+
+/* People asked — the list (step 2.7).
+   Shows on: /asked/ (the tiles under each room's name).
+   The questions are whole sentences, so a phone shows one tile to a row, not
+   two, and from 46em two. The tile is only as tall as its words, and the
+   question leaves room for the little arrow in the corner. */
+.asked-tiles { grid-template-columns: 1fr; }
+.asked-tiles .tile { min-height: 0; gap: var(--space-1); }
+.asked-tiles .tile-name { margin-top: 0; }
+.asked-tiles .tile-question { padding-right: var(--space-4); }
+
+@media (min-width: 46em) {
+  .asked-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 
 /* 21. TAPPABLE FIGURES ====================================================
    Shows on: every page with sourced figures (tap a number to see its

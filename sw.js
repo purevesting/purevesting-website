@@ -43,6 +43,11 @@
      and a fresh copy is fetched quietly in the background for next time.
    - Anything on another website (YouTube thumbnails, Beehiiv, the form
      service, Cloudflare's visitor counting) is left completely alone.
+   - The site's helper (since step 2.7): every address that starts with
+     /api/ is left completely alone. The export address carries a secret
+     key and shows people's questions, so it must never be saved on a
+     phone. (The helper's other addresses are posts, which are never
+     saved anyway.)
 
    WHEN TO EDIT THIS FILE
    Almost never: new pages are saved automatically as people open them.
@@ -50,7 +55,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v8';
+var VERSION = 'v9';   // v9: step 2.7, the helper's /api/ addresses are never saved
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -153,6 +158,8 @@ self.addEventListener('fetch', function (event) {
   // (such as the one that shows email addresses), so they work offline.
   if (url.pathname.indexOf('/cdn-cgi/') === 0 && request.destination !== 'script') return;
   if (url.pathname === '/sw.js') return;
+  // The helper (step 2.7): never saved, never answered from a saved copy.
+  if (url.pathname.indexOf('/api/') === 0) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(page(event));

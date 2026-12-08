@@ -428,7 +428,43 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       is red; the planner works with the internet off. What is left for
       MAS: section 0, item 44.
 - [ ] **2.6 Check-up page**
-- [ ] **2.7 Ask with automatic reply**
+- [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
+      claude/quirky-wozniak-qyghc6 (the branch this session was given).
+      **Not live yet:** it goes live when MAS says "go live", and it
+      needs his six jobs first (section 0, item 45). The site's first
+      helper: a small Cloudflare Worker, `worker/index.js`, that only
+      answers addresses starting with `/api/` (`wrangler.jsonc`), so every
+      page stays a plain file and still loads if the helper is off.
+      **/api/ask** takes the Ask form (question up to 3,000 letters, first
+      name, email, one of eight topics, "I am…", city, the two ticks),
+      checks Cloudflare Turnstile and one question a minute from one
+      address, saves it in a D1 table `questions`, and sends two emails
+      through Resend: the question to salam@ (topic in the subject) and
+      the automatic reply, whose words are in `worker/auto-reply.txt`.
+      Any failure shows a plain message and salam@. **/api/count** adds
+      one to a counter by day (a name from a fixed list and the page's
+      address: no person, no cookie). **/api/export?key=…** gives the
+      questions as CSV (`&table=counts` for the counts). A monthly Cron
+      Trigger deletes questions older than 11 months (so none is kept
+      longer than the 12 months the visitor ticks). `/ask/` posts to the
+      helper (eight topic chips, the two ticks, "Sent. Look for my reply in
+      your inbox.") and keeps the Web3Forms form for when JavaScript is off;
+      `assets/site.js` part 10 sends the five counts it may send;
+      `sw.js` v9 never saves an `/api/` address. **People asked:**
+      `data/asked.csv` (two example rows, marked "EXAMPLE — delete") makes
+      `/asked/` and `/asked/<slug>/` through `templates/asked.html` and
+      `templates/asked-index.html`; every row is also in `answers.json`; a
+      tile on /learn/. `/privacy/` says what the Ask form keeps, where,
+      who sends the email, the 12 months and how to ask for deletion.
+      README.md has "The helper" and "People asked". Both GitHub workflows
+      now install Python and Jinja2, because the checker asks the page
+      maker. Checks: tests 232 of 232 pass (61 of them new: 35 for the helper, 26 for People asked); checker 0 ERROR (the same 4 WARN,
+      item 16); the page maker finds nothing to change; no sideways
+      scrolling at 360, 390 and 1280 px on /ask/, /asked/, an answer page,
+      /learn/ and /privacy/. **Not tested here:** the real Cloudflare
+      deploy, Resend, Turnstile and the "reply within a minute" (they need
+      your accounts: that is what item 45 is for). What is left for MAS:
+      section 0, item 45.
 - [ ] **2.8 Trust pages**
 
 ---
@@ -444,7 +480,11 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.5 of the plan above: the debt planner
+Last updated: 8 December 2026, step 2.7 of the plan above: the site's first
+helper (the Ask form's automatic reply, the counting, the export, the monthly
+clean-up) and "People asked" at /asked/, made from `data/asked.csv` (what
+is left for MAS: section 0, item 45). Before that, 6 December 2026, step 2.5
+of the plan above: the debt planner
 at /debt-planner/ and the answer page /your-rights/, with the planner's
 maths in `assets/calc/debt.js` and its tests (site.css section 45; what is
 left for MAS: section 0, item 44). Before that, the same day, step 2.4 of
@@ -1481,6 +1521,194 @@ decision only he can make.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /debt-planner/ and /your-rights/.
 
+- [ ] **45. Step 2.7: set up the helper, then test it (added 8 Dec,
+      step 2.7).** Six jobs only you can do, in this order. Each says what
+      you should see when it worked. Cloudflare and Resend sometimes rename
+      their menus: if a word below is not there, look for the word in
+      brackets or one that looks the same. **Until you finish them, nothing
+      is broken:** every page loads, and the Ask form keeps working the old
+      way (Web3Forms, no automatic reply).
+      **Start by saying "go live".** It is safe before the six jobs: the
+      database is switched off, the human-check key is not pasted yet (so
+      the form stays on Web3Forms), and the counting quietly does nothing.
+      You need it first because the jobs below change files on github.com,
+      and github.com shows the live version (`main`): until "go live", the
+      new lines are not there to find. **The two example questions in People
+      asked go live too** and visitors can see them on /asked/, in the Learn
+      tile and in the search box until you delete them (part D). If you do
+      not want that, say **"go live, delete the examples"** and the chat
+      removes them first.
+      **Once on your own computer:** install the page maker's one extra,
+      because the checker needs it now (Windows: `py -m pip install -r
+      requirements.txt`; Mac or Linux: `python3 -m pip install -r
+      requirements.txt`). Without it your checker shows an ERROR that begins
+      "Jinja2 is not installed".
+      **1. Make the database (D1).**
+      1. Open dash.cloudflare.com and sign in. In the left menu, open
+         **Storage & databases** (some accounts say "Workers & Pages" →
+         "D1"), then **D1 SQL database**, then **Create database**.
+      2. Name it exactly **purevesting-helper**. Leave the location on
+         automatic. Press **Create**. *You see the new database's page,
+         with a "Database ID": a long code of letters, numbers and dashes.*
+      3. Copy the ID (the copy button next to it).
+      4. Open the **Console** tab. On github.com open the folder `worker`,
+         the file `schema.sql`, press **Copy raw file** (the two squares).
+         Paste it into the Console box and press **Execute**. *You see
+         "Executed 3 queries" (or three green ticks). Under the **Tables**
+         tab you see `questions`, `counts` and `ask_limits`.* It is safe to
+         run twice.
+      5. Switch the database on in the site's settings file. **Easiest:**
+         send the ID to the website chat ("the D1 database ID is …"), and
+         it does this step. **By hand:** on github.com open
+         `wrangler.jsonc` → the pencil → find the seven lines that start
+         with `// "d1_databases"` (the block under "The helper's database")
+         → take the two slashes `//` off the start of each of those seven
+         lines → replace `PASTE-THE-DATABASE-ID-HERE` with your ID, keeping
+         the quote marks → **Commit changes**. **Do not** also add the
+         database by hand in the Cloudflare dashboard (Bindings): the file
+         does it, and a dashboard-only binding is removed at the next
+         publish. A wrong ID makes Cloudflare refuse to publish, and the
+         site keeps its last version: tell the chat.
+      **2. Make the Turnstile widget (the free human-check).**
+      1. In the Cloudflare left menu open **Turnstile** (it may be under
+         "Application security"). Press **Add widget** (or "Add site").
+      2. Name: **Purevesting Ask form**. Hostname: add **purevesting.com**.
+         Widget mode: **Managed**. Press **Create**. *You see two keys: a
+         "Site key" (public) and a "Secret key" (private).*
+      3. Copy both keys somewhere safe. **Do not paste the Site key into
+         the page yet:** that is the very last switch, at the end of job 4.
+         Until then the form quietly stays on Web3Forms.
+      4. The **Secret key** is for job 4. Never put it in a page or send it
+         to the chat.
+      **3. Make a Resend account and verify purevesting.com.**
+      1. Open resend.com → **Sign up** (the free plan is enough: 100 emails
+         a day, and one question uses two, so about 50 questions a day).
+      2. Left menu → **Domains** → **Add Domain**. Type **purevesting.com**
+         (the root domain, nothing in front). Pick the region nearest to
+         India that is offered. Press **Add**.
+      3. Resend shows a few DNS records (names like `resend._domainkey` and
+         `send`). **Easiest:** press the button that signs in to Cloudflare
+         ("Sign in to Cloudflare" / automatic setup), allow it, and it adds
+         them for you. **By hand:** in Cloudflare open **purevesting.com**
+         (not purevesting.in) → **DNS** → **Records** → **Add record**, once
+         for each row Resend shows: the same Type, Name and Content; set the
+         proxy to **DNS only** (grey cloud) on each. **Do not delete or
+         change any record you already have** (your Zoho mail's MX and SPF
+         records stay as they are: Resend's records are on its own `send`
+         name and `resend._domainkey`, so they do not touch them).
+      4. Back in Resend press **Verify DNS Records**. It can take a few
+         minutes (up to about 15, sometimes longer). *The domain's status
+         turns **Verified** (green).*
+      5. Left menu → **API Keys** → **Create API Key**. Name:
+         **purevesting-website**. Permission: **Sending access**. Domain:
+         **purevesting.com**. Press **Add**. *You see the key once (it
+         starts with `re_`).* Copy it now: it is not shown again.
+      **4. Put the three secrets in Cloudflare.**
+      1. Cloudflare → **Workers & Pages** → click **purevesting-website** →
+         **Settings** → **Variables and Secrets** → **Add**.
+      2. Type: **Secret**. Name `RESEND_API_KEY`, value: the key from job 3.
+         Add. Then add `TURNSTILE_SECRET` (the Secret key from job 2), and
+         `EXPORT_KEY`: make up a long password of **at least 16 letters and
+         numbers** (for example four unrelated words with no spaces) and
+         write it somewhere safe: it is the key to your export address.
+      3. Press **Deploy** at the bottom. *The three names are listed, each
+         with "Value encrypted".* Type the names exactly, with capital
+         letters and underscores.
+      4. **The last switch: paste the Turnstile Site key.** Send it to the
+         website chat, or on github.com open `ask/index.html` → the pencil
+         → press Ctrl+F and look for `PASTE-THE-TURNSTILE-SITE-KEY-HERE` →
+         replace it with the Site key (job 2) → **Commit changes**. Wait a
+         minute or two for the site to publish. Only now does the form move
+         onto the helper. (Pasted too early, the form says "not working right
+         now" and gives salam@: nothing is lost, but the visitor is
+         disappointed.)
+      **5. Send one test question from your phone.**
+      1. On your phone open purevesting.com/ask/. Tap in the question box
+         (the human check appears below the form). Write a test question,
+         your first name, **your own email address**, tap a topic chip
+         (for example **zakat**), tick both ticks, wait a moment for the
+         human check to finish, and tap **Send**.
+      2. *You see "Sent. Look for my reply in your inbox."* Within a minute,
+         *an email arrives at the address you typed: "Wa alaikum salam
+         [your name]. Your question has reached me. …"* (look in spam the
+         first time). *In salam@purevesting.com an email arrives with the
+         topic in its subject, like "[zakat] New question from …".* Press
+         **Reply** on it: the To line should be the address you typed. (Not
+         tested here: Resend's "reply to" setting. If the To line is wrong,
+         tell the chat.)
+      3. If you see a red message instead, it says what to do and gives
+         salam@. Then look in Resend (**Emails**: each send and its status)
+         and in Cloudflare (**Workers & Pages** → purevesting-website →
+         **Logs**), and tell the chat what you see.
+      **6. Open the export address once.**
+      1. On your computer open
+         `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY` (your key
+         from job 4, in place of YOUR-EXPORT-KEY).
+      2. *You see the test question as rows of text (or the browser offers
+         to download `purevesting-questions.csv`): the columns id,
+         asked_at_utc, topic, question, name, email, who, city, may_show,
+         agreed, notified, replied.* Save it and open it in Google Sheets
+         or Excel. Add `&table=counts` to the end to see the counts. *With
+         a wrong key you see only "Not found".*
+      **A. Check these.** (a) Open any page with the internet off: pages
+      still open (the helper is only for `/api/`). (b) Open /asked/: you
+      see the two example questions, grouped under "Save & bank" and "Zakat
+      & giving". (c) In Resend, **Emails** shows both sends as delivered.
+      **B. Say what the automatic reply should say.** It is in
+      `worker/auto-reply.txt` (README.md, "The helper"). The first version
+      is yours, word for word, with a subject line "Your question has
+      reached me" added, and `[name]` for the first name. If a person gave
+      no name, it says "Wa alaikum salam." with no name.
+      **C. Things to decide / words I chose — say if you want any the
+      other way.** (a) **The 12 months.** You asked for "delete after 12 months" and the
+      tick says "up to 12 months". The clean-up runs only once a month, so
+      with a 12-month cut-off a question could stay up to 13 months, and
+      the tick would be untrue. So I set the cut-off to **11 months**
+      (`KEEP_MONTHS` in `worker/index.js`): nothing is ever kept longer than
+      12. Say if you want it the other way. (b) The counts export is `&table=counts` on the same address.
+      (c) "Tell me when it exists" (on the NPS page) is counted as
+      `want_this` only, not also as `join_tap`, though it goes to /join/.
+      (d) Share is counted when the Share button is tapped, not again when
+      "Share the picture" is tapped in the panel. (e) Counts and question
+      dates are in UTC: India is 5 hours 30 minutes ahead. (f) CLAUDE.md,
+      "Never" rule 6, lists what is allowed today (Cloudflare's visit
+      counter, Beehiiv, YouTube thumbnails). **Cloudflare Turnstile is new
+      on /ask/** and is not on that list. I used your brief as the OK and did
+      not edit CLAUDE.md; say if you want the list changed. (g) `assets/
+      site.css` was edited (section 20: the topic chips, ticks and human
+      check), which was not on your file list. (h) On /ask/: "I am…" starts on "Rather not say" (so the
+      question can be sent without answering it); the question
+      box has a short hint not to type account numbers (CLAUDE.md, "Never"
+      rule 5); the email is now needed in the Web3Forms fallback too; the
+      sentence that said how a question may be used moved to /privacy/; the
+      Web3Forms fallback has no automatic reply. (i) People asked is a tile
+      on /learn/ only (as you asked). It is **not** in the Learn menu; that
+      is one line in `partials/header.html` if you want it. (j) A People
+      asked line must have at least one link, and the question is at most
+      80 letters (the one box's limit); the answer's Sources part points to
+      the linked pages, where the proof is. (k) The two example rows are
+      marked noindex and left out of `sitemap.xml`; a made page is never
+      deleted by the page maker, so deleting a row needs its folder deleted
+      too (README.md, "People asked"). (l) The one box finds a People asked
+      question by its words and by "asked", and ranks it below the real page
+      on the same topic. (m) `sw.js` is now `v9`: the helper's addresses are
+      never kept on a phone. (n) CLAUDE.md asks for a branch named after the
+      step (step-2-7). This session was given claude/quirky-wozniak-qyghc6,
+      so the work is there.
+      **D. Delete the two example questions** (any time after "go live";
+      before, if you said "go live, delete the examples"): open
+      `data/asked.csv` on github.com, delete the two lines that start
+      `example-` (their question says "EXAMPLE — delete"), and ask the
+      website chat to delete `asked/example-epf/` and
+      `asked/example-gold-coins/` and run the page maker. (Until then they
+      are hidden from Google and left out of `sitemap.xml`, but visitors
+      can still see them.) To add a real answered question later:
+      README.md, "People asked". Edit the CSV in Google Sheets, on
+      github.com, or in Excel with **Save as → CSV UTF-8** (a plain "CSV"
+      save breaks the "—" and stops the page maker).
+      **E. Send the sitemap to Google again** (item 39, A). It now has
+      /asked/.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -1531,6 +1759,17 @@ Each one says what to send or change, and where.
       updates itself". First run: see section 0, item 32.
 
 ### Every month
+
+- [ ] **Look at the questions and the counts (since step 2.7).** Open
+      `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY` (and add
+      `&table=counts`), paste both into your own sheet. Check the column
+      `notified`: a "NO" means an email to you did not go, so look in
+      Resend (**Emails**) for why. A "NO" in `replied` means the person got
+      no automatic reply: write to them yourself. The monthly clean-up
+      deletes questions older than 11 months by itself on the 1st.
+- [ ] **Answer every question within 48 hours (since step 2.7).** It is the
+      promise in the automatic reply. Add the good ones, rewritten with no
+      names, to `data/asked.csv` (README.md, "People asked").
 
 - [ ] **New video? One line in `videos/list.js` (since 24 Oct).** Every
       time a video goes up, add a line at the TOP of that file: the link,
