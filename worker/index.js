@@ -494,7 +494,7 @@ async function handleExport(request, env) {
    ========================================================================== */
 
 async function cleanUp(env) {
-  // The database is not switched on yet (TODO.md, item 45): nothing to clean.
+  // The database is not switched on yet (TODO.md, item 46): nothing to clean.
   if (!env.DB) {
     console.log("Monthly clean-up: the database is not switched on yet, so there is nothing to clean.");
     return;

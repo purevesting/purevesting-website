@@ -1,0 +1,603 @@
+/* ==========================================================================
+   PUREVESTING — THE RIBA CHECK RESULT PAGE
+   Save at:  /assets/riba-check.css
+   Shows on: /result/ only (the page people reach after they pay ₹49 and
+   fill in the Riba Check form). Linked after /assets/site.css, so it can
+   use everything there.
+
+   Every colour, font and gap below comes from site.css section 2 by its
+   name (var(--green), var(--space-4), var(--font-display)…). There is no
+   colour code in this file. To change a colour for the whole site, change
+   it in site.css; to change something only on this page, change it here.
+
+   Class names all start with "rc-" (Riba Check), so none of them can clash
+   with another page.
+
+   CONTENTS
+     1. The three states: analysing, result, no answers
+     2. The analysing screen
+     3. The top: the two cards, the total, EMI pressure
+     4. The lights: a dot and a pill
+     5. The 5 areas, the notes and "where scholars differ"
+     6. The big number, the steps and the PDF button
+     7. The locked plan
+     8. The "no answers" and "no JavaScript" messages
+     9. Bigger screens
+   ========================================================================== */
+
+
+/* 1. THE THREE STATES =====================================================
+   Shows on: /result/ — only one of the three shows at a time (the page's
+   script decides). The "hidden" attribute normally hides a thing, but a
+   class that sets "display" would win over it, so this makes "hidden"
+   always win on this page. */
+
+.rc-page [hidden] { display: none !important; }
+
+
+/* 2. THE ANALYSING SCREEN =================================================
+   Shows on: /result/ for about 7 seconds, before the result. A card in the
+   middle with a turning ring, five steps that tick one after another, and
+   a bar that fills. A phone that asks for less motion skips it. */
+
+.rc-analysing {
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.rc-analysing-card {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.rc-ring {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto var(--space-4);
+  border: 0.3rem solid var(--sky-soft);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: rc-turn 900ms linear infinite;
+}
+
+@keyframes rc-turn { to { transform: rotate(360deg); } }
+
+.rc-analysing-card h1 {
+  margin-bottom: var(--space-2);
+  font-size: 1.75rem;
+}
+
+/* The five steps. A step waits (grey ring), works (green ring turning),
+   then is done (green circle with a white tick). */
+.rc-checks {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.rc-checks li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 1.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  transition: color 200ms ease;
+}
+
+.rc-checks li::before {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.rc-checks li.is-active { color: var(--ink); }
+
+.rc-checks li.is-active::before {
+  border-color: var(--green);
+  border-top-color: transparent;
+  animation: rc-turn 800ms linear infinite;
+}
+
+.rc-checks li.is-done { color: var(--ink); }
+
+.rc-checks li.is-done::before {
+  border-color: var(--green-deep);
+  background: var(--green-deep);
+}
+
+/* The white tick, drawn with two borders of a small turned box. */
+.rc-checks li.is-done::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.28rem;
+  border-left: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  transform: translateY(-70%) rotate(-45deg);
+}
+
+.rc-progress {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sky-soft);
+}
+
+.rc-progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition-property: width;
+  transition-timing-function: linear;
+}
+
+
+/* 3. THE TOP: TWO CARDS, THE TOTAL, EMI PRESSURE ==========================
+   Shows on: /result/ — the first screen of the result. */
+
+/* The heading can hold a long name with no spaces: let it break. */
+.rc-hero h1 {
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* When the result appears, the page moves the reading position to this
+   heading (so a screen reader starts here). The heading is not a button, so
+   it needs no frame around it. */
+.rc-hero h1:focus { outline: none; }
+
+/* Riba you pay · Riba you receive. One under the other on a phone, side by
+   side when there is room for two (a big rupee figure needs the width). */
+.rc-money {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.rc-money > *,
+.rc-pair > * { min-width: 0; }
+
+.rc-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* A big rupee figure. It shrinks a little on a narrow phone so a figure
+   like ₹10,92,651 never runs off the card. */
+.rc-amount {
+  display: block;
+  margin: 0;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.rc-amount small {
+  margin-left: var(--space-1);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.rc-note {
+  margin: var(--space-2) 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+/* The total and EMI pressure: one under the other on a phone. */
+.rc-pair {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.rc-total .rc-amount { font-size: clamp(2.25rem, 12vw, 3.4rem); }
+
+/* The share of the yearly salary, in a small round box. */
+.rc-share {
+  display: inline-block;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bone);
+  font-weight: 700;
+}
+
+/* The bar that splits the total into "you pay" and "you receive". */
+.rc-split {
+  display: flex;
+  height: 0.875rem;
+  margin: var(--space-4) 0 var(--space-2);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.rc-split-pay { background: var(--danger); }
+.rc-split-get { background: var(--amber); }
+
+.rc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.rc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The head of a card: a name on the left, a pill on the right. */
+.rc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.rc-row .rc-label { margin: 0; }
+
+/* EMI pressure: the bar is green, then amber, then red. A round marker sits
+   at your percent. */
+.rc-meter {
+  position: relative;
+  display: flex;
+  height: 0.875rem;
+  margin: var(--space-5) 0 var(--space-3);
+  border-radius: 999px;
+}
+
+.rc-meter-green { background: var(--green); border-radius: 999px 0 0 999px; }
+.rc-meter-amber { background: var(--amber); }
+.rc-meter-red { flex: 1; background: var(--danger); border-radius: 0 999px 999px 0; }
+
+.rc-meter-marker {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -0.7rem 0 0 -0.7rem;
+  border: 0.28rem solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: left 900ms var(--ease);
+}
+
+.rc-scale {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.rc-asof { margin: var(--space-4) 0 0; }
+
+
+/* 4. THE LIGHTS: A DOT AND A PILL =========================================
+   Shows on: /result/ — beside the two cards, in every area and in EMI
+   pressure. A light is never colour alone: a word always comes with it, so
+   it can be read by someone who cannot tell red from green.
+   The meaning of the colours on this page: red = riba you pay or have,
+   amber = scholars differ (and the riba you receive), green = clean. */
+
+.rc-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.rc-dot-red { background: var(--danger); }
+.rc-dot-amber { background: var(--amber); }
+.rc-dot-green { background: var(--green); }
+
+.rc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.rc-pill .rc-dot { background: var(--ink-3); }
+
+.rc-pill[data-light='red'] { background: var(--danger-tint); color: var(--danger-ink); }
+.rc-pill[data-light='red'] .rc-dot { background: var(--danger); }
+.rc-pill[data-light='amber'] { background: var(--amber-soft); color: var(--gold-ink); }
+.rc-pill[data-light='amber'] .rc-dot { background: var(--amber); }
+.rc-pill[data-light='green'] { background: var(--green-tint); color: var(--green-ink); }
+.rc-pill[data-light='green'] .rc-dot { background: var(--green); }
+
+
+/* 5. THE 5 AREAS, THE NOTES AND "WHERE SCHOLARS DIFFER" ===================
+   Shows on: /result/ — the blue band under the top. */
+
+.rc-areas {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-area {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.rc-area-body { flex: 1; min-width: 0; }
+
+/* On a phone each area shows its name, and its light under the name, the same
+   way for all five. (Side by side only fits for the short names, and a mix of
+   both looks untidy.) Side by side comes back on a bigger screen, below. */
+.rc-area .rc-row { flex-direction: column; align-items: flex-start; }
+
+.rc-area h3 { margin: 0; }
+.rc-area p { margin: var(--space-2) 0 0; color: var(--ink-2); }
+
+.rc-sub { margin: calc(var(--space-2) * -1) 0 0; color: var(--ink-2); }
+
+/* Notes about answers that were missing or could not be read. */
+.rc-notes {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.rc-notes li + li { margin-top: var(--space-2); }
+
+/* "Where scholars differ": an amber edge, and one row per item. */
+.rc-differ {
+  margin-top: var(--space-4);
+  border-left: 0.375rem solid var(--amber);
+}
+
+.rc-differ h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.rc-differ-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-differ-list li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.rc-differ-list strong { display: block; }
+.rc-differ-list span { color: var(--ink-2); }
+
+
+/* 6. THE BIG NUMBER, THE STEPS AND THE PDF BUTTON =========================
+   Shows on: /result/ — the cream section under the blue band. */
+
+/* The one big saving. Green when it is a saving, gold when it is interest
+   to give away (gold is for purification on this site), plain when there
+   is nothing to show. */
+.rc-save {
+  border-width: 2px;
+  box-shadow: var(--shadow);
+}
+
+.rc-save[data-state='saving'] { border-color: var(--green); background: var(--green-tint); }
+.rc-save[data-state='saving'] .rc-amount { color: var(--green-ink); }
+.rc-save[data-state='purify'] { border-color: var(--gold-deep); background: var(--gold-tint); }
+.rc-save[data-state='purify'] .rc-amount { color: var(--gold-ink); }
+.rc-save[data-state='none'] .rc-amount { display: none; }
+
+.rc-save .rc-label { color: var(--ink); }
+.rc-save p { margin: var(--space-3) 0 0; }
+.rc-save .rc-small { font-size: 0.9rem; color: var(--ink-2); }
+
+/* A link inside a card that is easy to tap. */
+.rc-save a,
+.rc-step a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+.rc-steps-title { margin: var(--space-6) 0 var(--space-4); }
+
+.rc-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rc-step;
+}
+
+.rc-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.rc-step::before {
+  counter-increment: rc-step;
+  content: counter(rc-step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-ink);
+  font-weight: 800;
+}
+
+.rc-step > div { flex: 1; min-width: 0; }
+.rc-step h3 { margin: 0 0 var(--space-2); }
+.rc-step p { margin: 0; color: var(--ink-2); }
+
+.rc-pdf {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.rc-pdf .button { width: 100%; max-width: 24rem; }
+.rc-pdf .meta { min-height: 1.5rem; margin: var(--space-3) auto 0; }
+
+/* "Not there? Open it here": a link that is as tall as a finger needs. */
+.rc-pdf-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+
+/* 7. THE LOCKED PLAN ======================================================
+   Shows on: /result/ — the second blue band: what the full plan has, with
+   the one button that goes to it. */
+
+.rc-locked-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.rc-locked-head h2 { margin: 0; }
+
+.rc-locked-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.rc-locked-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.rc-lock-small {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rc-cta {
+  display: flex;
+  width: 100%;
+  min-height: var(--tap-main);
+  text-align: center;
+}
+
+/* "Your ₹49 is adjusted…" sits right under the button, in the middle of the
+   card. (Paragraphs have a reading-width limit; it is lifted here so the line
+   is centred under the button on a wide screen too.) */
+.rc-coupon {
+  max-width: none;
+  margin: var(--space-3) 0 0;
+  font-weight: 700;
+  text-align: center;
+  color: var(--sky-ink);
+}
+
+
+/* 8. THE "NO ANSWERS" AND "NO JAVASCRIPT" MESSAGES ========================
+   Shows on: /result/ — when the link has no answers in it, or the phone
+   has JavaScript switched off. */
+
+.rc-empty-card {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.rc-empty-card .icon { margin-bottom: var(--space-4); }
+.rc-empty-card h1 { font-size: 1.75rem; }
+.rc-empty-card p { margin-left: auto; margin-right: auto; }
+.rc-empty-card .button { margin-top: var(--space-2); }
+
+
+/* 9. BIGGER SCREENS =======================================================
+   Shows on: /result/ on a big phone held sideways, a tablet or a computer
+   (30rem, about 480px, and up; then 46rem, about 736px, and up).
+   Everything above is the phone design; this only adds. */
+
+@media (min-width: 30rem) {
+  .rc-area .rc-row { flex-direction: row; align-items: center; }
+}
+
+@media (min-width: 46rem) {
+  .rc-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rc-step { flex-direction: column; }
+  .rc-differ-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .rc-cta { width: auto; max-width: 28rem; margin: 0 auto; }
+  .rc-areas { max-width: 48rem; }
+}

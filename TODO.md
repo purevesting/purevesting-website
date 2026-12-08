@@ -427,11 +427,54 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       interest" line sit above the bottom bar; the "never ends" warning
       is red; the planner works with the internet off. What is left for
       MAS: section 0, item 44.
+- [x] **Extra, 8 Dec 2026: the Riba Check result page** — MAS asked. Done
+      on branch claude/blissful-lamport-heebeu (the branch this session was
+      given, built on main with steps 2.1 to 2.5). **Not live yet:** it goes
+      live when MAS says "go live". The new page **/result/** is where a
+      person lands after paying ₹49 for the Riba Check and filling in the
+      Tally form: Tally puts their answers in the link; the page reads
+      them, works out their riba on the phone and shows it. First a 7-second
+      "analysing" screen with five ticking steps (skipped when the phone
+      asks for less motion); then "[Name], here is your Riba Check": the riba
+      they pay and receive in a year, the total and its share of their
+      salary, EMI pressure with a green, amber or red bar, the five areas
+      (Loans, Savings, Investments, Insurance, Salary) with a light each,
+      "Where scholars differ" (EPF, NPS, policies, chit fund: shown apart,
+      never in the total), one big number (the interest saved by putting
+      half the free money on the costliest loan first, or, with no loans,
+      the riba to give away), "3 steps you can take today", "Download my
+      report (PDF)" (one clean A4 page, made on the phone), and the locked
+      plan with the button "Get my full Loan & Riba Free Plan" and "Your ₹49
+      is adjusted — use code RIBA49 within 7 days." With no answers in the
+      link it shows a friendly message and a button to purevesting.com.
+      **Nothing is saved or sent anywhere:** the answers are only read from
+      the address, shown as plain text, and kept in no cookie or storage;
+      `sw.js` never saves /result/ (it would have kept the answers in the
+      app's saved pages); the page is noindex, not in `sitemap.xml`, and
+      tells other sites only "purevesting.com". **The files:**
+      `result/index.html`, `assets/riba-check.css`, `assets/calc/riba-settings.js`
+      (every rate, the plan link and the coupon: the one file MAS edits),
+      `assets/calc/riba-check.js` (the sums), `assets/tools/riba-words.js`
+      (every sentence), `assets/tools/riba-check-page.js` (the screen code),
+      `assets/tools/riba-check-pdf.js` (the PDF), `tests/riba-check.test.js`,
+      `tests/riba-check-page.test.js`, `tests/riba-test-link.js`. **Changed:**
+      `sw.js` (skips /result/; VERSION stays `v8`, its saved list is the
+      same), `scripts/build_site.py` (/result/ needs no search answer),
+      `assets/site.css` (two comments in section 2: where red and amber are
+      also used), README.md ("How the Riba Check result page works", the file
+      tables, the colours line), this file. Checks: tests 280 of 280 pass (109
+      of them new); checker 0 ERROR (the same 4 WARN, item 16); the page
+      maker finds nothing to change (sitemap.xml unchanged: 42 pages); the
+      made-up person "Asha" gives the figures in README.md, checked against a
+      second, separate calculation in Python; no sideways scrolling at 360,
+      390 and 1280 px; no request to any other website, no cookie and no
+      storage; the PDF downloads, is one A4 page, and opens. What is left for
+      MAS: section 0, item 45.
 - [ ] **2.6 Check-up page**
 - [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
       claude/quirky-wozniak-qyghc6 (the branch this session was given).
       **Not live yet:** it goes live when MAS says "go live", and it
-      needs his six jobs first (section 0, item 45). The site's first
+      needs his six jobs first (section 0, item 46). The site's first
       helper: a small Cloudflare Worker, `worker/index.js`, that only
       answers addresses starting with `/api/` (`wrangler.jsonc`), so every
       page stays a plain file and still loads if the helper is off.
@@ -463,8 +506,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       scrolling at 360, 390 and 1280 px on /ask/, /asked/, an answer page,
       /learn/ and /privacy/. **Not tested here:** the real Cloudflare
       deploy, Resend, Turnstile and the "reply within a minute" (they need
-      your accounts: that is what item 45 is for). What is left for MAS:
-      section 0, item 45.
+      your accounts: that is what item 46 is for). What is left for MAS:
+      section 0, item 46.
 - [ ] **2.8 Trust pages**
 
 ---
@@ -480,11 +523,14 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 8 December 2026, step 2.7 of the plan above: the site's first
+Last updated: 8 December 2026, an extra step after 2.5: the Riba Check
+result page at /result/ (not live until MAS says "go live"), with its sums
+in `assets/calc/riba-check.js`, its rates in `assets/calc/riba-settings.js`,
+its tests, and `sw.js` told never to save it (what is left for MAS: section
+0, item 45). Before that, 8 December 2026, step 2.7 of the plan above: the site's first
 helper (the Ask form's automatic reply, the counting, the export, the monthly
 clean-up) and "People asked" at /asked/, made from `data/asked.csv` (what
-is left for MAS: section 0, item 45). Before that, 6 December 2026, step 2.5
-of the plan above: the debt planner
+is left for MAS: section 0, item 46). Before that, 6 December 2026, step 2.5 of the plan above: the debt planner
 at /debt-planner/ and the answer page /your-rights/, with the planner's
 maths in `assets/calc/debt.js` and its tests (site.css section 45; what is
 left for MAS: section 0, item 44). Before that, the same day, step 2.4 of
@@ -1521,7 +1567,103 @@ decision only he can make.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /debt-planner/ and /your-rights/.
 
-- [ ] **45. Step 2.7: set up the helper, then test it (added 8 Dec,
+- [ ] **45. The Riba Check result page: connect, look, decide (added 8
+      Dec, the Riba Check).**
+      **A. It is not live yet.** The work is on the branch
+      claude/blissful-lamport-heebeu. Say "go live" and it goes to main;
+      Cloudflare publishes it a minute later. CLAUDE.md asks for a branch
+      named after the step; this session was given that name, so the work
+      is there.
+      **B. Put your plan link in.** On github.com open
+      **assets/calc/riba-settings.js** → the pencil → find the line
+      `planLink: '/ask/',` (under "PUT YOUR FULL-PLAN LINK HERE") → change
+      `/ask/` to the address of your full plan, keeping the quote marks →
+      **Commit changes**. Until you do, the button "Get my full Loan & Riba
+      Free Plan" opens /ask/, so nobody is stuck. The tests print a reminder
+      while it is still /ask/.
+      **C. Connect Tally.**
+      1. Open your Riba Check form in Tally → its settings → **Redirect on
+         completion**.
+      2. Paste the **`#` link** from README.md (section "How the Riba Check
+         result page works" → "What to paste in Tally"). It has all 50
+         names, each with an empty `=`.
+      3. After each `=`, type `@` and pick the question that holds that
+         answer. README.md has a table of what each name holds. If the
+         form has no such question, leave that `=` empty: the page counts
+         it as nothing.
+      4. Your "monthly expenses" question should say **"not counting
+         EMIs"**: the page takes the EMIs off itself, so an expense answer
+         that already holds them counts them twice.
+      5. Make one test submission with Asha's numbers (README.md) and
+         check you land on the result page with her figures. If Tally
+         sends you to the page but it says "We could not find your
+         answers", Tally dropped the part after `#`: use the **`?` link**
+         instead (same place in README.md). Both work the same; only
+         the `#` one keeps the answers out of Cloudflare's address log.
+         I could not test Tally from here.
+      **D. Look at the page on your phone.** Open the test link (README.md,
+      "The test link"). You should see: "Asha, here is your Riba Check", ₹1,49,644
+      riba paid and ₹26,645 received in a year, ₹1,76,289 in all (24.5% of her
+      yearly salary), EMI pressure 33% (medium), "Riba found in 3 of 5
+      areas", "Where scholars differ" with the EPF, three policies and the
+      chit fund, and "Interest you could save ₹10,92,651". Tap **Download my
+      report (PDF)**: one A4 page should be saved. Open the page in a
+      private tab with no link: you get the friendly message.
+      **E. Words and choices I made — say if you want any the other way.**
+      (a) **Lights.** Red, amber and green are a coloured dot with a word
+      beside it ("Riba found", "Scholars differ", "Clean"), not emoji
+      (CLAUDE.md and README.md say no emoji). Red is now also used for the
+      riba you pay, the "Riba found" light and the heavy end of the EMI
+      pressure bar; amber for "Scholars differ", the riba you receive and the
+      middle of the pressure bar. I wrote both into site.css (section 2)
+      and README.md. The riba you receive is amber, not red, so no return
+      is ever coloured red. (b) A rate box left empty, or 0, means "use the
+      usual rate"; so does an empty "interest paid on savings". (c) The
+      brief said "Buy now pay later"; the house rule bans the word "buy",
+      so the page says "Pay later (BNPL)". (d) A credit card counts in the
+      EMI pressure only when the person gave an amount they pay each month,
+      not when they said "Minimum only". (e) **Your typical rates differ
+      from /loan-calculator/'s buttons in two places:** personal loan 14%
+      here, 13% there; car or bike 10% here, 9.5% there. I used the numbers
+      in your brief. Say if the calculator should match. (f) "Bonds and debt
+      funds 7%" is a typical rate for that kind of money, never the
+      return of a named fund (CLAUDE.md: no fund return newer than 30 days).
+      (g) The empty message ends with "Filled in the form and still see this?
+      Write to salam@purevesting.com", because a person who paid needs a way
+      out. (h) After the PDF is made, a link "Not there? Open it here"
+      appears, for phones (the browser inside another app) that do not
+      save the file by themselves. (i) /result/ never works offline:
+      `sw.js` does not save it, on purpose. (j) The page tells other
+      websites only "purevesting.com", never the full address (the setting
+      `strict-origin`). I did not use `no-referrer`, which tells them
+      nothing at all, because Cloudflare's visit counter needs the site's
+      name. (k) The saving is worked out for the same number of months
+      both ways, at most 360 (30 years).
+      **F. Two things to decide.**
+      1. **A line in /privacy/.** The page sends nothing, but two things
+         are outside its control: Tally keeps the answers in the form's
+         own results, and the phone's history keeps the link. Say "add the
+         Riba Check line to /privacy/" and the website chat adds one short
+         sentence saying so. I did not change /privacy/ (CLAUDE.md: never add
+         what nobody asked for).
+      2. **Links for the rates.** The page's closed Sources part lists every
+         rate with its date, as "typical rates, set by Purevesting". The
+         small-savings rates (PPF 7.1%, Sukanya Samriddhi 8.2%, post office
+         7.7%) and the EPF's 8.25% have official sources. Send the links you
+         want shown (or say "reuse the PPF page's link") and the website
+         chat adds them to the Sources part. EPF's 8.25% is written
+         nowhere else on the site, so please check it is still the rate.
+      3. **The visit counter.** Cloudflare's counter runs on this page too
+         (automatic setup adds it to every page). I read its script on 8 Dec
+         2026 (version 2026.10.1): it cuts the `?` part and the `#` part off
+         the address before it sends anything, so it never sees the answers;
+         it only counts that /result/ was opened, which may help you see how
+         many people reach the page. If you would rather it skipped this
+         page, Cloudflare Web Analytics has "Rules" for which pages are
+         measured. I could not see your dashboard, so I cannot give the
+         clicks. This is your call; nothing here needs it.
+
+- [ ] **46. Step 2.7: set up the helper, then test it (added 8 Dec,
       step 2.7).** Six jobs only you can do, in this order. Each says what
       you should see when it worked. Cloudflare and Resend sometimes rename
       their menus: if a word below is not there, look for the word in
@@ -1917,8 +2059,26 @@ Each one says what to send or change, and where.
       dateModified on the PPF and Sukanya pages (and their dates in
       `sitemap.xml`).
 
+- [ ] **The Riba Check's small-savings rates (since 8 Dec 2026).** When you
+      do the small savings rates above, say to the website chat "update the
+      Riba Check rates: PPF …, Sukanya …, post office …" with the new
+      numbers. It changes `ppf`, `sukanyaSamriddhi` and `postOffice` and
+      `ratesAsOf` in `assets/calc/riba-settings.js`, works out the test
+      link's figures again (README.md, "The test link", and
+      `tests/riba-check.test.js`), and runs the tests.
+
 ### Every few months
 
+- [ ] **The Riba Check's other typical rates (since 8 Dec 2026).** Once or
+      twice a year, look at the rest of the list in
+      `assets/calc/riba-settings.js`: the loan rates (home, personal, car or
+      bike, education, business), the loan app and credit card rates, pay
+      later, savings account, fixed and recurring deposits and debt funds.
+      Do they still look typical? The EPF rate changes once a year, when
+      EPFO announces it (usually February or March): say "update the Riba
+      Check's EPF rate" then. Always change `ratesAsOf` with a rate: the page
+      and the PDF show that date. Tell the website chat; it does the
+      rest.
 - [ ] **/your-rights/ against RBI's own pages (since step 2.5).** Open
       each link in the Sources part of /your-rights/. If one no longer
       opens, or RBI has published a newer direction on how lenders

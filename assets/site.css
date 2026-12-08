@@ -169,15 +169,20 @@
   --gold-ink:  #6B4700;   /* headings and text on a gold tint */
   --gold-tint: #FFF4D9;   /* the pale gold circle behind a gold icon */
 
-  /* --- Amber: a highlighter, never a fill --- */
+  /* --- Amber: a highlighter, never a fill. (One more use, MAS, 8 Dec
+     2026: the middle light of the Riba Check result page: the middle of
+     its EMI pressure bar, its "Scholars differ" light and the riba you
+     receive.) --- */
   --amber:  #F5A524;
   --amber-soft: #FDE1AE;  /* the highlighter wash behind a word */
 
   /* --- Red: for the cost of a loan, on /loan-calculator/ (MAS, 6 Oct),
      for the screener's "✗ Not halal" (MAS, 17 Nov 2026), and for what
      interest costs on /debt-planner/: its interest amounts and the
-     warning that a loan never ends (MAS, 6 Dec 2026). Never on
-     investment figures or returns. --- */
+     warning that a loan never ends (MAS, 6 Dec 2026), and on the Riba
+     Check result page (/result/): the riba you pay, the "Riba found"
+     light and the heavy end of its EMI pressure bar (MAS, 8 Dec 2026).
+     Never on investment figures or returns. --- */
   --danger:      #C2362B;
   --danger-tint: #FCE4E1;
   --danger-ink:  #8F2219;
