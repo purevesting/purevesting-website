@@ -7456,9 +7456,10 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 /* The one line about lawyers. */
 .legal-line { margin: var(--space-5) 0 0; font-weight: 700; color: var(--sky-ink); }
 
-/* A link to the debt planner, as one wide tile in a row: the end of
-   /your-rights/.
-   Shows on: /your-rights/. */
+/* One wide tile in a row that leads on to the next page: the debt planner
+   at the end of /your-rights/, "Is it really us?" at the end of
+   /how-we-work/, and "How does Purevesting work?" at the end of /official/.
+   Shows on: /your-rights/, /how-we-work/ and /official/. */
 .next-tool {
   flex-direction: row;
   align-items: center;

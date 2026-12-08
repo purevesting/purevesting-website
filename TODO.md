@@ -429,7 +429,41 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       MAS: section 0, item 44.
 - [ ] **2.6 Check-up page**
 - [ ] **2.7 Ask with automatic reply**
-- [ ] **2.8 Trust pages**
+- [x] **2.8 Trust pages** — done 8 Dec 2026, on branch
+      claude/admiring-gates-okel99 (the branch this session was given; one
+      commit, not merged: it goes live when MAS says "go live"). Two things.
+      **/how-we-work/**, "How Purevesting works": the answer in three short
+      lines, then cards on a blue band, each an icon, a line of five to
+      eight words and two short lines: every number has a source and a date
+      (with "Try it on Nisab today") · where scholars differ, we show both
+      views, and give no ruling of our own · we never hold your money, and
+      give no buy or sell advice · how we earn: nothing yet, no ads, no paid
+      listings, no commission · mistakes are fixed in public (link to
+      /corrections/). Then "Is it really us?" (a tile to /official/) and the
+      Ask line. Five cards show; "Who checks us" and the check-up version of
+      "How we earn" wait inside comment marks until they are true (item 46).
+      **/about/, "My own road"**: built under the first part (three blank
+      lines for MAS's words, and the bar "My loans: [..]% paid" with the
+      month it was last updated, no rupee amount), but switched off inside
+      comment marks: only MAS can write why he started and give his number,
+      and nothing may be made up (item 46). **Also:** the footer of every
+      page has "How we work" (after About); /official/ ends with a tile to
+      it; the link picture `assets/og/how-we-work.png`; a `pv-answer` line,
+      so the one box finds it ("how we work", "who pays you"); sitemap.xml;
+      README.md (a new section, "How /how-we-work/ and "My own road" are
+      kept true", and the building blocks). Not changed: the menu, /learn/,
+      `sw.js` (still v8). Checks: tests 171 of 171 pass; checker 0 ERROR
+      (the same 4 WARN, item 16); the page maker finds nothing to change; no
+      sideways scrolling at 360, 390 and 1280 px, on /how-we-work/ and on
+      /about/ with the new part switched on (tried on a scratch copy);
+      /how-we-work/ is 2.3 screens of a 360 × 800 phone without the footer
+      (3.5 with it); every tap area is 44 px or more. **Phase 2 is NOT
+      finished.** The brief for this step said to write "Phase 2 finished
+      on …", but step 2.6 (built on branch claude/tender-archimedes-t2yoc9,
+      not on main, not live) and step 2.7 (not started) are still open.
+      Phase 2 finishes when 2.6 is live and 2.7 is built; then write "Phase
+      2 finished on [that date]" here. What is left for MAS: section 0,
+      item 46.
 
 ---
 
@@ -444,7 +478,10 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 6 December 2026, step 2.5 of the plan above: the debt planner
+Last updated: 8 December 2026, step 2.8 of the plan above: the trust page
+/how-we-work/, "My own road" built (switched off) on /about/, and "How we
+work" in every footer (what is left for MAS: section 0, item 46). Before
+that, 6 December 2026, step 2.5 of the plan above: the debt planner
 at /debt-planner/ and the answer page /your-rights/, with the planner's
 maths in `assets/calc/debt.js` and its tests (site.css section 45; what is
 left for MAS: section 0, item 44). Before that, the same day, step 2.4 of
@@ -1481,6 +1518,89 @@ decision only he can make.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /debt-planner/ and /your-rights/.
 
+- [ ] **46. Step 2.8: the trust pages. Look, check three words, fill three blanks (added 8 Dec, step 2.8).**
+      (Item 45 belongs to step 2.6, on another branch.)
+      **A. Look.** After you say "go live":
+      1. Open purevesting.com/how-we-work/. Five cards. Tap "Try it on
+         Nisab today", then tap a figure with a dotted line under it: its
+         source opens right there.
+      2. Open /official/. The last thing on it is a tile, "How does
+         Purevesting work?".
+      3. Open any page and look at the footer: "How we work" is after
+         "About".
+      4. On the home page tap the box and type **how we work**: the page
+         comes first.
+      5. Open /about/. It looks the same as before. "My own road" is
+         switched off until you fill it (C, below).
+      **B. Check these three words are true. Say if you want any changed.**
+      1. **"How we earn: nothing yet."** You gave two choices. I used the
+         first, because the check-up page is not live. The card also says:
+         no ads, no paid listings, no commission from anyone we mention. I
+         looked: no link on the site carries a referral code. If you earn
+         from YouTube, or from anything else you would count as "how we
+         earn", tell me and I change the card.
+      2. **"We give no buy or sell advice"** and **"We give no ruling of
+         our own."** These are your words. They use two words the house
+         rules avoid (buy and sell), but only to say we never do it. The
+         checker stays quiet about them.
+      3. **"Every number has a source and a date."** A tool's own answer
+         (the zakat calculator's amount, for one) is a sum of your numbers
+         and has no source. The card says to tap a number "with a dotted
+         line under it", which is true. Say if you want the headline
+         softer.
+      **C. Three blanks, switched off until they are true.** Easiest: tell
+      the website chat, for example "switch on My own road: [your three
+      lines], 40%, December 2026". By hand, on github.com:
+      1. **"My own road" on /about/.** Open **about/index.html** → the
+         pencil → press Ctrl+F and find **My own road**. (a) Write your own
+         words over the three lines that start with `[..]`: why you
+         started, what you could not find, what you do now. One true
+         sentence each. (b) In the bar, change `--to: 0` to your number (40
+         for 40%), change `[..]%` to the same number, change `[Month Year]`
+         to the month (December 2026) and `YYYY-MM` to the same month as
+         numbers (2026-12). (c) Delete the line that starts `<!-- MAS:
+         remove the comment marks` and, a few lines below, the line that
+         says only `-->`. (d) Near the top change `"dateModified"` to
+         today's date. → **Commit changes**. Then open **sitemap.xml**, find
+         the /about/ line and change its date the same way. No rupee
+         amount, unless you decide to add one.
+      2. **Card 5, "Who checks us".** Only when a scholar has really
+         reviewed the zakat method. Open **how-we-work/index.html** →
+         pencil → Ctrl+F **WHO CHECKS US**. Under it: replace `[DATE]` with
+         the date (like 12 January 2027), delete the line that starts
+         `<!-- MAS: remove the comment marks only when a scholar` and the
+         line `-->` just under the card. Never name the scholar. Change
+         `"dateModified"` and the sitemap date. Until then five cards show,
+         and that is right.
+      3. **Card 4, the check-up version.** Only when the check-up page is
+         live and has taken its first payment. Open
+         **how-we-work/index.html** → Ctrl+F **HOW WE EARN**. Delete the
+         card "How we earn: nothing yet." (from its `<div class="card
+         card-icon">` to its `</div>`). Then delete the line that starts
+         `<!-- MAS: remove the comment marks only when the check-up is
+         live` and the line `-->` under the next card. Change
+         `"dateModified"` and the sitemap date.
+      **D. What I decided. Say if you want any the other way.** (a) **I did
+      not write "Phase 2 finished".** Step 2.6 (the check-up page) is built
+      on another branch and is not live. Step 2.7 is not built. When both
+      are done, say so, and I write it. (b) The page ends with the
+      "Is it really us?" tile and the Ask line, and no Join line, because it
+      is not an article. (c) "My own road" is a blue band under the first
+      part, so the page keeps its rhythm (cream, blue, cream, blue, cream).
+      Its three lines are blanks: I do not know why you started, and I did
+      not guess. (d) /about/'s date did not move, because nothing a visitor
+      sees changed yet. /official/'s date is 8 Dec 2026. (e) I did not add
+      "How we work" to the menu or to /learn/ (you asked for the footer
+      only). Say if you want it in the Learn list. (f) `sw.js` stays v8.
+      (g) The link picture's small label says "Trust".
+      **E. Merge warning.** The step 2.6 branch
+      (claude/tender-archimedes-t2yoc9) also changes README.md, TODO.md,
+      sitemap.xml, the footer, /about/ and /official/. Whichever goes live
+      second will meet conflicts in those files. Ask the website chat to
+      merge them: do not do it by hand.
+      **F. Send the sitemap to Google again** (item 39, A). It now has
+      /how-we-work/.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -1531,6 +1651,20 @@ Each one says what to send or change, and where.
       updates itself". First run: see section 0, item 32.
 
 ### Every month
+
+- [ ] **First week of the month: update the bar on /about/ (since step
+      2.8, 8 Dec 2026).** The bar "My loans: [..]% paid" under "My own
+      road". Only after you have switched that part on (section 0, item
+      46, C1); until then there is nothing to update. Open
+      **about/index.html** → pencil → Ctrl+F **My loans**. Change three
+      things: the number in `--to: 40`, the same number in the words ("40%
+      paid"), and the month in the "Updated" line (the words and the
+      `datetime`, like 2026-12). Because a number changed, also change
+      `"dateModified"` near the top and the /about/ date in `sitemap.xml`
+      to the same day (README.md, "How to change a number", step 4). No
+      rupee amounts, unless you decide to add them. Easiest: tell the
+      website chat "update my loan bar to 45%". (README.md, "How
+      /how-we-work/ and "My own road" are kept true".)
 
 - [ ] **New video? One line in `videos/list.js` (since 24 Oct).** Every
       time a video goes up, add a line at the TOP of that file: the link,

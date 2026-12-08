@@ -280,10 +280,11 @@ purevesting.com/ask/.
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. |
 | `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
-| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. |
+| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
-| `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). |
+| `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). Since step 2.8 it ends with one wide tile, "How does Purevesting work?", to /how-we-work/. |
+| `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · we never hold your money · how we earn ("nothing yet" today) · mistakes are fixed in public (with a link to /corrections/). A sixth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so five cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
 | `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; how it is worked out, as a drawing; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
@@ -326,7 +327,7 @@ purevesting.com/ask/.
 | `fable-website-new-version-check.md` | A short list of everything still left to do (19 Nov 2026), pointing into TODO.md. |
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
-| `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. |
+| `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
 | `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
@@ -830,6 +831,75 @@ number and explains that the lender comes first. Which lenders RBI's
 complaint system covers is written the way RBI's own explanation says it
 (a short list in "Read more").
 
+### How /how-we-work/ and "My own road" are kept true
+
+/how-we-work/ and the new part of /about/ (step 2.8, 8 Dec 2026). They are
+trust pages, so they follow one rule: **every line is true on the day the
+page is live.** A line that is not true yet stays inside comment marks
+until it is. Before you add or change a card, ask: can the site keep this
+promise, today, on every page?
+
+**What each card rests on** (so the next person can check it again):
+
+1. *Every number has a source and a date.* Figures with a source open
+   it when tapped (`assets/site.js`, part 3). A tool's own answer is a
+   sum of the visitor's numbers, so it carries `data-src="none"` and is not
+   tappable. The card says "tap a number with a dotted line under it",
+   which is true only of the sourced ones; "Try it on Nisab today" leads
+   to a page where one sits on the first screen of a phone.
+2. *Both views where scholars differ.* The answer-page pattern (above): two
+   cards the same size, each quoted from a fatwa, and no ruling of our own.
+3. *We never hold your money; no buy or sell advice.* Nothing on the site
+   takes a payment, and /official/ says the same. These two sentences are
+   MAS's own words for this page (step 2.8). They state how we work. They
+   are not a second disclaimer: the footer line and /disclaimer/ stay the
+   only disclaimer lines, and the checker's "not advice" list does not
+   match them.
+4. *How we earn: nothing yet. No ads. No paid listings. No commission from
+   anyone we mention.* "Nothing yet" is true until the check-up page (step
+   2.6) is live and takes its first payment; then swap in the second
+   version of the card (it is on the page, inside comment marks). "No ads":
+   the only things loaded from other places are Cloudflare's visit counter,
+   Beehiiv's sign-up box and YouTube thumbnails (CLAUDE.md, Never rule 6).
+   "No commission": checked on 8 Dec 2026, no link on the site carries an
+   affiliate or referral code (the only `utm_` tags are two LinkedIn share
+   links on /stop-the-genocide/). **If a sponsor or commission link is ever
+   added (TODO.md, section 6), change this card first, in the same step.**
+5. *Who checks us.* Left out until a scholar has really reviewed the zakat
+   method. When one has: write the date, switch the card on. Never name the
+   scholar or the body (Never rule 1), and never write "recently".
+6. *Mistakes are fixed in public.* Every fix to a fact goes in
+   /corrections/ (CLAUDE.md, Always rule 8). The card says "a fact", not
+   "everything", because a fixed typo or a changed colour is not logged.
+
+**The three blanks, and how they are switched on.** Each is one comment
+that begins `<!-- MAS: remove the comment marks only when …` on a line of
+its own, with the part under it and a line that says only `-->`. To switch
+one on, delete those two lines. The exact clicks for MAS are in TODO.md,
+section 0, item 46. The three: card 4's second version (when the check-up
+is live), card 5 (when a scholar has reviewed), and "My own road" on
+/about/ (when MAS has written his words and given his number).
+
+**"My own road"** (`about/index.html`, under the first part, a blue band):
+MAS's three lines, and one bar, `My loans · [..]% paid · Updated [Month
+Year]`. The bar is the `bars` block with one `bar-row`; `--to` is the
+percentage (0 to 100) and must equal the number in the words. It carries
+`data-src="none"`: it is MAS's own figure, so tapping it opens nothing. **No
+rupee amount, ever, unless MAS adds one.** Nothing in it was made up: the
+lines are blanks until MAS writes them.
+
+**Every month, in the first week** (TODO.md, section 0b): MAS changes three
+things in `about/index.html`: the number in `--to`, the same number in the
+words, and the month (in the "Updated" line and in its `datetime`, like
+`2026-12`). Because the number changed, README's "How to change a number"
+(step 4) also applies: change `dateModified` and the page's date in
+`sitemap.xml` to the same day. The website chat can do all five: tell it
+"update my loan bar to 40%".
+
+**Size.** /how-we-work/ stays at three phone screens or fewer. Counted as
+step 2.2 counted (360 × 800, without the footer): 2.3 screens with five
+cards, about 2.6 with the sixth.
+
 ### The Ramadan switch
 
 Small changes, switched on before Ramadan and off after Eid each year
@@ -1174,3 +1244,24 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
 - **A wide tile to the next tool** (`your-rights/`):
   `<a class="tile next-tool">` with an icon, a `tile-text` holding
   `tile-question` and `tile-name`, and the `tile-arrow`.
+
+Added in step 2.8 (8 December 2026) — the trust page and "My own road":
+
+- **A trust card** (`how-we-work/`): the icon card of /about/, `<div
+  class="card card-icon">` with an `icon`, an `<h3>` of five to eight words
+  and a `<p>` of two short sentences; where the card leads somewhere, a
+  `<ul class="route-list">` with one link under the text (a full 44px tall).
+  Cards sit in `<div class="grid grid-3">` on a blue band. No new CSS.
+- **A part that waits for MAS** (`how-we-work/`, `about/`): an explaining
+  comment that is closed, then one line `<!-- MAS: remove the comment marks
+  only when … (TODO.md …)`, the part, and a line `-->`. The explaining
+  comment is separate, so switching the part on shows no stray words. Never
+  put a comment inside the part.
+- **A loan bar** (`about/`): `<div class="bars" data-src="none">` with one
+  `<div class="bar-row" style="--to: 40">`: `bar-label` ("My loans", with a
+  `<small>` "Updated" line holding a `<time datetime="2026-12">`),
+  `bar-value` ("40% paid") and `bar-track`. The words and `--to` carry the
+  same number.
+- **The wide tile to the next page** (`your-rights/`, `how-we-work/`,
+  `official/`): `<a class="tile next-tool">`, unchanged; site.css says it
+  is used on those three pages.

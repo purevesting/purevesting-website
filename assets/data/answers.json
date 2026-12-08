@@ -10,6 +10,7 @@
 {"url":"/debt-planner/","q":"When will I be debt-free?","a":"Your debt-free month","sign":"none","room":"riba","words":["debt","debt free","debt-free","debt planner","loan payoff","pay off loans","pay off debt","close loans","many loans","multiple loans","credit card debt","qarz"]},
 {"url":"/disclaimer/","q":"Is this financial advice?","a":"Education, not advice","sign":"none","room":"help","words":["disclaimer","advice","investment advice","legal","terms"]},
 {"url":"/halal-stocks/","q":"How many Indian stocks are halal?","a":"204 of 501 pass","sign":"none","room":"invest","words":["halal stocks","how many","nifty 500","nifty500","nifty","shariah stocks","list of halal stocks","kitne stocks halal"]},
+{"url":"/how-we-work/","q":"How does Purevesting work?","a":"Every number has a source","sign":"none","room":"help","words":["how we work","trust","sources","how do you earn","who pays","mistakes","corrections","ads"]},
 {"url":"/","q":"Where do I start?","a":"Four rooms, three steps","sign":"none","room":"help","words":["home","start","start here","shuru","begin","new here"]},
 {"url":"/instruments/digital-gold/","q":"Is digital gold halal?","a":"Raises Shariah concerns","sign":"note","room":"save","words":["digital gold","gold","gold app","sona","dhanteras","paytm gold","phonepe gold"]},
 {"url":"/instruments/epf/","q":"Is EPF halal?","a":"Scholars differ","sign":"differ","room":"save","words":["pf","epf","vpf","provident fund","employee provident fund","employees provident fund","pf halal"]},
