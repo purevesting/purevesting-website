@@ -39,6 +39,9 @@
    - The debt planner (since step 2.5): the page and its two scripts are
      saved the same way, so it works in flight mode too. Its numbers never
      leave the phone, so there is nothing else to fetch.
+   - The Riba Check result page (/result/, since the Riba Check): never
+     saved and never touched. Its link carries the visitor's own answers, and
+     a saved copy would keep them on the phone.
    - Fonts and images: the saved copy at once (they almost never change),
      and a fresh copy is fetched quietly in the background for next time.
    - Anything on another website (YouTube thumbnails, Beehiiv, the form
@@ -153,6 +156,10 @@ self.addEventListener('fetch', function (event) {
   // (such as the one that shows email addresses), so they work offline.
   if (url.pathname.indexOf('/cdn-cgi/') === 0 && request.destination !== 'script') return;
   if (url.pathname === '/sw.js') return;
+  // The Riba Check result page: its link holds the visitor's own answers, so
+  // this file never saves it and never answers for it. The browser goes to
+  // the internet as usual. (/result/ is not in the saved list above.)
+  if (url.pathname === '/result' || url.pathname.indexOf('/result/') === 0) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(page(event));
