@@ -990,10 +990,19 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
   on the page as plain text, never as markup.
 - `sw.js` never saves `/result/`, so the answers are not kept in the app's
   saved pages either (a test runs `sw.js` to check).
-- With the `#` form, the answers never leave the phone. With the `?` form,
-  the address with the answers reaches Cloudflare, as any address does;
-  Cloudflare's own page about its visit counter says (checked 8 Dec 2026) that
-  it does not log query strings.
+- With the `#` form, the answers never leave the phone: a browser does not
+  send what comes after the `#` to any server. With the `?` form, the address
+  with the answers reaches Cloudflare when the page is asked for, like any
+  address does.
+- Cloudflare's visit counter adds its own script to every page by itself (it
+  is switched on in the Cloudflare dashboard). I read that script on 8 Dec 2026
+  (version 2026.10.1): before it sends the page's address, it cuts off the `?`
+  part and the `#` part, and Cloudflare's own FAQ says it does not log query
+  strings. So the counter learns only that someone opened /result/. The
+  script is Cloudflare's, not ours, so it could change. If you would rather
+  the counter skipped this page, Cloudflare Web Analytics has "Rules" for
+  which pages are measured (I could not see your dashboard, so I cannot give
+  the clicks).
 - When a visitor taps a link to another website, that website is told only
   "purevesting.com", never the full address (`strict-origin`); the plan button
   tells it nothing at all (`noreferrer`).

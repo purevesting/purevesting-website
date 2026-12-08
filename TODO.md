@@ -1615,6 +1615,15 @@ decision only he can make.
          want shown (or say "reuse the PPF page's link") and the website
          chat adds them to the Sources part. EPF's 8.25% is written
          nowhere else on the site, so please check it is still the rate.
+      3. **The visit counter.** Cloudflare's counter runs on this page too
+         (automatic setup adds it to every page). I read its script on 8 Dec
+         2026 (version 2026.10.1): it cuts the `?` part and the `#` part off
+         the address before it sends anything, so it never sees the answers;
+         it only counts that /result/ was opened, which may help you see how
+         many people reach the page. If you would rather it skipped this
+         page, Cloudflare Web Analytics has "Rules" for which pages are
+         measured. I could not see your dashboard, so I cannot give the
+         clicks. This is your call; nothing here needs it.
 
 ---
 
