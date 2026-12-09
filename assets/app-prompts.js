@@ -572,8 +572,8 @@ var AppPrompts = (function () {
           return;
         }
         isOn().then(function (on) {
-          if (on) say('On. One short note a day at most.', 'Turn off notifications');
-          else say('Off. Turn on for short notes, one a day at most.', 'Turn on notifications');
+          if (on) say('On.', 'Turn off notifications');
+          else say('Off.', 'Turn on notifications');
           button.setAttribute('data-state', on ? 'on' : 'off');
         });
       });
