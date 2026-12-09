@@ -290,7 +290,7 @@ purevesting.com/ask/.
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Since step 2.7 `privacy/` also says what the Ask form keeps, where, who sends the emails, the 12 months, and the counting. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
 | `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). Since step 2.8 it ends with one wide tile, "How does Purevesting work?", to /how-we-work/. |
-| `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · we never hold your money · how we earn ("nothing yet" today) · mistakes are fixed in public (with a link to /corrections/). A sixth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so five cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
+| `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · we never hold your money · how we earn (left out for now: see below) · mistakes are fixed in public (with a link to /corrections/). A sixth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so four cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
 | `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; how it is worked out, as a drawing; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
@@ -1192,16 +1192,18 @@ promise, today, on every page?
    are not a second disclaimer: the footer line and /disclaimer/ stay the
    only disclaimer lines, and the checker's "not advice" list does not
    match them.
-4. *How we earn: nothing yet. No ads. No paid listings. No commission from
-   anyone we mention.* "Nothing yet" is true until the check-up page (step
-   2.6) is live and takes its first payment; then swap in the second
-   version of the card (it is on the page, inside comment marks). "No ads":
-   the only things loaded from other places are Cloudflare's visit counter,
-   Beehiiv's sign-up box and YouTube thumbnails (CLAUDE.md, Never rule 6).
-   "No commission": checked on 8 Dec 2026, no link on the site carries an
-   affiliate or referral code (the only `utm_` tags are two LinkedIn share
-   links on /stop-the-genocide/). **If a sponsor or commission link is ever
-   added (TODO.md, section 6), change this card first, in the same step.**
+4. *How we earn.* **Left out for now (MAS, 9 Dec 2026).** "Nothing yet"
+   stopped being true when the Riba Check (₹49) was built. The card is on
+   the page inside comment marks, worded "How we earn: only the Riba
+   Check. The person who buys it pays for it. No ads. No paid listings. No
+   commission from anyone we mention." MAS checks the words, then switches
+   it on. "No ads": the only things loaded from other places are
+   Cloudflare's visit counter, Beehiiv's sign-up box and YouTube
+   thumbnails (CLAUDE.md, Never rule 6). "No commission": checked on 8 Dec
+   2026, no link on the site carries an affiliate or referral code (the
+   only `utm_` tags are two LinkedIn share links on /stop-the-genocide/).
+   **If a sponsor or commission link is ever added (TODO.md, section 6),
+   change this card first, in the same step.**
 5. *Who checks us.* Left out until a scholar has really reviewed the zakat
    method. When one has: write the date, switch the card on. Never name the
    scholar or the body (Never rule 1), and never write "recently".
@@ -1213,8 +1215,7 @@ promise, today, on every page?
 that begins `<!-- MAS: remove the comment marks only when …` on a line of
 its own, with the part under it and a line that says only `-->`. To switch
 one on, delete those two lines. The exact clicks for MAS are in TODO.md,
-section 0, item 47. The three: card 4's second version (when the check-up
-is live), card 5 (when a scholar has reviewed), and "My own road" on
+section 0, item 47. The three: card 4 (when you have checked its words), card 5 (when a scholar has reviewed), and "My own road" on
 /about/ (when MAS has written his words and given his number).
 
 **"My own road"** (`about/index.html`, under the first part, a blue band):
@@ -1234,8 +1235,8 @@ words, and the month (in the "Updated" line and in its `datetime`, like
 "update my loan bar to 40%".
 
 **Size.** /how-we-work/ stays at three phone screens or fewer. Counted as
-step 2.2 counted (360 × 800, without the footer): 2.3 screens with five
-cards, about 2.6 with the sixth.
+step 2.2 counted (360 × 800, without the footer): 2.0 screens with four
+cards, about 2.6 with all six.
 
 ### The Ramadan switch
 

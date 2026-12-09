@@ -510,17 +510,18 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       section 0, item 46.
 - [x] **2.8 Trust pages** — done 8 Dec 2026, on branch
       claude/admiring-gates-okel99 (the branch this session was given; one
-      commit, merged to main with main's step 2.7 and Riba Check). Two things.
+      commit, merged to main on 9 Dec 2026 with main's step 2.7 and Riba Check). Two things.
       **/how-we-work/**, "How Purevesting works": the answer in three short
       lines, then cards on a blue band, each an icon, a line of five to
       eight words and two short lines: every number has a source and a date
       (with "Try it on Nisab today") · where scholars differ, we show both
       views, and give no ruling of our own · we never hold your money, and
-      give no buy or sell advice · how we earn: nothing yet, no ads, no paid
-      listings, no commission · mistakes are fixed in public (link to
+      give no buy or sell advice · mistakes are fixed in public (link to
       /corrections/). Then "Is it really us?" (a tile to /official/) and the
-      Ask line. Five cards show; "Who checks us" and the check-up version of
-      "How we earn" wait inside comment marks until they are true (item 47).
+      Ask line. Four cards show. "How we earn" and "Who checks us" wait inside
+      comment marks: "nothing yet" stopped being true once the Riba Check
+      (₹49) existed, so MAS chose on 9 Dec to leave the money card out until
+      he has checked its words (item 47).
       **/about/, "My own road"**: built under the first part (three blank
       lines for MAS's words, and the bar "My loans: [..]% paid" with the
       month it was last updated, no rupee amount), but switched off inside
@@ -1890,7 +1891,7 @@ decision only he can make.
 - [ ] **47. Step 2.8: the trust pages. Look, check three words, fill three blanks (added 8 Dec, step 2.8).**
       (Items 45 and 46 belong to the Riba Check page and to step 2.7.)
       **A. Look.** After you say "go live":
-      1. Open purevesting.com/how-we-work/. Five cards. Tap "Try it on
+      1. Open purevesting.com/how-we-work/. Four cards. Tap "Try it on
          Nisab today", then tap a figure with a dotted line under it: its
          source opens right there.
       2. Open /official/. The last thing on it is a tile, "How does
@@ -1902,12 +1903,14 @@ decision only he can make.
       5. Open /about/. It looks the same as before. "My own road" is
          switched off until you fill it (C, below).
       **B. Check these three words are true. Say if you want any changed.**
-      1. **"How we earn: nothing yet."** You gave two choices. I used the
-         first, because the check-up page is not live. The card also says:
-         no ads, no paid listings, no commission from anyone we mention. I
+      1. **"How we earn" is left out (your choice, 9 Dec).** I first wrote
+         "nothing yet". Then I saw the ₹49 Riba Check is on main, so that
+         would be false. The card is ready inside comment marks: "How we
+         earn: only the Riba Check. The person who buys it pays for it. No
+         ads. No paid listings. No commission from anyone we mention." I
          looked: no link on the site carries a referral code. If you earn
-         from YouTube, or from anything else you would count as "how we
-         earn", tell me and I change the card.
+         from YouTube, or anything else you would count, tell me and I
+         change the words. To switch it on, see C3.
       2. **"We give no buy or sell advice"** and **"We give no ruling of
          our own."** These are your words. They use two words the house
          rules avoid (buy and sell), but only to say we never do it. The
@@ -1939,15 +1942,12 @@ decision only he can make.
          the date (like 12 January 2027), delete the line that starts
          `<!-- MAS: remove the comment marks only when a scholar` and the
          line `-->` just under the card. Never name the scholar. Change
-         `"dateModified"` and the sitemap date. Until then five cards show,
+         `"dateModified"` and the sitemap date. Until then it stays off,
          and that is right.
-      3. **Card 4, the check-up version.** Only when the check-up page is
-         live and has taken its first payment. Open
-         **how-we-work/index.html** → Ctrl+F **HOW WE EARN**. Delete the
-         card "How we earn: nothing yet." (from its `<div class="card
-         card-icon">` to its `</div>`). Then delete the line that starts
-         `<!-- MAS: remove the comment marks only when the check-up is
-         live` and the line `-->` under the next card. Change
+      3. **Card 4, "How we earn".** When you have checked its words are
+         true. Open **how-we-work/index.html** → Ctrl+F **HOW WE EARN**.
+         Delete the line that starts `<!-- MAS: remove the comment marks
+         when you have checked` and the line `-->` under the card. Change
          `"dateModified"` and the sitemap date.
       **D. What I decided. Say if you want any the other way.** (a) **I did
       not write "Phase 2 finished".** Step 2.6 (the check-up page) is built
