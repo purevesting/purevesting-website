@@ -7,7 +7,8 @@
 //   1. THE SITE. Every page is a plain file, served as it is ("assets").
 //   2. THE HELPER (step 2.7). A small Worker in worker/index.js. It answers
 //      only addresses that start with /api/: the Ask form, the counter, the
-//      export, and a monthly clean-up. Every other address is a plain file
+//      export, the notifications (9 Dec 2026), a monthly clean-up and the
+//      notification sender that wakes every minute. Every other address is a plain file
 //      and never wakes the helper, so if the helper is broken, switched off
 //      or not set up yet, every page still loads.
 //
@@ -56,14 +57,25 @@
   //   }
   // ],
 
-  // The monthly clean-up, run by Cloudflare (always in UTC): at 03:17 on the
-  // 1st of every month, it deletes questions older than 11 months, so that a
-  // question is never kept longer than the 12 months the visitor agreed to.
+  // THE TWO TIMERS, run by Cloudflare (always in UTC):
+  //   "17 3 1 * *"  at 03:17 on the 1st of every month, the clean-up: it
+  //                 deletes questions older than 11 months, so that a
+  //                 question is never kept longer than the 12 months the
+  //                 visitor agreed to.
+  //   "* * * * *"   every minute, the notification sender (9 Dec 2026). It
+  //                 looks in worker/notifications.txt for a message that is
+  //                 due. When none is due it does nothing and uses no
+  //                 database, so the 1,440 wake-ups a day cost nothing.
+  //                 (A free Cloudflare account may have 5 timers; this is
+  //                 the second.) The helper tells the two apart by this very
+  //                 text: if you change it here, change SEND_CRON at the top
+  //                 of worker/index.js to the same text.
   "triggers": {
-    "crons": ["17 3 1 * *"]
+    "crons": ["17 3 1 * *", "* * * * *"]
   }
 
-  // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY) are NOT here,
+  // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY, and for the
+  // notifications VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY) are NOT here,
   // on purpose: they are put in the Cloudflare dashboard (TODO.md, step 4). Do
   // not add a "vars" block with those names: a variable with the same name
   // would delete the secret the next time the site is published.

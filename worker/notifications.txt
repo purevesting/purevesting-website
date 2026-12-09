@@ -1,0 +1,77 @@
+# ==========================================================================
+# YOUR NOTIFICATIONS — the one file where you write them and say when
+# they go out.
+#
+# HOW TO ADD ONE (about two minutes, no code)
+#   1. On github.com open this file (folder "worker", file
+#      "notifications.txt") and press the pencil (Edit).
+#   2. Go to the very bottom. Add four lines like the examples below, with
+#      your own words. (Or copy an example, take the "#" and the space off
+#      the start of its four lines, and change the words.)
+#   3. Leave ONE empty line between two messages.
+#   4. Press "Commit changes". The site publishes by itself in a minute or
+#      two. After that, the message goes out at the time you wrote.
+#   You can write a whole month in one sitting. Each message goes out once.
+#
+# THE FOUR LINES
+#   When:   the day and the time, in INDIA time, like  2026-12-12 21:30
+#           Use the 24-hour clock (9:30 pm is 21:30).
+#   Title:  the bold line. At most 50 letters.
+#   Text:   the line under it. At most 120 letters. One or two short
+#           sentences.
+#   Open:   the page it opens when tapped. Starts with /  (like /zakat/ or
+#           /instruments/epf/). Always a page of this site. Leave this line
+#           out and it opens the home page.
+#
+# THE CHECKER STOPS THESE (run  python3 scripts/check_site.py  before you
+# commit, if you can; it says which line is wrong)
+#   - Any line that is not one of the four, or a message with a line missing.
+#   - Times before 08:00 or after 22:00, and Fridays from 12:00 to 14:30
+#     (Jumu'ah).
+#   - More than ONE message on a day. The card on the site promises "no more
+#     than one a day". (It also warns when there are more than 5 in a week:
+#     many readers switch notifications off.)
+#   - A page in "Open:" that does not exist.
+#   - A madrasa, school of thought, council or mufti named: say "a fatwa"
+#     or "scholars". And the words buy, sell, hold, avoid, best stocks,
+#     recommend, tip, target, guaranteed, assured, and "not advice" lines.
+#
+# THE CHECKER CANNOT SEE THESE, SO YOU KEEP THEM
+#   - After a "no", say what to do instead (CLAUDE.md, "Always" rule 3).
+#   - A price or a return of a stock or a fund must be at least 30 days old,
+#     with its date. A note has no room for a date, so leave such figures
+#     out of notes and put them on the page.
+#   - Never change a fact or the words of a fatwa. A note says what the
+#     page says.
+#
+# MY SUGGESTION (README.md, "Install popup and notifications", has the why)
+#   Start with 3 a week, at 21:30 (after Isha and dinner, when people sit
+#   down with their phone). Move to 5 a week only if few people turn off.
+#
+# IF A MESSAGE IS TOO LATE
+#   If the sender was off (for example Cloudflare was down) and a message is
+#   more than 3 hours late, it is skipped, not sent. A note about "tonight"
+#   is no use tomorrow morning.
+#
+# TO CANCEL A MESSAGE that has not gone out yet: put a "#" at the start of
+# each of its four lines, or delete the four lines. Commit.
+# TO CHANGE ONE that has not gone out: change its words. If you change its
+# "When:", it is a new message and goes out at the new time.
+#
+# EXAMPLES — these lines start with "#", so they are only examples and never
+# go out. Copy one, remove its "#" marks, change the words.
+#
+# When:  2026-12-12 21:30
+# Title: Is EPF halal?
+# Text:  The short answer, what scholars say, and what you can do about it.
+# Open:  /instruments/epf/
+#
+# When:  2026-12-14 21:30
+# Title: What is the nisab today?
+# Text:  The silver and gold nisab, with the rates and their date.
+# Open:  /zakat/nisab-today/
+#
+# ==========================================================================
+# YOUR MESSAGES START BELOW THIS LINE
+# ==========================================================================
+

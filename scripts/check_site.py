@@ -99,6 +99,21 @@ BANK_DISTANCE = 60      # how many letters apart counts as "close"
 TITLE_MAX = 60          # letters in a page's <title>, before Google cuts it
 DESCRIPTION_MAX = 160   # letters in a page's description, the same
 
+# The notifications (worker/notifications.txt, 9 Dec 2026). The first two
+# are the same numbers as MAX_TITLE and MAX_TEXT in worker/schedule.js: a
+# phone shows about 40 letters of a title and four short lines of text.
+NOTIFY_TITLE_MAX = 50
+NOTIFY_TEXT_MAX = 120
+NOTIFY_PER_DAY_MAX = 1            # the notification card promises "no more than one a day"
+NOTIFY_PER_WEEK_WARN = 5          # more than this in 7 days is a WARN: many readers switch off
+NOTIFY_EARLIEST = (8, 0)          # never before 08:00 India time (people sleep; Fajr)
+NOTIFY_LATEST = (22, 0)           # never after 22:00 India time
+NOTIFY_JUMUAH = ((12, 0), (14, 30))   # never on a Friday between these times (Jumu'ah)
+# Advice words are only a WARN on a page, but in a note of 120 letters there
+# is always a way to say it without them, so here they are an ERROR
+# (CLAUDE.md, "Never" rule 2).
+NOTIFY_ADVICE_WORDS = ["buy", "sell", "hold", "avoid", "best stocks", "recommend", "tip", "target", "guaranteed", "assured"]
+
 
 # ==========================================================================
 # THE SETTINGS — these rarely change.
@@ -961,6 +976,142 @@ def check_images(page):
                    f"{attributes.get('src') or '(no src)'}")
 
 
+# --------------------------------------------------------------------------
+# THE NOTIFICATIONS — worker/notifications.txt (9 Dec 2026).
+# The one file where MAS writes his notifications and says when each goes
+# out. These are phones' lock screens, so the rules are stricter than for a
+# page. ERRORs (the site must not go live): a block that is not written
+# right; a time outside 08:00 to 22:00 India time; a Friday between 12:00
+# and 14:30; more than one note on a day; a page to open that does not
+# exist; a madrasa, school of thought or board named (rule 1); an advice
+# word (rule 2); a "not advice" line (rule 7). WARNs: more than 5 in 7 days,
+# a % or a rupee sign (rule 3: a figure of a stock or fund must be older
+# than 30 days, and the note cannot print its date), "bank" near
+# "cooperative" (rule 4).
+# The format is read the same way as worker/schedule.js reads it; that file
+# explains it. `text` is for the tests: leave it out to read the real file.
+# --------------------------------------------------------------------------
+def read_notification_blocks(text):
+    """Cuts the file into messages. Gives (blocks, problems): blocks is a
+    list of (first_line_number, {"when": ..., "title": ...}); problems is a
+    list of (line_number, sentence) for blocks that are not written right."""
+    blocks, problems = [], []
+    current, start, bad = {}, 0, ""
+
+    def close():
+        nonlocal current, start, bad
+        if current or bad:
+            if bad:
+                problems.append((start, bad))
+            else:
+                blocks.append((start, current))
+        current, start, bad = {}, 0, ""
+
+    for number, raw in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), start=1):
+        line = raw.strip()
+        if not line:
+            close()
+            continue
+        if line.startswith("#"):
+            continue
+        found = re.match(r"^(When|Title|Text|Open)[ \t]*:[ \t]*(.*)$", line, re.IGNORECASE)
+        if not start:
+            start = number
+        if not found:
+            bad = bad or f'This line is not understood: "{line[:50]}"'
+            continue
+        name = found.group(1).lower()
+        if name in current:
+            bad = bad or f'Two "{found.group(1)}:" lines in one message'
+        current[name] = found.group(2).strip()
+    close()
+    return blocks, problems
+
+
+def check_notifications(text=None):
+    where = "worker/notifications.txt"
+    if text is None:
+        path = SITE / where
+        if not path.is_file():
+            report("ERROR", where, 1, "The notification list is missing: worker/index.js needs it.")
+            return 0
+        text = path.read_text(encoding="utf-8")
+
+    from datetime import datetime
+    blocks, problems_found = read_notification_blocks(text)
+    for line, sentence in problems_found:
+        report("ERROR", where, line, sentence)
+
+    # (when as a date, the block's first line) of every good message
+    good = []
+    seen_times = set()
+    for line, block in blocks:
+        when_text = block.get("when", "")
+        title, body, opens = block.get("title", ""), block.get("text", ""), block.get("open", "/")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", when_text):
+            report("ERROR", where, line, 'The "When:" line must look like 2026-12-12 21:00 (a real day and time).')
+            continue
+        try:
+            when = datetime.strptime(when_text, "%Y-%m-%d %H:%M")
+        except ValueError:
+            report("ERROR", where, line, f'"{when_text}" is not a real day and time.')
+            continue
+        label = f"{when_text}: "
+        if not title:
+            report("ERROR", where, line, label + 'No "Title:" line.')
+        elif len(title) > NOTIFY_TITLE_MAX:
+            report("ERROR", where, line, label + f"The title is {len(title)} letters; the most is {NOTIFY_TITLE_MAX}.")
+        if not body:
+            report("ERROR", where, line, label + 'No "Text:" line.')
+        elif len(body) > NOTIFY_TEXT_MAX:
+            report("ERROR", where, line, label + f"The text is {len(body)} letters; the most is {NOTIFY_TEXT_MAX}.")
+        if not re.fullmatch(r"/(?!/)\S*", opens):
+            report("ERROR", where, line, label + 'The "Open:" line must be a page of this site, starting with / (like /zakat/).')
+        elif not find_file(re.split(r"[?#]", opens)[0]):
+            report("ERROR", where, line, label + f'There is no page at "{opens}". Check the spelling, or make the page first.')
+        if when_text in seen_times:
+            report("ERROR", where, line, label + "Another message already goes out at this time.")
+        seen_times.add(when_text)
+
+        # When it goes out.
+        clock = (when.hour, when.minute)
+        if clock < NOTIFY_EARLIEST or clock > NOTIFY_LATEST:
+            report("ERROR", where, line, label + "A note goes out only between 08:00 and 22:00 India time: people are asleep or at Fajr outside it.")
+        if when.weekday() == 4 and NOTIFY_JUMUAH[0] <= clock <= NOTIFY_JUMUAH[1]:
+            report("ERROR", where, line, label + "Friday between 12:00 and 14:30 is Jumu'ah. Pick another time.")
+
+        # The words (rules 1, 2, 3, 4 and 7).
+        words = title + " . " + body
+        for name, match in find_phrases(words, BANNED_NAMES):
+            report("ERROR", where, line, label + f'A name that must not be in any text: "{match.group(0)}". Say "a fatwa" or "scholars".')
+        for phrase, match in find_phrases(words, NOTIFY_ADVICE_WORDS):
+            report("ERROR", where, line, label + f'An advice word: "{match.group(0)}". We explain and compare; we never advise. Say it another way.')
+        for phrase, match in find_phrases(words, NOT_ADVICE_LINES):
+            report("ERROR", where, line, label + f'A "not advice" line: "{match.group(0)}". The footer and /disclaimer/ say it; a note does not.')
+        if re.search(r"%|₹", words):
+            report("WARN", where, line, label + "It has a % or a rupee figure. A price or return of a stock or fund must be older than 30 days, and a note cannot print its date: say it on the page instead.")
+        lowered = words.lower()
+        if re.search(r"\bbank", lowered) and any(word in lowered for word in COOPERATIVE_WORDS):
+            report("WARN", where, line, label + 'It has "bank" next to "cooperative" or "society". A cooperative is never called a bank.')
+        good.append((when, line))
+
+    # How many a day, and how many in any seven days.
+    by_day = {}
+    for when, line in good:
+        by_day.setdefault(when.date(), []).append(line)
+    for day, lines in sorted(by_day.items()):
+        if len(lines) > NOTIFY_PER_DAY_MAX:
+            report("ERROR", where, lines[1], f"{len(lines)} notes on {day}: the notification card promises no more than {NOTIFY_PER_DAY_MAX} a day.")
+    days = sorted(by_day)
+    for i, first in enumerate(days):
+        in_week = [d for d in days[i:] if (d - first).days < 7]
+        total = sum(len(by_day[d]) for d in in_week)
+        if total > NOTIFY_PER_WEEK_WARN:
+            report("WARN", where, by_day[first][0], f"{total} notes between {first} and {in_week[-1]}. More than {NOTIFY_PER_WEEK_WARN} in a week makes many readers switch notifications off.")
+            break
+    return len(good)
+
+
 # ==========================================================================
 # RUN EVERYTHING AND PRINT THE RESULT
 # ==========================================================================
@@ -1003,6 +1154,7 @@ def main():
         check_images(page)
     check_sitemap(pages)
     check_page_maker()
+    notes = check_notifications()
 
     # ERRORs first, then WARNs; each group by file, then by line.
     order = {"ERROR": 0, "WARN": 1}
@@ -1015,6 +1167,7 @@ def main():
     print()
     print(f"Checked {len(pages)} pages and sitemap.xml: "
           f"{errors} ERROR, {warnings} WARN.")
+    print(f"Checked worker/notifications.txt: {notes} message(s) written.")
     if errors:
         print("Fix every ERROR before anything goes live.")
         return 1

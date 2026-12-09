@@ -3,7 +3,7 @@
    Save at:  /assets/site.js   (every page loads it, at the bottom)
 
    The site works completely without it: every number, every table and
-   every link is in the HTML. This file only adds polish, in ten parts:
+   every link is in the HTML. This file only adds polish, in eleven parts:
 
      0. The menu — marks the menu word for the page you are on.
      1. Rising cards — sections fade in as you scroll to them, and their
@@ -24,6 +24,11 @@
     10. Counting — adds one to a plain counter when a tool shows a result,
         when Share or Join is tapped, when the search box finds nothing, and
         when "Tell me when it exists" is tapped. Nothing else is sent.
+        (Since 9 Dec 2026 it also counts when the install card and the
+        notification card are shown and answered; see part 11.)
+    11. The install and notification cards — catches the browser's
+        install offer early, and loads /assets/app-prompts.js, which shows
+        the cards at a good moment.
 
    All the movement is light and quick, and none of it happens when the
    reader's phone asks for less motion (README.md, "The look").
@@ -701,6 +706,10 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
     }
   }
 
+  // The install and notification cards (part 11) count their own steps with
+  // the same small message, so they borrow this function.
+  window.pvCount = count;
+
   // Looks up the tapped thing and its parents for a link or button.
   function closestTo(target, selector) {
     return target && target.closest ? target.closest(selector) : null;
@@ -831,5 +840,38 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
       missWatcher.observe(answerPlaces[k], { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     }
   }
+
+})();
+
+
+/* 11. THE INSTALL AND NOTIFICATION CARDS ===================================
+   Shows on: nothing at first. At a good moment (README.md, "Install popup
+   and notifications") a small card slides up at the bottom of the screen:
+   an Install button on Android, three steps on iPhone, or an offer of
+   notifications. The cards themselves live in /assets/app-prompts.js; this
+   part only does the two jobs that cannot wait for that file:
+
+     1. The browser's install offer ("beforeinstallprompt") can arrive
+        before the page has finished loading, and arrives only once. So it
+        is caught here, early, and kept as window.installOffer (the name
+        /app/'s own button uses too), and "install-offer-ready" is announced.
+     2. It loads app-prompts.js, once, without holding the page up.
+
+   Nothing is shown until the reader has been on the page a while and
+   scrolled well down it, and nothing is ever shown without JavaScript.
+   ========================================================================== */
+
+(function () {
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();                     // keeps the browser's own bar away
+    window.installOffer = event;
+    document.dispatchEvent(new Event('install-offer-ready'));
+  });
+
+  var script = document.createElement('script');
+  script.src = '/assets/app-prompts.js';
+  script.async = true;
+  document.head.appendChild(script);
 
 })();

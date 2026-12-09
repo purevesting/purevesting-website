@@ -66,6 +66,8 @@
      45. The debt planner and "Your rights" — the loan rows, the answer
          in blue and red, the order, the month squares, print my plan,
          the rule cards (step 2.5)
+     46. The install and notification cards — the small card that slides up
+         at a good moment, and the Notifications box on /app/ (9 Dec 2026)
    ========================================================================== */
 
 
@@ -7505,6 +7507,161 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 .next-tool .tile-arrow { top: 50%; margin-top: -0.625rem; }
 .next-tool .tile-name { margin-top: 0; }
+
+
+/* ==========================================================================
+   46. THE INSTALL AND NOTIFICATION CARDS (9 Dec 2026)
+   Shows on: any page except the forms, the legal pages and /app/, once the
+   reader has been on it a few seconds and scrolled well down it
+   (assets/app-prompts.js). One card: "Install the Purevesting app", the
+   three steps for an iPhone, or the offer of notifications. Also: the
+   Notifications box on /app/.
+   Phones: a white card above the bottom bar. Computers: in the bottom
+   right corner. It steps aside while the keyboard is open, and never
+   prints. The slide-up lasts under half a second and stops when the phone
+   asks for less motion.
+   ========================================================================== */
+
+.app-card {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  animation: app-card-in 280ms var(--ease) both;
+}
+
+/* The focus ring is for the buttons; the card itself only takes focus so a
+   screen reader starts reading it. */
+.app-card:focus { outline: none; }
+
+.app-card-body { min-width: 0; }
+
+/* The card's heading. (Not the big page h2: a small bold line.) */
+.app-card h2 {
+  margin: 0 0 var(--space-1);
+  padding-right: var(--space-5);       /* keeps clear of the cross */
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.app-card p { margin: 0; }
+
+/* The cross, in the top right corner: a full 44px tap area. */
+.app-card-close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.app-card-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The buttons. */
+.app-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.app-card-actions .button { padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+.app-card-actions .button:disabled { opacity: 0.6; cursor: default; }
+
+.app-card-more a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2); font-weight: 700; }
+
+/* The iPhone's three steps. */
+.app-card-steps { margin: var(--space-2) 0 0; padding-left: 1.2rem; }
+.app-card-steps li { margin-bottom: var(--space-1); }
+.app-card-steps strong { color: var(--ink); }
+
+/* The little Share drawing inside the first step. */
+.app-card-share {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: var(--sky-deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Phones: above the bottom bar, and away while the keyboard is open. */
+@media screen and (max-width: 45.99em) {
+  .app-card { bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
+  .keyboard-open .app-card { display: none; }
+}
+
+/* Computers: the bottom right corner, not in the middle of the reading. */
+@media (min-width: 46em) {
+  .app-card { left: auto; right: var(--space-4); bottom: var(--space-4); margin: 0; }
+}
+
+@keyframes app-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card { animation: none; }
+}
+
+@media print {
+  .app-card { display: none !important; }
+}
+
+/* The Notifications box on /app/ (a white box like the install box). It is
+   hidden until the script knows notifications can work on this phone. */
+.notify-box {
+  max-width: 38rem;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.notify-box[hidden] { display: none; }
+.notify-box p { margin: 0; }
+.notify-box .button { margin-top: var(--space-3); }
+.notify-box .button[hidden] { display: none; }
+.notify-box .button:disabled { opacity: 0.6; cursor: default; }
 
 
 /* ==========================================================================

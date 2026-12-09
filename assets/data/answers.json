@@ -3,7 +3,7 @@
 "asOf": "2026-10-30",
 "pages": [
 {"url":"/about/","q":"What is Purevesting?","a":"Halal finance for India","sign":"none","room":"help","words":["about","about us","who runs this","kaun hai","founder","mas"]},
-{"url":"/app/","q":"How do I install the app?","a":"Free, no app store","sign":"none","room":"help","words":["app","install","download","add to home screen","pwa","apk"]},
+{"url":"/app/","q":"How do I install the app?","a":"Free, no app store","sign":"none","room":"help","words":["app","install","download","add to home screen","pwa","apk","notifications","notification","alerts"]},
 {"url":"/ask/","q":"How do I ask a question?","a":"I read every message","sign":"none","room":"help","words":["ask","question","sawal","puchna","doubt","contact","feedback","report a mistake"]},
 {"url":"/asked/example-epf/","q":"EXAMPLE — delete: Is the interest on my EPF halal?","a":"Scholars differ","sign":"differ","room":"save","words":["asked"]},
 {"url":"/asked/example-gold-coins/","q":"EXAMPLE — delete: Do I pay zakat on gold coins I keep?","a":"Counted for zakat","sign":"note","room":"zakat","words":["asked"]},

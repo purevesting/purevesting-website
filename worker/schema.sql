@@ -48,3 +48,41 @@ CREATE TABLE IF NOT EXISTS ask_limits (
   who  TEXT    PRIMARY KEY,
   at   INTEGER NOT NULL
 );
+
+-- ==========================================================================
+-- NOTIFICATIONS (9 Dec 2026) — two more small tables. If you made the
+-- database before this date, paste THIS WHOLE FILE again into the Console
+-- and press Execute: it is safe to run again, the old tables stay as they
+-- are and only the two new ones are added.
+-- ==========================================================================
+
+-- THE PHONES THAT TURNED NOTIFICATIONS ON. One row per phone. The
+-- "endpoint" is a long private web address that the phone maker's push
+-- service gave that phone; "p256dh" and "auth" are the two numbers that lock
+-- each message so only that phone can read it. There is no name, no email,
+-- no city and no page in this table: nothing that says who the person is.
+-- A row is deleted when the person turns notifications off, and when the
+-- push service says the phone has gone (the next message finds out).
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  endpoint  TEXT    NOT NULL UNIQUE,
+  p256dh    TEXT    NOT NULL,
+  auth      TEXT    NOT NULL,
+  added_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+-- THE SEND LOG: one row per message in worker/notifications.txt that has
+-- started going out. "message_id" is the message's When: line. A message goes
+-- out in rounds of up to 35 phones a minute (a free Cloudflare plan allows
+-- 50 outside calls a time), and "last_id" remembers where the last round
+-- stopped. "sent", "gone" and "failed" count the phones. "done" turns 1 when
+-- the last phone has been tried. Read it at /api/export?key=…&table=push.
+CREATE TABLE IF NOT EXISTS push_sends (
+  message_id  TEXT    PRIMARY KEY,
+  started_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+  last_id     INTEGER NOT NULL DEFAULT 0,
+  sent        INTEGER NOT NULL DEFAULT 0,
+  gone        INTEGER NOT NULL DEFAULT 0,
+  failed      INTEGER NOT NULL DEFAULT 0,
+  done        INTEGER NOT NULL DEFAULT 0
+);

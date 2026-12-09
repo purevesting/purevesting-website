@@ -309,8 +309,9 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 45 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
-| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 46 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. |
+| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
+| `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
@@ -340,21 +341,22 @@ purevesting.com/ask/.
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
 | `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
-| `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. |
+| `scripts/make-push-keys.js` | Makes the pair of keys that prove a notification comes from purevesting.com. You run it **once**: `node scripts/make-push-keys.js`, and paste the two lines it prints into Cloudflare as secrets (TODO.md, item 48). Since 9 Dec 2026. |
+| `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. Since 9 Dec 2026 it also reads `worker/notifications.txt` (see "Install popup and notifications"). |
 | `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. It runs the page maker at its end (since step 2.1). |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
-| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. |
+| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
-| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. Since 9 Dec 2026 `wrangler.jsonc` has a second timer, every minute, for the notification sender. |
 
 ### Before anything goes live: run the checker
 
@@ -786,6 +788,11 @@ ten lines:
 10. With JavaScript off, the Ask form still works the old way, through
     Web3Forms: it emails salam@, with no automatic reply and no database
     row. The feedback form never used the helper.
+11. Since 9 Dec 2026 the helper also runs the notifications
+    (`/api/push/…`, and a timer that wakes it every minute), and `/api/count`
+    takes six more names (`install_shown`, `install_yes`, `notify_shown`,
+    `notify_on`, `notify_off`, `notify_open`). They have their own section:
+    "Install popup and notifications", below.
 
 **How to change the automatic reply.** Open `worker/auto-reply.txt` (on
 github.com: the folder `worker`, the file, the pencil). A first line that
@@ -808,6 +815,190 @@ exist, the form says "not working right now" and gives salam@.)
 **Testing it without Cloudflare.** `tests/worker.test.js` runs the helper
 against a real small SQLite database, with Resend and Turnstile pretended.
 `node --test tests/` runs it with all the others.
+
+
+### Install popup and notifications (9 Dec 2026)
+
+MAS asked for two things, using only free tools: a popup that helps people
+install the app, and notifications he can write and schedule himself. Both
+are built, tested, and wait for "go live" (the setup jobs are TODO.md,
+item 48).
+
+**In ten lines**
+
+1. A small card slides up at the bottom of the screen at a *good moment*,
+   never when a page opens. The reader must have opened two pages before,
+   stayed on this one for 12 seconds and scrolled past 60% of it. Never on
+   a form or a legal page, never while typing, never two in one visit,
+   never within 3 days of the last one.
+2. **On Android** (and computers) the card has a real **Install** button. It
+   uses the browser's own install offer, which `site.js` caught early.
+3. **On iPhone** Safari has no install button, so the card shows the three
+   taps (Share → Add to Home Screen → Add) with a link to /app/.
+4. **Notifications.** A second card (in the installed app, or in a browser
+   that cannot install) offers "a short note when there is something to
+   read, no more than one a day". It is *our* card first, then the phone's
+   own permission box only after a tap on **Turn on**. Why: if someone says
+   "Block" to the phone's own box, we can never ask again; if they say "Not
+   now" to our card, we only wait.
+5. "Not now" or the cross waits 14 days; the second time 45; the third time
+   never. Turning notifications off from /app/ means the site never offers
+   them again by itself.
+6. **iPhone:** Apple lets a website send notifications only from the
+   installed app (iOS 16.4 or newer), and only after a tap. So on an iPhone
+   the notification card shows only inside the Home Screen app, and the
+   box on /app/ says "install first" in Safari.
+7. **You write the messages** in one file, `worker/notifications.txt`, with
+   the day and time of each. Every minute a Cloudflare timer looks in that
+   file; when a message is due it sends it to everyone who turned
+   notifications on.
+8. **Turning off:** the box on /app/ ("Notifications", also linked from the
+   welcome note and the privacy page). The phone's own settings work too.
+9. **Free:** the push services of Google, Apple and Mozilla, Cloudflare
+   Workers' free plan and the free D1 database. No new account except the
+   two keys you make yourself.
+10. **Private:** the helper keeps only each phone's private push address and
+    two numbers that lock the message. No name, no email, no pages read.
+    /privacy/ says so.
+
+**How a notification travels**
+
+```
+your file  →  the sender (every minute)  →  Google / Apple / Mozilla's push
+notifications.txt   worker/sender.js         service (free, they run it)
+                                                      │
+                                                      ▼
+                    the phone wakes sw.js, which shows the note
+                    and opens the page when it is tapped
+```
+
+The note is locked ("encrypted") so only the phone can read it, and signed
+with your private key so the push service knows it is from purevesting.com
+(`worker/push.js`). Both are standard rules of the web (called RFC 8291 and
+VAPID), done with the computer's own built-in tools and nothing from another
+website. `tests/push.test.js` checks the locking against the example printed
+in the standard itself, byte for byte.
+
+**How to write and schedule a message** (about two minutes, no code)
+
+1. On github.com open the folder `worker`, the file `notifications.txt`, and
+   press the pencil.
+2. Go to the very bottom. Add four lines, with one empty line between
+   messages:
+
+   ```
+   When:  2026-12-12 21:30
+   Title: Is EPF halal?
+   Text:  The short answer, what scholars say, and what you can do about it.
+   Open:  /instruments/epf/
+   ```
+
+   `When` is the day and time in **India time**, on the 24-hour clock. `Title`
+   is at most 50 letters and `Text` at most 120. `Open` is the page the
+   note opens: a page of this site, starting with `/`.
+3. Press **Commit changes**. The site publishes by itself in a minute or
+   two, and the message goes out at its time. You can write a whole month in
+   one sitting. To cancel a message that has not gone out, put a `#` at the
+   start of its four lines, or delete them.
+4. **Before you commit, if you can**, run `python3 scripts/check_site.py`.
+   It reads this file and says ERROR for: a line it cannot read, a title or
+   text that is too long, a time before 08:00 or after 22:00, a Friday
+   between 12:00 and 14:30 (Jumu'ah), two notes on one day, a page that does
+   not exist, a madrasa or school of thought named, an advice word ("buy",
+   "sell", "hold", "avoid", "best stocks", "recommend", "tip", "target",
+   "guaranteed", "assured") or a "not advice" line. It says WARN for more
+   than 5 notes in a week, a `%` or rupee figure (a price or return of a
+   stock or fund must be older than 30 days), or "bank" next to
+   "cooperative". The same file explains itself at the top.
+5. If the sender was off for more than 3 hours (Cloudflare was down) the
+   message is skipped, never sent late.
+
+**Best number and best times — my suggestion.** This is a judgement from how
+phones are used, not a measurement of your readers; the numbers below let
+you check it.
+
+- **How many: at most one a day. Start with three a week**, for example
+  Tuesday, Thursday and Sunday. Two a day is the quickest way to make people
+  switch notifications off (and once off, they are gone for good, because
+  the phone makes them ask again from scratch). HalalEdge already goes out
+  once a week, so a note should never repeat it. After a month, if few
+  people turned off (see "How to see what happened") and the notes are
+  opened, move to five a week. The card promises "no more than one a day",
+  and the checker keeps that promise (an ERROR for two on one day).
+- **When: 9:30 pm India time, as the main slot.** A salaried reader is home,
+  has eaten and has prayed Isha (Isha starts between about 7:15 pm in winter
+  and about 9:00 pm in a Delhi or Mumbai summer, so 9:30 pm is after it
+  nearly everywhere), and is scrolling on the sofa: the one time they can
+  read a money answer properly. A phone is silent in the masjid, so a note
+  that arrives during Isha is only read later. **An
+  alternative to test against it: 1:30 pm Monday to Thursday**, the lunch
+  break after Zuhr.
+- **Avoid:** before 8 am (Fajr, sleep, and the checker refuses it); Friday
+  12:00 to 2:30 pm (Jumu'ah, and the checker refuses it); after 10 pm.
+- **Good days:** the first week of the month (salary has just come in, so
+  people think about SIPs, EMIs and zakat), and Sunday evening. **Ramadan:**
+  move the slot to the half hour before iftar (people wait with their
+  phones), and write the dates of that month's notes by hand: the times
+  allowed are 08:00 to 22:00.
+- **Never** a note that pushes a stock or fund, or an urgent "do it now":
+  the same rules as every page. A note answers one question the way a page
+  does.
+
+**How to see what happened.** Open
+`https://purevesting.com/api/export?key=YOUR-EXPORT-KEY&table=push`: the first
+line says how many phones are on the list now; then one line per message:
+when it started, how many phones **sent** (the push service took it),
+**gone** (the phone had turned notifications off and was forgotten) and
+**failed** (a hiccup; the phone stays on the list), and whether it is
+**done**. The same address with `&table=counts` shows the plain counters:
+`install_shown`, `install_yes`, `notify_shown`, `notify_on`, `notify_off` and
+`notify_open` (a tapped note, with the page it opened), by day. "How many
+people who got it opened it" is `notify_open` for that page and day divided by
+`sent`. Cloudflare's own **Logs** for the helper print "Notification … 35
+sent, 0 gone, 0 failed" for every round.
+
+**The one limit to know.** A free Cloudflare plan lets one wake-up make 50
+outside calls, and every notification is one. So the sender sends **35 phones
+a minute** (35 plus 7 database calls is 42) and carries on the next minute:
+1,000 phones take about half an hour to all have a note, 5,000 about two
+and a half hours. That is fine for a start. When the list is far bigger,
+Cloudflare's paid plan ($5 a month) lifts the limit: then change
+`PHONES_PER_ROUND` at the top of `worker/sender.js` to 500.
+
+**Where each part lives**
+
+| What | Where |
+|---|---|
+| The card, when it shows, and the /app/ box | `assets/app-prompts.js`: every number in `SETTINGS` at the top, the words in `CARDS`, the pages with no card in `BLOCKED_PAGES` |
+| Catching the install offer early | `assets/site.js`, part 11 |
+| Receiving, showing and opening a notification | `sw.js`, section 5 |
+| Turning on and off at the helper | `worker/index.js`, Part 5: `/api/push/key`, `/api/push/subscribe`, `/api/push/unsubscribe` |
+| Sending, in rounds | `worker/sender.js` |
+| Reading your message file | `worker/schedule.js` (its limits: 50 and 120 letters) |
+| The locking and the signed note | `worker/push.js` |
+| The two tables | `worker/schema.sql` (`push_subscriptions`, `push_sends`) |
+| The timer | `wrangler.jsonc`, "crons": `* * * * *` (every minute) |
+| The look | `assets/site.css`, section 46 |
+
+**If you change a promise.** The card says "No more than one a day". If you
+ever decide to send two a day, change three things together: the words in
+`CARDS` and `startNotifyBox` in `assets/app-prompts.js` (search "one a day"),
+the sentence on /app/ ("no more than one a day"), and `NOTIFY_PER_DAY_MAX`
+in `scripts/check_site.py`.
+
+**Things you may want to change.** All in `SETTINGS` at the top of
+`assets/app-prompts.js`: how many pages before a card (`pagesBeforeInstall`,
+`pagesBeforeNotify`), the seconds on the page and the part scrolled
+(`secondsOnPage`, `scrollPart`), the gap between cards (`daysBetweenCards`)
+and the "Not now" waits (`daysToWait`). The welcome note's words are
+`WELCOME` in `worker/index.js`.
+
+**What cannot be tested here.** The real push services (Google, Apple,
+Mozilla) are not reachable from where the code was written, so a note was
+never really delivered to a phone. What was tested: the encryption against
+the standard's own example, the whole helper on a real small database, and
+the cards and the box in a real browser with the phone's own steps pretended.
+The first real test is yours: TODO.md, item 48, job 6.
 
 
 ### People asked (step 2.7)

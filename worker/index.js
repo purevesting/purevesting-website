@@ -5,7 +5,7 @@
    plain file and never wakes this code, so if this code is broken or not
    set up yet, every page still loads.
 
-   WHAT IT DOES, IN FIVE PARTS
+   WHAT IT DOES, IN SIX PARTS
      1. POST /api/ask     The Ask form. Checks the visitor is human
                           (Cloudflare Turnstile) and that they wait a minute
                           between questions, saves the question in the
@@ -19,12 +19,19 @@
      4. The monthly clean-up (a Cron Trigger): deletes questions older than
                           11 months, so none is ever kept longer than the
                           12 months the visitor agreed to.
-     5. Everything else under /api/ answers "not found".
+     5. Notifications (9 Dec 2026): /api/push/key, /api/push/subscribe and
+                          /api/push/unsubscribe, and the sender that wakes
+                          every minute and sends the messages you wrote in
+                          notifications.txt. The encryption is in push.js,
+                          the message-list reader in schedule.js.
+     6. Everything else under /api/ answers "not found".
 
    THE THREE SECRETS (set in the Cloudflare dashboard, never in this file):
      RESEND_API_KEY     lets this code send email through Resend
      TURNSTILE_SECRET   lets this code ask Cloudflare "was that a human?"
      EXPORT_KEY         the password for /api/export (at least 16 letters)
+   TWO MORE SECRETS FOR NOTIFICATIONS (9 Dec 2026): VAPID_PUBLIC_KEY and
+   VAPID_PRIVATE_KEY, made by  node scripts/make-push-keys.js
    THE DATABASE: DB, a Cloudflare D1 database (worker/schema.sql makes the
    tables). THE AUTOMATIC REPLY: worker/auto-reply.txt — change the words there.
 
@@ -36,6 +43,12 @@
 // The reply's words. They live in their own file so you can change them
 // without touching code. (wrangler reads a .txt file as plain text.)
 import autoReplyFile from "./auto-reply.txt";
+
+// The notifications (9 Dec 2026): the sending maths, the message list, and
+// the list's text. Each is its own small file, with its own explanation.
+import { checkSubscription, makeSender } from "./push.js";
+import { sendDueNotifications, pushIsReady, ourKeys } from "./sender.js";
+import notificationsFile from "./notifications.txt";
 
 
 /* ==========================================================================
@@ -79,7 +92,12 @@ const TOPICS = [
 const WHO_IS_ASKING = ["salaried", "business", "student", "homemaker", "other"];
 
 // The only things /api/count will count (a fixed list; anything else is refused).
-const COUNT_NAMES = ["tool_result", "share_tap", "join_tap", "search_miss", "want_this", "ask_sent"];
+const COUNT_NAMES = [
+  "tool_result", "share_tap", "join_tap", "search_miss", "want_this", "ask_sent",
+  // The install and notification cards (9 Dec 2026). Sent by assets/app-prompts.js
+  // and, for notify_open, by sw.js when a notification is tapped.
+  "install_shown", "install_yes", "notify_shown", "notify_on", "notify_off", "notify_open",
+];
 
 // The plain messages a visitor may see. Each carries your email address.
 const SAY = {
@@ -92,6 +110,22 @@ const SAY = {
   noEmail: "Please give an email address that works, so I can reply. Or email me at " + OUR_EMAIL + ".",
   noTopic: "Please pick a topic. Or email me at " + OUR_EMAIL + ".",
   noAgree: "Please tick the box that lets Purevesting keep your question, so I can answer it. Or email me at " + OUR_EMAIL + ".",
+};
+
+
+// ---- Notifications (9 Dec 2026) -------------------------------------------
+
+// Cloudflare wakes the helper every minute for the sender (wrangler.jsonc,
+// "crons"). This is the text of that timer, so the helper can tell it from
+// the monthly clean-up's timer. Change it in both places or in neither.
+const SEND_CRON = "* * * * *";
+
+// The note a person gets the moment they turn notifications on. It proves
+// to them (and to you) that it works. It is sent once per phone.
+const WELCOME = {
+  title: "Notifications are on",
+  body: "A short note when there is something worth reading. To turn them off, open Install the app, then Notifications.",
+  url: "/app/#notifications",
 };
 
 
@@ -414,6 +448,10 @@ async function handleCount(request, env) {
    Shows on: nothing public. You open it yourself.
      /api/export?key=YOUR-KEY                 the questions
      /api/export?key=YOUR-KEY&table=counts    the counts
+     /api/export?key=YOUR-KEY&table=push      the notifications: one line per
+                                              message sent, with how many
+                                              phones got it, and how many are
+                                              on the list now
    It answers with CSV, which Excel and Google Sheets understand. Without the
    right key it answers "not found", as if the address did not exist.
    ========================================================================== */
@@ -456,7 +494,17 @@ async function handleExport(request, env) {
   if (!(await keyIsRight(url.searchParams.get("key"), env.EXPORT_KEY)) || !env.DB) return notFound;
 
   let columns, rows, file;
-  if (url.searchParams.get("table") === "counts") {
+  if (url.searchParams.get("table") === "push") {
+    // The notification send log: one line per message, and the first line
+    // says how many phones are on the list right now. No address of any phone.
+    columns = ["message_id", "started_at_utc", "sent", "gone", "failed", "done"];
+    rows = (await env.DB.prepare(
+      "SELECT message_id, started_at AS started_at_utc, sent, gone, failed, CASE done WHEN 1 THEN 'yes' ELSE 'no' END AS done " +
+      "FROM push_sends ORDER BY started_at DESC").all()).results;
+    const phones = (await env.DB.prepare("SELECT COUNT(*) AS n FROM push_subscriptions").all()).results[0].n;
+    rows.unshift({ message_id: "(phones on the list now)", started_at_utc: "", sent: phones, gone: "", failed: "", done: "" });
+    file = "purevesting-notifications.csv";
+  } else if (url.searchParams.get("table") === "counts") {
     columns = ["day", "name", "page", "n"];
     rows = (await env.DB.prepare("SELECT day, name, page, n FROM counts ORDER BY day DESC, name, page").all()).results;
     file = "purevesting-counts.csv";
@@ -504,11 +552,98 @@ async function cleanUp(env) {
     env.DB.prepare("DELETE FROM ask_limits"),
   ]);
   console.log("Monthly clean-up: " + result[0].meta.changes + " old question(s) deleted.");
+
+  // The notification send log (9 Dec 2026): keep about a year. In its own
+  // step, so a database made before that date (without the table) can never
+  // stop the question clean-up above.
+  try {
+    await env.DB.prepare("DELETE FROM push_sends WHERE started_at < datetime('now', '-400 days')").run();
+  } catch (problem) {
+    console.log("Monthly clean-up: the notification log is not there yet, nothing to clean.");
+  }
 }
 
 
 /* ==========================================================================
-   PART 5 — THE DOOR
+   PART 5 — NOTIFICATIONS (9 Dec 2026)
+   Shows on: the install and notification cards (assets/app-prompts.js) and
+   the "Notifications" box on /app/. A visitor chooses to turn them on; you
+   write the messages in worker/notifications.txt.
+
+     GET  /api/push/key          the public half of the lock, so a phone can
+                                 sign up. It answers 503 until the setup is
+                                 finished, and the site then shows no
+                                 notification card at all.
+     POST /api/push/subscribe    a phone turns notifications on. We keep its
+                                 private address and the two numbers that
+                                 lock messages (worker/schema.sql). Nothing
+                                 else: no name, no email. It gets one
+                                 welcome note at once.
+     POST /api/push/unsubscribe  a phone turns them off: its row is deleted.
+     The sender                  every minute, a Cloudflare timer wakes this
+                                 code. If a message in notifications.txt is
+                                 due, it is sent to the next 35 phones; the
+                                 next minute, the next 35; and so on until
+                                 everyone has it.
+
+   TWO SECRETS in the Cloudflare dashboard (TODO.md, item 48):
+     VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY   made once by
+                                           node scripts/make-push-keys.js
+   ========================================================================== */
+
+async function handlePushKey(request, env) {
+  if (request.method !== "GET") return answerJson({ ok: false }, 405);
+  if (!pushIsReady(env)) return answerJson({ ok: false }, 503);
+  return answerJson({ ok: true, key: env.VAPID_PUBLIC_KEY });
+}
+
+async function handlePushSubscribe(request, env) {
+  if (request.method !== "POST") return answerJson({ ok: false }, 405);
+  if (fromAnotherWebsite(request)) return answerJson({ ok: false }, 403);
+  if (!pushIsReady(env)) return answerJson({ ok: false }, 503);
+
+  const body = await readJson(request, 4000);
+  const phone = body ? checkSubscription(body) : null;
+  if (!phone) return answerJson({ ok: false }, 400);
+
+  // A new phone gets a row. A phone we already know only has its numbers
+  // refreshed, and gets no second welcome.
+  const added = await env.DB.prepare(
+    "INSERT INTO push_subscriptions (endpoint, p256dh, auth) VALUES (?1, ?2, ?3) ON CONFLICT(endpoint) DO NOTHING"
+  ).bind(phone.endpoint, phone.p256dh, phone.auth).run();
+  if (added.meta.changes === 0) {
+    await env.DB.prepare("UPDATE push_subscriptions SET p256dh = ?2, auth = ?3 WHERE endpoint = ?1")
+      .bind(phone.endpoint, phone.p256dh, phone.auth).run();
+    return answerJson({ ok: true, welcome: false });
+  }
+
+  // The browser changed this phone's address by itself (sw.js sends "quiet"):
+  // same person, so no second welcome. It is kept without being tried.
+  if (body.quiet === true) return answerJson({ ok: true, welcome: false });
+
+  // The welcome note. If it does not go through, the phone cannot be
+  // reached (or our keys are wrong), so it is not kept and the visitor is
+  // told it did not work, instead of waiting for notes that never come.
+  const result = await makeSender(ourKeys(env), Date.now).send(phone, WELCOME);
+  if (result !== "sent") {
+    await env.DB.prepare("DELETE FROM push_subscriptions WHERE endpoint = ?1").bind(phone.endpoint).run();
+    return answerJson({ ok: false }, 502);
+  }
+  return answerJson({ ok: true, welcome: true });
+}
+
+async function handlePushUnsubscribe(request, env) {
+  if (request.method !== "POST") return answerJson({ ok: false }, 405);
+  if (fromAnotherWebsite(request)) return answerJson({ ok: false }, 403);
+  if (!env.DB) return answerJson({ ok: false }, 503);
+  const body = await readJson(request, 4000);
+  if (!body || typeof body.endpoint !== "string" || body.endpoint.length > 1000) return answerJson({ ok: false }, 400);
+  await env.DB.prepare("DELETE FROM push_subscriptions WHERE endpoint = ?1").bind(body.endpoint).run();
+  return answerJson({ ok: true });
+}
+
+/* ==========================================================================
+   PART 6 — THE DOOR
    Shows on: nothing a visitor sees. Sends each /api/ address to its part.
    ========================================================================== */
 
@@ -520,16 +655,27 @@ export default {
       if (path === "/api/ask") return await handleAsk(request, env);
       if (path === "/api/count") return await handleCount(request, env);
       if (path === "/api/export") return await handleExport(request, env);
+      if (path === "/api/push/key") return await handlePushKey(request, env);
+      if (path === "/api/push/subscribe") return await handlePushSubscribe(request, env);
+      if (path === "/api/push/unsubscribe") return await handlePushUnsubscribe(request, env);
     } catch (problem) {
       console.error("The helper stopped on a problem");
       if (path === "/api/ask") return refuse(SAY.failed, 500);
+      if (path.indexOf("/api/push/") === 0) return answerJson({ ok: false }, 500);
       return new Response(null, { status: 500 });
     }
     return answerJson({ ok: false, message: "Not found" }, 404);
   },
 
-  // Cloudflare calls this on the schedule in wrangler.jsonc.
+  // Cloudflare calls this on the schedules in wrangler.jsonc: every minute
+  // for the notification sender, once a month for the clean-up.
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(cleanUp(env));
+    if (controller && controller.cron === SEND_CRON) {
+      ctx.waitUntil(sendDueNotifications(env, Date.now(), notificationsFile).catch(function (problem) {
+        console.error("The notification sender stopped on a problem");
+      }));
+    } else {
+      ctx.waitUntil(cleanUp(env));
+    }
   },
 };

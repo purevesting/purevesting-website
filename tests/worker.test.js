@@ -587,12 +587,15 @@ check('the monthly clean-up does not crash while the database is not switched on
   await Promise.all(waiting);   // it must finish quietly: no database, nothing to do
 });
 
-check('wrangler.jsonc: the cron is monthly and only /api/* wakes the helper', () => {
+check('wrangler.jsonc: the two timers (monthly clean-up, every-minute sender) and only /api/* wakes the helper', () => {
   const text = fs.readFileSync(path.join(SITE, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
   const config = JSON.parse(text);
   assert.deepEqual(config.assets.run_worker_first, ['/api/*']);
   assert.equal(config.main, 'worker/index.js');
-  assert.deepEqual(config.triggers.crons, ['17 3 1 * *']);
+  assert.deepEqual(config.triggers.crons, ['17 3 1 * *', '* * * * *']);
+  // The helper tells the sender's timer from the clean-up's by its text.
+  const helperCode = fs.readFileSync(path.join(SITE, 'worker', 'index.js'), 'utf8');
+  assert.match(helperCode, /const SEND_CRON = "\* \* \* \* \*";/);
   assert.equal(config.vars, undefined, 'no vars block: it would delete a secret of the same name');
 });
 

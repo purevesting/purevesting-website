@@ -52,6 +52,13 @@
      phone. (The helper's other addresses are posts, which are never
      saved anyway.)
 
+   - NOTIFICATIONS (since 9 Dec 2026, section 5 below): when a reader has
+     turned notifications on, this file is what the phone wakes up to
+     receive each one, shows it, and opens the right page when it is
+     tapped. It uses no saved copies and changes nothing above: pages,
+     scripts, fonts and rates are saved exactly as before, so VERSION did
+     not need to go up.
+
    WHEN TO EDIT THIS FILE
    Almost never: new pages are saved automatically as people open them.
    Only if you change the PRECACHE list below, raise VERSION by one (v1 to
@@ -262,3 +269,95 @@ function savedFirst(event) {
     return copy || fromNetwork;
   });
 }
+
+
+/* 5. NOTIFICATIONS ======================================================== */
+
+// A notification arrives (the phone wakes this file for it, even when the
+// site is closed). The message is the small JSON the helper sent:
+//   { title, body, url }
+// Every push MUST show a notification: iPhones and Chrome take the
+// permission away from a site whose push shows nothing. So a message that
+// cannot be read still shows a plain one, instead of nothing.
+self.addEventListener('push', function (event) {
+  var note = { title: 'Purevesting', body: 'There is something new to read.', url: '/' };
+  try {
+    var sent = event.data ? event.data.json() : null;
+    if (sent && typeof sent.title === 'string') note.title = sent.title.slice(0, 80);
+    if (sent && typeof sent.body === 'string') note.body = sent.body.slice(0, 200);
+    if (sent && typeof sent.url === 'string') note.url = sent.url;
+  } catch (problem) {
+    // Keep the plain note above.
+  }
+  event.waitUntil(self.registration.showNotification(note.title, {
+    body: note.body,
+    icon: '/favicon-192.png',
+    lang: 'en-IN',
+    data: { url: ownAddress(note.url) }     // kept for the tap, below
+  }));
+});
+
+// A page of this site, as a full address. Anything that is not a page of
+// this site (another website, "//", "javascript:") becomes the home page.
+function ownAddress(url) {
+  try {
+    var full = new URL(url, self.location.origin);
+    if (full.origin === self.location.origin) return full.href;
+  } catch (problem) { /* fall through */ }
+  return self.location.origin + '/';
+}
+
+// The reader taps the notification: open the page. If the app or the site
+// is already open, use that window instead of opening another.
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || self.location.origin + '/';
+
+  // One plain count (a name from a fixed list and a page address, nothing
+  // else: worker/index.js, Part 2), so you can see which notes get opened.
+  var page = new URL(target).pathname;
+  var counted = fetch('/api/count', {
+    method: 'POST',
+    body: JSON.stringify({ name: 'notify_open', page: page }),
+    keepalive: true,
+    credentials: 'omit'
+  }).catch(function () {});
+
+  var opened = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (windows) {
+    for (var i = 0; i < windows.length; i++) {
+      if (windows[i].url.indexOf(self.location.origin) === 0 && 'focus' in windows[i]) {
+        // Bring it to the front, then take it to the page. Where a phone
+        // cannot move a window, open a new one.
+        return windows[i].focus().then(function (focused) {
+          return focused && 'navigate' in focused ? focused.navigate(target) : self.clients.openWindow(target);
+        }).catch(function () { return self.clients.openWindow(target); });
+      }
+    }
+    return self.clients.openWindow(target);
+  });
+
+  event.waitUntil(Promise.all([counted, opened]));
+});
+
+// The browser sometimes changes a phone's notification address by itself
+// (Chrome and Firefox do; Safari does not). Make a new one and give it to
+// the helper, so the reader keeps getting notes without doing anything.
+self.addEventListener('pushsubscriptionchange', function (event) {
+  var options = (event.oldSubscription && event.oldSubscription.options) || null;
+  if (!options) return;                       // no way to know our key: the reader turns it on again
+  event.waitUntil(
+    self.registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: options.applicationServerKey
+    }).then(function (subscription) {
+      return fetch('/api/push/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // "quiet": the helper keeps the new address but sends no second
+        // welcome note: this is the same reader, not a new one.
+        body: JSON.stringify(Object.assign(subscription.toJSON(), { quiet: true })),
+        credentials: 'omit'
+      });
+    }).catch(function () {})
+  );
+});

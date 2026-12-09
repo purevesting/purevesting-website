@@ -545,6 +545,22 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       finished on [that date]" here. What is left for MAS: section 0,
       item 47.
 
+- [x] **Extra, 9 Dec 2026: install popup and notifications** — done 9 Dec
+      2026, on branch claude/pwa-install-notifications-qbiglk (not merged:
+      waits for MAS's "go live"). **Install card:** on Android a real
+      Install button, on iPhone the steps (Share, then Add to Home Screen).
+      It shows only after 2 pages and 12 seconds, never on the form pages,
+      can be closed, and then waits 14 days (45 if closed twice).
+      **Notifications:** a soft card of our own first, then the phone's
+      own box; on iPhone only inside the installed app. One switch on
+      /app/ turns them off. **Sending:** write messages in
+      worker/notifications.txt; a timer in the helper sends them (35 phones
+      a minute on the free plan). Advice: at most one a day; start with
+      three a week at 21:30. **Checks:** 420 tests pass, checker 0 ERROR,
+      real-browser push test passes. **Not tested here:** real delivery
+      through Google, Apple and Mozilla (item 48). What is left for MAS:
+      item 48.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -1969,6 +1985,135 @@ decision only he can make.
       merge them: do not do it by hand.
       **F. Send the sitemap to Google again** (item 39, A). It now has
       /how-we-work/.
+- [ ] **48. The install popup and notifications: set up, test on your own
+      phone, decide (added 9 Dec 2026).** Built and tested; waits for your
+      "go live". **Until job 2 is done nothing changes for visitors except
+      the words on /app/ and /privacy/:** no card shows and the
+      Notifications box on /app/ stays hidden, because the helper says
+      "not set up" and the site then offers nothing. (The install card
+      does not need the helper: it starts working the moment the site is
+      live.) Notifications need only the database of item 46, job 1. They do
+      **not** need Resend or Turnstile (item 46, jobs 2 and 3).
+      **1. Say "go live"** (after item 46, job 1, if you want notifications
+      the same day). The two example questions in People asked go live too,
+      as item 46 says.
+      **2. Make the two keys and put them in Cloudflare** (10 minutes, once).
+      1. **Make the keys.** On your computer, open a terminal in the
+         purevesting-website folder (the one you use for `node --test
+         tests/`) and type  `node scripts/make-push-keys.js`  and press
+         Enter. *You see two names with a long line of letters under each:
+         VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY.* **No Node?** Open any web
+         page in Chrome, press F12, open **Console**, paste the one line
+         that is in the top comment of `scripts/make-push-keys.js` and press
+         Enter (Chrome may ask you to type "allow pasting" first). It prints
+         the same two lines. Keep that window open for the next step.
+         **The private key is a secret: never put it in a page, in GitHub or
+         in the chat.**
+      2. Cloudflare → **Workers & Pages** → **purevesting-website** →
+         **Settings** → **Variables and Secrets** → **Add**. Type:
+         **Secret**. Name `VAPID_PUBLIC_KEY`, value: the first line. **Add.**
+         Again: Type **Secret**, name `VAPID_PRIVATE_KEY`, value: the second
+         line. Type the names exactly, with capital letters and underscores.
+      3. Press **Deploy** at the bottom. *The two names are listed, each
+         with "Value encrypted".* Then close the terminal or the Console.
+         **Do not run the key maker a second time** while notifications work:
+         a new pair would end everyone's notifications and each person would
+         have to turn them on again.
+      4. **Add the two new tables to the database** (only if you made the
+         database before 9 Dec; if you made it after, `schema.sql` already
+         has them). Cloudflare → **Storage & databases** → **D1 SQL
+         database** → **purevesting-helper** → **Console**. On github.com
+         open the folder `worker`, the file `schema.sql`, press **Copy raw
+         file**, paste it all into the Console and press **Execute**. It is
+         safe to run again. *Under **Tables** you now also see
+         `push_subscriptions` and `push_sends`.*
+      **3. Test on your own phone** (about 10 minutes). Do the Android part,
+      the iPhone part, or both, whichever phones you have.
+      *Android (Chrome):*
+      1. Open purevesting.com. Open two or three pages and read the third
+         one down to the end (a page you have not opened before). **Nothing
+         should appear when a page opens.** After about 12 seconds of
+         reading and scrolling, a white card slides up: "Install the
+         Purevesting app", with **Install** and **Not now**.
+      2. Tap **Install**. Chrome asks "Install app?": tap Install. The icon
+         is on your home screen.
+      3. Open the app from the home screen. Read a few pages. After a
+         while a second card: "Get a short note when there's something to
+         read". Tap **Turn on**. Your phone asks "Allow Purevesting to send
+         you notifications?": tap **Allow**. *Within seconds a notification
+         arrives: "Notifications are on".* Tap it: the app opens on /app/
+         at "Notifications", which says **On**.
+      4. On /app/ tap **Turn off notifications**. It says **Off**. (Do this
+         once to see it work, then turn them on again for job 4.)
+      *iPhone (iOS 16.4 or newer; iPad too):*
+      1. Open purevesting.com in **Safari**. After the same few pages and a
+         bit of scrolling, a card appears: "Add Purevesting to your Home
+         Screen", with three steps. (The card says nothing about
+         notifications here: Apple allows them only inside the Home Screen
+         app.) Follow the steps: Share → Add to Home Screen → Add.
+      2. Open **Purevesting from your Home Screen** (not from Safari). Open
+         /app/ and scroll to **Notifications**: it shows **Off** and a
+         **Turn on notifications** button. Tap it. iPhone asks "Allow
+         notifications?": tap **Allow**. *"Notifications are on" arrives
+         within seconds.* (A card offering it may also appear after a few
+         pages; either works.)
+      3. If nothing arrives: in the iPhone's **Settings** → **Notifications**
+         → **Purevesting**, check that notifications are Allowed and the
+         Focus mode is not hiding them.
+      *Then, on either phone, send yourself a real scheduled note:*
+      1. On github.com open `worker/notifications.txt`, press the pencil,
+         go to the bottom and add (with the time **10 minutes from now**,
+         in India time, between 08:00 and 22:00, and not Friday 12:00 to
+         14:30):
+         `When:  2026-12-10 14:20` / `Title: Test note` / `Text:  Testing
+         my first scheduled note.` / `Open:  /zakat/nisab-today/`
+         (each on its own line; use today's date and your own time, not
+         the example's). **Commit changes.**
+      2. Wait for the site to publish (a minute or two). *At the time you
+         wrote, within a minute, the note arrives. Tap it: the app opens on
+         Nisab today.*
+      3. Delete those four lines afterwards (Commit again), so the test
+         note is not in the file for ever. (It is sent only once, whatever
+         you do.)
+      **4. Check it was counted.** Open
+      `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY&table=push`.
+      *The first line says 1 phone (or 2, if you tried both phones) on the
+      list; the next line is your test note, 1 sent, 0 gone, 0 failed.* Add
+      `&table=counts`: you see `install_shown`, `notify_shown`,
+      `notify_on` and `notify_open`.
+      **5. Decide, then write the first month.** README.md, "Install popup
+      and notifications", gives my suggestion: **at most one a day; start
+      with three a week at 9:30 pm India time; move to five a week only if
+      few people turn off.** Say if you want it another way. Then add the
+      first month of notes to `worker/notifications.txt` (the file explains
+      itself at the top), run `python3 scripts/check_site.py` if you can
+      (it stops times, words and pages that are not allowed), and Commit.
+      **6. Read the new words once.** /privacy/ has a new card ("Notifications,
+      if you turn them on") and a sentence under "Counting what is used" and
+      "Pages saved on your phone". /app/ has a Notifications section, and
+      the card that said "It asks for nothing … not … notifications" now says
+      "It asks for very little … Notifications only if you turn them on".
+      Tell the chat if any word is not yours.
+      **Things I decided for you, and why** (say if you want any the other
+      way): (a) The cards promise "no more than one a day", and the checker
+      refuses two on one day; you asked for 1 to 2 a day and I recommend 1.
+      (b) The notification card comes only after the install card has had
+      its turn, and never inside Instagram, YouTube or other apps' own
+      browsers, which can do neither. (c) The notification card is shown on
+      computers too, in the bottom right corner. (d) A welcome note goes out
+      the moment someone turns notifications on; it proves it works. Its
+      words are `WELCOME` in `worker/index.js`. (e) I did not add a
+      "Notifications" link to the menu or the footer: the way to turn them
+      off is /app/ (linked from the welcome note and /privacy/). Say if you
+      want a menu line. (f) CLAUDE.md, "Never" rule 6, lists what is
+      allowed today. Notifications go through the push services of Google,
+      Apple and Mozilla: no code from them loads on any page, but the phone
+      makers do deliver the notes. I did not edit CLAUDE.md; say if you want
+      the list changed. (g) The 12-second and 60%-scroll "good moment", the
+      14 and 45 day waits and the 3-day gap are my choices: they are
+      `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
+      here:** a real delivery through Google's, Apple's or Mozilla's push
+      service, and the real install on a real phone. That is job 3.
 
 ---
 
@@ -2021,6 +2166,15 @@ Each one says what to send or change, and where.
 
 ### Every month
 
+- [ ] **Write next month's notifications (since 9 Dec 2026).** Open
+      `worker/notifications.txt` on github.com and add the next month's
+      messages (four lines each: When, Title, Text, Open; the file explains
+      itself at the top). My suggestion: three a week at 21:30, never more
+      than one a day. Run `python3 scripts/check_site.py` first if you can.
+      Then look at `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY&table=push`:
+      how many phones are on the list and how many each message reached; and
+      `&table=counts`: `notify_off` going up on the days you sent more is
+      the sign to send fewer.
 - [ ] **Look at the questions and the counts (since step 2.7).** Open
       `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY` (and add
       `&table=counts`), paste both into your own sheet. Check the column

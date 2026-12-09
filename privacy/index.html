@@ -41,7 +41,7 @@
       "url": "https://purevesting.com/privacy/",
       "image": "https://purevesting.com/assets/og/privacy.jpg",
       "datePublished": "2026-10-12",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://purevesting.com/#website"
@@ -218,7 +218,7 @@
 
       <!-- A legal page: no name line (README.md), but the date stays — the
            "When this page changes" card below promises it. -->
-      <p class="meta">Last updated <time datetime="2026-12-08">8 December 2026</time></p>
+      <p class="meta">Last updated <time datetime="2026-12-09">9 December 2026</time></p>
 
       <h2 id="short">In short</h2>
 
@@ -229,6 +229,9 @@
             cookies.</li>
         <li>Pages you open are kept on your own phone, so they still work
             offline. Those copies never leave it.</li>
+        <li>Notifications are off until you turn them on. If you do,
+            Purevesting keeps only your phone's private address for
+            them.</li>
         <li>Nothing about you is ever sold.</li>
       </ul>
 
@@ -401,14 +404,46 @@
             <div class="source-body">
             <p>When a calculator shows a result, when someone taps Share or
                Join, when the search box finds nothing, when "Tell me when it
-               exists" is tapped, and when a question is sent, the site adds one
-               to a counter in the same Cloudflare database, for that day.</p>
+               exists" is tapped, when a question is sent, when the install card
+               or the notifications card is shown, turned on or closed, and when a
+               notification is tapped, the site adds one to a counter in the same
+               Cloudflare database, for that day.</p>
 
             <p>What is counted is only the name of the thing, from a fixed
                list, and the address of the page, like /zakat-calculator/. No
                number you typed, no word you searched for, no cookie, and nothing
                that says who you are. The totals show which tools people use, so
                the site can get better.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card card-icon" id="notifications">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5h12l-1.4-1.6V11a4.6 4.6 0 0 0-9.2 0v3.9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg></span>
+          <h3>Notifications, if you turn them on</h3>
+          <p>Only your phone's private address for them, kept until you turn them off. No name, no email.</p>
+          <details class="source">
+            <summary>Read more</summary>
+            <div class="source-body">
+            <p>Notifications are off until you tap <strong>Turn on</strong>. Then
+               your browser asks the company behind it (Google for Chrome and most
+               Android phones, Apple for iPhone, Mozilla for Firefox) for a private
+               address for your phone, and gives it to Purevesting's own helper. The
+               helper keeps that address and two numbers that lock each note, so
+               only your phone can read it. It does not keep your name, your email,
+               your city or the pages you read.</p>
+
+            <p>Each note travels through that company's own push service. It can
+               see that a note was delivered to your phone, but it cannot read the
+               note. Purevesting's helper runs on Cloudflare, like the rest of the
+               site.</p>
+
+            <p>The address is deleted when you turn notifications off (open
+               <a href="/app/#notifications">Install the app</a>, then
+               Notifications), or when your phone tells us it no longer wants
+               them. When you tap a note, the site adds one to a plain counter for
+               that day and that page, like the other counts (see
+               <a href="#counting">Counting what is used</a>).</p>
             </div>
           </details>
         </div>
@@ -439,9 +474,13 @@
                <a href="/app/">app</a>, it uses the same copies. They are there so
                those pages still open without internet, and open faster.</p>
 
-            <p>The copies stay on your device and are never sent anywhere. To
-               delete them, clear this site's data in your browser's settings, or
-               uninstall the app.</p>
+            <p>The site also keeps one small note on your phone: how many pages
+               you have opened, and when you last closed the install card or the
+               notifications card, so a card does not come back too soon.</p>
+
+            <p>The copies and that note stay on your device and are never sent
+               anywhere. To delete them, clear this site's data in your browser's
+               settings, or uninstall the app.</p>
             </div>
           </details>
         </div>
