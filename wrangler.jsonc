@@ -12,18 +12,11 @@
 //      and never wakes the helper, so if the helper is broken, switched off
 //      or not set up yet, every page still loads.
 //
-// THE ONE THING STILL TO SWITCH ON: the database block below ("d1_databases")
-// starts inside comment marks (//). The site publishes fine without it, and
-// the Ask form keeps working the old way (Web3Forms) until the Turnstile site
-// key is pasted into ask/index.html. (If the key is pasted before the
-// database and the secrets exist, the form says "not working right now,
-// email me", and gives the address.) After you have
-// made the database (TODO.md, "What's left for MAS", step 1), the block is
-// switched on by taking the two slashes off its lines and putting the
-// database's ID in place of PASTE-THE-DATABASE-ID-HERE. (Or send the ID to
-// the website chat, and it does this for you.) A block switched on with a
-// wrong ID makes Cloudflare refuse to publish, and the site keeps showing
-// its last version.
+// THE DATABASE IS SWITCHED ON (9 Dec 2026). The block "d1_databases" below
+// holds the ID of the D1 database "purevesting-helper", which MAS made in
+// Cloudflare. A wrong ID would make Cloudflare refuse to publish, and the
+// site would keep showing its last version. The Ask form still works the old
+// way (Web3Forms) until the Turnstile site key is pasted into ask/index.html.
 //
 // Shows on: nothing a visitor sees.
 // ==========================================================================
@@ -44,18 +37,18 @@
   },
 
   // The helper's database (Cloudflare D1): the questions, and the counts.
-  // "DB" is the name the helper's code uses. SWITCH IT ON (see the top of
-  // this file) by taking the two slashes off each of the next seven lines.
+  // "DB" is the name the helper's code uses. IT IS SWITCHED ON (9 Dec 2026, with
+  // the database ID MAS copied from Cloudflare).
   // Do NOT also add the database by hand in the dashboard: this file does it,
   // and a binding added only in the dashboard is removed when the site is
   // next published.
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "purevesting-helper",
-  //     "database_id": "PASTE-THE-DATABASE-ID-HERE"
-  //   }
-  // ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "purevesting-helper",
+      "database_id": "211847c0-3abb-49d8-8da0-6542880e79de"
+    }
+  ],
 
   // THE TWO TIMERS, run by Cloudflare (always in UTC):
   //   "17 3 1 * *"  at 03:17 on the 1st of every month, the clean-up: it
