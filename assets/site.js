@@ -3,7 +3,7 @@
    Save at:  /assets/site.js   (every page loads it, at the bottom)
 
    The site works completely without it: every number, every table and
-   every link is in the HTML. This file only adds polish, in nine parts:
+   every link is in the HTML. This file only adds polish, in ten parts:
 
      0. The menu — marks the menu word for the page you are on.
      1. Rising cards — sections fade in as you scroll to them, and their
@@ -21,6 +21,9 @@
      8. The bottom bar — marks the tab of the page you are on, and steps
         the bar aside while the phone's keyboard is open.
      9. Ask me — puts the words the search box sent into the question box.
+    10. Counting — adds one to a plain counter when a tool shows a result,
+        when Share or Join is tapped, when the search box finds nothing, and
+        when "Tell me when it exists" is tapped. Nothing else is sent.
 
    All the movement is light and quick, and none of it happens when the
    reader's phone asks for less motion (README.md, "The look").
@@ -649,5 +652,184 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   if (!box || box.value) return;
   var words = new URLSearchParams(location.search).get('q');
   if (words) box.value = words.slice(0, 300);
+
+})();
+
+
+/* 10. COUNTING ============================================================
+   Shows on: every page (it does nothing on a page where none of the five
+   things below happens).
+   This is how the site learns what is used, with no tracker. When one of
+   these things happens, ONE small message goes to our own helper
+   (/api/count, worker/index.js, Part 2):
+
+     tool_result   a tool (a calculator) shows a result, after the visitor
+                   typed or tapped something. Once per page visit.
+     share_tap     the visitor taps Share.
+     join_tap      the visitor taps a link to /join/ (the newsletter).
+     search_miss   the search box says "We don't have this yet". Once for
+                   each different thing typed, after the typing pauses.
+     want_this     the visitor taps "Tell me when it exists".
+
+   The message holds ONLY the name from that list and the page's address
+   (like /zakat-calculator/). It never holds a number, a word the visitor
+   typed, a name, a cookie or anything that says who they are. The sixth
+   name, ask_sent, is not sent from here: the helper counts it itself when
+   a question arrives.
+   Counting never gets in the way: if it fails, nothing is shown and
+   nothing breaks. The site works the same without it.
+   ========================================================================== */
+
+(function () {
+
+  var COUNT_ADDRESS = '/api/count';
+
+  // Our own page's address, without a trailing "index.html".
+  var thisPage = location.pathname.replace(/index\.html$/, '').slice(0, 120);
+
+  // Sends one count. "sendBeacon" is made for this: it finishes even when
+  // the page is closing. Where a phone lacks it, "fetch" does the same job.
+  // The message is plain text on purpose, so the browser sends it at once,
+  // with no extra check first.
+  function count(name) {
+    var message = JSON.stringify({ name: name, page: thisPage });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(COUNT_ADDRESS, new Blob([message], { type: 'text/plain' }))) return;
+      fetch(COUNT_ADDRESS, { method: 'POST', body: message, keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (problem) {
+      // Counting must never be able to break a page.
+    }
+  }
+
+  // Looks up the tapped thing and its parents for a link or button.
+  function closestTo(target, selector) {
+    return target && target.closest ? target.closest(selector) : null;
+  }
+
+  // The words on a link, flattened to one line.
+  function wordsOf(element) {
+    return (element.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+
+  /* ---- Taps: Share, Join, "Tell me when it exists" ------------------- */
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+
+    // The Share button: on the tools it is #share-button; on the pages
+    // that show a share picture it is .share-button (share-card.js).
+    if (closestTo(target, '#share-button, .share-button')) {
+      count('share_tap');
+      return;
+    }
+
+    // Links to the newsletter page. "Tell me when it exists" also goes to
+    // /join/, but it has its own name, so it is counted on its own.
+    var link = closestTo(target, 'a[href]');
+    if (!link) return;
+    var address = link.getAttribute('href') || '';
+    var goesToJoin = /^(https?:\/\/(www\.)?purevesting\.com)?\/join\/?(index\.html)?([?#].*)?$/.test(address);
+    if (!goesToJoin) return;
+    if (wordsOf(link).indexOf('tell me when it exists') === 0) count('want_this');
+    else count('join_tap');
+  });
+
+
+  /* ---- A tool shows a result ------------------------------------------ */
+
+  // The parts of each tool page where the answer appears. A page that has
+  // none of these is not a tool, and this part stays asleep.
+  var RESULT_PLACES = [
+    '#zakat-amount',        // /zakat-calculator/
+    '#interest-total',      // /interest-to-give-away/
+    '#debt-headline',       // /debt-planner/
+    '.loan-result',         // /loan-calculator/
+    '.calculator-answer',   // /sip-calculator/, /purification-calculator/, /zakat/nisab-today/
+    '#screener-answer',     // /screener/
+    '#boycott-result'       // /stop-the-genocide/
+  ].join(',');
+
+  var resultPlaces = document.querySelectorAll(RESULT_PLACES);
+
+  if (resultPlaces.length && window.MutationObserver) {
+
+    var visitorHasTouched = false;   // set at the first tap or keystroke
+    var resultCounted = false;       // a visit is counted once
+    var wordsBefore = [];            // what each place said at that first touch
+
+    // What a place shows right now: nothing while it is hidden.
+    function whatItShows(place) {
+      return place.hidden ? '' : (place.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // At the first touch, remember what every place says. A later change
+    // is then the visitor's own doing, not the page filling itself in.
+    function rememberWhatIsShown() {
+      if (visitorHasTouched) return;
+      visitorHasTouched = true;
+      for (var i = 0; i < resultPlaces.length; i++) wordsBefore[i] = whatItShows(resultPlaces[i]);
+    }
+    ['input', 'change', 'click'].forEach(function (kind) {
+      document.addEventListener(kind, rememberWhatIsShown, true);
+    });
+
+    // When any place changes after that touch to something new and not
+    // empty, that is "a tool shows a result".
+    var watcher = new MutationObserver(function () {
+      if (!visitorHasTouched || resultCounted) return;
+      for (var i = 0; i < resultPlaces.length; i++) {
+        var now = whatItShows(resultPlaces[i]);
+        if (now && now !== wordsBefore[i]) {
+          resultCounted = true;
+          watcher.disconnect();
+          count('tool_result');
+          return;
+        }
+      }
+    });
+    for (var i = 0; i < resultPlaces.length; i++) {
+      watcher.observe(resultPlaces[i], { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+
+
+  /* ---- The search box finds nothing ------------------------------------ */
+
+  // The two places that say "We don't have this yet. Ask me →": the one
+  // box's list (a.one-box-ask) and the search page (a.search-ask).
+  // The box redraws its list on every key, so we wait until the typing
+  // pauses before counting, and count each different typed thing once.
+  var NO_ANSWER_LINK = 'a.one-box-ask, a.search-ask';
+
+  if (window.MutationObserver && document.querySelector('.one-box-list, [data-search-groups]')) {
+
+    var missTimer = null;
+    var lastMissTyped = null;
+
+    // The words typed live in the "?q=" of the link's address, which the
+    // box builds itself. We only use them to tell one search from another;
+    // they are never sent.
+    function missKey(link) {
+      return link.getAttribute('href') || '';
+    }
+
+    var missWatcher = new MutationObserver(function () {
+      clearTimeout(missTimer);
+      missTimer = setTimeout(function () {
+        var link = document.querySelector(NO_ANSWER_LINK);
+        if (!link || link.offsetParent === null) return;
+        var key = missKey(link);
+        if (key === lastMissTyped) return;
+        lastMissTyped = key;
+        count('search_miss');
+      }, 1500);
+    });
+    // Watch only the two places the answers appear, not the whole page.
+    var answerPlaces = document.querySelectorAll('.one-box-list, [data-search-groups]');
+    for (var k = 0; k < answerPlaces.length; k++) {
+      missWatcher.observe(answerPlaces[k], { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
 
 })();

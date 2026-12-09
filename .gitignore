@@ -1,3 +1,8 @@
 node_modules/
 .env
 .DS_Store
+
+# The helper (step 2.7): secret keys for testing, and Cloudflare's local test copy of the database.
+.dev.vars
+.dev.vars.*
+.wrangler/

@@ -113,11 +113,16 @@ other tappable thing stays at least `--tap` (44px).
 
 The blues were checked against the green with a colour-blindness test
 (they stay far apart for people who can't tell red from green) and for
-contrast. Red is only for three things: the cost of a loan, on the loan
-calculator; the screener's "✗ Not halal" (MAS, 17 Nov 2026); and, on the
+contrast. Red is only for four things: the cost of a loan, on the loan
+calculator; the screener's "✗ Not halal" (MAS, 17 Nov 2026); on the
 debt planner (step 2.5), the interest amounts and the warning "At this
-payment this loan never ends." (`debt-red`). Any other "doesn't pass" is
-grey. Never colour a real fund's returns.
+payment this loan never ends." (`debt-red`); and, on the Riba Check result
+page (8 Dec 2026), the riba you pay, the "Riba found" light and the heavy
+end of the EMI pressure bar. That page also uses amber (the middle light:
+"Scholars differ", the riba you receive, the middle of the pressure bar)
+and green ("Clean", "light"). Its lights are a coloured dot with a word
+beside it, never an emoji and never a colour alone. Any other "doesn't
+pass" is grey. Never colour a real fund's returns.
 
 ### What that means in practice
 
@@ -280,8 +285,9 @@ purevesting.com/ask/.
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. |
 | `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
-| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form; about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
-| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. |
+| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
+| `asked/` | **People asked** (step 2.7): the questions I answered, grouped by room, newest first (`/asked/`), and one answer page for each (`asked/<slug>/`), in the answer-page pattern: the answer, then the words around it, "Where to look next" (after a "no", "What people do instead"), ask and join, and the closed Sources. **Made by the page maker from `data/asked.csv`; never edit these pages by hand.** A tile on /learn/. See "People asked". |
+| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Since step 2.7 `privacy/` also says what the Ask form keeps, where, who sends the emails, the 12 months, and the counting. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
 | `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). Since step 2.8 it ends with one wide tile, "How does Purevesting work?", to /how-we-work/. |
 | `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · we never hold your money · how we earn ("nothing yet" today) · mistakes are fixed in public (with a link to /corrections/). A sixth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so five cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
@@ -295,6 +301,7 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the locked plan with its button. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -303,11 +310,12 @@ purevesting.com/ask/.
 | File or folder | What it is |
 |---|---|
 | `assets/site.css` | The whole look: colours, fonts, cards, charts… in 45 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. |
-| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). The site works without it. |
+| `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. |
+| `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
-| `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. |
-| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). |
+| `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. `riba-settings.js`: **the one file of the Riba Check's rates and limits**, the plan link and the coupon: the file you edit. `riba-check.js`: the Riba Check's sums (reads the link, works out the riba paid and received, EMI pressure, the five areas, the saving and the steps). Both since the Riba Check (8 Dec 2026). |
+| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Its words are in section 0, tested by `tests/share-card.test.js` and `tests/debt.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
@@ -315,7 +323,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). Raise VERSION by one whenever its PRECACHE list changes: it is now `v8`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v9`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -328,23 +336,25 @@ purevesting.com/ask/.
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
-| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. |
-| `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data. Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
-| `templates/` | The templates of pages the page maker makes from data (Jinja2). Empty for now. Since step 2.1. |
+| `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`. |
+| `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
+| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
 | `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. |
 | `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. It runs the page maker at its end (since step 2.1). |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
-| `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. |
-| `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `index.js` only makes the command work on newer Node. Since step 1.1. |
+| `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
+| `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
-| `plan/`, `data/`, `worker/` | Folders for later steps; `data/` exists (the line above). `.assetsignore` already lists them, and `partials/` and `templates/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
-| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, and the 404 page. |
+| `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
+| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. |
+| `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. |
 
 ### Before anything goes live: run the checker
 
@@ -540,7 +550,9 @@ quarterly fund returns and small savings rates — have their own
 step-by-step list in `TODO.md`, section 0b, saying which page and which
 part each one lives in. A calculator's starting numbers are written out
 in full (the answer, its chart and the year-by-year table), so ask the
-website chat to work them out again.
+website chat to work them out again. The Riba Check's rates are the one
+exception: they all live in one small file, `assets/calc/riba-settings.js`
+(see "How the Riba Check result page works", below).
 
 ### The gold and silver rate updates itself
 
@@ -735,6 +747,110 @@ own answer card. If the card changes, change the `pv-answer` line in the
 same step, then run the page maker. A wrong answer is a wrong fact: tell
 MAS, and it goes in /corrections/.
 
+### The helper (step 2.7)
+
+The site's first helper is a small Cloudflare Worker, `worker/index.js`. In
+ten lines:
+
+1. Only addresses that start with `/api/` run it. Every page stays a plain
+   file, so if the helper is switched off or broken, every page still loads
+   (`wrangler.jsonc`: `run_worker_first` is `["/api/*"]`).
+2. **`POST /api/ask`** is the Ask form. It checks Cloudflare Turnstile (the
+   free human-check) and that the same internet address waits a minute
+   between questions.
+3. It saves the question in a Cloudflare D1 database, in the table
+   `questions`, with the date and the topic (one of eight).
+4. It sends two emails through Resend: the question to salam@purevesting.com
+   (the topic is in the subject), and the automatic reply to the person.
+5. If anything fails, the visitor sees a plain message with salam@, never a
+   code. Success is shown only when the email to salam@ really went.
+6. **`POST /api/count`** adds one to a counter, by day. It takes only a name
+   from a fixed list (`tool_result`, `share_tap`, `join_tap`, `search_miss`,
+   `want_this`, `ask_sent`) and the page's address. No person, no cookie.
+   `assets/site.js` part 10 sends five of the names; the helper counts
+   `ask_sent` itself when a question arrives.
+7. **`GET /api/export?key=…`** gives the questions as CSV, to paste into your
+   own sheet; add `&table=counts` for the counts. The key is the secret
+   `EXPORT_KEY`; a wrong key answers "Not found".
+8. Once a month (a Cron Trigger, on the 1st at 03:17 UTC) it deletes
+   questions older than 11 months, so a question is never kept longer than
+   the 12 months the visitor ticks ("up to 12 months"): the monthly rhythm
+   can add up to a month. (`KEEP_MONTHS` at the top of `worker/index.js`.)
+   The same clean-up wipes the scrambled address codes of the one-a-minute
+   limit, and does nothing, without a crash, until the database is switched
+   on.
+9. The three secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET`, `EXPORT_KEY`) live
+   only in the Cloudflare dashboard, never in a file. The database is
+   switched on in `wrangler.jsonc` (the block of comment marks near the end:
+   TODO.md, "What's left for MAS", item 46 says exactly how).
+10. With JavaScript off, the Ask form still works the old way, through
+    Web3Forms: it emails salam@, with no automatic reply and no database
+    row. The feedback form never used the helper.
+
+**How to change the automatic reply.** Open `worker/auto-reply.txt` (on
+github.com: the folder `worker`, the file, the pencil). A first line that
+starts `Subject:` is the email's subject. Everything after it is the body.
+Write `[name]` where the person's first name goes: it becomes the name they
+typed, or nothing if they typed none. Save ("Commit changes"). The new
+words go live with the next deploy, a minute or two later. Nothing else
+needs changing.
+
+**Two things to know.** The Resend free plan sends 100 emails a day, and one
+question uses two (check Resend's page for today's limit). And the helper
+needs the Turnstile site key in `ask/index.html`
+(`data-turnstile-key="PASTE-THE-TURNSTILE-SITE-KEY-HERE"`). Until it is
+pasted, the Ask form keeps working the old way, through Web3Forms (no
+automatic reply), so nothing breaks while you set the rest up. **Paste it
+last**, after the database and the three secrets are in place: it is the
+switch that moves the form onto the helper. (If it is pasted before they
+exist, the form says "not working right now" and gives salam@.)
+
+**Testing it without Cloudflare.** `tests/worker.test.js` runs the helper
+against a real small SQLite database, with Resend and Turnstile pretended.
+`node --test tests/` runs it with all the others.
+
+
+### People asked (step 2.7)
+
+`/asked/` lists the questions I answered; each has its own page. They are
+made by the page maker from one file, `data/asked.csv`. Open it in Google
+Sheets, or on github.com, or in Excel (in Excel save with **Save as → CSV
+UTF-8**: a plain "CSV" save breaks the "—" and other letters, and the page
+maker then stops with an error), add a line, save, then run
+`python3 scripts/build_site.py`. One line for each question, in these
+columns:
+
+| Column | What goes in it |
+|---|---|
+| `slug` | The page's address: small letters, numbers and `-`, like `epf-interest`. It makes `/asked/epf-interest/`. |
+| `question` | The question, rewritten by you: **no names, no personal detail**. At most 80 letters. This is also what the one box shows. |
+| `short_answer` | The answer in 2 to 5 words, like "Scholars differ". |
+| `sign` | `yes`, `no`, `differ`, `open`, `note` or `none` (see "Signs"). |
+| `room` | `riba`, `save`, `invest`, `zakat` or `help`. |
+| `full_answer` | Up to 120 words, simple English, **no ruling of our own**. Where scholars differ, give both views. A `|` starts a new paragraph. |
+| `links` | Our own pages the answer comes from, with a space between: `/instruments/epf/ /zakat-calculator/`. At least one. Their Sources hold the proof, and each shows as a card. After a `no` they are "What people do instead". |
+| `date` | The day you answered, like `2026-12-08`. |
+| `video` | A YouTube link. Optional. It shows as a picture that links to YouTube. |
+
+A line with a mistake (a long question, a school's name, an advice word, a
+link to a page that does not exist, a date that is not a date …) stops the
+page maker, changes nothing, and names the line. Every line also goes into
+`assets/data/answers.json`, so the one box finds it: by its question, and by
+the word "asked". It gets no other search words on purpose, so a question
+about EPF never ranks above the EPF page itself.
+
+**The two example rows.** The file starts with two rows whose question begins
+"EXAMPLE — delete". They are marked noindex and are left out of
+`sitemap.xml`. Before the site goes live: delete those two lines, **and**
+delete the folders `asked/example-epf/` and `asked/example-gold-coins/`
+(the page maker never deletes a page; it only tells you in a note that a page
+is no longer made), then run the page maker.
+
+**Why not a Worker or a database for this?** The answers are plain pages, so
+Google reads them, they load with no JavaScript and they work with the helper
+switched off. The database only keeps what people send.
+
+
 ### How the debt planner works
 
 /debt-planner/ (step 2.5, 6 Dec 2026).
@@ -797,6 +913,227 @@ JavaScript the rows hide and a note says so.
 marks on the page, with a note to MAS. Remove the comment marks only when
 the check-up page is live. A family that has already missed payments never
 pays for a check-up.
+
+### How the Riba Check result page works
+
+/result/ (8 Dec 2026). People pay ₹49 for the Riba Check, fill in a Tally
+form, and Tally sends each person to this page with their answers in the
+link. The page reads the answers, does the sums on the phone, shows a short
+"analysing" screen (about 7 seconds; a phone that asks for less motion skips
+it) and then the result. Not in the menu, not in `sitemap.xml`, marked
+noindex.
+
+**The files.** `result/index.html` (the page: the analysing screen, the
+result, the "no answers" message and the "no JavaScript" message) ·
+`assets/riba-check.css` (its look, classes `rc-…`) ·
+`assets/calc/riba-settings.js` (**the one file you edit**: every rate, the
+limits, the plan link, the coupon) · `assets/calc/riba-check.js` (the sums) ·
+`assets/tools/riba-words.js` (every sentence; the page and the PDF both read
+what it makes) · `assets/tools/riba-check-page.js` (the screen code) ·
+`assets/tools/riba-check-pdf.js` (the PDF) · `tests/riba-check.test.js`,
+`tests/riba-check-page.test.js` and `tests/riba-test-link.js` (the tests and
+the test links).
+
+**The link.** Tally adds each answer to the end of the address. Two forms
+work the same way:
+
+- `https://purevesting.com/result/#name=Asha&sal=60000…` (the **`#` form**).
+  Use this one if Tally lets you. What comes after the `#` is never sent to
+  any server, not even ours: it stays in the phone.
+- `https://purevesting.com/result/?name=Asha&sal=60000…` (the `?` form). The
+  address of the page, with the answers, goes to Cloudflare like any other
+  address does.
+
+Any answer can be missing or empty: it counts as 0 (a rate left empty means
+"use the usual rate"). Spaces, commas, a ₹ sign and a % sign inside a number
+are fine. An answer that cannot be read (letters where a number should be, a
+minus sign, more than ₹1,00,000 crore, a rate above 100) counts as 0 and the
+page says so under the five areas. With no answer in the link at all, the
+page shows a friendly message and a button to purevesting.com. The name is
+cut at 30 letters and shown as plain text only.
+
+**The 50 names in the link.** All amounts are in rupees. "A month" or "a
+year" says how often.
+
+| Name in the link | What it holds |
+|---|---|
+| `name` | Their first name |
+| `sal`, `exp` | Take-home salary a month · household expenses a month (not counting EMIs) |
+| `home_emi`, `home_m`, `home_r` | Home loan: EMI a month · months left · yearly rate in % (optional) |
+| `pl_emi`, `pl_m`, `pl_r` | Personal loan: the same three |
+| `car_emi`, `car_m`, `car_r` | Car or bike loan: the same three |
+| `edu_emi`, `edu_amt`, `edu_r` | Education loan: EMI a month (optional) · amount still owed · yearly rate in % (optional) |
+| `gold_amt`, `gold_int` | Gold loan: amount · interest paid a month |
+| `app_amt`, `app_emi` | Loan app: amount · what is paid a month |
+| `biz_emi`, `biz_m`, `biz_r` | Business loan: EMI a month · months left · yearly rate in % (optional) |
+| `pvt_amt`, `pvt_int` | Private lender: amount · interest paid a month |
+| `cc_amt`, `cc_pay` | Credit card: amount not paid · how it is paid: "Full", "Minimum only", "Part", "Not sure", or an amount |
+| `bnpl_emi`, `bnpl_m` | Pay later (BNPL): paid a month · months left |
+| `fam_amt` | Loan from family or friends (no interest) |
+| `sav`, `sav_int` | Savings account: balance · interest paid in the last 12 months (optional) |
+| `fd`, `rd`, `ppf`, `ssy`, `po`, `sgb`, `debt` | Balance in: fixed deposits · recurring deposits · PPF · Sukanya Samriddhi · post office schemes · sovereign gold bonds · debt funds and bonds |
+| `mf`, `mf_sh` | Mutual funds and shares: value · "Are they all halal-screened?": "Yes, all", "Some", "No" or "Not sure" |
+| `chit`, `lent` | Chit fund a month · money lent out on interest |
+| `epf`, `nps` | Balance in each |
+| `lic`, `ulip`, `term`, `health`, `child`, `unk` | Insurance premium a year: LIC or endowment · ULIP · term · health · child plan · a policy they are not sure about |
+
+**What to paste in Tally.** In the form's settings, "Redirect on completion":
+paste one of the two links below. Then, right after every `=`, type `@` and
+pick the answer to that question (the table above says what each name holds).
+Leave a name's `=` empty if the form has no such question. Do the `#` form
+first, and try it with a test submission; if Tally does not land on the page
+with the answers, use the `?` form.
+
+The `#` form:
+
+```
+https://purevesting.com/result/#name=&sal=&exp=&home_emi=&home_m=&home_r=&pl_emi=&pl_m=&pl_r=&car_emi=&car_m=&car_r=&edu_emi=&edu_amt=&edu_r=&gold_amt=&gold_int=&app_amt=&app_emi=&biz_emi=&biz_m=&biz_r=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
+```
+
+The `?` form:
+
+```
+https://purevesting.com/result/?name=&sal=&exp=&home_emi=&home_m=&home_r=&pl_emi=&pl_m=&pl_r=&car_emi=&car_m=&car_r=&edu_emi=&edu_amt=&edu_r=&gold_amt=&gold_int=&app_amt=&app_emi=&biz_emi=&biz_m=&biz_r=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
+```
+
+**The test link.** The made-up person "Asha". Open it on a phone, once the
+page is live:
+
+```
+https://purevesting.com/result/#name=Asha&sal=60000&exp=25000&home_emi=12000&home_m=180&home_r=&pl_emi=5000&pl_m=24&pl_r=15&gold_amt=100000&gold_int=1500&cc_amt=40000&cc_pay=Minimum%20only&bnpl_emi=1000&bnpl_m=4&fam_amt=50000&sav=150000&sav_int=&fd=200000&ppf=120000&mf=80000&mf_sh=Some&chit=2000&epf=450000&lic=24000&term=12000&health=18000
+```
+
+You should see: "Asha, here is your Riba Check", riba you pay ₹1,49,644 a
+year, riba you receive ₹26,645, her riba in a year ₹1,76,289 (24.5% of her
+yearly salary), EMI pressure 33% (medium), "Riba found in 3 of 5 areas"
+(Loans, Savings, Investments; Insurance and Salary say "Scholars differ"),
+"Where scholars differ" with the EPF, three policies and the chit fund, and
+"Interest you could save ₹10,92,651". A test checks that this link and this
+file match. To try the page on your own computer before it is live, open a
+terminal in this folder, type `py -m http.server 8000` (on a Mac, `python3`
+in place of `py`), and open `http://localhost:8000/result/#` followed by the
+same answers.
+
+**The sums, in plain words.** Every figure is an estimate. Where the
+visitor typed their own rate or interest, that is used. Where they did not,
+a usual rate from the settings file is used, and the page says it is an
+estimate.
+
+- *Riba you pay in a year* is the interest of the next 12 months.
+  A loan paid by EMI (home, personal, car or bike, business): the page works
+  back from the EMI, the months left and the yearly rate to what is still
+  owed, then adds up the next 12 months of interest. If the rate is empty (or
+  0), the usual rate is used: home 8.5%, personal 14%, car or bike 10%,
+  business 14%. An education loan: the amount owed (10.5% if no rate; with an
+  EMI, the interest while paying that EMI). A gold loan or a private lender:
+  the interest paid each month × 12. A loan app: 33% of the amount. A credit
+  card not paid in full: 42% of the amount. Pay later: 15% on what is left.
+  A loan from family: no interest, so it is clean and not counted.
+- *Riba you receive in a year:* a savings account (the interest typed, or the
+  balance × 2.75%), fixed deposits 7%, recurring deposits 6.7%, PPF 7.1%,
+  Sukanya Samriddhi 8.2%, post office schemes 7.7%, sovereign gold bonds
+  2.5%, debt funds and bonds 7%, money lent out 12%.
+- *Your riba in a year* is the two added up (each first made a whole number
+  of rupees), and what part of the yearly salary (the monthly salary × 12)
+  it is, to one decimal.
+- *Where scholars differ* (never in the total, shown on its own): the EPF
+  (its balance and its interest, 8.25% a year), NPS, insurance premiums
+  (LIC or endowment, ULIP, term, health, child plan, a policy they are not
+  sure about) and a chit fund. The page says "ask a scholar you trust".
+- *EMI pressure* is all the monthly loan payments ÷ the monthly salary.
+  Under 20% is light (green), 20% to 40% medium (amber), over 40% heavy
+  (red). The light follows the whole number the page shows: 40.4% is shown
+  as 40% and is medium.
+- *The five areas.* **Loans** is red if there is any loan. **Savings** is red
+  if there is riba received on savings, deposits or small-savings money, amber
+  if only a chit fund. **Investments** is red if there is riba received on
+  bonds, debt funds, gold bonds or lent money, or if funds and shares are not
+  all halal-screened. **Insurance** is amber if there are premiums. **Salary**
+  is amber if there is EPF or NPS. Anything else is green, "Clean".
+- *The big number.* Free money = salary − expenses − all monthly loan payments.
+  Half of it (settings: `freeMoneyShare`) goes every month to the loan with
+  the highest rate (the smaller amount first when two rates are equal), and
+  every other EMI is paid as usual; when a loan closes, its payment moves to
+  the next one. That is compared with paying only each loan's own payment,
+  month by month, and the difference in interest is the saving. With no loans
+  it shows instead the riba received this year that needs purification. With
+  loans but no free money, it says so and gives a way forward.
+- *The three steps* are picked from the answers, most useful first: stop adding
+  to the card, put the money on the costliest loan, give away the interest
+  received, check the funds, ask a scholar about the differing things, find
+  real rates, ask me. Never a product, never buy or sell advice.
+
+The sums are in `assets/calc/riba-check.js`; the loans are run month by
+month the same way as in the debt planner (`assets/calc/debt.js`), and a test
+checks the two agree.
+
+**Top to bottom, the page shows:** the analysing screen with five ticking
+steps · "[Name], here is your Riba Check" · two cards (riba you pay, riba you
+receive) · the total with its share of the salary, and the EMI pressure card
+with its bar · "Riba found in N of 5 areas" with the five areas · "Where
+scholars differ" · the one big saving number · "3 steps you can take today" ·
+"Download my report (PDF)" · "Your full plan includes" (five locked lines) and
+the button "Get my full Loan & Riba Free Plan" with "Your ₹49 is adjusted — use
+code RIBA49 within 7 days." under it · Sources, closed, with every rate and its
+date. The cards rise as they come into view.
+
+**The PDF.** The page draws the report on a hidden canvas (the A4 page, in the
+site's own fonts and colours, from site.css section 2), turns it into a picture
+and wraps the picture in a small PDF file that the phone saves. If the report
+is long, it is drawn smaller, step by step, until it fits on one page. The
+words in it cannot be selected, which is fine for one page. After it is made,
+the page also shows "Not there? Open it here", for phones (the browser inside
+another app) that do not save the file by themselves. The file is called
+`riba-check-[name].pdf`.
+
+**Words.** Simple English with a light touch of Hinglish ("Chalo, let's see
+it together", "Bas thodi der"). Proper words for money things: loan, interest,
+purification, estimate. No advice words. After every "no", a "Do this
+instead". No "not advice" line: the footer has the only one. To change a
+sentence, change it in `assets/tools/riba-words.js` (not in the page).
+
+**Privacy: what is true.**
+- The page never sends or saves the answers. Its five scripts use no network
+  call, no cookie and no storage, and a test checks that. The answers are put
+  on the page as plain text, never as markup.
+- `sw.js` never saves `/result/`, so the answers are not kept in the app's
+  saved pages either (a test runs `sw.js` to check).
+- With the `#` form, the answers never leave the phone: a browser does not
+  send what comes after the `#` to any server. With the `?` form, the address
+  with the answers reaches Cloudflare when the page is asked for, like any
+  address does.
+- Cloudflare's visit counter adds its own script to every page by itself (it
+  is switched on in the Cloudflare dashboard). I read that script on 8 Dec 2026
+  (version 2026.10.1): before it sends the page's address, it cuts off the `?`
+  part and the `#` part, and Cloudflare's own FAQ says it does not log query
+  strings. So the counter learns only that someone opened /result/. The
+  script is Cloudflare's, not ours, so it could change. If you would rather
+  the counter skipped this page, Cloudflare Web Analytics has "Rules" for
+  which pages are measured (I could not see your dashboard, so I cannot give
+  the clicks).
+- When a visitor taps a link to another website, that website is told only
+  "purevesting.com", never the full address (`strict-origin`); the plan button
+  tells it nothing at all (`noreferrer`).
+- What this page cannot do: Tally keeps the answers in the form's own results
+  (every form does), the phone's browser history keeps the link, and anyone
+  who is given the link can read the answers in it. A line saying so in
+  /privacy/ is waiting for MAS's say (TODO.md, section 0, item 45).
+
+**What to change, and where.**
+
+| To change | Change it here |
+|---|---|
+| A rate (home loan 8.5%, FD 7%…), a limit, the date of the rates | `assets/calc/riba-settings.js`, then run the tests (`node --test tests/`): they say which expected figure moves |
+| **The full-plan link** (the button "Get my full Loan & Riba Free Plan") | `planLink` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the button opens /ask/ |
+| The code RIBA49, the ₹49, the 7 days | `couponCode`, `paidRupees`, `couponDays` in `assets/calc/riba-settings.js`; the words of the line are in `assets/tools/riba-words.js` |
+| How long the analysing screen shows | `analysingSeconds` in `assets/calc/riba-settings.js` |
+| Any sentence | `assets/tools/riba-words.js` |
+| A colour, a gap | `assets/site.css`, section 2 (never a colour code in the page) |
+
+The rates are typical rates, not the visitor's own. Check them every quarter
+(the small savings rates change each quarter) and the EPF rate every year;
+TODO.md, section 0b, has the list. After you change a rate, change
+`ratesAsOf` to that day: the page and the PDF show it.
 
 ### How /your-rights/ is kept right
 
@@ -876,7 +1213,7 @@ promise, today, on every page?
 that begins `<!-- MAS: remove the comment marks only when …` on a line of
 its own, with the part under it and a line that says only `-->`. To switch
 one on, delete those two lines. The exact clicks for MAS are in TODO.md,
-section 0, item 46. The three: card 4's second version (when the check-up
+section 0, item 47. The three: card 4's second version (when the check-up
 is live), card 5 (when a scholar has reviewed), and "My own road" on
 /about/ (when MAS has written his words and given his number).
 

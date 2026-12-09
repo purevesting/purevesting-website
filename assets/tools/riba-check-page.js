@@ -1,0 +1,340 @@
+/* ==========================================================================
+   PUREVESTING — THE RIBA CHECK RESULT PAGE (what happens on screen)
+   Save at:  /assets/tools/riba-check-page.js
+   Shows on: /result/ — the page people reach after they pay ₹49 and fill in
+   the Riba Check form.
+
+   WHAT IT DOES, IN ORDER
+     1. Looks for the visitor's answers at the end of the page's address
+        (first after the #, then after the ?).
+     2. No answers: shows the friendly "we could not find your answers"
+        message and stops.
+     3. Answers: works the numbers out (riba-check.js), turns them into
+        words (riba-words.js), puts the words into the page, shows the
+        "analysing" screen for about 7 seconds, then the result. A phone
+        that asks for less motion gets the result at once.
+     4. Draws the PDF when the visitor taps "Download my report"
+        (riba-check-pdf.js).
+
+   PRIVACY (README.md, "How the Riba Check result page works"): the answers
+   are read, used and forgotten. This file never sends anything, never
+   writes to the phone's storage or cookies, and puts every word into the
+   page as plain text (never as HTML), so a name like <b>x</b> shows as
+   typed and does nothing.
+
+   Needs, before it, in this order: riba-settings.js, riba-check.js,
+   riba-words.js and riba-check-pdf.js (the page loads them so).
+   ========================================================================== */
+
+(function () {
+
+  var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var analysingScreen = document.getElementById('rc-analysing');
+  var resultScreen = document.getElementById('rc-result');
+  var emptyScreen = document.getElementById('rc-empty');
+
+
+  /* 1. FINDING THE ANSWERS ================================================= */
+
+  // The answers come after the # (the form's link is best made that way:
+  // the part after # is never sent to any server) or after the ?. Gives
+  // back the answers, or null when the link has none.
+  function findAnswers() {
+    var fromHash = RibaCheck.readAnswers(window.location.hash);
+    if (fromHash.found) return fromHash;
+    var fromSearch = RibaCheck.readAnswers(window.location.search);
+    return fromSearch.found ? fromSearch : null;
+  }
+
+
+  /* 2. SHOWING ONE OF THE THREE STATES ===================================== */
+
+  // Shows 'analysing', 'result' or 'empty', and hides the other two.
+  function show(which) {
+    analysingScreen.hidden = which !== 'analysing';
+    resultScreen.hidden = which !== 'result';
+    emptyScreen.hidden = which !== 'empty';
+  }
+
+
+  /* 3. PUTTING THE WORDS INTO THE PAGE ===================================== */
+
+  // A small helper: makes <tag class="…">text</tag>. The text goes in as
+  // plain text, never as HTML.
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // "pay.amount" → view.pay.amount
+  function valueAt(view, path) {
+    var value = view;
+    path.split('.').forEach(function (key) {
+      value = value === undefined || value === null ? undefined : value[key];
+    });
+    return value;
+  }
+
+  // Empties a list and fills it with one <li> per piece of text.
+  function fillList(id, texts) {
+    var list = document.getElementById(id);
+    list.textContent = '';
+    texts.forEach(function (text) { list.appendChild(make('li', '', text)); });
+    return list;
+  }
+
+  // Every place marked data-text="some.path" gets that text. A place whose
+  // text is empty is hidden, so an empty line leaves no gap.
+  function fillMarkedPlaces(view) {
+    var places = document.querySelectorAll('[data-text]');
+    for (var i = 0; i < places.length; i++) {
+      var text = valueAt(view, places[i].getAttribute('data-text'));
+      text = text === undefined || text === null ? '' : String(text);
+      places[i].textContent = text;
+      places[i].hidden = text === '';
+    }
+  }
+
+  // The five areas: each has a coloured pill and a line.
+  function fillAreas(view) {
+    view.areas.rows.forEach(function (row) {
+      var item = document.querySelector('[data-area="' + row.id + '"]');
+      if (!item) return;
+      item.querySelector('[data-area-text="name"]').textContent = row.name;
+      item.querySelector('[data-area-text="word"]').textContent = row.word;
+      item.querySelector('[data-area-text="line"]').textContent = row.line;
+      item.querySelector('.rc-pill').setAttribute('data-light', row.light);
+    });
+    var sub = document.getElementById('rc-areas-sub');
+    sub.textContent = view.areas.sub;
+    sub.hidden = view.areas.sub === '';
+  }
+
+  function fillTotal(view) {
+    var block = document.getElementById('rc-split-block');
+    block.hidden = !view.total.hasBar;
+    document.getElementById('rc-split-pay').style.width = view.total.payPercent + '%';
+    document.getElementById('rc-split-get').style.width = view.total.getPercent + '%';
+    document.getElementById('rc-split-pay-text').textContent = view.total.payPercent + '%';
+    document.getElementById('rc-split-get-text').textContent = view.total.getPercent + '%';
+  }
+
+  // EMI pressure: the pill, the coloured bar and where the marker goes.
+  // The marker is moved into place by showResult(), after the result shows.
+  function fillPressure(view) {
+    var pressure = view.pressure;
+    var pill = document.getElementById('rc-pressure-pill');
+    pill.setAttribute('data-light', pressure.light || '');
+    pill.hidden = !pressure.light;
+
+    var meterBlock = document.getElementById('rc-meter-block');
+    meterBlock.hidden = !pressure.meter;
+    if (pressure.meter) {
+      document.getElementById('rc-meter-green').style.flexBasis = pressure.meter.greenPercent + '%';
+      document.getElementById('rc-meter-amber').style.flexBasis = pressure.meter.amberPercent + '%';
+      fillList('rc-scale', pressure.scale);
+    }
+  }
+
+  function fillNotes(view) {
+    var list = fillList('rc-notes', view.notes);
+    list.hidden = view.notes.length === 0;
+  }
+
+  // "Where scholars differ": hidden when none of its items is in the answers.
+  function fillDiffer(view) {
+    var box = document.getElementById('rc-differ');
+    box.hidden = view.differ === null;
+    if (view.differ === null) return;
+    var list = document.getElementById('rc-differ-list');
+    list.textContent = '';
+    view.differ.items.forEach(function (item) {
+      var row = make('li');
+      row.appendChild(make('strong', '', item.name));
+      row.appendChild(make('span', '', item.text));
+      list.appendChild(row);
+    });
+  }
+
+  // The big number: green when it is a saving, gold when it is interest to
+  // give away, plain when there is nothing to show.
+  function fillSave(view) {
+    document.getElementById('rc-save').setAttribute('data-state', view.save.state);
+    var link = document.getElementById('rc-save-link');
+    link.hidden = !view.save.link;
+    if (view.save.link) {
+      link.setAttribute('href', view.save.link.href);
+      link.textContent = view.save.link.text;
+    }
+  }
+
+  // One numbered card per step, each with its own link if it has one.
+  function fillSteps(view) {
+    var list = document.getElementById('rc-steps');
+    list.textContent = '';
+    view.steps.items.forEach(function (step) {
+      var card = make('li', 'card rc-step');
+      var body = make('div');
+      body.appendChild(make('h3', '', step.title));
+      body.appendChild(make('p', '', step.text));
+      if (step.href) {
+        var link = make('a', '', step.linkText);
+        link.setAttribute('href', step.href);
+        body.appendChild(link);
+      }
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+
+  // The locked plan: its list (each line with a small lock), and the button.
+  function fillLocked(view) {
+    var list = document.getElementById('rc-locked-list');
+    list.textContent = '';
+    view.locked.items.forEach(function (text) {
+      var row = make('li');
+      var svgNamespace = 'http://www.w3.org/2000/svg';
+      var lock = document.createElementNS(svgNamespace, 'svg');
+      lock.setAttribute('class', 'rc-lock-small');
+      lock.setAttribute('viewBox', '0 0 24 24');
+      lock.setAttribute('aria-hidden', 'true');
+      var use = document.createElementNS(svgNamespace, 'use');
+      use.setAttribute('href', '#rc-lock');
+      use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#rc-lock');
+      lock.appendChild(use);
+      row.appendChild(lock);
+      row.appendChild(make('span', '', text));
+      list.appendChild(row);
+    });
+    document.getElementById('rc-cta').setAttribute('href', view.locked.href);
+  }
+
+  // The closed Sources part at the bottom.
+  function fillSources(view) {
+    document.getElementById('rc-asof-time').setAttribute('datetime', view.sources.asOfIso);
+    fillList('rc-source-rates', view.sources.rates);
+    fillList('rc-source-yours', view.sources.yourLoans.concat(view.sources.yourSavings));
+    fillList('rc-source-method', view.sources.method);
+  }
+
+  function fillPage(view) {
+    fillMarkedPlaces(view);
+    fillAreas(view);
+    fillTotal(view);
+    fillPressure(view);
+    fillNotes(view);
+    fillDiffer(view);
+    fillSave(view);
+    fillSteps(view);
+    fillLocked(view);
+    fillSources(view);
+  }
+
+
+  /* 4. THE ANALYSING SCREEN ================================================ */
+
+  // Ticks the five steps one after another over `seconds` seconds, fills
+  // the bar, then calls `whenDone`.
+  function runAnalysing(seconds, whenDone) {
+    var steps = document.querySelectorAll('#rc-checks li');
+    var bar = document.getElementById('rc-progress-bar');
+    var perStep = seconds * 1000 / steps.length;
+
+    bar.style.transitionDuration = seconds + 's';
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { bar.style.width = '100%'; });
+    });
+
+    function tick(index) {
+      if (index > 0) {
+        steps[index - 1].classList.remove('is-active');
+        steps[index - 1].classList.add('is-done');
+      }
+      if (index === steps.length) {
+        window.setTimeout(whenDone, 450);   // a short pause on the full bar
+        return;
+      }
+      steps[index].classList.add('is-active');
+      window.setTimeout(function () { tick(index + 1); }, perStep);
+    }
+    tick(0);
+  }
+
+
+  /* 5. SHOWING THE RESULT ================================================== */
+
+  // Shows the result, puts the reader at the top with the heading in
+  // focus (so a screen reader starts there), and slides the EMI-pressure
+  // marker into place.
+  function showResult(view) {
+    show('result');
+    window.scrollTo(0, 0);
+    document.getElementById('rc-heading').focus({ preventScroll: true });
+    if (view.pressure.meter) {
+      var marker = document.getElementById('rc-meter-marker');
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          marker.style.left = view.pressure.meter.markerPercent + '%';
+        });
+      });
+    }
+  }
+
+
+  /* 6. THE PDF BUTTON ====================================================== */
+
+  function setUpPdfButton(view) {
+    var button = document.getElementById('rc-pdf-button');
+    var status = document.getElementById('rc-pdf-status');
+
+    button.addEventListener('click', function () {
+      if (typeof RibaPdf === 'undefined') {
+        status.textContent = 'The PDF could not be made on this phone. Do this instead: take a screenshot of this page.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Making your PDF…';
+      RibaPdf.download(view).then(function (made) {
+        status.textContent = 'Done. Your report is in your downloads. ';
+        // Some phones (the browser inside another app) do not save a file by
+        // themselves. This link opens the same PDF, so it can be saved from there.
+        var open = document.createElement('a');
+        open.className = 'rc-pdf-open';
+        open.href = made.url;
+        open.target = '_blank';
+        open.rel = 'noopener';
+        open.textContent = 'Not there? Open it here';
+        status.appendChild(open);
+      }, function () {
+        status.textContent = 'The PDF could not be made on this phone. Do this instead: take a screenshot of this page.';
+      }).then(function () {
+        button.disabled = false;
+      });
+    });
+  }
+
+
+  /* 7. START =============================================================== */
+
+  var answers = findAnswers();
+
+  if (answers === null) {
+    show('empty');
+  } else {
+    var report = RibaCheck.analyse(answers, RibaSettings);
+    var view = RibaWords.build(report, RibaSettings, new Date());
+    fillPage(view);
+    setUpPdfButton(view);
+
+    if (lessMotion) {
+      showResult(view);
+    } else {
+      show('analysing');
+      runAnalysing(RibaSettings.analysingSeconds, function () { showResult(view); });
+    }
+  }
+
+})();

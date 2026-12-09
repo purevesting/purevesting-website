@@ -41,7 +41,7 @@
       "url": "https://purevesting.com/privacy/",
       "image": "https://purevesting.com/assets/og/privacy.jpg",
       "datePublished": "2026-10-12",
-      "dateModified": "2026-11-17",
+      "dateModified": "2026-12-08",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://purevesting.com/#website"
@@ -218,14 +218,15 @@
 
       <!-- A legal page: no name line (README.md), but the date stays — the
            "When this page changes" card below promises it. -->
-      <p class="meta">Last updated <time datetime="2026-11-17">17 November 2026</time></p>
+      <p class="meta">Last updated <time datetime="2026-12-08">8 December 2026</time></p>
 
       <h2 id="short">In short</h2>
 
       <ul>
         <li>You share something about yourself only when you choose to: a
             question, feedback, or a newsletter sign-up.</li>
-        <li>Visits are counted as totals, without cookies.</li>
+        <li>Visits and the use of tools are counted as totals, without
+            cookies.</li>
         <li>Pages you open are kept on your own phone, so they still work
             offline. Those copies never leave it.</li>
         <li>Nothing about you is ever sold.</li>
@@ -255,20 +256,57 @@
         <div class="card card-icon" id="forms">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
           <h3>Questions and feedback</h3>
-          <p>Only what you type in the Ask forms, sent through Web3Forms to salam@purevesting.com, so it can be read and answered.</p>
+          <p>What you type in the Ask forms reaches salam@purevesting.com. A question is kept for up to 12 months, to answer it.</p>
           <details class="source">
             <summary>Read more</summary>
             <div class="source-body">
-            <p>The two forms on the <a href="/ask/">Ask a question</a> page send
-               what you type: your question or feedback and, only if you fill them
-               in, your name, your email address and the page you mean.</p>
+            <p>The question form on the <a href="/ask/">Ask a question</a> page
+               sends what you type: your question, your email address (needed,
+               so a reply can reach you) and the topic you chose. Only if you
+               fill them in, it also sends your first name, whether you are
+               salaried, in business, a student or a homemaker, and your city.
+               Two ticks go with it. One says Purevesting may keep your question
+               for up to 12 months to answer it (needed). The other, if you tick
+               it, says your question may be shown on the site without your
+               name.</p>
 
-            <p>They go through <a href="https://web3forms.com/">Web3Forms</a>, a
-               form service, which emails them on to Purevesting's inbox,
-               salam@purevesting.com. That is so your message can be read and, if
-               you left an email address, answered. A good question may be
-               answered in public — in a video, the newsletter or on a page — but
-               never with your name.</p>
+            <p>The form sends it to Purevesting's own small helper, which runs on
+               Cloudflare, the service that hosts the site. The helper saves the
+               question, with its date, in a Cloudflare database. It then sends
+               two emails through <a href="https://resend.com/">Resend</a>, an
+               email service: your question to salam@purevesting.com, and an
+               automatic reply to you. So Resend sees your email address and the
+               words of those emails
+               (<a href="https://resend.com/legal/privacy-policy">Resend's privacy
+               policy</a>).</p>
+
+            <p>Once a month, a clean-up deletes every question older than 11
+               months, so none stays longer than the 12 months you agree to.</p>
+
+            <p>When you first tap the form, it loads Cloudflare Turnstile, a
+               check that you are a person and not a program. Cloudflare sees
+               that visit
+               (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's
+               privacy policy</a>). To allow one question a minute from one
+               internet address, the helper keeps a scrambled code of the
+               address (a one-way code, never the address itself) with the time
+               of the last question. Those codes are wiped at the latest by the
+               next monthly clean-up.</p>
+
+            <p>A question is shown on the site only if you ticked the box, and
+               never with your name. It is rewritten first, with no names and no
+               personal detail, and answered on the
+               <a href="/asked/">People asked</a> page. A good question may also
+               be answered in a video or in the newsletter, again never with
+               your name.</p>
+
+            <p>If your phone has JavaScript switched off, the form falls back to
+               <a href="https://web3forms.com/">Web3Forms</a>, a form service,
+               which emails it to salam@purevesting.com. There is then no
+               automatic reply, and nothing is saved in the database. The
+               feedback form works the same way, and keeps what you type
+               (your feedback and, only if you fill them in, your name and email
+               address) in Purevesting's inbox only.</p>
 
             <p>If you write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>
                directly, your message and address sit in the same inbox, and are
@@ -309,8 +347,8 @@
             <p>The home page and the <a href="/videos/">videos page</a> show a
                picture for each video, and some other pages show one for a video
                on the same topic — the screener, the halal stocks, methodology,
-               mutual funds, NPS and digital gold pages, and the purification
-               calculator. Your
+               mutual funds, NPS and digital gold pages, the purification
+               calculator, and any People asked page that has a video. Your
                browser fetches those pictures from YouTube's image server,
                i.ytimg.com. Like any server, it receives your internet (IP) address
                and your browser's details with the request.</p>
@@ -354,6 +392,27 @@
           </details>
         </div>
 
+        <div class="card card-icon" id="counting">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20.5h18"/></svg></span>
+          <h3>Counting what is used</h3>
+          <p>A plain total for each day: a result shown, Share tapped, a search that found nothing. Never who, never what you typed.</p>
+          <details class="source">
+            <summary>Read more</summary>
+            <div class="source-body">
+            <p>When a calculator shows a result, when someone taps Share or
+               Join, when the search box finds nothing, when "Tell me when it
+               exists" is tapped, and when a question is sent, the site adds one
+               to a counter in the same Cloudflare database, for that day.</p>
+
+            <p>What is counted is only the name of the thing, from a fixed
+               list, and the address of the page, like /zakat-calculator/. No
+               number you typed, no word you searched for, no cookie, and nothing
+               that says who you are. The totals show which tools people use, so
+               the site can get better.</p>
+            </div>
+          </details>
+        </div>
+
       </div>
 
     </div>
@@ -390,13 +449,15 @@
         <div class="card card-icon" id="on-your-phone">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
           <h3>Calculators, searches and share images</h3>
-          <p>Worked out on your phone, and never sent anywhere.</p>
+          <p>What you type is worked out on your phone and never sent anywhere.</p>
           <details class="source">
             <summary>Read more</summary>
             <div class="source-body">
             <p>What you type into the SIP, loan and purification calculators, and
                into the search on the <a href="/screener/">screener page</a>
-               itself, is worked out on your phone and never sent anywhere.</p>
+               itself, is worked out on your phone and never sent anywhere. The
+               site only counts, as a total, that a result was shown (see
+               <a href="#counting">Counting what is used</a>).</p>
 
             <p>"Share as image" draws its picture on your phone and hands it to
                your phone's share menu (on a computer, it downloads). It isn't
@@ -420,11 +481,17 @@
             <div class="source-body">
             <p>Email <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>
                and say what to delete — a question or feedback you sent, or your
-               address on the newsletter list — with the name or email address you
-               used, so it can be found. It will be deleted from Purevesting's
-               inbox and, for the newsletter, from Beehiiv's list of subscribers.
-               To stop the newsletter, the unsubscribe link in any issue works at
-               any time.</p>
+               address on the newsletter list — with the email address you used,
+               so it can be found. A question will be deleted from the helper's
+               database and from Purevesting's inbox, and a newsletter address
+               from Beehiiv's list of subscribers. You do not have to wait for
+               the 12 months to pass.</p>
+
+            <p>Resend, which sent the emails, keeps its own record of them under
+               <a href="https://resend.com/legal/privacy-policy">its own privacy
+               policy</a>; Purevesting cannot delete that. To stop the
+               newsletter, the unsubscribe link in any issue works at any
+               time.</p>
             </div>
           </details>
         </div>

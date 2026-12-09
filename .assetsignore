@@ -38,3 +38,12 @@ worker/
 wrangler.jsonc
 .gitignore
 .assetsignore
+
+# The helper (step 2.7). Because the whole folder is published, these must be
+# listed: .dev.vars holds secret keys for testing on your computer, .wrangler/
+# is Cloudflare's local test copy of the database, and node_modules/ is
+# whatever a test tool installs. None of them may ever go live.
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/

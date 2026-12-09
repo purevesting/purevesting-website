@@ -15,7 +15,9 @@ WHAT IT DOES, IN SIX LINES
      partials/footer.html and partials/bottom-bar.html. The page maker
      copies them into every page, between that page's marker comments.
   2. A page can be made from data: one template + one data file make many
-     pages. The list is at the top of this file (PAGES_FROM_DATA).
+     pages. The list is at the top of this file (PAGES_FROM_DATA). Since
+     step 2.7 it makes the "People asked" pages from data/asked.csv:
+     /asked/ (the list) and /asked/<slug>/ (one page for each question).
   3. It rewrites sitemap.xml from the pages that exist. A page keeps its
      date unless its own words changed (a new header or footer is not
      that); a new page gets today's date. It leaves out pages marked
@@ -45,7 +47,8 @@ nothing, if a page has more or fewer than one line of each kind.
 nothing. Exit code 0: nothing to change. 1: something would change. 2: the
 page maker cannot work it out (a line "PROBLEM <what is wrong>" says why).
 
-JINJA2. Only pages made from data need it (nothing else does). Install it
+JINJA2. Only pages made from data need it (the "People asked" pages, since
+step 2.7; nothing else does). Install it
 once, on Windows:    py -m pip install -r requirements.txt
 (On Mac or Linux:    python3 -m pip install -r requirements.txt)
 
@@ -54,6 +57,7 @@ Not published on the site (scripts/ is in .assetsignore).
 
 import argparse
 import datetime
+import io
 import json
 import re
 import subprocess
@@ -73,12 +77,19 @@ import check_site
 # ==========================================================================
 # THE LIST — pages made from data. Add one line for each template.
 # Each line says: this template + this data file -> these pages.
-# It is empty for now.
 # ==========================================================================
 
 PAGES_FROM_DATA = [
-    # EXAMPLE. The line below is a comment, so it does nothing. Take the
-    # "#" off to use it:
+    # PEOPLE ASKED (step 2.7). data/asked.csv has one line for each question
+    # I answered. The first line makes one page for each question
+    # (asked/<slug>/index.html); the second makes the list page /asked/.
+    # (The address of the second has no {slug}: that means "one page made
+    # from ALL the lines".) The CSV's rules are in README.md, "People asked".
+    ("templates/asked.html", "data/asked.csv", "asked/{slug}/index.html"),
+    ("templates/asked-index.html", "data/asked.csv", "asked/index.html"),
+
+    # EXAMPLE of a JSON data file. The line below is a comment, so it does
+    # nothing. Take the "#" off to use it:
     #
     #   ("templates/company.html", "data/companies.json", "company/{slug}/index.html"),
     #
@@ -140,7 +151,28 @@ ANSWER_QUESTION_MAX = 80                       # letters in "q"
 
 # Pages that need no pv-answer block: nobody searches for them. (A block on
 # one of them is still read.)
-NO_ANSWER_NEEDED = ("404.html", "offline/index.html", "search/index.html", "start/index.html")
+NO_ANSWER_NEEDED = ("404.html", "offline/index.html", "search/index.html", "start/index.html", "result/index.html")
+
+# PEOPLE ASKED (step 2.7): the file, its columns and its limits.
+ASKED_FILE = "data/asked.csv"
+ASKED_COLUMNS = ["slug", "question", "short_answer", "sign", "room", "full_answer", "links", "date", "video"]
+ASKED_FULL_ANSWER_MAX = 120                    # words in the full answer
+ASKED_FIRST_DAY = "2026-12-08"                  # the day "People asked" began (step 2.7)
+ASKED_EXAMPLE_MARK = "EXAMPLE"                 # a question that starts with this is an example row
+# The room names a visitor reads, and the page each one links to. The "help"
+# room has no page of its own, so the group is named for what it holds.
+ROOM_NAMES = {
+    "riba": ("Loans & riba", "/riba/"),
+    "save": ("Save & bank", "/save/"),
+    "invest": ("Invest", "/invest/"),
+    "zakat": ("Zakat & giving", "/zakat/"),
+    "help": ("Other questions", ""),
+}
+ASKED_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# A YouTube link in any of its usual shapes; the 11 letters are the video's name.
+ASKED_YOUTUBE = re.compile(
+    r"^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/)|youtu\.be/)"
+    r"([A-Za-z0-9_-]{11})(?:[&?#/].*)?$")
 
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
@@ -255,11 +287,17 @@ def put_partials_in(text, partials, rel_path):
 
 # ==========================================================================
 # PAGES MADE FROM DATA — one template + one data file -> many pages.
-# Shows on: any page in the list at the top (none yet).
+# Shows on: the pages in the list at the top: /asked/ and /asked/<slug>/.
+# A data file is a JSON list, or a CSV that has its own reader (DATA_READERS,
+# below: today only data/asked.csv). An address with {slug} in it makes one
+# page for each item; an address without makes ONE page out of all of them.
 # ==========================================================================
 
 def read_records(data_file):
-    """The items in a data file: a JSON list, one item for each page."""
+    """The items in a data file: a JSON list, one item for each page. A CSV
+    file is read by its own reader (DATA_READERS)."""
+    if data_file in DATA_READERS:
+        return DATA_READERS[data_file]()
     path = SITE / data_file
     if not path.is_file():
         raise Stop(f"{data_file} is missing (the list PAGES_FROM_DATA, at the top of "
@@ -296,8 +334,26 @@ def make_pages_from_data(partials):
     if not PAGES_FROM_DATA:
         return made
     environment, jinja2 = jinja_environment()
+    records_of = {}                      # each data file is read once, even if two lines use it
     for template_file, data_file, where in PAGES_FROM_DATA:
-        records = read_records(data_file)
+        if data_file not in records_of:
+            records_of[data_file] = read_records(data_file)
+        records = records_of[data_file]
+
+        # An address with no {slug}: ONE page, made from ALL the items.
+        if "{" not in where:
+            extras = LIST_PAGE_EXTRAS.get(data_file, lambda items: {})(records)
+            try:
+                text = environment.get_template(template_file).render(items=records, **extras)
+                text = MADE_BY + "\n" + text
+                made[where] = put_partials_in(text, partials, f"{template_file} (for {where})")
+            except jinja2.TemplateError as problem:
+                problems.append(f"{template_file}, for {where}: {problem}")
+            except Stop as problem:
+                problems.append(str(problem))
+            continue
+
+        # An address with {slug}: one page for each item.
         for number, record in enumerate(records, start=1):
             label = f"item {number} of {data_file}"
             try:
@@ -324,6 +380,218 @@ def make_pages_from_data(partials):
             except Stop as problem:
                 problems.append(str(problem))
     return made
+
+
+# ==========================================================================
+# PEOPLE ASKED — data/asked.csv -> /asked/ and /asked/<slug>/ (step 2.7).
+# Shows on: /asked/ (every question, grouped by room) and one page for each
+# question. The templates are templates/asked.html and
+# templates/asked-index.html.
+#
+# Each line of data/asked.csv is one question I answered:
+#   slug          the page's address: small letters, numbers and "-"
+#   question      the question, rewritten with no names and no personal
+#                 detail (the most is 80 letters: it is what the one
+#                 search box shows)
+#   short_answer  the answer in 2 to 5 words
+#   sign          yes, no, differ, open, note or none
+#   room          riba, save, invest, zakat or help
+#   full_answer   up to 120 words, simple English, no ruling of our own;
+#                 where scholars differ, both views. A "|" starts a new
+#                 paragraph
+#   links         our own pages it leans on, like  /zakat/gold/ /zakat-calculator/
+#                 (at least one: a Shariah point is only as good as the
+#                 page that holds its sources)
+#   date          the day I answered, like 2026-12-08
+#   video         a YouTube link (optional)
+# Every problem in the file is collected and printed with its line number.
+# Every page made from a line also keeps a pv-answer block, so the one box
+# finds each question (work_out_answers reads it like any other page's).
+# ==========================================================================
+
+def read_one_page_label(rel_path):
+    """What to call one of our own pages in a link: the question in its
+    pv-answer block, else its <title>. None if the page can't be read."""
+    path = SITE / rel_path
+    if not path.is_file():
+        return None
+    text, _ = read_page(path)
+    block = ANSWER_BLOCK.search(text)
+    if block:
+        try:
+            data = json.loads(block.group(1))
+            if isinstance(data, dict) and isinstance(data.get("q"), str) and data["q"].strip():
+                return data["q"].strip()
+        except json.JSONDecodeError:
+            pass
+    title = re.search(r"<title>(.*?)</title>", text, re.S)
+    return re.sub(r"\s+", " ", title.group(1)).strip() if title else None
+
+
+def shorten_words(text, most):
+    """The text cut at a space to at most `most` letters, with "…" if cut."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= most:
+        return text
+    return text[:most - 1].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+
+
+def read_asked_rows():
+    """The rows of data/asked.csv, checked and made ready for the templates:
+    a list, newest first. Anything wrong is added to `problems`, with the
+    line it is on. (A file with only its header row gives an empty list.)"""
+    lines = read_csv_table(ASKED_FILE, ASKED_COLUMNS)
+    own_pages = {check_site.page_address(page): page for page in check_site.published_pages()}
+    asked_slugs = {row["slug"]: row["question"] for _, row in lines}
+    today = datetime.date.today()
+    rows, seen = [], set()
+
+    for line, row in lines:
+        where = f"{ASKED_FILE}, line {line}"
+        before = len(problems)
+
+        # The slug: the page's address.
+        slug = row["slug"]
+        if not ASKED_SLUG.match(slug):
+            problems.append(f'{where}: slug "{slug}" must be small letters, numbers and "-" only, like "epf-interest".')
+        elif slug in seen:
+            problems.append(f'{where}: slug "{slug}" is there twice. Each question needs its own.')
+        seen.add(slug)
+
+        # The question and the short answer: the same limits as the one box.
+        question, short = row["question"], row["short_answer"]
+        if not question:
+            problems.append(f"{where}: the question is empty.")
+        elif len(question) > ANSWER_QUESTION_MAX:
+            problems.append(f"{where}: the question is {len(question)} letters; the most is {ANSWER_QUESTION_MAX}. Say it shorter.")
+        count = len(short.split())
+        if not ANSWER_WORDS_MIN <= count <= ANSWER_WORDS_MAX:
+            problems.append(f"{where}: short_answer is {count} word{'s' if count != 1 else ''}; it must be "
+                            f"{ANSWER_WORDS_MIN} to {ANSWER_WORDS_MAX}.")
+        if row["sign"] not in ANSWER_SIGNS:
+            problems.append(f'{where}: sign must be one of {", ".join(ANSWER_SIGNS)} (it is "{row["sign"]}").')
+        if row["room"] not in ANSWER_ROOMS:
+            problems.append(f'{where}: room must be one of {", ".join(ANSWER_ROOMS)} (it is "{row["room"]}").')
+
+        # The full answer: paragraphs split by "|" (or a line break in the cell).
+        paragraphs = [part.strip() for part in re.split(r"\||\n", row["full_answer"]) if part.strip()]
+        words = sum(len(part.split()) for part in paragraphs)
+        if not paragraphs:
+            problems.append(f"{where}: full_answer is empty.")
+        elif words > ASKED_FULL_ANSWER_MAX:
+            problems.append(f"{where}: full_answer is {words} words; the most is {ASKED_FULL_ANSWER_MAX}.")
+
+        # The house rules for the words (CLAUDE.md "Never" 1 and 2).
+        shown = " ".join([question, short] + paragraphs)
+        for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES):
+            problems.append(f'{where}: it names "{match.group(0)}". Never name a school of thought, council or '
+                            f'board: say "a fatwa" or "scholars".')
+        for _, match in check_site.find_phrases(shown, check_site.ADVICE_WORDS):
+            problems.append(f'{where}: it uses the advice words "{match.group(0)}". We explain, calculate and compare facts.')
+
+        # The links: only our own pages, each one real.
+        links = []
+        addresses = row["links"].split()
+        if not addresses:
+            problems.append(f"{where}: links is empty. Name at least one of our pages the answer comes from, "
+                            f"like /zakat/gold/ (its Sources part holds the proof).")
+        for address in addresses:
+            if address.startswith("/asked/") and address.endswith("/") and address[len("/asked/"):-1] in asked_slugs:
+                label = asked_slugs[address[len("/asked/"):-1]]
+            elif address in own_pages:
+                label = read_one_page_label(own_pages[address])
+            else:
+                label = None
+            if label is None:
+                problems.append(f"{where}: {address} is not a page of this site. Write the address the way sitemap.xml "
+                                f"does, like /zakat/gold/ (with the slashes, no purevesting.com in front).")
+            else:
+                links.append({"href": address, "label": label})
+
+        # The date.
+        try:
+            date = datetime.date.fromisoformat(row["date"])
+            if date > today + datetime.timedelta(days=1):
+                problems.append(f"{where}: the date {row['date']} is in the future.")
+        except ValueError:
+            date = None
+            problems.append(f'{where}: date must be like 2026-12-08 (year-month-day); it is "{row["date"]}".')
+
+        # The video (optional): a YouTube link, shown as a picture that links to it.
+        video = None
+        if row["video"]:
+            found = ASKED_YOUTUBE.match(row["video"])
+            if not found:
+                problems.append(f"{where}: video must be a YouTube link, like https://www.youtube.com/watch?v=… "
+                                f"(or leave it empty).")
+            else:
+                kind = "shorts/" if "/shorts/" in row["video"] else "watch?v="
+                video = {"id": found.group(1), "url": f"https://www.youtube.com/{kind}{found.group(1)}",
+                         "picture": f"https://i.ytimg.com/vi/{found.group(1)}/hqdefault.jpg"}
+
+        if len(problems) > before or date is None:
+            continue
+
+        room_name, room_url = ROOM_NAMES[row["room"]]
+        example = question.upper().startswith(ASKED_EXAMPLE_MARK)
+        rows.append({
+            "slug": slug,
+            "line": line,
+            "url": f"/asked/{slug}/",
+            "question": question,
+            "short_answer": short,
+            "sign": row["sign"],
+            "room": row["room"],
+            "room_name": room_name,
+            "room_url": room_url,
+            "paragraphs": paragraphs,
+            "links": links,
+            "date_iso": date.isoformat(),
+            "date_text": f"{date.day} {date.strftime('%B')} {date.year}",
+            "video": video,
+            "example": example,
+            # What the search box keeps for this question (the same parts every
+            # page keeps). Its one extra search word is "asked", so typing
+            # "asked" lists them. The question's own words find it too. It
+            # gets no other extra words on purpose: the box ranks a word in a
+            # page's "words" above a word in a question, so a question about
+            # EPF never ranks above the EPF page itself.
+            "pv_answer": {"q": question, "a": short, "sign": row["sign"], "room": row["room"],
+                          "words": ["asked"]},
+            # What Google and a shared link show.
+            "title": shorten_words(question, check_site.TITLE_MAX),
+            "description": shorten_words(f"{short}. {paragraphs[0]}" if paragraphs else short, check_site.DESCRIPTION_MAX),
+        })
+
+    if any(row["example"] for row in rows):
+        notes.append(f"{ASKED_FILE} still has example rows (a question that starts with {ASKED_EXAMPLE_MARK}). "
+                     f"Delete those lines, and their folders under asked/, before the site goes live.")
+    # Newest first; on the same day, the line lower down the file counts as newer.
+    rows.sort(key=lambda row: (row["date_iso"], row["line"]), reverse=True)
+    return rows
+
+
+def asked_rooms(rows):
+    """The list page's groups: [{name, url, key, rows}], in the rooms' own
+    order (riba, save, invest, zakat, help), leaving out a room with no
+    question. Each group's rows stay newest first."""
+    groups = []
+    for key in ANSWER_ROOMS:
+        in_room = [row for row in rows if row["room"] == key]
+        if in_room:
+            groups.append({"key": key, "name": ROOM_NAMES[key][0], "url": ROOM_NAMES[key][1], "rows": in_room})
+    # The dates the list page tells Google. An empty list uses the day the
+    # section began, so the page never changes by itself.
+    dates = sorted(row["date_iso"] for row in rows)
+    return {"rooms": groups,
+            "first_date": dates[0] if dates else ASKED_FIRST_DAY,
+            "last_date": dates[-1] if dates else ASKED_FIRST_DAY}
+
+
+# The readers for data files that are not JSON, and what a list page (an
+# address with no {slug}) is given on top of `items`.
+DATA_READERS = {ASKED_FILE: read_asked_rows}
+LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms}
 
 
 # ==========================================================================
@@ -491,7 +759,8 @@ def read_csv_table(rel_file, columns):
     if not path.is_file():
         raise Stop(f"{rel_file} is missing.")
     text, _ = read_page(path)
-    reader = csv.DictReader(text.lstrip("﻿").split("\n"))
+    # (StringIO, not split lines: a cell inside quote marks may hold a line break.)
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
     missing = [c for c in columns if c not in (reader.fieldnames or [])]
     if missing:
         raise Stop(f"{rel_file} must have the columns {', '.join(columns)} on its first line "

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+
+<!-- THE ANSWERS STAY ON THE PHONE. This page reads what the visitor typed
+     in the Riba Check form from the end of its own address, works the
+     numbers out in the phone, and shows them. The answers are never sent
+     or saved anywhere. "strict-origin" means that when the visitor taps a link to
+     another website, that website is told only "purevesting.com", never
+     this page's full address (which holds their answers). (Not
+     "no-referrer": Cloudflare's visit counter needs the site's name.)
+     See README.md, "How the Riba Check result page works". -->
+<meta name="referrer" content="strict-origin">
+
+<!-- Not for Google: a result belongs to one person. It is also left out of
+     sitemap.xml (the page maker leaves out every noindex page). -->
+<meta name="robots" content="noindex">
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — only these six lines differ from page to page.
+     ================================================================== -->
+
+<title>Your Riba Check: your result | Purevesting</title>
+<meta name="description" content="Your Riba Check result: the riba you pay and receive in a year, worked out on your own phone.">
+<link rel="canonical" href="https://purevesting.com/result/">
+<meta property="og:title" content="Your Riba Check">
+<meta property="og:description" content="The riba you pay and receive in a year, worked out on your own phone.">
+<meta property="og:url" content="https://purevesting.com/result/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+<!-- This page's own few styles (class names start with "rc-"). -->
+<link rel="stylesheet" href="/assets/riba-check.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- ==================================================================
+     HEADER — identical in every page. Never edit this per page.
+     ================================================================== -->
+
+<!-- HEADER START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="/">
+      <img src="/assets/img/logo.svg" width="28" height="28" alt="">
+      Purevesting
+    </a>
+    <!-- THE JOIN PILL for phones: the right end of the logo row. On a
+         phone the header is only the logo and this pill (MAS, step 2.2):
+         the way around the site is the bottom bar, and the four room chips
+         on /tools/ and /learn/. On a computer the pill hides, and its copy
+         in the menu below shows instead. Both go to /join/, the one place
+         to join the email list (MAS, 17 Nov 2026, step 0.3). -->
+    <a class="pill-phone" href="/join/">Join</a>
+    <!-- THE MENU, for a computer (736px and wider; MAS, step 2.2). Four
+         rooms, then Tools and Learn: Loans & riba · Save & bank · Invest ·
+         Zakat · Tools · Learn, and the Join button. Pointing at a word (or
+         tabbing to it) opens its list, the "nav-menu"; the word itself is a
+         link to the room's own page. A phone does not show this menu at all
+         (site.css, sections 7 and 15). Every link is plain HTML, so Google
+         reads them all.
+         site.js marks the word for the page you are on: the FIRST word
+         whose list holds the page. That is why the four rooms come before
+         Tools, and why a page that sits in two rooms (the purification
+         calculator, interest to give away) shows the first room listed.
+         To add a page: add one line to the right list in THIS file, and
+         add the page's tile to its room page (/riba/, /save/, /invest/,
+         /zakat/). Then run the page maker. -->
+    <nav class="site-nav" aria-label="Main">
+      <div class="nav-item">
+        <a href="/riba/">Loans &amp; riba</a>
+        <div class="nav-menu">
+          <a href="/loan-calculator/">What does my loan really cost?</a>
+          <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
+          <a href="/debt-planner/">When will I be debt-free?</a>
+          <a href="/your-rights/">What may a loan recovery agent do?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/save/">Save &amp; bank</a>
+        <div class="nav-menu">
+          <a href="/instruments/epf/">Is EPF halal?</a>
+          <a href="/instruments/ppf/">Is PPF halal?</a>
+          <a href="/instruments/nps/">Is NPS halal?</a>
+          <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
+          <a href="/instruments/digital-gold/">Is digital gold halal?</a>
+          <a href="/instruments/">All of them, checked</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/invest/">Invest</a>
+        <div class="nav-menu">
+          <a href="/screener/">Is my stock halal?</a>
+          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
+          <a href="/methodology/">How a stock is checked</a>
+          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/purification-calculator/">How much should I purify?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/zakat/">Zakat</a>
+        <div class="nav-menu">
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/zakat/nisab-today/">Nisab today</a>
+          <a href="/zakat/gold/">Zakat on gold and jewellery</a>
+          <a href="/zakat/shares-mutual-funds/">Zakat on shares and mutual funds</a>
+          <a href="/zakat/pf-ppf-nps/">Zakat on PF, PPF and NPS</a>
+          <a href="/zakat/checklist/">Zakat checklist</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/purification-calculator/">Purification calculator</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/tools/">Tools</a>
+        <div class="nav-menu">
+          <a href="/screener/">Halal stock screener</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/loan-calculator/">Loan calculator</a>
+          <a href="/purification-calculator/">Purification calculator</a>
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/debt-planner/">Debt planner</a>
+          <a href="/app/">Install the app</a>
+          <a href="/tools/">All tools</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/learn/">Learn</a>
+        <div class="nav-menu">
+          <a href="/videos/">Videos</a>
+          <a href="/methodology/#disagree">Why halal stock lists disagree</a>
+          <a href="/newsletter/">HalalEdge, the weekly email</a>
+          <a href="/ask/">Ask me a question</a>
+          <a href="/about/">About Purevesting</a>
+          <a href="/corrections/">Corrections log</a>
+        </div>
+      </div>
+      <div class="nav-item nav-desktop nav-subscribe"><a href="/join/">Join</a></div>
+      <div class="nav-item nav-highlight"><a href="/stop-the-genocide/">Stop the genocide</a></div>
+    </nav>
+  </div>
+</header>
+<!-- HEADER END -->
+
+<!-- ======================= END HEADER =============================== -->
+
+
+<main class="rc-page" id="main">
+
+  <!-- ====================================================================
+       THE LOCK ICON, drawn once and used in the lists below.
+       Shows on: the locked plan. It takes up no room on the page.
+       ==================================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="rc-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
+  </svg>
+
+
+  <!-- ====================================================================
+       1. THE ANALYSING SCREEN
+       Shows on: /result/, for about 7 seconds (riba-settings.js,
+       "analysingSeconds"), when the link has answers in it. Five steps tick
+       one after another. riba-check-page.js does the ticking. A phone that
+       asks for less motion skips this and shows the result at once.
+       ==================================================================== -->
+  <section class="section rc-analysing" id="rc-analysing" hidden>
+    <div class="wrap">
+      <div class="card rc-analysing-card">
+        <div class="rc-ring" aria-hidden="true"></div>
+        <h1>Checking your answers</h1>
+        <p class="muted">Bas thodi der. Your report is being made right here on your phone, and your answers are not sent anywhere.</p>
+        <ul class="rc-checks" id="rc-checks" aria-live="polite">
+          <li>Checking your loans…</li>
+          <li>Calculating interest you pay…</li>
+          <li>Checking savings and FDs…</li>
+          <li>Scanning 5 riba areas…</li>
+          <li>Preparing your report…</li>
+        </ul>
+        <div class="rc-progress" aria-hidden="true"><span id="rc-progress-bar"></span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       2. THE RESULT
+       Shows on: /result/, after the analysing screen. Every sentence and
+       figure in it is filled in by riba-check-page.js from the words in
+       riba-words.js (the places marked data-text). Nothing here is the
+       visitor's own words except the name, and the name is only ever put in
+       as plain text.
+       ==================================================================== -->
+  <div id="rc-result" hidden>
+
+    <!-- THE TOP: the heading, the two cards, the total, EMI pressure. -->
+    <section class="section rc-hero">
+      <div class="wrap">
+
+        <p class="eyebrow">Your Riba Check</p>
+        <h1 id="rc-heading" tabindex="-1"><span data-text="heading.lead"></span><span class="word-green" data-text="heading.accent"></span></h1>
+        <p class="standfirst" data-text="warm"></p>
+
+        <!-- Riba you pay · Riba you receive -->
+        <div class="rc-money">
+          <div class="card">
+            <p class="rc-label"><span class="rc-dot rc-dot-red" aria-hidden="true"></span><span data-text="pay.label"></span></p>
+            <p class="big-number rc-amount"><span data-text="pay.amount"></span> <small data-text="pay.unit"></small></p>
+            <p class="rc-note" data-text="pay.line"></p>
+          </div>
+          <div class="card">
+            <p class="rc-label"><span class="rc-dot rc-dot-amber" aria-hidden="true"></span><span data-text="get.label"></span></p>
+            <p class="big-number rc-amount"><span data-text="get.amount"></span> <small data-text="get.unit"></small></p>
+            <p class="rc-note" data-text="get.line"></p>
+          </div>
+        </div>
+
+        <div class="rc-pair">
+
+          <!-- The total, and what share of the yearly salary it is. -->
+          <div class="card rc-total">
+            <p class="rc-label" data-text="total.label"></p>
+            <p class="big-number rc-amount" data-text="total.amount"></p>
+            <p class="rc-share" data-text="total.share"></p>
+            <div id="rc-split-block">
+              <div class="rc-split" aria-hidden="true"><span class="rc-split-pay" id="rc-split-pay"></span><span class="rc-split-get" id="rc-split-get"></span></div>
+              <ul class="rc-legend">
+                <li><span class="rc-dot rc-dot-red" aria-hidden="true"></span>You pay <span id="rc-split-pay-text"></span></li>
+                <li><span class="rc-dot rc-dot-amber" aria-hidden="true"></span>You receive <span id="rc-split-get-text"></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- EMI pressure: all monthly loan payments ÷ monthly salary. -->
+          <div class="card rc-pressure">
+            <div class="rc-row">
+              <p class="rc-label" data-text="pressure.label"></p>
+              <span class="rc-pill" id="rc-pressure-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-text="pressure.word"></span></span>
+            </div>
+            <p class="big-number rc-amount" data-text="pressure.percent"></p>
+            <p class="rc-note" data-text="pressure.line"></p>
+            <div id="rc-meter-block">
+              <div class="rc-meter" aria-hidden="true">
+                <span class="rc-meter-green" id="rc-meter-green"></span>
+                <span class="rc-meter-amber" id="rc-meter-amber"></span>
+                <span class="rc-meter-red"></span>
+                <span class="rc-meter-marker" id="rc-meter-marker"></span>
+              </div>
+              <ul class="rc-scale" id="rc-scale"></ul>
+            </div>
+            <p class="rc-note" data-text="pressure.advice"></p>
+          </div>
+
+        </div>
+
+        <p class="meta rc-asof">These are estimates, worked out with typical rates as of <span data-text="sources.asOf"></span>. See Sources at the bottom.</p>
+
+      </div>
+    </section>
+
+
+    <!-- THE 5 AREAS, then "Where scholars differ". A blue band. -->
+    <section class="section band reveal">
+      <div class="wrap">
+
+        <h2 data-text="areas.title"></h2>
+        <p class="rc-sub" id="rc-areas-sub"></p>
+
+        <ul class="rc-areas">
+          <li class="card rc-area" data-area="loans">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18z"/><path d="M5 11v7M9.5 11v7M14.5 11v7M19 11v7"/><path d="M3 21h18"/></svg></span>
+            <div class="rc-area-body">
+              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
+              <p data-area-text="line"></p>
+            </div>
+          </li>
+          <li class="card rc-area" data-area="savings">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></svg></span>
+            <div class="rc-area-body">
+              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
+              <p data-area-text="line"></p>
+            </div>
+          </li>
+          <li class="card rc-area" data-area="investments">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/><path d="M3 20h18"/></svg></span>
+            <div class="rc-area-body">
+              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
+              <p data-area-text="line"></p>
+            </div>
+          </li>
+          <li class="card rc-area" data-area="insurance">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6z"/></svg></span>
+            <div class="rc-area-body">
+              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
+              <p data-area-text="line"></p>
+            </div>
+          </li>
+          <li class="card rc-area" data-area="salary">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
+            <div class="rc-area-body">
+              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
+              <p data-area-text="line"></p>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Answers that were missing or could not be read. Empty (and
+             hidden) when everything was fine. -->
+        <ul class="rc-notes" id="rc-notes" hidden></ul>
+
+        <!-- WHERE SCHOLARS DIFFER: EPF, NPS, insurance and a chit fund.
+             Never in the total. Hidden when none of them is in the answers. -->
+        <div class="card rc-differ" id="rc-differ" hidden>
+          <h3><span class="rc-dot rc-dot-amber" aria-hidden="true"></span><span data-text="differ.title"></span></h3>
+          <p data-text="differ.intro"></p>
+          <ul class="rc-differ-list" id="rc-differ-list"></ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- THE EXTRAS: the one big number, 3 steps, the PDF. -->
+    <section class="section reveal">
+      <div class="wrap">
+
+        <!-- (a) The one big number: the interest you could save, or the
+             riba received that needs purification. -->
+        <div class="card rc-save" id="rc-save" data-state="">
+          <p class="rc-label" data-text="save.label"></p>
+          <p class="big-number rc-amount" data-text="save.amount"></p>
+          <p data-text="save.text"></p>
+          <p class="rc-small" data-text="save.small"></p>
+          <a id="rc-save-link" href="/interest-to-give-away/" hidden></a>
+        </div>
+
+        <!-- (b) The steps for today. -->
+        <h2 class="rc-steps-title" data-text="steps.title"></h2>
+        <ol class="rc-steps" id="rc-steps"></ol>
+
+        <!-- (c) The PDF. riba-check-pdf.js draws it on this phone; nothing
+             is sent. -->
+        <div class="rc-pdf">
+          <button type="button" class="button button-quiet" id="rc-pdf-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download my report (PDF)
+          </button>
+          <p class="meta" id="rc-pdf-status" role="status"></p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- THE LOCKED PLAN: what the full plan has, and the one button. -->
+    <section class="section band reveal">
+      <div class="wrap">
+        <div class="card">
+
+          <div class="rc-locked-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rc-lock"/></svg></span>
+            <h2 data-text="locked.title"></h2>
+          </div>
+
+          <ul class="rc-locked-list" id="rc-locked-list"></ul>
+
+          <a class="button rc-cta" id="rc-cta" href="/ask/" rel="noopener noreferrer" data-text="locked.button"></a>
+          <p class="rc-coupon" data-text="locked.coupon"></p>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SOURCES, closed: the rates used, how each number was worked out,
+         and the date of the rates. -->
+    <section class="section">
+      <div class="wrap">
+
+        <details class="source sources" id="sources">
+          <summary>Sources</summary>
+          <div class="source-body">
+            <p data-text="sources.intro"></p>
+            <p><strong>Rates as of <time id="rc-asof-time" data-text="sources.asOf"></time>:</strong></p>
+            <ul id="rc-source-rates"></ul>
+            <p><strong>How your numbers were worked out:</strong></p>
+            <ul id="rc-source-yours"></ul>
+            <p><strong>The method:</strong></p>
+            <ul id="rc-source-method"></ul>
+          </div>
+        </details>
+
+        <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
+
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- ====================================================================
+       3. NO ANSWERS IN THE LINK
+       Shows on: /result/ when it is opened without the form's answers: a
+       friendly message and a way back to purevesting.com.
+       ==================================================================== -->
+  <section class="section" id="rc-empty" hidden>
+    <div class="wrap">
+      <div class="card rc-empty-card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+        <h1>We could not find your answers</h1>
+        <p>Salaam! This page shows your Riba Check after you fill in the form. Please open the link that comes right after the form, and your result will appear.</p>
+        <a class="button" href="https://purevesting.com/">Go to purevesting.com</a>
+        <p class="meta">Filled in the form and still see this? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       4. NO JAVASCRIPT
+       Shows on: /result/ only when the phone has JavaScript switched off.
+       The numbers are worked out in the phone, so this page cannot work
+       without it.
+       ==================================================================== -->
+  <noscript>
+    <section class="section">
+      <div class="wrap">
+        <div class="card rc-empty-card">
+          <h1>Please switch on JavaScript</h1>
+          <p>Your numbers are worked out on your own phone, and that needs JavaScript. Switch it on for this page, then open the link again.</p>
+          <a class="button" href="https://purevesting.com/">Go to purevesting.com</a>
+        </div>
+      </div>
+    </section>
+  </noscript>
+
+</main>
+
+
+<!-- ==================================================================
+     FOOTER — identical in every page. Never edit this per page.
+     The disclaimer is required on every page, including the home page.
+     ================================================================== -->
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+  <div class="wrap">
+
+    <!-- THE NEWSLETTER SIGN-UP. Signing up happens on /join/ (Beehiiv's own
+         box), so nobody types their email twice. The stylesheet hides this
+         one on the home page, which has a sign-up of its own, and on /join/
+         itself. -->
+    <div class="footer-news">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
+      <div>
+        <h2>HalalEdge, one email a week</h2>
+        <p>One real money question, worked through with its sources. Free.</p>
+      </div>
+      <a class="button" href="/join/">Join free</a>
+    </div>
+
+    <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
+         rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the
+         rest. "How we work" opens /how-we-work/: how the site earns its
+         trust, in six cards (MAS, step 2.8). "Official channels" opens
+         /official/: Purevesting's only official places, and what to do
+         about a fake (MAS, 17 Nov 2026, step 0.2). "Stop the genocide" stays here, where MAS put it back on
+         17 Nov 2026 (step 0.2 fix). -->
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/riba/">Loans &amp; riba</a>
+      <a href="/save/">Save &amp; bank</a>
+      <a href="/invest/">Invest</a>
+      <a href="/zakat/">Zakat &amp; giving</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/videos/">Videos</a>
+      <a href="/ask/">Ask me</a>
+      <a href="/about/">About</a>
+      <a href="/how-we-work/">How we work</a>
+      <a href="/official/">Official channels</a>
+      <a href="/app/">Install the app</a>
+      <a href="/stop-the-genocide/">Stop the genocide</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+
+    <p class="footer-social">
+      <a href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path class="solid" d="m10.2 9.3 4.6 2.7-4.6 2.7z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/purevesting/" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="solid" cx="17.3" cy="6.7" r="1"/></svg>Instagram</a>
+      <a href="mailto:salam@purevesting.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>salam@purevesting.com</a>
+    </p>
+
+    <!-- What Purevesting is, in one line. The same words open the About
+         page and sit in the home page's structured data, so Google and
+         its AI answers describe the site the same way everywhere. It
+         covers all of finance, not only investing (MAS, 6 Nov 2026). -->
+    <p class="footer-about"><strong>Purevesting</strong> is a startup building
+       India's one-stop destination for halal finance: investing, saving and
+       borrowing.</p>
+
+    <!-- THE ONE DISCLAIMER LINE (MAS, 6 Nov 2026). Outside /disclaimer/,
+         this is the only place the site says it: never repeat it on a
+         page (README.md, writing rules). -->
+    <p class="disclaimer">Educational content, not investment advice.
+       <a href="/disclaimer/">Read the disclaimer</a></p>
+
+  </div>
+</footer>
+<!-- FOOTER END -->
+
+<!-- ======================= END FOOTER =============================== -->
+
+
+<!-- The page's scripts, in this order: the site's own (menu, rising cards),
+     the settings (every rate), the maths, the words, the PDF, then the
+     page itself. Nothing here talks to another website. -->
+<script src="/assets/site.js"></script>
+<script src="/assets/calc/riba-settings.js"></script>
+<script src="/assets/calc/riba-check.js"></script>
+<script src="/assets/tools/riba-words.js"></script>
+<script src="/assets/tools/riba-check-pdf.js"></script>
+<script src="/assets/tools/riba-check-page.js"></script>
+
+<!-- Visitor counting: Cloudflare Web Analytics is switched on in the
+     Cloudflare dashboard ("automatic setup") and adds its script to every
+     page by itself. Nothing needs pasting here. -->
+
+<!-- BOTTOM BAR START -->
+<!-- THE BOTTOM BAR — the same on every page. It is made from
+     partials/bottom-bar.html by scripts/build_site.py (README.md, "The page
+     maker"). Never edit it inside a page: edit this file, then run
+     python3 scripts/build_site.py
+     Shows on: phones only (under 736px), at the bottom of every page, the
+     way around the site now that the phone's header holds only the logo and
+     Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
+     site.js turns the tab of the page you are on green, and hides the bar
+     while a text box has the keyboard open (site.css, section 39).
+     SEARCH: the Search tab opens /search/, the page with the one box that
+     answers any money question (step 2.3).
+     The icons are from Lucide (https://lucide.dev), free under the ISC
+     licence: pasted in as they are, 24px, 2px lines, round ends. -->
+<nav class="bottom-bar" aria-label="Quick links">
+  <a class="bottom-tab" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="bottom-tab" href="/search/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span>Search</span>
+  </a>
+  <a class="bottom-tab" href="/tools/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+    <span>Tools</span>
+  </a>
+  <a class="bottom-tab" href="/learn/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+    <span>Learn</span>
+  </a>
+  <a class="bottom-tab" href="/ask/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
+    <span>Ask</span>
+  </a>
+</nav>
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>
