@@ -75,3 +75,67 @@
 # YOUR MESSAGES START BELOW THIS LINE
 # ==========================================================================
 
+
+# ---- December 2026 to 6 January 2027: three a week (Saturday, Monday,
+# ---- Wednesday), 21:30 India time. Written by Claude for MAS, 9 Dec 2026.
+# ---- Each note only points to what its page already says.
+
+When:  2026-12-12 21:30
+Title: Is your EPF halal?
+Text:  Compulsory and voluntary get different answers. See why.
+Open:  /instruments/epf/
+
+When:  2026-12-14 21:30
+Title: What is the nisab today?
+Text:  In rupees, at the latest rates. With their date.
+Open:  /zakat/nisab-today/
+
+When:  2026-12-16 21:30
+Title: What does your loan really cost?
+Text:  See the total interest. Rupee by rupee.
+Open:  /loan-calculator/
+
+When:  2026-12-19 21:30
+Title: Bank paid you interest?
+Text:  See how much to give away. It stays on your phone.
+Open:  /interest-to-give-away/
+
+When:  2026-12-21 21:30
+Title: Is your stock halal?
+Text:  Type its name. See the answer.
+Open:  /screener/
+
+When:  2026-12-23 21:30
+Title: Is PPF halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/ppf/
+
+When:  2026-12-26 21:30
+Title: When will you be debt-free?
+Text:  Add your loans. See the month.
+Open:  /debt-planner/
+
+When:  2026-12-28 21:30
+Title: How much zakat do you owe?
+Text:  Cash, gold, shares, PF. Count only what is yours.
+Open:  /zakat-calculator/
+
+When:  2026-12-30 21:30
+Title: Is NPS halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/nps/
+
+When:  2027-01-02 21:30
+Title: What may a loan recovery agent do?
+Text:  Calling hours, threats, phone locking. And how to complain.
+Open:  /your-rights/
+
+When:  2027-01-04 21:30
+Title: Is digital gold halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/digital-gold/
+
+When:  2027-01-06 21:30
+Title: One halal finance question a week.
+Text:  HalalEdge. One free email, with sources.
+Open:  /newsletter/

@@ -2166,10 +2166,11 @@ Each one says what to send or change, and where.
 
 ### Every month
 
-- [ ] **Write next month's notifications (since 9 Dec 2026).** Open
-      `worker/notifications.txt` on github.com and add the next month's
-      messages (four lines each: When, Title, Text, Open; the file explains
-      itself at the top). My suggestion: three a week at 21:30, never more
+- [ ] **Write next month's notifications (since 9 Dec 2026).** MAS does
+      not write them: ask the chat ("write next month's notifications") and
+      it adds them to `worker/notifications.txt` (four lines each: When,
+      Title, Text, Open; the file explains itself at the top). The first 12
+      (12 Dec 2026 to 6 Jan 2027) are written; ask again around 1 January. My suggestion: three a week at 21:30, never more
       than one a day. Run `python3 scripts/check_site.py` first if you can.
       Then look at `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY&table=push`:
       how many phones are on the list and how many each message reached; and
