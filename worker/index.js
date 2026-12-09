@@ -123,8 +123,8 @@ const SEND_CRON = "* * * * *";
 // The note a person gets the moment they turn notifications on. It proves
 // to them (and to you) that it works. It is sent once per phone.
 const WELCOME = {
-  title: "Notifications are on",
-  body: "A short note when there is something worth reading. To turn them off, open Install the app, then Notifications.",
+  title: "You're in",
+  body: "Short notes. One a day at most.",
   url: "/app/#notifications",
 };
 

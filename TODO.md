@@ -2041,7 +2041,7 @@ decision only he can make.
          while a second card: "Get a short note when there's something to
          read". Tap **Turn on**. Your phone asks "Allow Purevesting to send
          you notifications?": tap **Allow**. *Within seconds a notification
-         arrives: "Notifications are on".* Tap it: the app opens on /app/
+         arrives: "You're in".* Tap it: the app opens on /app/
          at "Notifications", which says **On**.
       4. On /app/ tap **Turn off notifications**. It says **Off**. (Do this
          once to see it work, then turn them on again for job 4.)
@@ -2054,7 +2054,7 @@ decision only he can make.
       2. Open **Purevesting from your Home Screen** (not from Safari). Open
          /app/ and scroll to **Notifications**: it shows **Off** and a
          **Turn on notifications** button. Tap it. iPhone asks "Allow
-         notifications?": tap **Allow**. *"Notifications are on" arrives
+         notifications?": tap **Allow**. *"You're in" arrives
          within seconds.* (A card offering it may also appear after a few
          pages; either works.)
       3. If nothing arrives: in the iPhone's **Settings** → **Notifications**

@@ -299,7 +299,7 @@ check('a good phone is saved, gets one welcome note it can open, and nothing els
     assert.equal(service.sent.length, 1);
     assert.equal(service.sent[0].url, phone.endpoint);
     const welcome = await openLikeThePhone(phone, service.sent[0]);
-    assert.equal(welcome.title, 'Notifications are on');
+    assert.equal(welcome.title, "You're in");
     assert.equal(welcome.url, '/app/#notifications');
     assert.ok(welcome.body.length > 0 && welcome.body.length <= 120);
   } finally { service.stop(); }

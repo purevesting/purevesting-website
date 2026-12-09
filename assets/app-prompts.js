@@ -310,17 +310,17 @@ var AppPrompts = (function () {
   var CARDS = {
     'install-android': {
       icon: 'phone',
-      title: 'Install the Purevesting app',
-      text: 'It opens like an app, with no app store. Free.',
+      title: 'Get the Purevesting app',
+      text: 'No app store. Free.',
       yes: 'Install',
       no: 'Not now'
     },
     'install-ios': {
       icon: 'phone',
-      title: 'Add Purevesting to your Home Screen',
+      title: 'Add to Home Screen',
       steps: '<ol class="app-card-steps">' +
-               '<li>Tap <strong>Share</strong> ' + drawing('share', 'app-card-share') + ', the square with an arrow. In newer Safari it is inside the <strong>···</strong> menu.</li>' +
-               '<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>' +
+               '<li>Tap <strong>Share</strong> ' + drawing('share', 'app-card-share') + '. Not there? Tap <strong>···</strong> first.</li>' +
+               '<li>Tap <strong>Add to Home Screen</strong>.</li>' +
                '<li>Tap <strong>Add</strong>.</li>' +
              '</ol>',
       more: '<a href="/app/#iphone">More help</a>',
@@ -328,8 +328,8 @@ var AppPrompts = (function () {
     },
     'notify': {
       icon: 'bell',
-      title: 'Get a short note when there’s something to read',
-      text: 'No more than one a day. Turn it off any time.',
+      title: 'Short notes. Only when it matters.',
+      text: 'One a day at most. Off any time.',
       yes: 'Turn on',
       no: 'Not now'
     }
@@ -559,7 +559,7 @@ var AppPrompts = (function () {
 
     // 1. iPhone, but not from the Home Screen: Apple allows notifications only there.
     if (facts.ios && !facts.installed) {
-      say('On iPhone and iPad, notifications work only from the app on your Home Screen. Install the app first (steps above), open it from your Home Screen, then come back to this page.');
+      say('On iPhone, notifications work only from the Home Screen app. Install it (steps above), open it, then come back here.');
       return;
     }
     if (!facts.canPush || facts.inApp) return;                 // this browser cannot: show nothing
@@ -568,12 +568,12 @@ var AppPrompts = (function () {
       getPushKey().then(function (key) {
         if (!key) return;                                      // not switched on yet: show nothing
         if (Notification.permission === 'denied') {
-          say('Notifications are blocked for Purevesting. To allow them, open your phone’s or browser’s settings, find Purevesting, and switch notifications on.');
+          say('Blocked. Allow notifications for Purevesting in your phone’s settings.');
           return;
         }
         isOn().then(function (on) {
-          if (on) say('On. You get a short note when there is something worth reading, no more than one a day.', 'Turn off notifications');
-          else say('Off. Turn them on to get a short note when there is something worth reading, no more than one a day.', 'Turn on notifications');
+          if (on) say('On. One short note a day at most.', 'Turn off notifications');
+          else say('Off. Turn on for short notes, one a day at most.', 'Turn on notifications');
           button.setAttribute('data-state', on ? 'on' : 'off');
         });
       });
@@ -592,7 +592,7 @@ var AppPrompts = (function () {
           saveMemory(memory);
         }
         if (answer === 'error' || answer === 'unavailable') {
-          say('That did not work just now. Please try again in a little while.', turningOn ? 'Turn on notifications' : 'Turn off notifications');
+          say('That did not work. Try again in a bit.', turningOn ? 'Turn on notifications' : 'Turn off notifications');
           return;
         }
         refresh();

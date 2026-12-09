@@ -182,9 +182,9 @@ test('the reader must stay a while and scroll before any card shows', () => {
   assert.ok(AppPrompts.SETTINGS.scrollPart >= 0.5 && AppPrompts.SETTINGS.scrollPart < 1, 'well down the page');
 });
 
-test('the notification card promises "no more than one a day", and the checker keeps that promise', () => {
+test('the notification card promises "one a day at most", and the checker keeps that promise', () => {
   const source = fs.readFileSync(path.join(SITE, 'assets', 'app-prompts.js'), 'utf8');
-  assert.match(source, /No more than one a day\./);
+  assert.match(source, /One a day at most\./);
   const checker = fs.readFileSync(path.join(SITE, 'scripts', 'check_site.py'), 'utf8');
   assert.match(checker, /NOTIFY_PER_DAY_MAX = 1\b/);
 });
