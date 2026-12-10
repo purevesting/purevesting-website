@@ -282,6 +282,16 @@
 
         </div>
 
+        <!-- THE TEASER: one line made from the person's own numbers, with the
+             date shown as dots. It points down to the plan section. -->
+        <aside class="rc-teaser" id="rc-teaser" aria-label="Your full plan">
+          <span class="rc-teaser-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rc-lock"/></svg></span>
+          <div class="rc-teaser-body">
+            <p class="rc-teaser-text"><span data-text="pitch.teaser.lead"></span> <span class="rc-mask" aria-hidden="true" data-text="pitch.teaser.mask"></span><span class="visually-hidden" data-text="pitch.teaser.hidden"></span><span data-text="pitch.teaser.tail"></span></p>
+            <a class="rc-teaser-link" href="#rc-plan" data-text="pitch.teaser.link"></a>
+          </div>
+        </aside>
+
         <p class="meta rc-asof">These are estimates, worked out with typical rates as of <span data-text="sources.asOf"></span>. See Sources at the bottom.</p>
 
       </div>
@@ -363,6 +373,60 @@
           <a id="rc-save-link" href="/interest-to-give-away/" hidden></a>
         </div>
 
+      </div>
+    </section>
+
+
+    <!-- THE FULL PLAN: a deep green section with gold, right after the big
+         number. The headline, what is inside and the peek are made from the
+         person's own numbers (riba-words.js, "pitch"); the prices and links
+         come from riba-settings.js. -->
+    <section class="section rc-plan" id="rc-plan">
+      <div class="wrap">
+        <div class="rc-plan-card">
+
+          <p class="rc-plan-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rc-lock"/></svg><span data-text="pitch.eyebrow"></span></p>
+          <h2 data-text="pitch.headline"></h2>
+          <p class="rc-plan-sub" data-text="pitch.sub"></p>
+
+          <div class="rc-plan-body">
+            <div>
+              <h3 data-text="pitch.itemsTitle"></h3>
+              <ul class="rc-plan-items" id="rc-plan-items"></ul>
+            </div>
+
+            <!-- A blurred peek: real loan names, the numbers are dots. -->
+            <div class="rc-peek" aria-hidden="true">
+              <p class="rc-peek-title" data-text="pitch.peek.title"></p>
+              <ul id="rc-peek-rows"></ul>
+            </div>
+          </div>
+
+          <div class="rc-offers">
+            <div class="rc-offer rc-offer-main">
+              <p class="rc-offer-tag" data-text="pitch.plan.tag"></p>
+              <p class="rc-offer-name" data-text="pitch.plan.name"></p>
+              <p class="rc-offer-price" data-text="pitch.plan.price"></p>
+              <a class="button rc-offer-button" id="rc-cta" href="/ask/" rel="noopener noreferrer" data-text="pitch.plan.button"></a>
+            </div>
+            <div class="rc-offer">
+              <p class="rc-offer-tag" data-text="pitch.call.tag"></p>
+              <p class="rc-offer-name" data-text="pitch.call.name"></p>
+              <p class="rc-offer-price" data-text="pitch.call.price"></p>
+              <a class="button rc-offer-button rc-offer-quiet" id="rc-cta-call" href="/ask/" rel="noopener noreferrer" data-text="pitch.call.button"></a>
+            </div>
+          </div>
+
+          <p class="rc-coupon" data-text="pitch.coupon"></p>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="wrap">
+
         <!-- (b) The steps for today. -->
         <h2 class="rc-steps-title" data-text="steps.title"></h2>
         <ol class="rc-steps" id="rc-steps"></ol>
@@ -377,26 +441,6 @@
           <p class="meta" id="rc-pdf-status" role="status"></p>
         </div>
 
-      </div>
-    </section>
-
-
-    <!-- THE LOCKED PLAN: what the full plan has, and the one button. -->
-    <section class="section band reveal">
-      <div class="wrap">
-        <div class="card">
-
-          <div class="rc-locked-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rc-lock"/></svg></span>
-            <h2 data-text="locked.title"></h2>
-          </div>
-
-          <ul class="rc-locked-list" id="rc-locked-list"></ul>
-
-          <a class="button rc-cta" id="rc-cta" href="/ask/" rel="noopener noreferrer" data-text="locked.button"></a>
-          <p class="rc-coupon" data-text="locked.coupon"></p>
-
-        </div>
       </div>
     </section>
 
@@ -423,6 +467,15 @@
 
       </div>
     </section>
+
+    <!-- THE PHONE BAR: a small "Get my full plan" bar that sits above the
+         phone's bottom tabs. It shows only on a phone, only after the
+         visitor has scrolled past the top of the result, and it hides again
+         near the plan section (riba-check-page.js, "the phone bar"). -->
+    <div class="rc-bar" id="rc-bar" hidden>
+      <p class="rc-bar-text"><span data-text="pitch.plan.name"></span> <strong data-text="pitch.plan.price"></strong></p>
+      <a class="button rc-bar-button" id="rc-bar-link" href="/ask/" rel="noopener noreferrer" data-text="pitch.barButton"></a>
+    </div>
 
   </div>
 

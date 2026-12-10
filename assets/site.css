@@ -139,7 +139,7 @@
   /* --- Surfaces --- */
   --bone:   #FAF7F0;   /* the cream page */
   --white:  #FFFFFF;   /* cards, tables, the search box */
-  --forest: #123B30;   /* the footer and the videos band ONLY */
+  --forest: #123B30;   /* the footer, the videos band, and the full-plan teaser, section and bar on /result/ (MAS, 10 Dec 2026) */
 
   /* --- Text --- */
   --ink:    #1A1814;   /* body text */
@@ -174,7 +174,9 @@
   /* --- Amber: a highlighter, never a fill. (One more use, MAS, 8 Dec
      2026: the middle light of the Riba Check result page: the middle of
      its EMI pressure bar, its "Scholars differ" light and the riba you
-     receive.) --- */
+     receive. And, MAS 10 Dec 2026: the gold on the deep green of the
+     full-plan teaser, section and bar on /result/: its words, lines,
+     price and button.) --- */
   --amber:  #F5A524;
   --amber-soft: #FDE1AE;  /* the highlighter wash behind a word */
 

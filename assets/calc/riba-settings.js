@@ -123,10 +123,25 @@ var RibaSettings = {
   // skips it and shows the result at once.
   analysingSeconds: 7,
 
+  /* THE FULL PLAN: names, prices and links ================================
+     Shows on: /result/ (the teaser near the top, the green plan section, the
+     phone's "Get my full plan" bar) and at the end of the PDF.
+     Change a price or a link here and every place follows. Prices are in
+     rupees, plain numbers (149, not "₹149"). */
+
+  // The plan.
+  planName: 'Loan & Riba Free Plan',
+  planPrice: 149,          // the founding price
   // PUT YOUR FULL-PLAN LINK HERE, between the quote marks: the address the
-  // button "Get my full Loan & Riba Free Plan" opens. Until you do, the
-  // button opens /ask/, so nobody is stuck and you hear about it.
+  // plan button opens. Until you do, it opens /ask/, so nobody is stuck and
+  // you hear about it.
   planLink: '/ask/',
+
+  // The plan plus a call.
+  callPrice: 499,
+  callMinutes: 30,
+  // PUT YOUR "PLAN + CALL" LINK HERE (same idea as above).
+  callLink: '/ask/',
 
   // The line under that button: "Your ₹49 is adjusted — use code RIBA49
   // within 7 days." Change the words of the line in assets/tools/riba-words.js.

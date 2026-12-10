@@ -20,7 +20,7 @@
      4. The lights: a dot and a pill
      5. The 5 areas, the notes and "where scholars differ"
      6. The big number, the steps and the PDF button
-     7. The locked plan
+     7. The full plan: the teaser, the green plan section, the phone bar
      8. The "no answers" and "no JavaScript" messages
      9. Bigger screens
    ========================================================================== */
@@ -509,30 +509,110 @@
 }
 
 
-/* 7. THE LOCKED PLAN ======================================================
-   Shows on: /result/ — the second blue band: what the full plan has, with
-   the one button that goes to it. */
+/* 7. THE FULL PLAN =======================================================
+   Shows on: /result/ in three places that belong together:
+     - the TEASER under the total (a deep green strip: one line, the date as
+       dots, and a link down to the plan);
+     - the PLAN SECTION right after "Interest you could save" (deep green with
+       gold: headline, what is inside, a blurred peek, the two prices);
+     - the PHONE BAR (a small bar above the phone's tabs).
+   The colours are the site's own names: --forest for the deep green, --amber
+   for the gold (MAS, 10 Dec 2026: noted in site.css section 2). */
 
-.rc-locked-head {
+/* The teaser. */
+.rc-teaser {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--forest-text);
 }
 
-.rc-locked-head h2 { margin: 0; }
+.rc-teaser-icon svg,
+.rc-plan-eyebrow svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-.rc-locked-list {
+.rc-teaser-icon { flex: none; padding-top: 0.15rem; }
+.rc-teaser-body { flex: 1; min-width: 0; }
+.rc-teaser-text { max-width: none; margin: 0; font-weight: 600; }
+
+/* The date shown as dots: soft, spaced, impossible to read. */
+.rc-mask {
+  display: inline-block;
+  color: var(--amber);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  filter: blur(1.5px);
+  user-select: none;
+}
+
+.rc-teaser-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--amber);
+  font-weight: 700;
+}
+
+/* The plan section. */
+.rc-plan {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.rc-plan-card { max-width: 52rem; margin: 0 auto; }
+
+.rc-plan h2,
+.rc-plan h3 { color: var(--forest-text); }
+
+.rc-plan-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  color: var(--amber);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rc-plan-eyebrow svg { width: 1.1rem; height: 1.1rem; }
+
+.rc-plan h2 { margin: 0 0 var(--space-3); }
+.rc-plan-sub { margin: 0 0 var(--space-5); color: var(--forest-text-2); }
+
+.rc-plan-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.rc-plan-body h3 { margin: 0 0 var(--space-3); font-size: 1rem; }
+
+.rc-plan-items {
   display: grid;
   gap: var(--space-3);
-  margin: 0 0 var(--space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rc-locked-list li {
+.rc-plan-items li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
   font-weight: 600;
 }
@@ -541,29 +621,135 @@
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
+  margin-top: 0.1rem;
   fill: none;
-  stroke: var(--ink-3);
+  stroke: var(--amber);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.rc-cta {
+/* The peek: the real loan names, the numbers blurred away. */
+.rc-peek {
+  padding: var(--space-4);
+  border: 1px solid var(--forest-text-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--forest-text) 8%, transparent);
+}
+
+.rc-peek-title {
+  max-width: none;
+  margin: 0 0 var(--space-3);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rc-peek ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+
+.rc-peek li {
   display: flex;
-  width: 100%;
-  min-height: var(--tap-main);
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.rc-peek-value {
+  color: var(--amber);
+  letter-spacing: 0.08em;
+  filter: blur(3px);
+  user-select: none;
+  text-align: right;
+}
+
+/* The two prices. */
+.rc-offers { display: grid; gap: var(--space-4); }
+
+.rc-offer {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border: 1px solid var(--forest-text-2);
+  border-radius: var(--radius);
   text-align: center;
 }
 
-/* "Your ₹49 is adjusted…" sits right under the button, in the middle of the
-   card. (Paragraphs have a reading-width limit; it is lifted here so the line
-   is centred under the button on a wide screen too.) */
+.rc-offer-main { border: 2px solid var(--amber); }
+
+.rc-offer p { max-width: none; margin: 0; }
+.rc-offer-tag { color: var(--amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.rc-offer-name { margin-top: var(--space-2) !important; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; }
+.rc-offer-price { margin: var(--space-2) 0 var(--space-4) !important; font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1.1; color: var(--amber); }
+
+/* The gold button, and the quiet one beside it. */
+.rc-plan .rc-offer-button,
+.rc-bar .rc-bar-button {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap-main);
+  margin-top: auto;
+  border: 2px solid var(--amber);
+  background: var(--amber);
+  color: var(--forest);
+  font-weight: 800;
+  text-align: center;
+}
+
+.rc-plan .rc-offer-button:hover,
+.rc-bar .rc-bar-button:hover { background: var(--amber-soft); border-color: var(--amber-soft); color: var(--forest); }
+
+.rc-plan .rc-offer-quiet {
+  background: transparent;
+  color: var(--forest-text);
+  border-color: var(--forest-text-2);
+}
+
+.rc-plan .rc-offer-quiet:hover { background: transparent; border-color: var(--amber); color: var(--amber); }
+
+/* "Your ₹49 is adjusted…" under the buttons, in the middle. */
 .rc-coupon {
   max-width: none;
-  margin: var(--space-3) 0 0;
+  margin: var(--space-4) 0 0;
   font-weight: 700;
   text-align: center;
-  color: var(--sky-ink);
+  color: var(--amber-soft);
+}
+
+/* The phone bar. Hidden until the page's script shows it. It sits right
+   above the phone's five tabs and is not on a bigger screen at all. */
+.rc-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px));
+  z-index: 29;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--amber);
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.rc-bar-text { max-width: none; margin: 0; font-size: 0.9rem; font-weight: 600; }
+.rc-bar-text strong { color: var(--amber); }
+.rc-bar .rc-bar-button { width: auto; margin: 0; padding-left: var(--space-4); padding-right: var(--space-4); white-space: nowrap; }
+
+/* Room at the very end of the page, so the bar never hides the footer. */
+.rc-has-bar .site-footer { padding-bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + 4.5rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rc-bar:not([hidden]) { animation: rc-bar-in 0.25s var(--ease); }
+}
+
+@keyframes rc-bar-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 
@@ -598,6 +784,8 @@
   .rc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rc-step { flex-direction: column; }
   .rc-differ-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-  .rc-cta { width: auto; max-width: 28rem; margin: 0 auto; }
+  .rc-plan-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .rc-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-bar { display: none !important; }
   .rc-areas { max-width: 48rem; }
 }

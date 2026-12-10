@@ -443,8 +443,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       never in the total), one big number (the interest saved by putting
       half the free money on the costliest loan first, or, with no loans,
       the riba to give away), "3 steps you can take today", "Download my
-      report (PDF)" (one clean A4 page, made on the phone), and the locked
-      plan with the button "Get my full Loan & Riba Free Plan" and "Your ₹49
+      report (PDF)" (one clean A4 page, made on the phone), and the full
+      plan (deep green with gold: two prices, ₹149 and ₹499) and "Your ₹49
       is adjusted — use code RIBA49 within 7 days." With no answers in the
       link it shows a friendly message and a button to purevesting.com.
       **Nothing is saved or sent anywhere:** the answers are only read from
@@ -470,6 +470,23 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       390 and 1280 px; no request to any other website, no cookie and no
       storage; the PDF downloads, is one A4 page, and opens. What is left for
       MAS: section 0, item 45.
+- [x] **Extra, 10 Dec 2026: the full-plan pitch on /result/** — MAS asked.
+      Done on branch claude/blissful-lamport-heebeu, **not live** until MAS
+      says "go live". A teaser under the total ("You could be loan-free by
+      ●●●●●●● 20●●", dots only: the real date is never written on the page);
+      a deep green and gold plan section right after "Interest you could
+      save" (headline from the person's own numbers, what is inside, a
+      blurred peek, ₹149 plan and ₹499 plan + 30-minute call, the RIBA49
+      line); a phone-only "Get my full plan →" bar after the two riba cards
+      and hidden near the plan; a different pitch for people with no loans;
+      a full-plan box at the end of the PDF with a tappable link. Prices and
+      links are in `assets/calc/riba-settings.js` (links still /ask/).
+      Files: `result/index.html`, `assets/riba-check.css`,
+      `assets/tools/riba-words.js`, `assets/tools/riba-check-page.js`,
+      `assets/tools/riba-check-pdf.js`, `assets/calc/riba-settings.js`,
+      `assets/site.css` (comments: where `--forest` and `--amber` are now
+      used), tests, README.md, this file. What is left for MAS: the Topmate
+      links (item 45, B).
 - [ ] **2.6 Check-up page**
 - [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
       claude/quirky-wozniak-qyghc6 (the branch this session was given).
@@ -1629,10 +1646,11 @@ decision only he can make.
       is there.
       **B. Put your plan link in.** On github.com open
       **assets/calc/riba-settings.js** → the pencil → find the line
-      `planLink: '/ask/',` (under "PUT YOUR FULL-PLAN LINK HERE") → change
-      `/ask/` to the address of your full plan, keeping the quote marks →
-      **Commit changes**. Until you do, the button "Get my full Loan & Riba
-      Free Plan" opens /ask/, so nobody is stuck. The tests print a reminder
+      `planLink: '/ask/',` (under "THE FULL PLAN") → change `/ask/` to the
+      address of your full plan, keeping the quote marks; do the same for
+      `callLink` (the Plan + Call, ₹499) → **Commit changes**. The prices
+      are `planPrice` and `callPrice` just above. Until you do, both buttons
+      open /ask/, so nobody is stuck. The tests print a reminder
       while it is still /ask/.
       **C. Connect Tally.**
       1. Open your Riba Check form in Tally → its settings → **Redirect on

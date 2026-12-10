@@ -190,11 +190,14 @@
     });
   }
 
-  // The locked plan: its list (each line with a small lock), and the button.
-  function fillLocked(view) {
-    var list = document.getElementById('rc-locked-list');
+  // The full plan: the list of what is inside (each line with a small
+  // lock), the blurred peek, and the links of the buttons.
+  function fillPitch(view) {
+    var pitch = view.pitch;
+
+    var list = document.getElementById('rc-plan-items');
     list.textContent = '';
-    view.locked.items.forEach(function (text) {
+    pitch.items.forEach(function (text) {
       var row = make('li');
       var svgNamespace = 'http://www.w3.org/2000/svg';
       var lock = document.createElementNS(svgNamespace, 'svg');
@@ -209,7 +212,19 @@
       row.appendChild(make('span', '', text));
       list.appendChild(row);
     });
-    document.getElementById('rc-cta').setAttribute('href', view.locked.href);
+
+    var peek = document.getElementById('rc-peek-rows');
+    peek.textContent = '';
+    pitch.peek.rows.forEach(function (item) {
+      var row = make('li');
+      row.appendChild(make('span', '', item.label));
+      row.appendChild(make('span', 'rc-peek-value', item.value));
+      peek.appendChild(row);
+    });
+
+    document.getElementById('rc-cta').setAttribute('href', pitch.plan.href);
+    document.getElementById('rc-cta-call').setAttribute('href', pitch.call.href);
+    document.getElementById('rc-bar-link').setAttribute('href', pitch.plan.href);
   }
 
   // The closed Sources part at the bottom.
@@ -229,7 +244,7 @@
     fillDiffer(view);
     fillSave(view);
     fillSteps(view);
-    fillLocked(view);
+    fillPitch(view);
     fillSources(view);
   }
 
@@ -284,7 +299,47 @@
   }
 
 
-  /* 6. THE PDF BUTTON ====================================================== */
+  /* 6. THE PHONE BAR ====================================================== */
+
+  // The small "Get my full plan" bar on a phone. It shows once the visitor
+  // has scrolled past the top of the result (the two riba cards are above
+  // the screen), and it hides again while the plan section is near the screen,
+  // because the plan's own buttons are right there. Without
+  // IntersectionObserver (a very old phone) the bar simply never shows.
+  function setUpPhoneBar() {
+    var bar = document.getElementById('rc-bar');
+    var topCards = document.querySelector('.rc-money');
+    var plan = document.getElementById('rc-plan');
+    if (!('IntersectionObserver' in window) || !bar || !topCards || !plan) return;
+
+    var pastTop = false;
+    var nearPlan = false;
+
+    function update() {
+      var visible = pastTop && !nearPlan;
+      bar.hidden = !visible;
+      document.body.classList.toggle('rc-has-bar', visible);
+    }
+
+    // The two riba cards have left the top of the screen.
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        pastTop = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+        update();
+      });
+    }).observe(topCards);
+
+    // The plan section is on the screen, or a little below it.
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        nearPlan = entry.isIntersecting;
+        update();
+      });
+    }, { rootMargin: '0px 0px 80px 0px' }).observe(plan);
+  }
+
+
+  /* 7. THE PDF BUTTON ====================================================== */
 
   function setUpPdfButton(view) {
     var button = document.getElementById('rc-pdf-button');
@@ -317,7 +372,7 @@
   }
 
 
-  /* 7. START =============================================================== */
+  /* 8. START =============================================================== */
 
   var answers = findAnswers();
 
@@ -328,6 +383,7 @@
     var view = RibaWords.build(report, RibaSettings, new Date());
     fillPage(view);
     setUpPdfButton(view);
+    setUpPhoneBar();
 
     if (lessMotion) {
       showResult(view);

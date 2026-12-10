@@ -52,6 +52,9 @@ function viewFor(link) {
   return RibaWords.build(report, RibaSettings, TODAY);
 }
 
+// The month names: none may ever appear in the pitch (the date stays hidden).
+const MONTH_WORDS = ['January', 'February', 'March', 'April', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 // Links that make the page say different things.
 const LINKS = {
   asha: ASHA_LINK,
@@ -227,30 +230,155 @@ test('words: each light has its own word, and the words are the three in the bri
   });
 });
 
-test('words: the locked plan and the coupon line are exactly as asked', () => {
-  const locked = viewFor(ASHA_LINK).locked;
-  assert.equal(locked.title, 'Your full plan includes');
-  assert.deepEqual(locked.items, [
-    'Your exact loan-free date',
-    'The order to close your loans',
-    'The interest you save',
-    'Purification and zakat, worked out',
-    'Your next 3 steps, with dates'
-  ]);
-  assert.equal(locked.button, 'Get my full Loan & Riba Free Plan');
-  assert.equal(locked.coupon, 'Your ₹49 is adjusted — use code RIBA49 within 7 days.');
+test('words: the full plan shows the two prices and the coupon line exactly as asked', () => {
+  const pitch = viewFor(ASHA_LINK).pitch;
+  assert.equal(pitch.plan.name, 'Loan & Riba Free Plan');
+  assert.equal(pitch.plan.price, '₹149');
+  assert.equal(pitch.plan.tag, 'Founding price');
+  assert.equal(pitch.call.name, 'Plan + Call');
+  assert.equal(pitch.call.price, '₹499');
+  assert.match(pitch.call.tag, /30-minute call/);
+  assert.equal(pitch.coupon, 'Your ₹49 is adjusted — use code RIBA49 within 7 days.');
+  assert.equal(pitch.barButton, 'Get my full plan →');
 });
 
-test('words: the button goes to the link in the settings file', () => {
-  const view = viewFor(ASHA_LINK);
-  assert.equal(view.locked.href, RibaSettings.planLink);
+test('words: the plan prices, call length and both links come from the settings file', () => {
+  const changed = Object.assign({}, RibaSettings, {
+    planPrice: 199, callPrice: 599, callMinutes: 45, planLink: '/plan-x/', callLink: 'https://example.org/call'
+  });
+  const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed, TODAY);
+  const pitch = RibaWords.build(report, changed, TODAY).pitch;
+  assert.equal(pitch.plan.price, '₹199');
+  assert.equal(pitch.call.price, '₹599');
+  assert.match(pitch.call.tag, /45-minute call/);
+  assert.equal(pitch.plan.href, '/plan-x/');
+  assert.equal(pitch.call.href, 'https://example.org/call');
+  // The PDF link is a full address, whatever the setting looks like.
+  assert.equal(pitch.pdf.href, 'https://purevesting.com/plan-x/');
+  assert.equal(RibaWords.build(RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), RibaSettings, TODAY), RibaSettings, TODAY).pitch.pdf.href,
+    'https://purevesting.com/ask/');
+});
+
+test('words: the settings file holds both prices and both links (still /ask/ until the Topmate links are given)', () => {
+  assert.equal(RibaSettings.planPrice, 149);
+  assert.equal(RibaSettings.callPrice, 499);
+  assert.equal(RibaSettings.callMinutes, 30);
+  assert.equal(RibaSettings.planLink, '/ask/');
+  assert.equal(RibaSettings.callLink, '/ask/');
 });
 
 test('words: the coupon line follows the settings (amount, code and days)', () => {
   const changed = Object.assign({}, RibaSettings, { paidRupees: 99, couponCode: 'TEST99', couponDays: 3 });
   const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed, TODAY);
   const view = RibaWords.build(report, changed, TODAY);
-  assert.equal(view.locked.coupon, 'Your ₹99 is adjusted — use code TEST99 within 3 days.');
+  assert.equal(view.pitch.coupon, 'Your ₹99 is adjusted — use code TEST99 within 3 days.');
+});
+
+test('pitch: Asha has loans, so she is teased with a locked loan-free date and her own numbers', () => {
+  const pitch = viewFor(ASHA_LINK).pitch;
+  assert.equal(pitch.kind, 'loanFree');
+  assert.equal(pitch.teaser.lead, 'You could be loan-free by');
+  assert.equal(pitch.teaser.mask, '●●●●●●● 20●●');
+  assert.match(pitch.teaser.tail, /₹10,20,425 of interest/);
+  assert.equal(pitch.headline, 'Your ₹1,52,177 a year of riba can have an end date.');
+  assert.deepEqual(pitch.items, [
+    'Your exact loan-free date',
+    'The order to close your loans',
+    'The interest you save',
+    'Purification and zakat, worked out',
+    'Your next 3 steps, with dates'
+  ]);
+  // The peek shows her real loans, with the numbers as dots.
+  const labels = pitch.peek.rows.map((row) => row.label);
+  assert.ok(labels.includes('Home loan closes') && labels.includes('Personal loan closes') && labels.includes('Gold loan closes'));
+  pitch.peek.rows.forEach((row) => assert.match(row.value, /●/, row.label));
+});
+
+test('pitch: the real loan-free date is never put into the words', () => {
+  const view = viewFor(ASHA_LINK);
+  const text = JSON.stringify(view.pitch);
+  // Asha\'s plan closes in 66 months from 8 Dec 2026 = June 2032.
+  assert.equal(/June 2032|2032/.test(text), false);
+  MONTH_WORDS.forEach((month) => assert.equal(text.includes(month), false, month));
+});
+
+test('pitch: someone with no loans never sees a loan-free line', () => {
+  const purify = viewFor(LINKS.noLoans).pitch;
+  assert.equal(purify.kind, 'purify');
+  assert.equal(purify.teaser.mask, '');
+  assert.match(purify.teaser.tail, /needs purification/);
+  assert.match(purify.teaser.tail, /zakat/);
+  const clean = viewFor('name=Sana%20Fatima&sal=50000&exp=20000').pitch;
+  assert.equal(clean.kind, 'clean');
+  [purify, clean].forEach((pitch) => {
+    assert.equal(/loan-free|close your loans|\bloans?\b/i.test(JSON.stringify([pitch.teaser, pitch.headline, pitch.sub, pitch.items, pitch.pdf.hook])), false, pitch.kind);
+  });
+  assert.ok(purify.items.some((item) => /purify/.test(item)));
+  assert.ok(clean.items.some((item) => /Zakat/.test(item)));
+  assert.equal(clean.items.some((item) => /purify/.test(item)), false);
+});
+
+test('pitch: loans but no free money (or no details) get a pitch with no loan-free date', () => {
+  const noFree = viewFor(LINKS.noFreeMoney).pitch;
+  assert.equal(noFree.kind, 'loans');
+  assert.equal(noFree.teaser.mask, '');
+  assert.equal(noFree.items.some((item) => /loan-free/.test(item)), false);
+  assert.equal(/loan-free/.test(JSON.stringify([noFree.teaser, noFree.headline, noFree.pdf.hook])), false);
+});
+
+test('pitch: the three test links each get the right kind of pitch', () => {
+  assert.equal(viewFor(ASHA_LINK).pitch.kind, 'loanFree');
+  assert.equal(viewFor('name=Sana%20Fatima&sal=50000&exp=20000&sav=100000').pitch.kind, 'purify');
+  assert.equal(viewFor('name=Sana%20Fatima&sal=50000&exp=20000').pitch.kind, 'clean');
+  // Nothing in the link at all is handled before the pitch (the empty message).
+  assert.equal(viewFor(FULL_LINK).pitch.kind !== undefined, true);
+});
+
+test('pitch: no advice words, no promises, no emoji in any pitch', () => {
+  const banned = /\b(buy|sell|hold|avoid|best stocks?|recommend\w*|tip|tips|target|guaranteed?|assured|insured|fixed profit)\b/i;
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  [ASHA_LINK, SIMPLE_LINK, FULL_LINK, LINKS.noLoans, LINKS.noFreeMoney, 'name=Sana&sal=50000&exp=20000'].forEach((link) => {
+    const text = JSON.stringify(viewFor(link).pitch);
+    assert.equal(banned.test(text), false, link + ': ' + (text.match(banned) || [])[0]);
+    assert.equal(emoji.test(text), false, link);
+  });
+});
+
+test('page: the teaser is right after the total, and the green plan comes right after "Interest you could save"', () => {
+  const at = (needle) => {
+    const index = PAGE_HTML.indexOf(needle);
+    assert.ok(index > 0, needle);
+    return index;
+  };
+  assert.ok(at('id="rc-teaser"') > at('class="card rc-total"'), 'teaser after the total');
+  assert.ok(at('id="rc-teaser"') < at('class="meta rc-asof"'), 'teaser before the "estimates" line');
+  assert.ok(at('id="rc-plan"') > at('id="rc-save"'), 'plan after the big number');
+  assert.ok(at('id="rc-plan"') < at('id="rc-steps"'), 'plan before the 3 steps');
+  assert.ok(at('id="rc-plan"') < at('id="sources"'), 'plan before Sources');
+  assert.ok(at('id="rc-bar"') > at('id="sources"'), 'the phone bar is last');
+});
+
+test('page: the phone bar is only for a phone, starts hidden, and never hides the footer', () => {
+  const css = read('assets/riba-check.css');
+  assert.match(PAGE_HTML, /<div class="rc-bar" id="rc-bar" hidden>/);
+  assert.match(css, /@media \(min-width: 46rem\)[\s\S]*\.rc-bar \{ display: none !important; \}/);
+  assert.match(css, /\.rc-has-bar \.site-footer \{ padding-bottom:/);
+  assert.match(css, /prefers-reduced-motion: no-preference\) \{\s*\.rc-bar:not\(\[hidden\]\) \{ animation/);
+  assert.match(read('assets/tools/riba-check-page.js'), /bar\.hidden = !visible/);
+});
+
+test('page: the plan section uses only the site colour names (no colour codes in the css)', () => {
+  const css = read('assets/riba-check.css');
+  assert.equal(/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(css), false);
+});
+
+test('pitch: the PDF box has the personal line, the price, the code and a full web address', () => {
+  const pdf = viewFor(ASHA_LINK).pitch.pdf;
+  assert.match(pdf.hook, /loan-free by ●●●●●●● 20●●/);
+  assert.match(pdf.price, /₹149/);
+  assert.match(pdf.coupon, /RIBA49/);
+  assert.match(pdf.href, /^https:\/\/purevesting\.com\//);
+  assert.match(pdf.linkText, /purevesting\.com\/ask\//);
 });
 
 test('words: the big number is the saving when there are loans, and the riba to give away when there are none', () => {

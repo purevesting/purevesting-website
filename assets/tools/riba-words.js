@@ -518,22 +518,209 @@ var RibaWords = (function () {
   }
 
 
-  /* 9. THE LOCKED PLAN ===================================================== */
+  /* 9. THE FULL-PLAN PITCH ================================================
+     Shows on: /result/ (the teaser under the total, the green plan section
+     and the phone's bar) and on the PDF (the box at the end).
 
-  function lockedBlock(settings) {
+     The pitch is made from the person's own numbers, and it fits them:
+       loanFree  has loans, and a plan that closes them all inside 30 years
+       saving    has loans and a saving, but no loan-free date
+       loans     has loans, but no free money (or missing details) to plan with
+       purify    has no loans, but has riba received to purify
+       clean     has no loans and nothing to purify
+     Someone with no loans never sees a "loan-free" line.
+
+     The date itself is never put on the page: the page shows only dots
+     where the month goes ("●●●●●●● 20●●"). */
+
+  var MASK_MONTH = '●●●●●●●';
+  var MASK_YEAR = '20●●';
+  var MASK_MONEY = '₹●,●●●';
+
+  function pitchKind(report) {
+    var save = report.save;
+    if (report.loans.length === 0) return report.ribaReceive > 0 ? 'purify' : 'clean';
+    if (save.state === 'saving') {
+      if (save.planEndsIn !== null && save.planEndsIn > 0) return 'loanFree';
+      if (save.interestSaved >= 1000) return 'saving';
+    }
+    return 'loans';
+  }
+
+  // The line near the top of the page, under the total.
+  function teaserWords(kind, report) {
+    var save = report.save;
+    var date = MASK_MONTH + ' ' + MASK_YEAR;
+    if (kind === 'loanFree') {
+      return {
+        lead: 'You could be loan-free by',
+        mask: date,
+        tail: '. Your full plan shows the exact month' +
+          (save.interestSaved >= 1000 ? ', and ' + rupees(save.interestSaved) + ' of interest it could save you.' : '.')
+      };
+    }
+    if (kind === 'saving') {
+      return {
+        lead: '',
+        mask: '',
+        tail: rupees(save.interestSaved) + ' of interest could be saved. Your full plan shows exactly how.'
+      };
+    }
+    if (kind === 'loans') {
+      return {
+        lead: '',
+        mask: '',
+        tail: 'Your riba on loans is ' + rupees(report.ribaPay) +
+          ' a year. Your full plan shows which loan to close first.'
+      };
+    }
+    if (kind === 'purify') {
+      return {
+        lead: '',
+        mask: '',
+        tail: rupees(report.ribaReceive) + ' of interest needs purification. Your full plan shows the exact amount, ' +
+          'and what your zakat comes to.'
+      };
+    }
     return {
-      title: 'Your full plan includes',
-      items: [
+      lead: '',
+      mask: '',
+      tail: 'Your money looks clean today. Your full plan keeps it that way: zakat worked out, and clean options for your savings.'
+    };
+  }
+
+  // What is inside, for this kind of person.
+  function pitchItems(kind, report) {
+    var next = 'Your next 3 steps, with dates';
+    if (kind === 'loanFree') {
+      return [
         'Your exact loan-free date',
         'The order to close your loans',
         'The interest you save',
         'Purification and zakat, worked out',
-        'Your next 3 steps, with dates'
-      ],
-      button: 'Get my full Loan & Riba Free Plan',
-      href: settings.planLink,
-      coupon: 'Your ₹' + settings.paidRupees + ' is adjusted — use code ' + settings.couponCode +
-        ' within ' + settings.couponDays + ' days.'
+        next
+      ];
+    }
+    if (kind === 'saving') {
+      return [
+        'The order to close your loans',
+        'The interest you save, loan by loan',
+        'Purification and zakat, worked out',
+        next
+      ];
+    }
+    if (kind === 'loans') {
+      return [
+        'The order to close your loans',
+        'Purification and zakat, worked out',
+        next
+      ];
+    }
+    if (kind === 'purify') {
+      return [
+        'The exact amount to purify, and how to give it away',
+        'Zakat on your savings, worked out',
+        'Clean options for your savings',
+        next
+      ];
+    }
+    return [
+      'Zakat on your savings, worked out',
+      'Clean options for your savings',
+      next
+    ];
+  }
+
+  // The headline of the green section, from the person's own numbers.
+  function pitchHeadline(kind, report) {
+    if (kind === 'loanFree') {
+      return 'Your ' + rupees(report.ribaPay) + ' a year of riba can have an end date.';
+    }
+    if (kind === 'saving') return rupees(report.save.interestSaved) + ' of interest could stay in your pocket.';
+    if (kind === 'loans') return rupees(report.ribaPay) + ' a year goes to riba. Let’s plan how to bring it down.';
+    if (kind === 'purify') return rupees(report.ribaReceive) + ' is not yours to keep. Let’s clean it, step by step.';
+    return 'Your money is clean today. Let’s keep it that way.';
+  }
+
+  function pitchSub(kind) {
+    if (kind === 'loanFree' || kind === 'saving' || kind === 'loans') {
+      return 'Chalo, make it a plan: month by month, loan by loan, worked out from your own numbers.';
+    }
+    return 'Chalo, make it a plan: worked out from your own numbers, with a date on every step.';
+  }
+
+  // The blurred peek: real loan names (or real headings), numbers as dots.
+  function pitchPeek(kind, report) {
+    var rows = [];
+    if (report.loans.length > 0) {
+      report.loans.filter(function (loan) { return loan.id !== 'card'; }).slice(0, 4).forEach(function (loan) {
+        rows.push({ label: LOAN_NAMES[loan.id] + ' closes', value: '●●● ' + MASK_YEAR });
+      });
+      rows.push({ label: 'Extra each month', value: MASK_MONEY });
+    } else {
+      if (kind === 'purify') rows.push({ label: 'To purify', value: MASK_MONEY });
+      rows.push({ label: 'Zakat on your savings', value: MASK_MONEY });
+      rows.push({ label: 'Clean options', value: '●●●●●' });
+    }
+    rows.push({ label: 'Your next step', value: '●● ●●● ' + MASK_YEAR });
+    return { title: 'A peek at your plan', rows: rows };
+  }
+
+  // A price as written on the page: 149 -> "₹149".
+  function priceText(amount) {
+    return '₹' + amount;
+  }
+
+  // The link in the PDF has to work from a file on someone's phone, so it
+  // is the full address (purevesting.com + the path).
+  function fullAddress(href) {
+    return /^https?:\/\//.test(href) ? href : 'https://purevesting.com' + (href.charAt(0) === '/' ? '' : '/') + href;
+  }
+
+  function pitchBlock(report, settings) {
+    var kind = pitchKind(report);
+    var teaser = teaserWords(kind, report);
+    var coupon = 'Your ₹' + settings.paidRupees + ' is adjusted — use code ' + settings.couponCode +
+      ' within ' + settings.couponDays + ' days.';
+    return {
+      kind: kind,
+      teaser: {
+        lead: teaser.lead,
+        mask: teaser.mask,
+        tail: teaser.tail,
+        hidden: teaser.mask ? '(a date, shown in your full plan)' : '',
+        link: 'See what is inside'
+      },
+      eyebrow: 'Your full plan',
+      headline: pitchHeadline(kind, report),
+      sub: pitchSub(kind),
+      itemsTitle: 'Inside your plan',
+      items: pitchItems(kind, report),
+      peek: pitchPeek(kind, report),
+      plan: {
+        name: settings.planName,
+        tag: 'Founding price',
+        price: priceText(settings.planPrice),
+        button: 'Get my full plan',
+        href: settings.planLink
+      },
+      call: {
+        name: 'Plan + Call',
+        tag: 'Your plan, plus a ' + settings.callMinutes + '-minute call',
+        price: priceText(settings.callPrice),
+        button: 'Get plan + call',
+        href: settings.callLink
+      },
+      coupon: coupon,
+      barButton: 'Get my full plan →',
+      // The box at the end of the PDF.
+      pdf: {
+        hook: (teaser.lead ? teaser.lead + ' ' + teaser.mask : '') + teaser.tail,
+        price: settings.planName + ': ' + priceText(settings.planPrice) + ' founding price',
+        coupon: coupon,
+        linkText: 'Get my full plan: ' + fullAddress(settings.planLink).replace(/^https?:\/\//, ''),
+        href: fullAddress(settings.planLink)
+      }
     };
   }
 
@@ -665,7 +852,7 @@ var RibaWords = (function () {
       differ: differBlock(report),
       save: saveBlock(report, settings),
       steps: stepsBlock(report, settings),
-      locked: lockedBlock(settings),
+      pitch: pitchBlock(report, settings),
       sources: sourcesBlock(report, settings, today),
       madeOn: 'Made on ' + dateText(today),
       fileName: 'riba-check' + (fileSafe(report.name) ? '-' + fileSafe(report.name) : '') + '.pdf'

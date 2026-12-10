@@ -301,7 +301,7 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
-| `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the locked plan with its button. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
+| `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -1305,11 +1305,44 @@ checks the two agree.
 steps · "[Name], here is your Riba Check" · two cards (riba you pay, riba you
 receive) · the total with its share of the salary, and the EMI pressure card
 with its bar · "Riba found in N of 5 areas" with the five areas · "Where
-scholars differ" · the one big saving number · "3 steps you can take today" ·
-"Download my report (PDF)" · "Your full plan includes" (five locked lines) and
-the button "Get my full Loan & Riba Free Plan" with "Your ₹49 is adjusted — use
-code RIBA49 within 7 days." under it · Sources, closed, with every rate and its
-date. The cards rise as they come into view.
+scholars differ" · the one big saving number · **the full plan** (a deep
+green and gold section: a headline from the person's own numbers, what is
+inside, a blurred peek, the two prices, "Your ₹49 is adjusted — use code
+RIBA49 within 7 days.") · "3 steps you can take today" · "Download my report
+(PDF)" · Sources, closed, with every rate and its date. The cards rise as they
+come into view. A small **teaser** sits right under the total, and on a phone a
+**"Get my full plan →" bar** appears above the tabs once the visitor has
+scrolled past the two riba cards (it hides while the plan section is on the
+screen, and it is not shown on a bigger screen at all).
+
+**The full-plan pitch (10 Dec 2026).** Everything about it is in two places:
+the **prices and links** in `assets/calc/riba-settings.js` (`planPrice` 149,
+`planLink`, `callPrice` 499, `callMinutes` 30, `callLink`; both links are
+`/ask/` until the Topmate links are given) and the **words** in
+`assets/tools/riba-words.js` (section 9, "the full-plan pitch"). The pitch fits
+the person:
+
+| Who | Teaser and headline |
+|---|---|
+| Has loans and a plan that closes them all (the usual case) | "You could be loan-free by ●●●●●●● 20●●" and the interest it could save; the headline "Your ₹X a year of riba can have an end date." |
+| Has loans and a saving, but no loan-free date inside 30 years | The interest that could be saved |
+| Has loans but no free money, or missing details | The riba a year, and which loan to close first |
+| No loans, but riba received | The amount to purify, and zakat |
+| No loans, nothing to purify | "Your money looks clean today", zakat and clean options for savings |
+
+Someone with no loans never sees a "loan-free" line (a test checks it). **The
+loan-free date itself is never written on the page**: only dots are shown
+where the month goes, so nothing is hidden behind a blur that could be peeled
+off. The peek shows the person's real loan names with the numbers as dots.
+The price is written as "Founding price"; the page does not invent an older,
+higher price. Deep green is `--forest` and the gold is `--amber`, both from
+site.css section 2 (their comments say where they are now used).
+
+**The PDF's full-plan box.** The PDF ends with a deep green box: the same
+personal line, the plan's price, the RIBA49 line and a gold button with the
+plan's full web address that can be tapped (the PDF has a real link over it).
+If the report and the box both fit on page 1 at a good size they share it;
+otherwise page 1 stays as it was and the box has page 2 to itself.
 
 **The PDF.** The page draws the report on a hidden canvas (the A4 page, in the
 site's own fonts and colours, from site.css section 2), turns it into a picture
@@ -1358,7 +1391,8 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
 | To change | Change it here |
 |---|---|
 | A rate (home loan 8.5%, FD 7%…), a limit, the believable-rate limits for a loan (`rateBands`), the date of the rates | `assets/calc/riba-settings.js`, then run the tests (`node --test tests/`): they say which expected figure moves |
-| **The full-plan link** (the button "Get my full Loan & Riba Free Plan") | `planLink` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the button opens /ask/ |
+| **The full-plan and plan + call links, and both prices** | `planLink`, `callLink`, `planPrice`, `callPrice`, `callMinutes` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the buttons open /ask/ |
+| **The words of the pitch** (teaser, headline, what is inside, the peek) | `assets/tools/riba-words.js`, section 9 |
 | The code RIBA49, the ₹49, the 7 days | `couponCode`, `paidRupees`, `couponDays` in `assets/calc/riba-settings.js`; the words of the line are in `assets/tools/riba-words.js` |
 | How long the analysing screen shows | `analysingSeconds` in `assets/calc/riba-settings.js` |
 | Any sentence | `assets/tools/riba-words.js` |
