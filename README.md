@@ -1309,8 +1309,9 @@ scholars differ" · the one big saving number · **the full plan** (a deep
 green and gold section: a headline from the person's own numbers, what is
 inside, a blurred peek, the two prices, "Your ₹49 is adjusted — use code
 RIBA49 within 7 days.") · "3 steps you can take today" · "Download my report
-(PDF)" · Sources, closed, with every rate and its date. The cards rise as they
-come into view. A small **teaser** sits right under the total, and on a phone a
+(PDF)" · Sources, closed, with every rate and its date. Nothing on this
+page fades in on scroll (a fade that waits can stay invisible on some phones
+and leave a big empty gap). A small **teaser** sits right under the total, and on a phone a
 **"Get my full plan →" bar** appears above the tabs once the visitor has
 scrolled past the two riba cards (it hides while the plan section is on the
 screen, and it is not shown on a bigger screen at all).

@@ -573,6 +573,12 @@
 
 .rc-plan-card { max-width: 52rem; margin: 0 auto; }
 
+/* The site drops the top padding of a section that follows another section
+   (site.css: ".section + .section"). The green plan needs its own room above
+   its words, and the steps below it need room under the green. */
+.section.rc-plan,
+.section.rc-plan + .section { padding-top: var(--section); }
+
 .rc-plan h2,
 .rc-plan h3 { color: var(--forest-text); }
 

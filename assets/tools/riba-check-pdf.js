@@ -25,7 +25,8 @@
    plan (the same personalised line as on the page, the price, the code and a
    link that can be tapped). It goes at the end of page 1 when it fits without
    making the words too small; if not, the report stays as it was and the box
-   gets a page of its own (page 2). People share this PDF, so it sells too.
+   goes on page 2, with "how your numbers were worked out", the rates used and
+   the method under it (the same lines as Sources on the page). People share this PDF, so it sells too.
 
    Used by riba-check-page.js as RibaPdf.download(view). RibaPdf.make(view)
    gives back the PDF as a Blob, for tests.
@@ -286,10 +287,33 @@ var RibaPdf = (function () {
     y += u(14);
 
 
+    // A heading and a list of short lines with a small dot each. Gives back
+    // the y just under the list.
+    function dotList(title, items, top) {
+      line(title, left, top, '800', 11, colours.ink, 'left', fonts.display);
+      var at = top + u(19);
+      items.forEach(function (text) {
+        dot(left + u(3), at + u(5.5), u(1.8), colours['ink-3']);
+        at += paragraph(text, left + u(12), at, width - u(12), '400', 8.5, colours['ink-2']) + u(3);
+      });
+      return at;
+    }
+
+    // Under the full-plan box on page 2: how the numbers were worked out
+    // (the same lines as "Sources" on the page), so the page is useful on its
+    // own to anyone the PDF is shared with.
+    function workingsOnPage(top) {
+      var at = dotList('How your numbers were worked out',
+        view.sources.yourLoans.concat(view.sources.yourSavings), top) + u(12);
+      at = dotList('Typical rates used, as of ' + view.sources.asOf, view.sources.rates, at) + u(12);
+      return dotList('The method', view.sources.method, at);
+    }
+
     // Page 2 (mode 'planOnly') has only the top line and the full-plan box.
     if (mode === 'planOnly') {
       y += u(10);
-      y += planBox(y);
+      y += planBox(y) + u(18);
+      y = workingsOnPage(y);
       return y;
     }
 
@@ -543,7 +567,7 @@ var RibaPdf = (function () {
     var kReport = largestSizeThatFits(view, colours, fonts, 'report');
     return [
       paintPage(view, colours, fonts, 'report', kReport),
-      paintPage(view, colours, fonts, 'planOnly', LARGEST_SIZE)
+      paintPage(view, colours, fonts, 'planOnly', largestSizeThatFits(view, colours, fonts, 'planOnly'))
     ];
   }
 

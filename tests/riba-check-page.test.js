@@ -386,6 +386,11 @@ test('page: the phone bar is only for a phone, starts hidden, and never hides th
   assert.match(read('assets/tools/riba-check-page.js'), /bar\.hidden = !visible/);
 });
 
+test('page: nothing fades in on scroll (it can stay invisible and leave a big empty gap), and the plan keeps its top padding', () => {
+  assert.equal(/class="[^"]*\breveal\b/.test(PAGE_HTML), false);
+  assert.match(read('assets/riba-check.css'), /\.section\.rc-plan,\s*\.section\.rc-plan \+ \.section \{ padding-top: var\(--section\); \}/);
+});
+
 test('page: the plan section uses only the site colour names (no colour codes in the css)', () => {
   const css = read('assets/riba-check.css');
   assert.equal(/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(css), false);
