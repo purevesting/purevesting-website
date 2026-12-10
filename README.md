@@ -1135,40 +1135,46 @@ work the same way:
   address of the page, with the answers, goes to Cloudflare like any other
   address does.
 
-Any answer can be missing or empty: it counts as 0 (a rate left empty means
-"use the usual rate"). A money box that says "None", "Nil", "No" or
-"N/A" also counts as 0, with no complaint (a credit card question answered
-"None" means no card). Spaces, commas, a ₹ sign and a % sign inside a number
-are fine. An answer that cannot be read (letters where a number should be, a
-minus sign, more than ₹1,00,000 crore, a rate above 100) counts as 0 and the
-page says so under the five areas. With no answer in the link at all, the
-page shows a friendly message and a button to purevesting.com. The name is
-cut at 30 letters and shown as plain text only.
+Any answer can be missing or empty: it counts as "does not have it" (0). A
+question the person did not tick comes through empty. A money box that says
+"None", "Nil", "No" or "N/A" also counts as 0, with no complaint (a credit
+card question answered "None" means no card). Spaces, commas and a ₹ sign
+inside a number are fine. An answer that cannot be read (letters where a
+number should be, a minus sign, more than ₹1,00,000 crore, a year over 3000)
+counts as 0 and the page says so under the five areas. With no answer in the
+link at all, the page shows a friendly message and a button to
+purevesting.com. The name is the person's full name; the page greets with the
+first word only, cut at 30 letters and shown as plain text only.
 
-**The 50 names in the link.** All amounts are in rupees. "A month" or "a
-year" says how often.
+**The 57 names in the link** (the form changed on 10 Dec 2026: the loans are
+now told in four numbers). All amounts are in rupees. "A month" or "a year"
+says how often. People type only what they remember; the page works out the
+rest.
 
 | Name in the link | What it holds |
 |---|---|
-| `name` | Their first name |
+| `name` | Their full name (the page greets with the first word) |
 | `sal`, `exp` | Take-home salary a month · household expenses a month (not counting EMIs) |
-| `home_emi`, `home_m`, `home_r` | Home loan: EMI a month · months left · yearly rate in % (optional) |
-| `pl_emi`, `pl_m`, `pl_r` | Personal loan: the same three |
-| `car_emi`, `car_m`, `car_r` | Car or bike loan: the same three |
-| `edu_emi`, `edu_amt`, `edu_r` | Education loan: EMI a month (optional) · amount still owed · yearly rate in % (optional) |
+| `home_amt`, `home_emi`, `home_yrs`, `home_start` | Home loan: amount taken · EMI a month · years in all · year it started (2023) |
+| `pl_amt`, `pl_emi`, `pl_yrs`, `pl_start` | Personal loan: the same four |
+| `car_amt`, `car_emi`, `car_yrs`, `car_start` | Car or bike loan: the same four |
+| `edu_amt`, `edu_emi`, `edu_yrs`, `edu_start` | Education loan: the same four (the EMI can be 0 if it has not started) |
+| `app_amt`, `app_emi`, `app_yrs`, `app_start` | Loan app: the same four |
+| `biz_amt`, `biz_emi`, `biz_yrs`, `biz_start` | Business loan: the same four |
 | `gold_amt`, `gold_int` | Gold loan: amount · interest paid a month |
-| `app_amt`, `app_emi` | Loan app: amount · what is paid a month |
-| `biz_emi`, `biz_m`, `biz_r` | Business loan: EMI a month · months left · yearly rate in % (optional) |
 | `pvt_amt`, `pvt_int` | Private lender: amount · interest paid a month |
-| `cc_amt`, `cc_pay` | Credit card: amount not paid · how it is paid: "Full", "Minimum only", "Part", "Not sure", or an amount |
+| `cc_amt`, `cc_pay` | Credit card: amount not paid (empty when the bill is paid in full) · how it is paid: exactly "Full bill every month", "Only the minimum due", "Part of the bill" or "It changes every month" |
 | `bnpl_emi`, `bnpl_m` | Pay later (BNPL): paid a month · months left |
-| `fam_amt` | Loan from family or friends (no interest) |
+| `fam_amt` | Amount borrowed from family or friends (no interest) |
 | `sav`, `sav_int` | Savings account: balance · interest paid in the last 12 months (optional) |
 | `fd`, `rd`, `ppf`, `ssy`, `po`, `sgb`, `debt` | Balance in: fixed deposits · recurring deposits · PPF · Sukanya Samriddhi · post office schemes · sovereign gold bonds · debt funds and bonds |
-| `mf`, `mf_sh` | Mutual funds and shares: value · "Are they all halal-screened?": "Yes, all", "Some", "No" or "Not sure" |
+| `mf`, `mf_sh` | Mutual funds and shares: value · "Are they all halal-screened?": exactly "Yes All Halal", "Some", "No" or "Not Sure" |
 | `chit`, `lent` | Chit fund a month · money lent out on interest |
 | `epf`, `nps` | Balance in each |
 | `lic`, `ulip`, `term`, `health`, `child`, `unk` | Insurance premium a year: LIC or endowment · ULIP · term · health · child plan · a policy they are not sure about |
+
+The old names `home_m`, `home_r`, `pl_m`, `pl_r`, `car_m`, `car_r`, `biz_m`,
+`biz_r` and `edu_r` are gone: the page no longer reads them.
 
 **What to paste in Tally.** In the form's settings, "Redirect on completion":
 paste one of the two links below. Then, right after every `=`, type `@` and
@@ -1180,48 +1186,83 @@ with the answers, use the `?` form.
 The `#` form:
 
 ```
-https://purevesting.com/result/#name=&sal=&exp=&home_emi=&home_m=&home_r=&pl_emi=&pl_m=&pl_r=&car_emi=&car_m=&car_r=&edu_emi=&edu_amt=&edu_r=&gold_amt=&gold_int=&app_amt=&app_emi=&biz_emi=&biz_m=&biz_r=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
+https://purevesting.com/result/#name=&sal=&exp=&home_amt=&home_emi=&home_yrs=&home_start=&pl_amt=&pl_emi=&pl_yrs=&pl_start=&car_amt=&car_emi=&car_yrs=&car_start=&edu_amt=&edu_emi=&edu_yrs=&edu_start=&app_amt=&app_emi=&app_yrs=&app_start=&biz_amt=&biz_emi=&biz_yrs=&biz_start=&gold_amt=&gold_int=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
 ```
 
 The `?` form:
 
 ```
-https://purevesting.com/result/?name=&sal=&exp=&home_emi=&home_m=&home_r=&pl_emi=&pl_m=&pl_r=&car_emi=&car_m=&car_r=&edu_emi=&edu_amt=&edu_r=&gold_amt=&gold_int=&app_amt=&app_emi=&biz_emi=&biz_m=&biz_r=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
+https://purevesting.com/result/?name=&sal=&exp=&home_amt=&home_emi=&home_yrs=&home_start=&pl_amt=&pl_emi=&pl_yrs=&pl_start=&car_amt=&car_emi=&car_yrs=&car_start=&edu_amt=&edu_emi=&edu_yrs=&edu_start=&app_amt=&app_emi=&app_yrs=&app_start=&biz_amt=&biz_emi=&biz_yrs=&biz_start=&gold_amt=&gold_int=&pvt_amt=&pvt_int=&cc_amt=&cc_pay=&bnpl_emi=&bnpl_m=&fam_amt=&sav=&sav_int=&fd=&rd=&ppf=&ssy=&po=&sgb=&debt=&mf=&mf_sh=&chit=&lent=&epf=&nps=&lic=&ulip=&term=&health=&child=&unk=
 ```
 
-**The test link.** The made-up person "Asha". Open it on a phone, once the
+**The test link.** The made-up person "Asha Khan". Open it on a phone, once the
 page is live:
 
 ```
-https://purevesting.com/result/#name=Asha&sal=60000&exp=25000&home_emi=12000&home_m=180&home_r=&pl_emi=5000&pl_m=24&pl_r=15&gold_amt=100000&gold_int=1500&cc_amt=40000&cc_pay=Minimum%20only&bnpl_emi=1000&bnpl_m=4&fam_amt=50000&sav=150000&sav_int=&fd=200000&ppf=120000&mf=80000&mf_sh=Some&chit=2000&epf=450000&lic=24000&term=12000&health=18000
+https://purevesting.com/result/#name=Asha%20Khan&sal=60000&exp=25000&home_amt=1400000&home_emi=12000&home_yrs=20&home_start=2021&pl_amt=200000&pl_emi=5000&pl_yrs=5&pl_start=2024&gold_amt=100000&gold_int=1500&cc_amt=40000&cc_pay=Only%20the%20minimum%20due&bnpl_emi=1000&bnpl_m=4&fam_amt=50000&sav=150000&sav_int=&fd=200000&ppf=120000&mf=80000&mf_sh=Some&chit=2000&epf=450000&lic=24000&term=12000&health=18000
 ```
 
-You should see: "Asha, here is your Riba Check", riba you pay ₹1,49,644 a
-year, riba you receive ₹26,645, her riba in a year ₹1,76,289 (24.5% of her
+You should see: "Asha, here is your Riba Check", riba you pay ₹1,52,177 a
+year, riba you receive ₹26,645, her riba in a year ₹1,78,822 (24.8% of her
 yearly salary), EMI pressure 33% (medium), "Riba found in 3 of 5 areas"
 (Loans, Savings, Investments; Insurance and Salary say "Scholars differ"),
 "Where scholars differ" with the EPF, three policies and the chit fund, and
-"Interest you could save ₹10,92,651". A test checks that this link and this
-file match. To try the page on your own computer before it is live, open a
+"Interest you could save ₹10,20,425". These are the figures for 8 December
+2026. **They move a little every month**, because the page counts the EMIs
+paid up to today from the start year: the tests pretend it is 8 December
+2026, the page uses the real day. A test checks that this link and this file
+match. To try the page on your own computer before it is live, open a
 terminal in this folder, type `py -m http.server 8000` (on a Mac, `python3`
 in place of `py`), and open `http://localhost:8000/result/#` followed by the
 same answers.
 
-**The sums, in plain words.** Every figure is an estimate. Where the
-visitor typed their own rate or interest, that is used. Where they did not,
-a usual rate from the settings file is used, and the page says it is an
-estimate.
+Two more to try. Only savings (₹1,00,000 in a savings account; no loans):
+`name=Sana&sal=50000&exp=20000&sav=100000` shows ₹2,750 received and "Riba
+found in 1 of 5 areas". Nothing at all (no loans, no savings, the card paid in
+full): `name=Sana%20Fatima&sal=50000&exp=20000&cc_pay=Full%20bill%20every%20month`
+shows ₹0 and "Riba found in 0 of 5 areas". Put either after
+`https://purevesting.com/result/#`.
+
+**The sums, in plain words.** Every figure is an estimate. People type only
+what they remember, and the page works out the rest. Where a number is missing
+or does not fit the others, a usual rate from the settings file is used, and
+the page says it is an estimate.
 
 - *Riba you pay in a year* is the interest of the next 12 months.
-  A loan paid by EMI (home, personal, car or bike, business): the page works
-  back from the EMI, the months left and the yearly rate to what is still
-  owed, then adds up the next 12 months of interest. If the rate is empty (or
-  0), the usual rate is used: home 8.5%, personal 14%, car or bike 10%,
-  business 14%. An education loan: the amount owed (10.5% if no rate; with an
-  EMI, the interest while paying that EMI). A gold loan or a private lender:
-  the interest paid each month × 12. A loan app: 33% of the amount. A credit
-  card not paid in full: 42% of the amount. Pay later: 15% on what is left.
-  A loan from family: no interest, so it is clean and not counted.
+  **Home, personal, car or bike, education, loan app and business loans** are
+  told in four numbers: the amount taken, the EMI, the years in all and the
+  year it started.
+  1. *The rate* is worked out from the amount, the EMI and the years: the rate
+     at which that EMI, paid for that long, repays that amount. If it is not
+     a believable rate (settings: `rateBands`, for example 5% to 20% for a
+     home loan), the usual rate for that kind of loan is used: home 8.5%,
+     personal 14%, car or bike 10%, education 10.5%, business 14%, loan app
+     33%.
+  2. *What is left today*: the start year gives how many EMIs are paid (the
+     loan is taken to have started in June of that year); what is left is
+     worked back from the EMI, the EMIs still to pay and the rate. It is never
+     more than the amount taken.
+  3. *The riba* is the interest on that over the next 12 months.
+
+  When the numbers do not fit, the page does this (and says so, in words, in
+  Sources): an amount under ₹1,000 is read as lakhs (25 → ₹25,00,000, not for
+  a loan app) · an amount smaller than one EMI is ignored · an EMI too small
+  for the amount gets the usual rate · no start year, a start year in the
+  future, or a loan the dates say ended long ago is taken as half way through
+  · a loan the dates say ended less than 6 months ago still has its last EMI
+  (the form gives only the year) · years typed over 40 are taken as months
+  (240 → 20 years) · no years: worked out from the amount and the EMI · no EMI:
+  a usual EMI is worked out from the amount and the years · an amount only:
+  the whole amount at the usual rate · an education loan with no EMI yet: the
+  yearly rate on the amount · only an EMI, with nothing else: its interest
+  cannot be worked out, so it is listed as missing (the EMI still counts for
+  EMI pressure).
+
+  A gold loan or a private lender: the interest paid each month × 12. A credit
+  card: if it is paid in full every month, it has no interest and is shown as
+  clean; otherwise 42% of the amount not paid (no amount, no card interest).
+  Pay later: 15% on what is left. A loan from family: no interest, so it is
+  clean and not counted.
 - *Riba you receive in a year:* a savings account (the interest typed, or the
   balance × 2.75%), fixed deposits 7%, recurring deposits 6.7%, PPF 7.1%,
   Sukanya Samriddhi 8.2%, post office schemes 7.7%, sovereign gold bonds
@@ -1316,7 +1357,7 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
 
 | To change | Change it here |
 |---|---|
-| A rate (home loan 8.5%, FD 7%…), a limit, the date of the rates | `assets/calc/riba-settings.js`, then run the tests (`node --test tests/`): they say which expected figure moves |
+| A rate (home loan 8.5%, FD 7%…), a limit, the believable-rate limits for a loan (`rateBands`), the date of the rates | `assets/calc/riba-settings.js`, then run the tests (`node --test tests/`): they say which expected figure moves |
 | **The full-plan link** (the button "Get my full Loan & Riba Free Plan") | `planLink` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the button opens /ask/ |
 | The code RIBA49, the ₹49, the 7 days | `couponCode`, `paidRupees`, `couponDays` in `assets/calc/riba-settings.js`; the words of the line are in `assets/tools/riba-words.js` |
 | How long the analysing screen shows | `analysingSeconds` in `assets/calc/riba-settings.js` |

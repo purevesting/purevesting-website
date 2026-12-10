@@ -324,7 +324,7 @@
   if (answers === null) {
     show('empty');
   } else {
-    var report = RibaCheck.analyse(answers, RibaSettings);
+    var report = RibaCheck.analyse(answers, RibaSettings, new Date());
     var view = RibaWords.build(report, RibaSettings, new Date());
     fillPage(view);
     setUpPdfButton(view);

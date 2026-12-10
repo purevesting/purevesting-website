@@ -33,11 +33,15 @@ var RibaSettings = {
 
 
   /* 2. RIBA YOU PAY — rates a year, in % ===================================
-     The first five are used only when the visitor leaves the rate box
-     empty (or types 0). The last three are one fixed rate on what is left
-     (loan app, unpaid credit card, buy now pay later). A gold loan and a
-     private lender have no rate here: the visitor types the interest they
-     pay each month. */
+     For the six loans the form describes with four numbers (the amount
+     taken, the EMI, the years in all, the year it started) the page works
+     the rate out from those numbers. The first five rates below, and the
+     loan app's, are used only when the numbers do not give a believable
+     rate: something is missing, the EMI is too small for the amount, the
+     amount was typed in lakhs, and so on. The credit card and pay-later
+     rates are one fixed rate on what is left. A gold loan and a private
+     lender have no rate here: the visitor types the interest they pay
+     each month. */
 
   rates: {
     homeLoan:      8.5,
@@ -70,6 +74,23 @@ var RibaSettings = {
        The yearly interest credited on the EPF balance. */
 
     epf: 8.25
+  },
+
+
+  /* 2b. A BELIEVABLE RATE, FOR LOANS WORKED OUT FROM THE FORM ==============
+     The page works a loan's rate out from the amount, the EMI and the
+     years. If the answer is outside these limits (lowest, highest, in % a
+     year) the visitor most likely remembered a number wrongly, so the
+     typical rate above is used instead and Sources says so. Same names as
+     the rates above. */
+
+  rateBands: {
+    homeLoan:      [5, 20],
+    personalLoan:  [8, 45],
+    carLoan:       [5, 25],
+    educationLoan: [5, 20],
+    businessLoan:  [8, 45],
+    loanApp:       [10, 150]
   },
 
 

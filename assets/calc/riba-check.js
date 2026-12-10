@@ -24,25 +24,45 @@
    RibaCheck.readAnswers(...) and so on; the tests load this same file with
    require().
 
-   EVERY FIGURE IS AN ESTIMATE. Where the visitor typed their own rate or
-   their own interest, that is used. Where they did not, a typical rate from
-   the settings file is used, and the loan is marked "estimated" so the page
-   can say so.
+   EVERY FIGURE IS AN ESTIMATE. People type only what they remember, and
+   this file works out the rest. Where a number is missing or does not fit
+   the others, a typical rate from the settings file is used and the loan
+   is marked "estimated" so the page can say so.
 
    THE SUMS, IN PLAIN WORDS
-     A loan paid by EMI (home, personal, car or bike, business)
-        What is still owed is worked back from the EMI, the months left and
-        the yearly rate:  owed = EMI × (1 − (1 + r)^−months) ÷ r,
-        where r is the rate for one month (yearly rate ÷ 12 ÷ 100). The
-        riba you pay is the interest on that over the next 12 months.
-     An education loan
-        The amount left is given. With an EMI, it is the interest over the
-        next 12 months while paying that EMI. With no EMI yet, it is the
-        yearly rate on the amount.
+     A loan told in four numbers (home, personal, car or bike, education,
+     loan app, business): the amount taken, the EMI, the years in all, and
+     the year it started.
+        1. The rate is worked out from the amount, the EMI and the years:
+           the rate at which that EMI, paid for that long, repays that
+           amount. If it is not a believable rate (settings: rateBands),
+           the typical rate for that kind of loan is used.
+        2. How much is left today: the start year gives how many EMIs have
+           been paid (the loan is taken to have started in June of that
+           year); what is left is worked back from the EMI, the EMIs still
+           to pay and the rate:  owed = EMI × (1 − (1 + r)^−months) ÷ r,
+           where r is the rate for one month (yearly rate ÷ 12 ÷ 100). It
+           is never more than the amount taken.
+        3. The riba you pay is the interest on that over the next 12 months.
+        When the numbers do not fit, it is handled like this:
+          the amount looks like lakhs (under ₹1,000)  read as lakhs
+          the amount is smaller than one EMI          the amount is ignored
+          the EMI is too small for the amount         typical rate
+          no start year, a start year in the future,
+            or the loan ended long ago by it          taken as half way
+          the loan ended less than 6 months ago
+            by the start year                         its last EMI is left
+          no years                                    worked out from the
+                                                      amount and the EMI
+          no EMI                                      a typical EMI is
+                                                      worked out
+          an education loan with no EMI yet           the yearly rate on
+                                                      the amount
      A gold loan or a private lender
         The visitor gives the interest they pay each month; × 12.
-     A loan app, an unpaid credit card, pay-later (BNPL)
-        One fixed yearly rate on what is left (33%, 42%, 15%).
+     An unpaid credit card, pay-later (BNPL)
+        One fixed yearly rate on what is left (42%, 15%). A card paid in
+        full every month has no interest: it is clean.
      A family loan
         No interest, so no riba. It is not counted.
      Riba you receive
@@ -77,9 +97,21 @@ var RibaCheck = (function () {
   // counted as 0, and listed in `unreadable`.
   var MOST_RUPEES = 1000000000000;
 
-  // A yearly rate above this (in %) is taken as a typing mistake. It is
-  // left out, so the typical rate is used, and listed in `unreadable`.
-  var HIGHEST_RATE = 100;
+  // A loan told in years: more than this many years is taken as months
+  // (240 → 20 years).
+  var MOST_YEARS = 40;
+
+  // A year number above this is a typing mistake.
+  var LATEST_YEAR_TYPED = 3000;
+
+  // A loan amount under this (₹1,000) is no real loan: it was typed in
+  // lakhs (25 → ₹25,00,000). Not for loan apps, whose loans can be small.
+  var SMALLEST_REAL_LOAN = 1000;
+  var LAKH = 100000;
+
+  // The form gives only the year a loan started, so the date is out by up to
+  // this many months either way.
+  var MONTHS_OF_DOUBT = 6;
 
   // The longest name shown. The name is only ever shown as plain text.
   var LONGEST_NAME = 30;
@@ -94,17 +126,21 @@ var RibaCheck = (function () {
   // Answers in rupees (or rupees a month, or a year: see the README).
   var AMOUNT_KEYS = [
     'sal', 'exp',
-    'home_emi', 'pl_emi', 'car_emi', 'edu_emi', 'edu_amt', 'gold_amt', 'gold_int',
-    'app_amt', 'app_emi', 'biz_emi', 'pvt_amt', 'pvt_int', 'cc_amt', 'bnpl_emi', 'fam_amt',
+    'home_amt', 'home_emi', 'pl_amt', 'pl_emi', 'car_amt', 'car_emi',
+    'edu_amt', 'edu_emi', 'app_amt', 'app_emi', 'biz_amt', 'biz_emi',
+    'gold_amt', 'gold_int', 'pvt_amt', 'pvt_int', 'cc_amt', 'bnpl_emi', 'fam_amt',
     'sav', 'sav_int', 'fd', 'rd', 'ppf', 'ssy', 'po', 'sgb', 'debt', 'mf', 'chit', 'lent',
     'epf', 'nps', 'lic', 'ulip', 'term', 'health', 'child', 'unk'
   ];
 
-  // Answers in months left.
-  var MONTH_KEYS = ['home_m', 'pl_m', 'car_m', 'biz_m', 'bnpl_m'];
+  // Answers in months left (pay-later only).
+  var MONTH_KEYS = ['bnpl_m'];
 
-  // Answers in per cent a year (all optional).
-  var RATE_KEYS = ['home_r', 'pl_r', 'car_r', 'edu_r', 'biz_r'];
+  // Answers in years: how long the loan is in all (may have a decimal: 0.5).
+  var YEAR_KEYS = ['home_yrs', 'pl_yrs', 'car_yrs', 'edu_yrs', 'app_yrs', 'biz_yrs'];
+
+  // Answers that are a year: the year the loan started (2023).
+  var START_KEYS = ['home_start', 'pl_start', 'car_start', 'edu_start', 'app_start', 'biz_start'];
 
 
   /* 3. READING THE LINK ==================================================== */
@@ -158,18 +194,20 @@ var RibaCheck = (function () {
     return looksLikeANumber ? parseFloat(text) : null;
   }
 
-  // The name for the greeting: control characters and < > taken out, spaces
-  // tidied, cut at 30 characters.
+  // The name for the greeting. The form asks for the full name; the page
+  // greets with the first word only. Control characters and < > are taken
+  // out, spaces tidied, cut at 30 characters.
   function cleanName(typed) {
     var name = String(typed === undefined || typed === null ? '' : typed)
       .replace(/[\u0000-\u001f\u007f<>]/g, ' ')
       .replace(/\s+/g, ' ')
-      .trim();
+      .trim()
+      .split(' ')[0];
     return name.length > LONGEST_NAME ? name.slice(0, LONGEST_NAME).trim() : name;
   }
 
   // "Are your funds and shares halal-screened?" The form's choices are
-  // "Yes, all", "Some", "No" and "Not sure". Gives back 'all', 'some',
+  // "Yes All Halal", "Some", "No" and "Not Sure". Gives back 'all', 'some',
   // 'no', 'unsure' — or '' when it was not answered.
   function readShariahAnswer(typed) {
     if (isBlank(typed)) return '';
@@ -181,20 +219,19 @@ var RibaCheck = (function () {
     return 'unsure';
   }
 
-  // "How do you pay your credit card?" It may be a number (what is paid each
-  // month) or words ("Full amount", "Minimum only", "Part"). Gives back
-  //   { kind: 'amount' | 'full' | 'minimum' | 'part' | 'unsure' | '',
-  //     amount: rupees a month, only for kind 'amount' }
+  // "How do you pay your credit card?" The form's choices are "Full bill
+  // every month", "Only the minimum due", "Part of the bill" and "It
+  // changes every month". Gives back { kind } where kind is
+  //   'full'     no card interest: the card is clean
+  //   'minimum' | 'part' | 'changes'   interest is charged on what is left
+  //   ''         not answered
   function readCardPay(typed) {
-    if (isBlank(typed)) return { kind: '', amount: 0 };
-    if (saysNone(typed)) return { kind: '', amount: 0 };
-    var amount = numberIn(typed, /[,\s₹]/g);
-    if (amount !== null) return { kind: 'amount', amount: amount > MOST_RUPEES ? 0 : amount };
+    if (isBlank(typed) || saysNone(typed)) return { kind: '' };
     var text = String(typed).toLowerCase();
-    if (/more than|part|some/.test(text)) return { kind: 'part', amount: 0 };
-    if (/min/.test(text)) return { kind: 'minimum', amount: 0 };
-    if (/full|whole|total|clear|complete/.test(text)) return { kind: 'full', amount: 0 };
-    return { kind: 'unsure', amount: 0 };
+    if (/more than|part|some/.test(text)) return { kind: 'part' };
+    if (/min/.test(text)) return { kind: 'minimum' };
+    if (/full|whole|total|clear|complete/.test(text)) return { kind: 'full' };
+    return { kind: 'changes' };
   }
 
   // Everything the page needs from the link. Gives back:
@@ -202,7 +239,7 @@ var RibaCheck = (function () {
   //   name        the cleaned name ('' when there is none)
   //   num         every number, 0 when missing: num.sal, num.home_emi, …
   //   mfShariah   'all' | 'some' | 'no' | 'unsure' | ''
-  //   cardPay     { kind, amount } (see readCardPay)
+  //   cardPay     { kind } (see readCardPay)
   //   unreadable  the names of answers that were typed but are not a plain
   //               number (or are far too big). They count as 0.
   function readAnswers(link) {
@@ -212,7 +249,7 @@ var RibaCheck = (function () {
       name: '',
       num: {},
       mfShariah: '',
-      cardPay: { kind: '', amount: 0 },
+      cardPay: { kind: '' },
       unreadable: []
     };
 
@@ -241,8 +278,11 @@ var RibaCheck = (function () {
     MONTH_KEYS.forEach(function (key) {
       answers.num[key] = Math.min(MAX_MONTHS_LEFT, Math.round(readNumber(key, /[,\s]/g, MOST_RUPEES)));
     });
-    RATE_KEYS.forEach(function (key) {
-      answers.num[key] = readNumber(key, /[,\s%]/g, HIGHEST_RATE);
+    YEAR_KEYS.forEach(function (key) {
+      answers.num[key] = readNumber(key, /[,\s]/g, 1000);
+    });
+    START_KEYS.forEach(function (key) {
+      answers.num[key] = readNumber(key, /\s/g, LATEST_YEAR_TYPED);
     });
 
     answers.name = cleanName(typedValue('name'));
@@ -286,48 +326,168 @@ var RibaCheck = (function () {
   //   balance       what is still owed (0 when it could not be worked out)
   //   monthly       what is paid each month (0 when not given)
   //   rate          the yearly rate in % that was used
-  //   rateGiven     true when the visitor typed the rate
-  //   estimated     true when the rate is a typical one, not the visitor's
+  //   rateGiven     true when the visitor gave the interest (gold, private)
+  //   rateWorked    true when the rate was worked out from the visitor's
+  //                 amount, EMI and years
+  //   estimated     true when something was guessed: a typical rate, or
+  //                 the start year
   //   interestYear  the riba paid over the next 12 months
   //   missing       '' when all is well; otherwise what was left out so
-  //                 the interest could not be worked out: 'months', 'emi',
-  //                 'amount' or 'interest'
+  //                 the interest could not be worked out: 'details',
+  //                 'months', 'emi', 'amount' or 'interest'
+  //   adjusted      a list of the ways the numbers were put right, for
+  //                 Sources: 'lakhs', 'amount', 'rate', 'dates', 'emi'
 
-  // Home, personal, car or bike, business: EMI, months left, optional rate.
-  function emiLoan(id, emi, monthsLeft, typedRate, defaultRate) {
-    if (!(emi > 0) && !(monthsLeft > 0)) return null;
-    var rateGiven = typedRate > 0;
-    var rate = rateGiven ? typedRate : defaultRate;
-    var loan = {
-      id: id, balance: 0, monthly: emi, rate: rate,
-      rateGiven: rateGiven, estimated: !rateGiven, interestYear: 0, missing: ''
-    };
-    if (emi > 0 && monthsLeft > 0) {
-      loan.balance = balanceFromEmi(emi, monthsLeft, rate);
-      loan.interestYear = interestOver(loan.balance, emi, rate, 12);
-    } else {
-      loan.missing = emi > 0 ? 'months' : 'emi';
-    }
-    return loan;
+  /* 4a. SMALL STEPS FOR THE LOANS TOLD IN FOUR NUMBERS ===================== */
+
+  // The EMI that repays `amount` in `months` months at a yearly rate in %.
+  function paymentFor(amount, months, ratePercent) {
+    var monthly = ratePercent / 1200;
+    if (monthly === 0) return amount / months;
+    return amount * monthly / (1 - Math.pow(1 + monthly, -months));
   }
 
-  // Education: the amount left, an EMI (may be 0 while the studies go on),
-  // optional rate.
-  function educationLoan(amountLeft, emi, typedRate, defaultRate) {
-    if (!(amountLeft > 0) && !(emi > 0)) return null;
-    var rateGiven = typedRate > 0;
-    var rate = rateGiven ? typedRate : defaultRate;
-    var loan = {
-      id: 'education', balance: amountLeft, monthly: emi, rate: rate,
-      rateGiven: rateGiven, estimated: !rateGiven, interestYear: 0, missing: ''
-    };
-    if (amountLeft > 0) {
-      loan.interestYear = emi > 0
-        ? interestOver(amountLeft, emi, rate, 12)
-        : amountLeft * rate / 100;
-    } else {
-      loan.missing = 'amount';
+  // How many months an EMI takes to repay `amount` at a yearly rate in %.
+  // 0 when the EMI does not even cover the interest.
+  function monthsToRepay(amount, emi, ratePercent) {
+    var monthly = ratePercent / 1200;
+    if (!(amount > 0) || !(emi > 0)) return 0;
+    if (monthly === 0) return Math.ceil(amount / emi);
+    if (emi <= amount * monthly) return 0;
+    return Math.ceil(-Math.log(1 - amount * monthly / emi) / Math.log(1 + monthly));
+  }
+
+  // The yearly rate (in %) at which `months` EMIs of `emi` repay `amount`.
+  // null when there is no believable answer: any of the three missing, the
+  // EMIs together are not even the amount, or the rate would be over 300%.
+  function rateFromEmi(amount, emi, months) {
+    if (!(amount > 0) || !(emi > 0) || !(months > 0)) return null;
+    if (emi * months <= amount) return null;
+    var low = 0;
+    var high = 0.25;
+    if (balanceFromEmi(emi, months, high * 1200) > amount) return null;
+    for (var step = 0; step < 60; step++) {
+      var middle = (low + high) / 2;
+      if (balanceFromEmi(emi, months, middle * 1200) > amount) low = middle; else high = middle;
     }
+    return (low + high) / 2 * 1200;
+  }
+
+  // The years the form gives, as whole months. 20 → 240. A number over 40 is
+  // taken as months (240 → 240). 0 when there is nothing believable.
+  function tenureMonths(years) {
+    if (!(years > 0)) return 0;
+    if (years > MOST_YEARS) return years <= MOST_YEARS * 12 ? Math.round(years) : 0;
+    return Math.max(1, Math.round(years * 12));
+  }
+
+  // The year the loan started: 2023, or "23" for 2023. 0 when there is no
+  // year, it is in the future, or it is not a year.
+  function startYearOf(typed, thisYear) {
+    var year = typed > 0 && typed < 100 ? typed + 2000 : typed;
+    return year >= 1970 && year <= thisYear ? Math.round(year) : 0;
+  }
+
+  // EMIs paid so far, taking the loan to have started in June of its start
+  // year (the form gives only the year).
+  function monthsSinceStart(year, today) {
+    return Math.max(0, (today.getFullYear() - year) * 12 + (today.getMonth() + 1 - 6));
+  }
+
+  /* 4b. THE LOANS TOLD IN FOUR NUMBERS ===================================== */
+
+  // Home, personal, car or bike, education, loan app, business. `prefix` is
+  // the start of their names in the link ('home' → home_amt, home_emi,
+  // home_yrs, home_start). Gives a loan (see the shape above) or null.
+  function termLoan(id, prefix, num, settings, today) {
+    var rateKey = { home: 'homeLoan', personal: 'personalLoan', car: 'carLoan', education: 'educationLoan',
+      business: 'businessLoan', loanApp: 'loanApp' }[id];
+    var adjusted = [];
+
+    // The amount: under ₹1,000 is lakhs (not for a loan app); an amount
+    // smaller than one EMI cannot be right and is ignored.
+    var emi = num[prefix + '_emi'];
+    var amount = num[prefix + '_amt'];
+    if (amount > 0 && id !== 'loanApp' && amount < SMALLEST_REAL_LOAN) {
+      amount = amount * LAKH;
+      adjusted.push('lakhs');
+    } else if (amount > 0 && emi > 0 && amount < emi) {
+      amount = 0;
+      adjusted.push('amount');
+    }
+    if (!(amount > 0) && !(emi > 0)) return null;
+
+    var months = tenureMonths(num[prefix + '_yrs']);
+    var gaveStart = num[prefix + '_start'] > 0;
+    var startYear = startYearOf(num[prefix + '_start'], today.getFullYear());
+
+    // The rate: from the visitor's own numbers, if it is a believable one.
+    var worked = rateFromEmi(amount, emi, months);
+    var band = settings.rateBands[rateKey];
+    var rateWorked = worked !== null && worked >= band[0] && worked <= band[1];
+    var rate = rateWorked ? worked : settings.rates[rateKey];
+    if (!rateWorked && amount > 0 && emi > 0 && months > 0) adjusted.push('rate');
+
+    var loan = {
+      id: id, balance: 0, monthly: emi, rate: rate, rateGiven: false,
+      rateWorked: rateWorked, estimated: true, interestYear: 0, missing: '', adjusted: adjusted
+    };
+
+    // An education loan whose EMI has not started: nothing is repaid yet,
+    // so the yearly rate on the amount.
+    if (id === 'education' && !(emi > 0)) {
+      loan.balance = amount;
+      loan.interestYear = amount * rate / 100;
+      return loan;
+    }
+
+    // No EMI: a typical one is worked out from the amount and the years.
+    // With no years either, the whole amount is taken as still owed.
+    if (!(emi > 0)) {
+      if (!(months > 0)) {
+        loan.balance = amount;
+        loan.interestYear = amount * rate / 100;
+        return loan;
+      }
+      emi = paymentFor(amount, months, rate);
+      loan.monthly = emi;
+      adjusted.push('emi');
+    }
+
+    // No years: how long the EMI takes to repay the amount.
+    if (!(months > 0)) {
+      months = amount > 0 ? Math.min(MAX_MONTHS_LEFT, monthsToRepay(amount, emi, rate)) : 0;
+      if (!(months > 0)) {
+        if (amount > 0) {
+          // The EMI does not even cover the interest: the amount stays.
+          loan.balance = amount;
+          loan.interestYear = amount * rate / 100;
+        } else {
+          loan.missing = 'details';
+        }
+        return loan;
+      }
+    }
+
+    // EMIs paid so far. The form gives only the year, so the date can be
+    // wrong by up to 6 months: a loan the dates say ended less than half a
+    // year ago still has its last EMI. No start year, a start year in the
+    // future, or a loan that ended long ago: taken as half way.
+    var paid = startYear > 0 ? monthsSinceStart(startYear, today) : months + MONTHS_OF_DOUBT;
+    var usedStart = startYear > 0 && paid < months + MONTHS_OF_DOUBT;
+    if (usedStart) {
+      paid = Math.min(paid, months - 1);
+    } else {
+      if (gaveStart) adjusted.push('dates');
+      paid = Math.floor(months / 2);
+    }
+    loan.estimated = !(rateWorked && usedStart);
+
+    var left = Math.max(1, months - paid);
+    var balance = balanceFromEmi(emi, left, rate);
+    if (amount > 0) balance = Math.min(balance, amount);
+    loan.balance = balance;
+    loan.interestYear = interestOver(balance, emi, rate, 12);
     return loan;
   }
 
@@ -347,8 +507,8 @@ var RibaCheck = (function () {
     };
   }
 
-  // Loan app, unpaid credit card: the amount left, what is paid each month
-  // (0 when not given), and one fixed yearly rate.
+  // Unpaid credit card: the amount left, what is paid each month (0 when
+  // not given), and one fixed yearly rate.
   function flatRateLoan(id, amountLeft, monthly, rate) {
     if (!(amountLeft > 0) && !(monthly > 0)) return null;
     return {
@@ -371,20 +531,22 @@ var RibaCheck = (function () {
     };
   }
 
-  // All the loans the visitor gave, in the order of the form.
-  function collectLoans(answers, rates) {
+  // All the loans the visitor gave, in the order of the form. A credit card
+  // paid in full every month has no interest, so it is not a loan here.
+  function collectLoans(answers, settings, today) {
     var num = answers.num;
+    var cardCarriesInterest = answers.cardPay.kind !== 'full' && num.cc_amt > 0;
     return [
-      emiLoan('home', num.home_emi, num.home_m, num.home_r, rates.homeLoan),
-      emiLoan('personal', num.pl_emi, num.pl_m, num.pl_r, rates.personalLoan),
-      emiLoan('car', num.car_emi, num.car_m, num.car_r, rates.carLoan),
-      educationLoan(num.edu_amt, num.edu_emi, num.edu_r, rates.educationLoan),
-      emiLoan('business', num.biz_emi, num.biz_m, num.biz_r, rates.businessLoan),
+      termLoan('home', 'home', num, settings, today),
+      termLoan('personal', 'pl', num, settings, today),
+      termLoan('car', 'car', num, settings, today),
+      termLoan('education', 'edu', num, settings, today),
+      termLoan('business', 'biz', num, settings, today),
       interestOnlyLoan('gold', num.gold_amt, num.gold_int),
       interestOnlyLoan('private', num.pvt_amt, num.pvt_int),
-      flatRateLoan('loanApp', num.app_amt, num.app_emi, rates.loanApp),
-      num.cc_amt > 0 ? flatRateLoan('card', num.cc_amt, answers.cardPay.amount, rates.creditCard) : null,
-      payLaterLoan(num.bnpl_emi, num.bnpl_m, rates.buyNowPayLater)
+      termLoan('loanApp', 'app', num, settings, today),
+      cardCarriesInterest ? flatRateLoan('card', num.cc_amt, 0, settings.rates.creditCard) : null,
+      payLaterLoan(num.bnpl_emi, num.bnpl_m, settings.rates.buyNowPayLater)
     ].filter(function (loan) { return loan !== null; });
   }
 
@@ -653,6 +815,8 @@ var RibaCheck = (function () {
   // The whole answer for the page.
   //   answers   from readAnswers(...)
   //   settings  the contents of assets/calc/riba-settings.js
+  //   today     a Date: it gives the year and month for "EMIs paid so far"
+  //             (the page passes new Date(); the tests pass a fixed day)
   // Gives back:
   //   name, salary, expenses, hasSalary
   //   loans            the loans (see section 4)
@@ -664,7 +828,8 @@ var RibaCheck = (function () {
   //   pressure         { monthlyPayments, percent, shown, light }
   //   differ           the "scholars differ" items (never in the total)
   //   premiumsPerYear  insurance premiums added up
-  //   familyLoan       the family loan amount (no interest, not counted)
+  //   familyLoan       the amount borrowed from family (no interest, not counted)
+  //   cardPaidInFull   true when the card is paid in full every month
   //   areas            the 5 areas in order: loans, savings, investments,
   //                    insurance, salary — each { id, light, … }
   //                    where light is 'red', 'amber' or 'green'
@@ -676,11 +841,12 @@ var RibaCheck = (function () {
   //   notes            [{ id: loan id, missing }] loans whose interest could
   //                    not be worked out
   //   unreadable       answers that could not be read (from readAnswers)
-  function analyse(answers, settings) {
+  function analyse(answers, settings, today) {
     var num = answers.num;
     var rates = settings.rates;
+    today = today || new Date();
 
-    var loans = collectLoans(answers, rates);
+    var loans = collectLoans(answers, settings, today);
     var ribaPay = Math.round(sumOf(loans, 'interestYear'));
     var monthlyPayments = sumOf(loans, 'monthly');
 
@@ -706,7 +872,8 @@ var RibaCheck = (function () {
         light: loans.length > 0 ? 'red' : 'green',
         interestYear: ribaPay,
         loanCount: loans.length,
-        familyLoan: num.fam_amt
+        familyLoan: num.fam_amt,
+        cardPaidInFull: answers.cardPay.kind === 'full'
       },
       {
         id: 'savings',
@@ -794,6 +961,7 @@ var RibaCheck = (function () {
       differ: differ,
       premiumsPerYear: premiumsPerYear,
       familyLoan: num.fam_amt,
+      cardPaidInFull: answers.cardPay.kind === 'full',
       areas: areas,
       areasWithRiba: areas.filter(function (area) { return area.light === 'red'; }).length,
       areasToAsk: areas.filter(function (area) { return area.light === 'amber'; }).length,

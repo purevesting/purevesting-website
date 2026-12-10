@@ -103,16 +103,16 @@ var RibaWords = (function () {
   // What each answer is called, for the line "We could not read …".
   var FIELD_NAMES = {
     sal: 'monthly salary', exp: 'monthly expenses',
-    home_emi: 'home loan EMI', home_m: 'home loan months left', home_r: 'home loan rate',
-    pl_emi: 'personal loan EMI', pl_m: 'personal loan months left', pl_r: 'personal loan rate',
-    car_emi: 'car or bike loan EMI', car_m: 'car or bike loan months left', car_r: 'car or bike loan rate',
-    edu_emi: 'education loan EMI', edu_amt: 'education loan amount left', edu_r: 'education loan rate',
+    home_amt: 'home loan amount', home_emi: 'home loan EMI', home_yrs: 'home loan years', home_start: 'home loan start year',
+    pl_amt: 'personal loan amount', pl_emi: 'personal loan EMI', pl_yrs: 'personal loan years', pl_start: 'personal loan start year',
+    car_amt: 'car or bike loan amount', car_emi: 'car or bike loan EMI', car_yrs: 'car or bike loan years', car_start: 'car or bike loan start year',
+    edu_amt: 'education loan amount', edu_emi: 'education loan EMI', edu_yrs: 'education loan years', edu_start: 'education loan start year',
+    app_amt: 'loan app amount', app_emi: 'loan app EMI', app_yrs: 'loan app years', app_start: 'loan app start year',
+    biz_amt: 'business loan amount', biz_emi: 'business loan EMI', biz_yrs: 'business loan years', biz_start: 'business loan start year',
     gold_amt: 'gold loan amount left', gold_int: 'gold loan interest a month',
-    app_amt: 'loan app amount left', app_emi: 'loan app EMI',
-    biz_emi: 'business loan EMI', biz_m: 'business loan months left', biz_r: 'business loan rate',
     pvt_amt: 'private lender amount left', pvt_int: 'private lender interest a month',
     cc_amt: 'unpaid credit card amount', bnpl_emi: 'pay-later EMI', bnpl_m: 'pay-later months left',
-    fam_amt: 'family loan', sav: 'savings account', sav_int: 'savings account interest',
+    fam_amt: 'family loan amount', sav: 'savings account', sav_int: 'savings account interest',
     fd: 'fixed deposits', rd: 'recurring deposits', ppf: 'PPF', ssy: 'Sukanya Samriddhi',
     po: 'post office schemes', sgb: 'gold bonds', debt: 'bonds and debt funds',
     mf: 'funds and shares', chit: 'chit fund', lent: 'money lent', epf: 'EPF', nps: 'NPS',
@@ -282,11 +282,12 @@ var RibaWords = (function () {
       var family = area.familyLoan > 0
         ? ' Your ' + rupees(area.familyLoan) + ' family loan has no interest, so it is clean.'
         : '';
-      if (area.light === 'green') return 'No loans with interest in your answers.' + family;
+      var card = area.cardPaidInFull ? ' Your credit card is paid in full every month, so it is clean.' : '';
+      if (area.light === 'green') return 'No loans with interest in your answers.' + family + card;
       var count = plural(area.loanCount, 'loan', 'loans');
       return (area.interestYear > 0
         ? 'You pay about ' + rupees(area.interestYear) + ' a year in interest on ' + count + '.'
-        : 'You have ' + count + ' with interest, but some details were missing.') + family;
+        : 'You have ' + count + ' with interest, but some details were missing.') + family + card;
     }
 
     if (area.id === 'savings') {
@@ -540,6 +541,7 @@ var RibaWords = (function () {
   /* 10. NOTES ABOUT INCOMPLETE ANSWERS ===================================== */
 
   var MISSING_WORDS = {
+    details: 'the amount and the years are missing',
     months: 'the months left are missing',
     emi: 'the EMI is missing',
     amount: 'the amount left is missing',
@@ -564,15 +566,24 @@ var RibaWords = (function () {
   /* 11. THE SOURCES, CLOSED AT THE BOTTOM ================================== */
 
   // "about 18% a year" for a gold loan or a private lender (worked back from
-  // the interest paid each month), "15% a year (the rate you gave)", or
-  // "8.5% a year (typical rate)".
+  // the interest paid each month), "8.3% a year (worked out from your
+  // numbers)", or "8.5% a year (typical rate)".
   function rateLabel(loan) {
     if (loan.id === 'gold' || loan.id === 'private') {
       return loan.rate > 0 ? 'about ' + Check.formatRate(loan.rate) + ' a year' : 'no rate';
     }
-    if (loan.rateGiven) return Check.formatRate(loan.rate) + ' a year (the rate you gave)';
+    if (loan.rateWorked) return Check.formatRate(loan.rate) + ' a year (worked out from your numbers)';
     return Check.formatRate(loan.rate) + ' a year (typical rate)';
   }
+
+  // The ways the visitor's numbers were put right, in words (Sources).
+  var ADJUSTED_WORDS = {
+    lakhs: 'the amount looked like lakhs, so it was read as lakhs',
+    amount: 'the amount was smaller than one EMI, so it was left out',
+    rate: 'your numbers did not give a believable rate, so the typical rate was used',
+    dates: 'the start year and the years did not fit, so the loan is taken as half way through',
+    emi: 'no EMI was given, so a typical EMI was worked out'
+  };
 
   // One line for the "How your numbers were worked out" part of Sources.
   function loanDetail(loan) {
@@ -583,9 +594,11 @@ var RibaWords = (function () {
         rateLabel(loan) + '), ' + rupees(loan.interestYear) + ' a year.';
     }
     // What is left on an EMI loan is worked back from the EMI, so it is "about".
-    var workedBack = loan.id === 'home' || loan.id === 'personal' || loan.id === 'car' || loan.id === 'business';
+    var workedBack = loan.id !== 'card' && loan.id !== 'payLater';
+    var changes = (loan.adjusted || []).map(function (id) { return ADJUSTED_WORDS[id]; });
     return name + ': ' + (workedBack ? 'about ' : '') + rupees(loan.balance) + ' left, ' + rateLabel(loan) +
-      ', interest in the next 12 months ' + rupees(loan.interestYear) + '.';
+      ', interest in the next 12 months ' + rupees(loan.interestYear) + '.' +
+      (changes.length > 0 ? ' Note: ' + changes.join('; ') + '.' : '');
   }
 
   function receivedDetail(item) {
@@ -613,17 +626,19 @@ var RibaWords = (function () {
       asOf: dateText(settings.ratesAsOf),
       asOfIso: settings.ratesAsOf,
       intro: 'These are typical rates, set by Purevesting. Your own lender’s or bank’s rate may be different. ' +
-        'Where you gave your own rate or your own interest, we used yours. Every figure here is an estimate.',
+        'For loans told in an amount, an EMI, years and a start year, we worked the rate out from your own numbers. ' +
+        'Where you gave your own interest (savings, gold loan, private lender), we used yours. Every figure here is an estimate.',
       rates: rateLines,
-      yourLoans: report.loans.map(loanDetail),
+      yourLoans: report.loans.map(loanDetail).concat(report.cardPaidInFull
+        ? ['Credit card: paid in full every month, so no interest.'] : []),
       yourSavings: report.received.map(receivedDetail),
       method: [
-        'Loans paid by EMI: what is left is worked back from your EMI, the months left and the rate. The riba is the interest in the next 12 months.',
-        'Education loan: the amount left you gave. With an EMI, the interest in the next 12 months. With no EMI yet, the yearly rate on the amount.',
+        'Home, personal, car or bike, education, loan app and business loans: from the amount you took, your EMI and the years in all, we work out the rate. From the start year we work out how many EMIs you have paid, and so what is left today. The riba is the interest in the next 12 months.',
+        'If your numbers do not fit together (the EMI is too small for the amount, the start year is in the future, the amount looks like lakhs, or something is missing), we use the typical rate for that kind of loan, or a sensible guess, and say so. An education loan with no EMI yet: the yearly rate on the amount.',
         'Gold loan and private lender: the interest you pay each month, times 12.',
-        'Loan app, unpaid credit card and pay-later (BNPL): the yearly rate on what is left. A family loan has no interest, so it is not counted.',
+        'Unpaid credit card and pay-later (BNPL): the yearly rate on what is left. A card paid in full every month has no interest. A family loan has no interest, so it is not counted.',
         'Riba you receive: the typical rate on each amount. For the savings account, the interest you gave for the last 12 months, if you gave it.',
-        'EMI pressure: all your monthly loan payments divided by your monthly salary. A credit card payment counts only if you gave an amount.',
+        'EMI pressure: all your monthly loan payments divided by your monthly salary. Credit card payments are not counted.',
         'Interest you could save: free money is salary, less expenses, less EMIs. Half of it goes each month to the loan with the highest rate, and every other EMI is paid as usual. This is compared, month by month, with paying only your EMIs.',
         'Where scholars differ (EPF, NPS, insurance and chit fund) is shown on its own and is not in your total.'
       ]

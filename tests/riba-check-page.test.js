@@ -10,7 +10,7 @@
    what the visitor READS and that nothing leaves the phone.
 
    What is checked:
-     1. Every answer name in the link is read (all 50 of them).
+     1. Every answer name in the link is read (all 57 of them).
      2. The words: the heading, the two cards, the five areas in their
         order, the locked plan and the coupon line, exactly as asked.
      3. The house rules, over every sentence the page can say: no advice
@@ -24,7 +24,7 @@
      5. Privacy: the service worker (sw.js) never answers for /result/, and
         the Riba Check scripts never use storage, the network or markup
         strings.
-     6. README.md has the test link and the Tally link, with all 50 names.
+     6. README.md has the test link and the Tally link, with all 57 names.
    Not published on the site (tests/ is in .assetsignore).
    ========================================================================== */
 
@@ -37,17 +37,18 @@ const vm = require('node:vm');
 const RibaCheck = require('../assets/calc/riba-check.js');
 const RibaSettings = require('../assets/calc/riba-settings.js');
 const RibaWords = require('../assets/tools/riba-words.js');
-const { ASHA_LINK, SIMPLE_LINK, FULL_LINK, ALL_KEYS } = require('./riba-test-link.js');
+const { ASHA_LINK, SIMPLE_LINK, FULL_LINK, ALL_KEYS, TEST_DAY } = require('./riba-test-link.js');
 
 const SITE = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 
-// The day the tests pretend it is, so the "Made on" line never changes.
-const TODAY = new Date(2026, 11, 8);
+// The day the tests pretend it is, so the "Made on" line never changes and
+// the loans' EMIs paid so far are always the same.
+const TODAY = TEST_DAY;
 
 // The words (the "view") for a link.
 function viewFor(link) {
-  const report = RibaCheck.analyse(RibaCheck.readAnswers(link), RibaSettings);
+  const report = RibaCheck.analyse(RibaCheck.readAnswers(link), RibaSettings, TODAY);
   return RibaWords.build(report, RibaSettings, TODAY);
 }
 
@@ -59,13 +60,18 @@ const LINKS = {
   // Nothing owed: the big number is the riba to give away.
   noLoans: 'name=Noor&sal=50000&exp=20000&sav=200000&fd=100000&rd=30000&epf=300000',
   // Loans, but no salary typed.
-  noSalary: 'name=Ali&home_emi=10000&home_m=100&fd=50000',
+  noSalary: 'name=Ali%20Khan&home_emi=10000&home_yrs=8&fd=50000',
   // Loans, but no free money left after expenses and EMIs.
-  noFreeMoney: 'name=Sara&sal=30000&exp=25000&pl_emi=8000&pl_m=24&pl_r=15',
+  noFreeMoney: 'name=Sara%20Ali&sal=30000&exp=25000&pl_amt=200000&pl_emi=8000&pl_yrs=3&pl_start=2025',
   // Only a family loan, with nothing else.
   familyOnly: 'name=Imran&sal=40000&exp=20000&fam_amt=80000',
   // Loan details left out.
-  halfFilled: 'name=Huda&sal=40000&exp=15000&home_emi=9000&car_m=24',
+  halfFilled: 'name=Huda&sal=40000&exp=15000&home_emi=9000&car_yrs=2',
+  // Numbers that do not fit: lakhs, a start year in the future, an EMI too small.
+  noFit: 'name=Zara%20Sheikh&sal=60000&exp=20000&home_amt=14&home_emi=12000&home_yrs=20&home_start=2031' +
+    '&pl_amt=1000000&pl_emi=3000&pl_yrs=20&pl_start=2020&cc_pay=Full%20bill%20every%20month',
+  // A person who has none of it.
+  noneEverywhere: 'name=Sana%20Fatima&sal=50000&exp=20000&home_emi=None&pl_emi=None&cc_pay=None&sav=None&fd=None',
   // Every funds answer.
   fundsSome: 'name=Yusuf&sal=70000&exp=30000&mf=100000&mf_sh=Not%20sure&nps=50000&child=12000'
 };
@@ -112,9 +118,17 @@ function everySentence() {
 
 /* 1. EVERY ANSWER NAME IS READ ============================================ */
 
-test('names: there are 50, with no repeats', () => {
-  assert.equal(ALL_KEYS.length, 50);
-  assert.equal(new Set(ALL_KEYS).size, 50);
+test('names: there are 57, with no repeats, and none of the old loan names is left', () => {
+  assert.equal(ALL_KEYS.length, 57);
+  assert.equal(new Set(ALL_KEYS).size, 57);
+  ['home_m', 'home_r', 'pl_m', 'pl_r', 'car_m', 'car_r', 'biz_m', 'biz_r', 'edu_r'].forEach((old) => {
+    assert.equal(ALL_KEYS.includes(old), false, old + ' was taken out of the form');
+  });
+  ['home', 'pl', 'car', 'edu', 'app', 'biz'].forEach((kind) => {
+    ['amt', 'emi', 'yrs', 'start'].forEach((ending) => {
+      assert.ok(ALL_KEYS.includes(kind + '_' + ending), kind + '_' + ending + ' is missing');
+    });
+  });
 });
 
 test('names: every answer name in the link is read by the page', () => {
@@ -124,9 +138,10 @@ test('names: every answer name in the link is read by the page', () => {
     } else if (key === 'mf_sh') {
       assert.equal(RibaCheck.readAnswers('mf_sh=Some').mfShariah, 'some', key);
     } else if (key === 'cc_pay') {
-      assert.equal(RibaCheck.readAnswers('cc_pay=Minimum%20only').cardPay.kind, 'minimum', key);
+      assert.equal(RibaCheck.readAnswers('cc_pay=Only%20the%20minimum%20due').cardPay.kind, 'minimum', key);
     } else {
-      // 12 is a fair amount, a fair number of months and a fair rate in %.
+      // 12 is a fair amount, a fair number of years and a fair start year (a
+      // number is read as typed; the loan sums clean it up later).
       const answers = RibaCheck.readAnswers(key + '=12');
       assert.equal(answers.found, true, key + ' is not read');
       assert.equal(answers.num[key], 12, key + ' is read as the wrong number');
@@ -148,15 +163,49 @@ test('words: the heading with no name is still a sentence', () => {
   assert.equal(view.heading.lead + view.heading.accent, 'Here is your Riba Check');
 });
 
+test('words: the greeting uses the first word of the full name', () => {
+  const heading = (link) => { const view = viewFor(link); return view.heading.lead + view.heading.accent; };
+  assert.equal(heading('name=Asha%20Khan&fd=1000'), 'Asha, here is your Riba Check');
+  assert.equal(heading('name=Mohammed%20Asif%20Ali%20Khan&fd=1000'), 'Mohammed, here is your Riba Check');
+  assert.equal(viewFor('name=Asha%20Khan&fd=1000').fileName, 'riba-check-asha.pdf');
+});
+
+test('words: a card paid in full every month is said to be clean, in the loans area and in Sources', () => {
+  const view = viewFor('name=Noor&sal=50000&cc_pay=Full%20bill%20every%20month&fd=1000');
+  const loansRow = view.areas.rows[0];
+  assert.equal(loansRow.light, 'green');
+  assert.match(loansRow.line, /credit card is paid in full every month, so it is clean/);
+  assert.ok(view.sources.yourLoans.some((line) => /Credit card: paid in full every month/.test(line)));
+});
+
+test('words: Sources says how each loan was worked out, and what was put right', () => {
+  const asha = viewFor(ASHA_LINK).sources.yourLoans.join(' ');
+  assert.match(asha, /Home loan: about ₹12,09,876 left, 8\.33% a year \(worked out from your numbers\)/);
+  assert.match(asha, /Personal loan: about ₹1,21,116 left, 17\.27% a year/);
+  const noFit = viewFor(LINKS.noFit).sources.yourLoans.join(' ');
+  assert.match(noFit, /looked like lakhs/);
+  assert.match(noFit, /start year and the years did not fit/);
+  assert.match(noFit, /did not give a believable rate, so the typical rate was used/);
+});
+
+test('words: every answer that can be unreadable has a name in plain words', () => {
+  const unreadable = viewFor('sal=x&exp=x&home_amt=x&home_yrs=x&home_start=x&edu_start=x&app_yrs=x&biz_amt=x');
+  assert.equal(unreadable.notes.length, 1);
+  assert.match(unreadable.notes[0], /monthly salary, monthly expenses, home loan amount, business loan amount, home loan years and 3 more/);
+  ALL_KEYS.filter((key) => key !== 'name' && key !== 'cc_pay' && key !== 'mf_sh').forEach((key) => {
+    assert.equal(typeof RibaWords.FIELD_NAMES[key], 'string', key + ' has no plain-words name');
+  });
+});
+
 test('words: the two cards, the total, and the percent of the salary (the test link)', () => {
   const view = viewFor(ASHA_LINK);
   assert.equal(view.pay.label, 'Riba you pay');
   assert.equal(view.get.label, 'Riba you receive');
-  assert.equal(view.pay.amount, '₹1,49,644');
+  assert.equal(view.pay.amount, '₹1,52,177');
   assert.equal(view.get.amount, '₹26,645');
   assert.equal(view.pay.unit, 'a year');
-  assert.equal(view.total.amount, '₹1,76,289');
-  assert.equal(view.total.share, '24.5% of your yearly salary');
+  assert.equal(view.total.amount, '₹1,78,822');
+  assert.equal(view.total.share, '24.8% of your yearly salary');
   assert.equal(view.pressure.percent, '33%');
   assert.equal(view.pressure.word, 'Medium');
 });
@@ -199,7 +248,7 @@ test('words: the button goes to the link in the settings file', () => {
 
 test('words: the coupon line follows the settings (amount, code and days)', () => {
   const changed = Object.assign({}, RibaSettings, { paidRupees: 99, couponCode: 'TEST99', couponDays: 3 });
-  const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed);
+  const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed, TODAY);
   const view = RibaWords.build(report, changed, TODAY);
   assert.equal(view.locked.coupon, 'Your ₹99 is adjusted — use code TEST99 within 3 days.');
 });
@@ -208,7 +257,7 @@ test('words: the big number is the saving when there are loans, and the riba to 
   const saving = viewFor(ASHA_LINK).save;
   assert.equal(saving.state, 'saving');
   assert.equal(saving.label, 'Interest you could save');
-  assert.equal(saving.amount, '₹10,92,651');
+  assert.equal(saving.amount, '₹10,20,425');
 
   const purify = viewFor(LINKS.noLoans).save;
   assert.equal(purify.state, 'purify');
@@ -619,7 +668,7 @@ test('README: it has the test link, in the "#" form, word for word', () => {
   );
 });
 
-test('README: it has the Tally link, "#" form and "?" form, with all 50 answer names in the form\'s order', () => {
+test('README: it has the Tally link, "#" form and "?" form, with all 57 answer names in the form\'s order', () => {
   const readme = read('README.md');
   const names = ALL_KEYS.map((key) => key + '=').join('&');
   assert.ok(readme.includes('https://purevesting.com/result/#' + names), 'the "#" Tally link is missing or its names differ');

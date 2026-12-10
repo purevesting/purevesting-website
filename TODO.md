@@ -1638,12 +1638,15 @@ decision only he can make.
       1. Open your Riba Check form in Tally → its settings → **Redirect on
          completion**.
       2. Paste the **`#` link** from README.md (section "How the Riba Check
-         result page works" → "What to paste in Tally"). It has all 50
-         names, each with an empty `=`.
+         result page works" → "What to paste in Tally"). It has all 57
+         names (the form changed on 10 Dec: each loan is now four numbers:
+         amount, EMI, years, start year), each with an empty `=`.
       3. After each `=`, type `@` and pick the question that holds that
          answer. README.md has a table of what each name holds. If the
          form has no such question, leave that `=` empty: the page counts
-         it as nothing.
+         it as nothing. A question nobody ticked comes through empty: also
+         nothing. `cc_pay` and `mf_sh` must hold exactly the choice words
+         listed in the README table.
       4. Your "monthly expenses" question should say **"not counting
          EMIs"**: the page takes the EMIs off itself, so an expense answer
          that already holds them counts them twice.
@@ -1655,11 +1658,12 @@ decision only he can make.
          the `#` one keeps the answers out of Cloudflare's address log.
          I could not test Tally from here.
       **D. Look at the page on your phone.** Open the test link (README.md,
-      "The test link"). You should see: "Asha, here is your Riba Check", ₹1,49,644
-      riba paid and ₹26,645 received in a year, ₹1,76,289 in all (24.5% of her
+      "The test link"). You should see: "Asha, here is your Riba Check", ₹1,52,177
+      riba paid and ₹26,645 received in a year, ₹1,78,822 in all (24.8% of her
       yearly salary), EMI pressure 33% (medium), "Riba found in 3 of 5
       areas", "Where scholars differ" with the EPF, three policies and the
-      chit fund, and "Interest you could save ₹10,92,651". Tap **Download my
+      chit fund, and "Interest you could save ₹10,20,425" (these drift a little each month:
+      the page counts EMIs paid up to today). Tap **Download my
       report (PDF)**: one A4 page should be saved. Open the page in a
       private tab with no link: you get the friendly message.
       **E. Words and choices I made — say if you want any the other way.**
@@ -1670,12 +1674,16 @@ decision only he can make.
       pressure bar; amber for "Scholars differ", the riba you receive and the
       middle of the pressure bar. I wrote both into site.css (section 2)
       and README.md. The riba you receive is amber, not red, so no return
-      is ever coloured red. (b) A rate box left empty, or 0, means "use the
-      usual rate"; so does an empty "interest paid on savings". (c) The
+      is ever coloured red. (b) There are no rate boxes any more: the page
+      works the rate out from amount, EMI and years, and uses the usual rate
+      when the numbers do not fit. An empty "interest paid on savings" also
+      means the usual rate. The start year is taken as June of that year;
+      a missing, future or long-ago-ended start is taken as half way; an
+      amount under ₹1,000 is read as lakhs; an education EMI of 0 means
+      the yearly rate on the amount. (c) The
       brief said "Buy now pay later"; the house rule bans the word "buy",
-      so the page says "Pay later (BNPL)". (d) A credit card counts in the
-      EMI pressure only when the person gave an amount they pay each month,
-      not when they said "Minimum only". (e) **Your typical rates differ
+      so the page says "Pay later (BNPL)". (d) A credit card is never counted in the
+      EMI pressure. "Full bill every month" shows the card as clean. (e) **Your typical rates differ
       from /loan-calculator/'s buttons in two places:** personal loan 14%
       here, 13% there; car or bike 10% here, 9.5% there. I used the numbers
       in your brief. Say if the calculator should match. (f) "Bonds and debt
