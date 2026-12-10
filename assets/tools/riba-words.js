@@ -530,6 +530,10 @@ var RibaWords = (function () {
        clean     has no loans and nothing to purify
      Someone with no loans never sees a "loan-free" line.
 
+     Only what the plan truly adds is hidden behind dots (the close dates,
+     zakat, where and when to give, the dates of the steps). A number the page
+     already shows in plain text is never blurred again.
+
      The date itself is never put on the page: the page shows only dots
      where the month goes ("●●●●●●● 20●●"). */
 
@@ -578,7 +582,7 @@ var RibaWords = (function () {
       return {
         lead: '',
         mask: '',
-        tail: rupees(report.ribaReceive) + ' of interest needs purification. Your full plan shows the exact amount, ' +
+        tail: rupees(report.ribaReceive) + ' of interest needs purification. Your full plan shows where and when to give it away, ' +
           'and what your zakat comes to.'
       };
     }
@@ -618,7 +622,7 @@ var RibaWords = (function () {
     }
     if (kind === 'purify') {
       return [
-        'The exact amount to purify, and how to give it away',
+        'Where and when to give your riba away',
         'Zakat on your savings, worked out',
         'Clean options for your savings',
         next
@@ -656,9 +660,8 @@ var RibaWords = (function () {
       report.loans.filter(function (loan) { return loan.id !== 'card'; }).slice(0, 4).forEach(function (loan) {
         rows.push({ label: LOAN_NAMES[loan.id] + ' closes', value: '●●● ' + MASK_YEAR });
       });
-      rows.push({ label: 'Extra each month', value: MASK_MONEY });
     } else {
-      if (kind === 'purify') rows.push({ label: 'To purify', value: MASK_MONEY });
+      if (kind === 'purify') rows.push({ label: 'Where and when to give it', value: '●●●●●●' });
       rows.push({ label: 'Zakat on your savings', value: MASK_MONEY });
       rows.push({ label: 'Clean options', value: '●●●●●' });
     }
@@ -712,6 +715,7 @@ var RibaWords = (function () {
         href: settings.callLink
       },
       coupon: coupon,
+      barLabel: 'Full plan',
       barButton: 'Get my full plan →',
       // The box at the end of the PDF.
       pdf: {

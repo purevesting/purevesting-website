@@ -233,11 +233,11 @@ test('words: each light has its own word, and the words are the three in the bri
 test('words: the full plan shows the two prices and the coupon line exactly as asked', () => {
   const pitch = viewFor(ASHA_LINK).pitch;
   assert.equal(pitch.plan.name, 'Loan & Riba Free Plan');
-  assert.equal(pitch.plan.price, '₹149');
+  assert.equal(pitch.plan.price, '₹' + RibaSettings.planPrice);
   assert.equal(pitch.plan.tag, 'Founding price');
   assert.equal(pitch.call.name, 'Plan + Call');
-  assert.equal(pitch.call.price, '₹499');
-  assert.match(pitch.call.tag, /30-minute call/);
+  assert.equal(pitch.call.price, '₹' + RibaSettings.callPrice);
+  assert.match(pitch.call.tag, new RegExp(RibaSettings.callMinutes + '-minute call'));
   assert.equal(pitch.coupon, 'Your ₹49 is adjusted — use code RIBA49 within 7 days.');
   assert.equal(pitch.barButton, 'Get my full plan →');
 });
@@ -255,16 +255,26 @@ test('words: the plan prices, call length and both links come from the settings 
   assert.equal(pitch.call.href, 'https://example.org/call');
   // The PDF link is a full address, whatever the setting looks like.
   assert.equal(pitch.pdf.href, 'https://purevesting.com/plan-x/');
-  assert.equal(RibaWords.build(RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), RibaSettings, TODAY), RibaSettings, TODAY).pitch.pdf.href,
-    'https://purevesting.com/ask/');
 });
 
-test('words: the settings file holds both prices and both links (still /ask/ until the Topmate links are given)', () => {
-  assert.equal(RibaSettings.planPrice, 149);
-  assert.equal(RibaSettings.callPrice, 499);
-  assert.equal(RibaSettings.callMinutes, 30);
-  assert.equal(RibaSettings.planLink, '/ask/');
-  assert.equal(RibaSettings.callLink, '/ask/');
+test('words: the settings file holds both prices, the call length and both links in a sensible shape', () => {
+  // Not the exact values: MAS changes them (the Topmate links, a new price).
+  ['planPrice', 'callPrice', 'callMinutes'].forEach((name) => {
+    assert.ok(Number.isInteger(RibaSettings[name]) && RibaSettings[name] > 0, name);
+  });
+  ['planLink', 'callLink'].forEach((name) => {
+    assert.match(RibaSettings[name], /^(\/|https:\/\/)\S+$/, name);
+  });
+  if (RibaSettings.planLink === '/ask/' || RibaSettings.callLink === '/ask/') {
+    console.log('Reminder: planLink and callLink are still /ask/. Put the Topmate links in assets/calc/riba-settings.js.');
+  }
+});
+
+test('page: the teaser link never changes the address (the answers live after the #)', () => {
+  const script = read('assets/tools/riba-check-page.js');
+  assert.match(script, /function setUpTeaserLink/);
+  assert.match(script, /event\.preventDefault\(\);\s*plan\.scrollIntoView/);
+  assert.match(script, /setUpTeaserLink\(\);/);
 });
 
 test('words: the coupon line follows the settings (amount, code and days)', () => {
@@ -294,6 +304,15 @@ test('pitch: Asha has loans, so she is teased with a locked loan-free date and h
   pitch.peek.rows.forEach((row) => assert.match(row.value, /●/, row.label));
 });
 
+test('pitch: the peek never blurs a number the page already shows in plain text', () => {
+  [ASHA_LINK, LINKS.noLoans, 'name=Sana&sal=50000&exp=20000'].forEach((link) => {
+    const view = viewFor(link);
+    view.pitch.peek.rows.forEach((row) => {
+      assert.equal(/Extra each month|To purify/.test(row.label), false, row.label);
+    });
+  });
+});
+
 test('pitch: the real loan-free date is never put into the words', () => {
   const view = viewFor(ASHA_LINK);
   const text = JSON.stringify(view.pitch);
@@ -313,9 +332,9 @@ test('pitch: someone with no loans never sees a loan-free line', () => {
   [purify, clean].forEach((pitch) => {
     assert.equal(/loan-free|close your loans|\bloans?\b/i.test(JSON.stringify([pitch.teaser, pitch.headline, pitch.sub, pitch.items, pitch.pdf.hook])), false, pitch.kind);
   });
-  assert.ok(purify.items.some((item) => /purify/.test(item)));
+  assert.ok(purify.items.some((item) => /give your riba away/.test(item)));
   assert.ok(clean.items.some((item) => /Zakat/.test(item)));
-  assert.equal(clean.items.some((item) => /purify/.test(item)), false);
+  assert.equal(clean.items.some((item) => /give your riba away/.test(item)), false);
 });
 
 test('pitch: loans but no free money (or no details) get a pitch with no loan-free date', () => {
@@ -375,10 +394,10 @@ test('page: the plan section uses only the site colour names (no colour codes in
 test('pitch: the PDF box has the personal line, the price, the code and a full web address', () => {
   const pdf = viewFor(ASHA_LINK).pitch.pdf;
   assert.match(pdf.hook, /loan-free by ●●●●●●● 20●●/);
-  assert.match(pdf.price, /₹149/);
+  assert.match(pdf.price, new RegExp('₹' + RibaSettings.planPrice));
   assert.match(pdf.coupon, /RIBA49/);
   assert.match(pdf.href, /^https:\/\/purevesting\.com\//);
-  assert.match(pdf.linkText, /purevesting\.com\/ask\//);
+  assert.match(pdf.linkText, /purevesting\.com\//);
 });
 
 test('words: the big number is the saving when there are loans, and the riba to give away when there are none', () => {

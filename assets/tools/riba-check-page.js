@@ -299,6 +299,28 @@
   }
 
 
+  /* 5b. THE TEASER LINK ==================================================== */
+
+  // "See what is inside" scrolls to the plan section. It must NOT change the
+  // address: the visitor's answers are in the part after # , and a link to
+  // #rc-plan would replace them, so a reload would show "We could not find
+  // your answers". So the click is stopped, and the page is scrolled by hand.
+  function setUpTeaserLink() {
+    var link = document.querySelector('.rc-teaser-link');
+    var plan = document.getElementById('rc-plan');
+    if (!link || !plan) return;
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      plan.scrollIntoView({ behavior: lessMotion ? 'auto' : 'smooth', block: 'start' });
+      var heading = plan.querySelector('h2');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    });
+  }
+
+
   /* 6. THE PHONE BAR ====================================================== */
 
   // The small "Get my full plan" bar on a phone. It shows once the visitor
@@ -384,6 +406,7 @@
     fillPage(view);
     setUpPdfButton(view);
     setUpPhoneBar();
+    setUpTeaserLink();
 
     if (lessMotion) {
       showResult(view);
