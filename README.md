@@ -1136,7 +1136,9 @@ work the same way:
   address does.
 
 Any answer can be missing or empty: it counts as 0 (a rate left empty means
-"use the usual rate"). Spaces, commas, a ₹ sign and a % sign inside a number
+"use the usual rate"). A money box that says "None", "Nil", "No" or
+"N/A" also counts as 0, with no complaint (a credit card question answered
+"None" means no card). Spaces, commas, a ₹ sign and a % sign inside a number
 are fine. An answer that cannot be read (letters where a number should be, a
 minus sign, more than ₹1,00,000 crore, a rate above 100) counts as 0 and the
 page says so under the five areas. With no answer in the link at all, the

@@ -168,6 +168,29 @@ test('link: answers that cannot be read count as 0 and are listed', () => {
   assert.equal(answers.num.ppf, 5000);
 });
 
+test('link: "None", "Nil", "No" or "N/A" in a money box is 0 and is not a mistake', () => {
+  const answers = readLink('sal=50000&home_emi=None&pl_emi=nil&fd=No&sav=N/A&epf=Not applicable&lic=no loan&cc_amt=None');
+  assert.equal(answers.found, true);
+  assert.deepEqual(answers.unreadable, []);
+  assert.equal(answers.num.sal, 50000);
+  assert.equal(answers.num.home_emi, 0);
+  assert.equal(answers.num.fd, 0);
+  assert.equal(answers.num.epf, 0);
+});
+
+test('link: the credit card question answered "None" means no card, "Full bill every month" means full', () => {
+  assert.deepEqual(readLink('cc_amt=0&cc_pay=None').cardPay, { kind: '', amount: 0 });
+  assert.deepEqual(readLink('cc_pay=No credit card').cardPay, { kind: '', amount: 0 });
+  assert.equal(readLink('cc_amt=40000&cc_pay=Full bill every month').cardPay.kind, 'full');
+  assert.equal(readLink('cc_amt=40000&cc_pay=Not sure').cardPay.kind, 'unsure');
+});
+
+test('link: a person who has nothing gets five clean areas and no riba', () => {
+  const report = reportFor('name=Sana&sal=50000&exp=20000&home_emi=None&cc_pay=None&sav=None&fd=None&mf=None&epf=None&lic=None');
+  assert.equal(report.ribaPay, 0);
+  assert.equal(report.ribaReceive, 0);
+});
+
 test('link: months are whole numbers, never more than 600', () => {
   const answers = readLink('home_m=179.6&pl_m=5000&car_m=abc&biz_m=0');
   assert.equal(answers.num.home_m, 180);

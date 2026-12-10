@@ -113,6 +113,16 @@ var RibaCheck = (function () {
     return String(typed === undefined || typed === null ? '' : typed).trim() === '';
   }
 
+  // A person who has nothing may tick or type "None", "Nil", "No" or "N/A"
+  // in a money box. That means 0, not "we could not read this". (Only used
+  // for money boxes and the credit card question; the choice about
+  // halal-screened funds keeps its own words, where "No" matters.)
+  // Shows on: the result page, any answer that is a number.
+  function saysNone(typed) {
+    return /^\s*(none|nil|no|n\/?a|not applicable|no\s+(loan|card|credit card|savings|investment|policy|insurance)s?|i\s+(do\s*not|don.?t)\s+have\s+(any|one|a card)?)\s*[.!]?\s*$/i
+      .test(String(typed === undefined || typed === null ? '' : typed));
+  }
+
   // "Mohammed%20Ali" → "Mohammed Ali"; "a+b" → "a b". A broken % code is
   // left as it was typed.
   function decodePart(part) {
@@ -177,6 +187,7 @@ var RibaCheck = (function () {
   //     amount: rupees a month, only for kind 'amount' }
   function readCardPay(typed) {
     if (isBlank(typed)) return { kind: '', amount: 0 };
+    if (saysNone(typed)) return { kind: '', amount: 0 };
     var amount = numberIn(typed, /[,\s₹]/g);
     if (amount !== null) return { kind: 'amount', amount: amount > MOST_RUPEES ? 0 : amount };
     var text = String(typed).toLowerCase();
@@ -215,6 +226,7 @@ var RibaCheck = (function () {
       var value = typedValue(key);
       if (isBlank(value)) return 0;
       answers.found = true;
+      if (saysNone(value)) return 0;
       var number = numberIn(value, ignore);
       if (number === null || number > biggest) {
         answers.unreadable.push(key);
