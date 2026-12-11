@@ -870,6 +870,8 @@ var RibaWords = (function () {
     build: build,
     dateText: dateText,
     LOAN_NAMES: LOAN_NAMES,
+    LOAN_PHRASES: LOAN_PHRASES,
+    RECEIVED_NAMES: RECEIVED_NAMES,
     FIELD_NAMES: FIELD_NAMES
   };
 
