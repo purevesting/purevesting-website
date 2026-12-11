@@ -1118,7 +1118,7 @@ noindex.
 result, the "no answers" message and the "no JavaScript" message) ·
 `assets/riba-check.css` (its look, classes `rc-…`) ·
 `assets/calc/riba-settings.js` (**the one file you edit**: every rate, the
-limits, the plan link, the coupon) · `assets/calc/riba-check.js` (the sums) ·
+limits, the plan link, the prices, the plan code, the coupon) · `assets/calc/riba-check.js` (the sums) ·
 `assets/tools/riba-words.js` (every sentence; the page and the PDF both read
 what it makes) · `assets/tools/riba-check-page.js` (the screen code) ·
 `assets/tools/riba-check-pdf.js` (the PDF) · `tests/riba-check.test.js`,
@@ -1392,7 +1392,9 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
 | To change | Change it here |
 |---|---|
 | A rate (home loan 8.5%, FD 7%…), a limit, the believable-rate limits for a loan (`rateBands`), the date of the rates | `assets/calc/riba-settings.js`, then run the tests (`node --test tests/`): they say which expected figure moves |
-| **The full-plan and plan + call links, and both prices** | `planLink`, `callLink`, `planPrice`, `callPrice`, `callMinutes` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the buttons open /ask/ |
+| **The full-plan and plan + call links, and both prices** | `planLink`, `callLink`, `planPrice`, `callPrice`, `callMinutes` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the buttons open /ask/. The page shows `planPrice` struck through, less `paidRupees`, and "You pay" the difference (149 − 49 = 100) |
+| **Show or hide the Plan + Call box** | `showCallOption` in `assets/calc/riba-settings.js`: `false` hides it (today), `true` shows it again |
+| **The plan code** | `planCodes` in `assets/calc/riba-settings.js` (see "How the full plan works") |
 | **The words of the pitch** (teaser, headline, what is inside, the peek) | `assets/tools/riba-words.js`, section 9 |
 | The code RIBA49, the ₹49, the 7 days | `couponCode`, `paidRupees`, `couponDays` in `assets/calc/riba-settings.js`; the words of the line are in `assets/tools/riba-words.js` |
 | How long the analysing screen shows | `analysingSeconds` in `assets/calc/riba-settings.js` |
@@ -1403,6 +1405,67 @@ The rates are typical rates, not the visitor's own. Check them every quarter
 (the small savings rates change each quarter) and the EPF rate every year;
 TODO.md, section 0b, has the list. After you change a rate, change
 `ratesAsOf` to that day: the page and the PDF show it.
+
+
+### How the full plan works
+
+/plan/ (11 Dec 2026): the **Loan & Riba Free Plan**, ₹149 (₹100 after the
+₹49 already paid for the Riba Check). Like /result/, it is worked out on the
+visitor's phone from the **same answers in the link**. Nothing is sent or
+kept. Not in the menu, not in `sitemap.xml`, marked noindex, never saved by
+`sw.js`.
+
+**The way people reach it.**
+1. On their result page they see the price: ~~₹149~~ − ₹49 already paid =
+   **you pay ₹100**, and the line "On Topmate, use code RIBA49 within 7 days".
+2. "Copy my result link" keeps their own result link (the phone's share
+   sheet, or a copy). Their result PDF also has "Open my result again" at
+   the bottom of each page, a link that can be tapped.
+3. "Get my full plan" opens Topmate in a **new tab**, so the result page
+   stays open behind it.
+4. After paying, Topmate shows the **plan code**. They go back to the result
+   page, type it in "Already paid? Open your plan", and the plan opens at
+   `/plan/#…their answers…&code=…`. Small letters and spaces do not matter.
+   Opening /plan/ without the code shows a code box; without answers, a
+   friendly "we could not find your answers".
+
+**What is in the plan.** The loan-free month and year, against paying only
+EMIs · the order to close the loans (costliest first) with the month each
+closes · a timeline chart (what is still owed, year by year, also as a table
+under "Read more") · total interest saved · what ₹1,000 more a month would
+do (when money is tight) · purification (the interest received in a year,
+item by item) · a zakat estimate for this year (savings, deposits,
+investments and gold bonds, less what is owed in the next 12 months, against
+the silver nisab of the day from `assets/data/prices.json`) · keeping
+savings clean (with links) · the next 3 steps with dates · a PDF of 2 to 3
+pages with the person's name. Someone with no loans gets no loan-free lines:
+only purification, zakat and clean savings. Someone with no money left is
+told so kindly, and still gets a path: when one loan closes, its EMI moves on
+to the next.
+
+**The files.** `plan/index.html` · `assets/riba-plan.css` (classes `rp-…`)
+· `assets/calc/riba-plan.js` (the sums: it uses the result page's own loan
+engine in `riba-check.js` and the zakat calculator's `zakat.js`, so the
+figures always agree) · `assets/tools/riba-plan-words.js` (every sentence)
+· `assets/tools/riba-plan-page.js` (the screen and the chart) ·
+`assets/tools/riba-plan-pdf.js` (the PDF; it borrows the PDF parts of
+`riba-check-pdf.js`) · `tests/riba-plan.test.js`.
+
+**The plan code.** In `assets/calc/riba-settings.js`:
+`planCodes: ['NOOR1211'],`. To start a new week's code, put it **first** and
+keep the old ones after it, so people who paid earlier can still open their
+plan: `planCodes: ['SABR1812', 'NOOR1211'],`. Delete a code only when you no
+longer want it to work. Use letters and numbers only.
+
+**Honest limits.** The code sits in a file anyone can read in the website's
+code, and someone who has paid could share their plan link (it holds the
+code). It is an honour lock, not a safe. A real lock needs a server that
+checks payments, which this site does not have.
+
+**What the zakat estimate leaves out.** Jewellery, cash at home and money
+owed to the person (the form does not ask); EPF (no zakat until received)
+and NPS (no fatwa found yet). PPF is counted at its balance. The plan says
+all of this under "Read more", and links to the zakat calculator.
 
 ### How /your-rights/ is kept right
 

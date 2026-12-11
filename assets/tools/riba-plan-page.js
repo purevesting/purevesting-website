@@ -315,6 +315,8 @@
     });
     byId('rp-saved').hidden = !view.saved;
     byId('rp-boost').hidden = !view.boost;
+    // With one of the two cards, it takes the whole row.
+    byId('rp-saved').parentNode.classList.toggle('rp-pair-one', !view.saved || !view.boost);
   }
 
   // Rows of "name … amount".

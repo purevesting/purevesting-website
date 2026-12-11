@@ -116,10 +116,16 @@ var RibaPlan = (function (Check, Zakat) {
 
   // The owed totals, one point a year (month 0, 12, 24 …) up to `months`,
   // and the last month itself when it does not fall on a year.
-  function yearlyPoints(planOwed, ownOwed, months, today) {
+  function yearlyPoints(planOwed, ownOwed, months, today, loanFreeMonth) {
     var points = [];
     for (var month = 0; month <= months; month += 12) points.push(month);
     if (points[points.length - 1] !== months) points.push(months);
+    // The loan-free month gets a point of its own, so the chart's line
+    // reaches zero exactly there (not at the next yearly point).
+    if (loanFreeMonth && loanFreeMonth < months && points.indexOf(loanFreeMonth) === -1) {
+      points.push(loanFreeMonth);
+      points.sort(function (a, b) { return a - b; });
+    }
     return points.map(function (month) {
       return {
         month: month,
@@ -178,7 +184,7 @@ var RibaPlan = (function (Check, Zakat) {
       interestPlan: withPlan.cumulative[compared.horizon],
       interestOwn: ownOnly.cumulative[compared.horizon],
       owedNow: withPlan.owed[0],
-      timeline: yearlyPoints(withPlan.owed, ownOnly.owed, chartMonths, today)
+      timeline: yearlyPoints(withPlan.owed, ownOnly.owed, chartMonths, today, planMonths)
     };
   }
 

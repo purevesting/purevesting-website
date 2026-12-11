@@ -317,7 +317,7 @@ test('page: the scripts load in this order, and every file is there', () => {
 test('page: every place the script fills exists in the page', () => {
   const script = read('assets/tools/riba-plan-page.js');
   const ids = [...script.matchAll(/byId\('([a-z0-9-]+)'\)/g)].map((match) => match[1]);
-  const listed = [...script.matchAll(/'(rp-[a-z0-9-]+)'/g)].map((match) => match[1]).filter((id) => !/^rp-(part|tone|dot|key|tile|loan|place|rate|owed|dates?|small|row|step|link|clean|pdf-open|chart-svg|grid|axis|tick|area|line|end)/.test(id) || ids.includes(id));
+  const listed = [...script.matchAll(/'(rp-[a-z0-9-]+)'/g)].map((match) => match[1]).filter((id) => !/^rp-(part|pair|tone|dot|key|tile|loan|place|rate|owed|dates?|small|row|step|link|clean|pdf-open|chart-svg|grid|axis|tick|area|line|end)/.test(id) || ids.includes(id));
   new Set(ids.concat(listed)).forEach((id) => {
     if (id.indexOf('rp-') !== 0) return;
     assert.ok(PLAN_HTML.includes('id="' + id + '"'), id + ' is missing from plan/index.html');

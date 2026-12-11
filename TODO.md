@@ -487,6 +487,25 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       `assets/site.css` (comments: where `--forest` and `--amber` are now
       used), tests, README.md, this file. What is left for MAS: the Topmate
       links (item 45, B).
+- [x] **Extra, 11 Dec 2026: the full plan, /plan/ (₹149 "Loan & Riba Free
+      Plan")** — MAS asked. On the branch claude/blissful-lamport-heebeu,
+      **not live** until MAS says "go live". The result page now shows
+      ~~₹149~~ − ₹49 already paid = "You pay ₹100", opens Topmate in a new
+      tab, has "Copy my result link" and the plan code box; the Plan + Call
+      box is hidden (`showCallOption: false`), not deleted. The result PDF
+      has "Open my result again" on every page. /plan/ opens with a right
+      code (`planCodes`) and shows: loan-free date, order to close loans,
+      timeline chart, interest saved, purification, zakat estimate, clean
+      savings, 3 dated steps, and a 2 to 3 page PDF with the name. Checked
+      with Asha, heavy loans, savings only and no money left, against a
+      separate Python calculation (all figures match). Files:
+      `plan/index.html`, `assets/riba-plan.css`, `assets/calc/riba-plan.js`,
+      `assets/tools/riba-plan-words.js`, `assets/tools/riba-plan-page.js`,
+      `assets/tools/riba-plan-pdf.js`, `tests/riba-plan.test.js`, and
+      changes to the result page's files, `riba-settings.js`, `sw.js`,
+      `scripts/build_site.py`, `assets/site.css` (comments), README.md
+      ("How the full plan works"), this file. What is left for MAS: section
+      0, item 45, part G.
 - [ ] **2.6 Check-up page**
 - [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
       claude/quirky-wozniak-qyghc6 (the branch this session was given).
@@ -1652,6 +1671,21 @@ decision only he can make.
       are `planPrice` and `callPrice` just above. Until you do, both buttons
       open /ask/, so nobody is stuck. The tests print a reminder
       while it is still /ask/.
+      **G. The full plan, ₹149 (added 11 Dec).** In Topmate:
+      1. Make the "Loan & Riba Free Plan" service at ₹149, and a discount
+         code **RIBA49** for ₹49 off, valid 7 days.
+      2. In the service's "message after booking" (the confirmation note),
+         paste this, with this week's code:
+         "JazakAllah khair! Your plan code is NOOR1211. Go back to your Riba
+         Check result page (the same link, or tap "Open my result again" in
+         your PDF), scroll to "Already paid? Open your plan", type the code
+         and tap "Open my plan". Lost your link? Write to
+         salam@purevesting.com."
+      3. Copy the service's link and put it in `planLink` (part B).
+      4. Each week: think of a new code, put it **first** in `planCodes` in
+         assets/calc/riba-settings.js (keep the old ones after it), and
+         change the Topmate message to the new code.
+      5. To show the Plan + Call box again: `showCallOption: true`.
       **C. Connect Tally.**
       1. Open your Riba Check form in Tally → its settings → **Redirect on
          completion**.

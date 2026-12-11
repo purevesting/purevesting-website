@@ -125,7 +125,8 @@ var RibaSettings = {
 
   /* THE FULL PLAN: names, prices and links ================================
      Shows on: /result/ (the teaser near the top, the green plan section, the
-     phone's "Get my full plan" bar) and at the end of the PDF.
+     phone's "Get my full plan" bar), at the end of the PDF, and /plan/ (the
+     full plan itself, opened with the plan code).
      Change a price or a link here and every place follows. Prices are in
      rupees, plain numbers (149, not "₹149"). */
 
@@ -160,8 +161,11 @@ var RibaSettings = {
   // PUT YOUR "PLAN + CALL" LINK HERE (same idea as above).
   callLink: '/ask/',
 
-  // The line under that button: "Your ₹49 is adjusted — use code RIBA49
-  // within 7 days." Change the words of the line in assets/tools/riba-words.js.
+  // What was already paid for the Riba Check, and the Topmate code that
+  // takes it off. The result page shows ₹149 struck through, "− ₹49 already
+  // paid" and "You pay ₹100" (planPrice − paidRupees), and under the button:
+  // "On Topmate, use code RIBA49 within 7 days: ₹149 becomes ₹100."
+  // Change the words of the line in assets/tools/riba-words.js.
   paidRupees: 49,
   couponCode: 'RIBA49',
   couponDays: 7

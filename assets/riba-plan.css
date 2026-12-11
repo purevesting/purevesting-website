@@ -428,7 +428,7 @@
   .rp-tile-value { font-size: 1.6rem; }
   .rp-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
   .rp-order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-pair:not(.rp-pair-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rp-clean { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rp-chart-card { padding: var(--space-5); }
