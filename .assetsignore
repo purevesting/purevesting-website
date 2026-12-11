@@ -24,7 +24,11 @@ requirements.txt
 # Folders for planning, building and testing the site, not for visitors.
 # Some don't exist yet: listing them now means nothing put in them can
 # ever go live by mistake.
-plan/
+# plan/: kept off, EXCEPT plan/index.html, which is the full plan page
+# (/plan/, the ₹149 "Loan & Riba Free Plan", 11 Dec 2026). Any other file
+# put in plan/ still never goes live.
+/plan/*
+!/plan/index.html
 # Only the data/ folder at the top (NSE's files, the history). The "/" in
 # front ties it to the top: without it, assets/data/ (the gold and silver
 # rates the pages read, step 1.1) would be kept off the site too.
