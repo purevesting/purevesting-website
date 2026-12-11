@@ -151,7 +151,8 @@ ANSWER_QUESTION_MAX = 80                       # letters in "q"
 
 # Pages that need no pv-answer block: nobody searches for them. (A block on
 # one of them is still read.)
-NO_ANSWER_NEEDED = ("404.html", "offline/index.html", "search/index.html", "start/index.html", "result/index.html")
+NO_ANSWER_NEEDED = ("404.html", "offline/index.html", "search/index.html", "start/index.html", "result/index.html",
+                    "plan/index.html")
 
 # PEOPLE ASKED (step 2.7): the file, its columns and its limits.
 ASKED_FILE = "data/asked.csv"

@@ -41,7 +41,8 @@
      leave the phone, so there is nothing else to fetch.
    - The Riba Check result page (/result/, since the Riba Check): never
      saved and never touched. Its link carries the visitor's own answers, and
-     a saved copy would keep them on the phone.
+     a saved copy would keep them on the phone. The full plan (/plan/) is
+     left alone in the same way.
    - Fonts and images: the saved copy at once (they almost never change),
      and a fresh copy is fetched quietly in the background for next time.
    - Anything on another website (YouTube thumbnails, Beehiiv, the form
@@ -174,6 +175,9 @@ self.addEventListener('fetch', function (event) {
   // this file never saves it and never answers for it. The browser goes to
   // the internet as usual. (/result/ is not in the saved list above.)
   if (url.pathname === '/result' || url.pathname.indexOf('/result/') === 0) return;
+  // The full plan (/plan/) is the same: its link holds the answers and the
+  // plan code, so it is never saved either.
+  if (url.pathname === '/plan' || url.pathname.indexOf('/plan/') === 0) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(page(event));

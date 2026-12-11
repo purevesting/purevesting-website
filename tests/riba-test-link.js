@@ -64,4 +64,18 @@ const ALL_KEYS = [
   'epf', 'nps', 'lic', 'ulip', 'term', 'health', 'child', 'unk'
 ];
 
-module.exports = { ASHA_LINK, SIMPLE_LINK, FULL_LINK, ALL_KEYS, TEST_DAY };
+// THE FULL PLAN'S TEST PEOPLE (tests/riba-plan.test.js), next to Asha:
+// heavy loans, savings only (no loans), and no money left each month.
+const HEAVY_LINK =
+  'name=Imran%20Shaikh&sal=95000&exp=25000' +
+  '&home_amt=3500000&home_emi=30000&home_yrs=20&home_start=2022' +
+  '&car_amt=800000&car_emi=17000&car_yrs=5&car_start=2024' +
+  '&pl_amt=400000&pl_emi=13000&pl_yrs=3&pl_start=2025' +
+  '&app_amt=40000&app_emi=7500&app_yrs=1&app_start=2026' +
+  '&cc_amt=120000&cc_pay=Part%20of%20the%20bill&sav=40000';
+const SAVINGS_LINK = 'name=Sana%20Fatima&sal=50000&exp=20000&sav=150000&fd=200000&mf=60000&mf_sh=Yes%20All%20Halal';
+const TIGHT_LINK =
+  'name=Faisal%20Khan&sal=40000&exp=30000&pl_amt=300000&pl_emi=9000&pl_yrs=3&pl_start=2025' +
+  '&cc_amt=50000&cc_pay=Only%20the%20minimum%20due&gold_amt=80000&gold_int=1200&sav=20000';
+
+module.exports = { ASHA_LINK, SIMPLE_LINK, FULL_LINK, ALL_KEYS, TEST_DAY, HEAVY_LINK, SAVINGS_LINK, TIGHT_LINK };

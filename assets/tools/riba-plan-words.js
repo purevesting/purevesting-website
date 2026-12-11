@@ -181,7 +181,7 @@ var RibaPlanWords = (function (Check, Words) {
       title: 'The order to close your loans',
       intro: intro,
       planHeading: plan.kind === 'tight' ? 'With EMIs moved on' : 'With your plan',
-      ownHeading: 'Paying only EMIs',
+      ownHeading: 'EMIs only',
       rows: rows,
       missing: missing,
       family: family
@@ -210,6 +210,9 @@ var RibaPlanWords = (function (Check, Words) {
       ownLabel: 'Paying only EMIs',
       points: loans.timeline,
       max: max,
+      // Where the gold "loan-free" dot goes on the chart (none if never).
+      endMonth: loans.planDate ? loans.planMonths : null,
+      endLabel: loans.planDate ? 'Loan-free: ' + loans.planDate.short : '',
       tableTitle: 'Year by year: what you still owe',
       rows: loans.timeline.map(function (point) {
         return { label: point.label, plan: rupees(point.plan), own: rupees(point.own) };
@@ -437,7 +440,43 @@ var RibaPlanWords = (function (Check, Words) {
       'Zakat: worked out with the zakat calculator’s own maths and its starting answers, against the silver nisab (612.36 g) at IBJA’s rate' +
         (plan.zakat.asOf ? ' of ' + dateWords(plan.zakat.asOf) : '') + '.'
     ];
-    return { title: 'Sources', method: method, asOf: settings.ratesAsOf };
+    return { title: 'Sources', method: method, asOf: settings.ratesAsOf, asOfWords: dateWords(settings.ratesAsOf) };
+  }
+
+
+  /* 11b. THE CHART'S SCALE (the page and the PDF draw the same chart) ===== */
+
+  // ₹14,74,991 → "₹14.7L" (for the chart's side, where room is short).
+  function shortRupees(amount) {
+    function oneDecimal(number) { return (Math.round(number * 10) / 10).toString(); }
+    if (amount >= 10000000) return '₹' + oneDecimal(amount / 10000000) + ' Cr';
+    if (amount >= 100000) return '₹' + oneDecimal(amount / 100000) + 'L';
+    if (amount >= 1000) return '₹' + Math.round(amount / 1000) + 'K';
+    return '₹' + Math.round(amount);
+  }
+
+  // The size of one step on the chart's side: 1, 2, 2.5 or 5 times a power
+  // of ten, at least `rough`. Four steps make the top of the chart.
+  function niceStep(rough) {
+    if (!(rough > 0)) return 1;
+    var power = Math.pow(10, Math.floor(Math.log(rough) / Math.LN10));
+    var steps = [1, 2, 2.5, 5, 10];
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i] * power >= rough - 1e-9) return steps[i] * power;
+    }
+    return 10 * power;
+  }
+
+  // Which of `count` points get a date under them: at most `most`, the
+  // first, the last and evenly in between.
+  function pickTicks(count, most) {
+    var picks = [];
+    if (count <= most) {
+      for (var j = 0; j < count; j++) picks.push(j);
+      return picks;
+    }
+    for (var i = 0; i < most; i++) picks.push(Math.round(i * (count - 1) / (most - 1)));
+    return picks;
   }
 
 
@@ -472,7 +511,10 @@ var RibaPlanWords = (function (Check, Words) {
   return {
     build: build,
     duration: duration,
-    dateWords: dateWords
+    dateWords: dateWords,
+    shortRupees: shortRupees,
+    niceStep: niceStep,
+    pickTicks: pickTicks
   };
 
 })(

@@ -1,0 +1,435 @@
+/* ==========================================================================
+   PUREVESTING — THE FULL PLAN PAGE ("Loan & Riba Free Plan")
+   Save at:  /assets/riba-plan.css
+   Shows on: /plan/ only (the full plan, opened with the plan code). Linked
+   after /assets/site.css, so it can use everything there.
+
+   Every colour, font and gap below comes from site.css section 2 by its
+   name. There is no colour code in this file.
+
+   Class names all start with "rp-" (Riba Plan), so none can clash with
+   another page.
+
+   CONTENTS
+     1. The states: code box, plan, no answers
+     2. The top: deep green, the four figures, the buttons
+     3. Your money each month: the bar
+     4. The order to close your loans
+     5. The timeline chart, its table, interest saved
+     6. Purification and zakat
+     7. Keeping savings clean, and the 3 steps
+     8. Bigger screens
+   ========================================================================== */
+
+
+/* 1. THE STATES ===========================================================
+   Shows on: /plan/ — one at a time (the page's script decides). A class
+   that sets "display" would win over "hidden", so this makes "hidden"
+   always win on this page. */
+
+.rp-page [hidden] { display: none !important; }
+
+.rp-gate-card {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.rp-gate-card .icon { margin-bottom: var(--space-4); }
+.rp-gate-card h1 { font-size: 1.75rem; }
+.rp-gate-card p { margin-left: auto; margin-right: auto; }
+.rp-gate-card .button { margin-top: var(--space-2); }
+
+.rp-gate-form { margin: var(--space-5) 0; text-align: left; }
+.rp-gate-form label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
+.rp-gate-row { display: flex; gap: var(--space-2); }
+.rp-gate-row .button { flex: none; margin-top: 0; }
+
+.rp-gate-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap-main);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rp-gate-row input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-color: var(--green); }
+.rp-gate-row input[aria-invalid="true"] { border-color: var(--danger); }
+.rp-gate-status { min-height: 1.5em; margin: var(--space-2) 0 0; color: var(--danger-ink); font-weight: 600; }
+
+
+/* 2. THE TOP ==============================================================
+   Shows on: /plan/ — a deep green band with gold, like the plan section on
+   /result/. The title, the one-line answer, then up to four figures. */
+
+.rp-hero {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.rp-hero h1 { color: var(--forest-text); margin: 0 0 var(--space-3); }
+/* The title gets the focus when the plan opens (for screen readers); it
+   is not a thing to tap, so no focus ring is drawn around it. */
+.rp-hero h1:focus { outline: none; }
+
+.rp-eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--amber);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rp-lead { margin: 0 0 var(--space-5); color: var(--forest-text); font-size: 1.1rem; }
+
+.rp-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.rp-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--forest-text-2);
+  border-radius: var(--radius-sm);
+}
+
+.rp-tile-label { color: var(--forest-text-2); font-size: 0.85rem; font-weight: 600; }
+
+.rp-tile-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* The first tile (the loan-free date, or the main figure) has a gold edge. */
+.rp-tile:first-child { border: 2px solid var(--amber); }
+.rp-tone-gold .rp-tile-value { color: var(--amber); }
+.rp-tone-green .rp-tile-value,
+.rp-tone-plain .rp-tile-value { color: var(--forest-text); }
+.rp-tone-amber .rp-tile-value { color: var(--amber-soft); }
+.rp-tone-sky .rp-tile-value { color: var(--sky-soft); }
+
+.rp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.rp-hero .rp-gold-button {
+  min-height: var(--tap-main);
+  border: 2px solid var(--amber);
+  background: var(--amber);
+  color: var(--forest);
+  font-weight: 800;
+}
+
+.rp-hero .rp-gold-button:hover { background: var(--amber-soft); border-color: var(--amber-soft); color: var(--forest); }
+
+.rp-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.rp-back-dark { color: var(--green-deep); }
+
+.rp-status { min-height: 1.5em; margin: var(--space-2) 0 0; color: var(--amber-soft); font-weight: 600; }
+.rp-status a,
+.rp-pdf-open { margin-left: var(--space-1); font-weight: 700; }
+.rp-hero .rp-status a { color: var(--amber); }
+.rp-made { margin: var(--space-2) 0 0; color: var(--forest-text-2); font-size: 0.85rem; }
+
+/* After the green top, the next section keeps its own room above. */
+.section.rp-hero + .section { padding-top: var(--section); }
+
+
+/* 3. YOUR MONEY EACH MONTH ================================================
+   Shows on: /plan/ — salary as one bar: expenses, EMIs, the extra to the
+   loans and the part kept for the family. */
+
+.rp-sub { margin: 0 0 var(--space-5); color: var(--ink-2); }
+.band .rp-sub { color: var(--sky-ink); }
+
+.rp-split {
+  display: flex;
+  height: 1.25rem;
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sky-soft);
+}
+
+.rp-split span { display: block; height: 100%; }
+
+.rp-part-expenses { background: var(--ink-3); }
+.rp-part-emis { background: var(--danger); }
+.rp-part-extra { background: var(--green); }
+.rp-part-keep { background: var(--sky); }
+
+.rp-legend {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.rp-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.rp-legend strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.rp-dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.rp-note { max-width: 44rem; color: var(--ink-2); }
+.rp-small { margin: var(--space-2) 0 0; color: var(--ink-3); font-size: 0.9rem; }
+
+
+/* 4. THE ORDER TO CLOSE YOUR LOANS ========================================
+   Shows on: /plan/ — one card per loan, the costliest first, with the
+   month it closes with the plan and paying only EMIs. */
+
+.rp-order {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.rp-loan {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-4);
+}
+
+.rp-place {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.rp-loan-body { flex: 1 1 auto; min-width: 0; }
+.rp-loan-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.rp-loan h3 { margin: 0; color: var(--ink); }
+.rp-rate { color: var(--danger-ink); font-weight: 700; font-size: 0.95rem; }
+.rp-owed { margin: var(--space-1) 0 var(--space-3); color: var(--ink-2); }
+
+.rp-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.rp-date { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+.rp-date dt { font-size: 0.8rem; font-weight: 600; }
+.rp-date dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.rp-date-plan { background: var(--green-tint); color: var(--green-ink); }
+.rp-date-own { background: var(--bone); color: var(--ink-2); }
+
+
+/* 5. THE TIMELINE =========================================================
+   Shows on: /plan/ — what is still owed, the plan (green, with a light
+   area) against paying only EMIs (grey dashes). The chart is an SVG drawn
+   by riba-plan-page.js; its colours are set here. */
+
+.rp-chart-card { margin: 0 0 var(--space-4); padding: var(--space-4); }
+
+.rp-chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rp-chart-key li { display: flex; align-items: center; gap: var(--space-2); }
+.rp-key { display: inline-block; width: 1.5rem; height: 0; border-top: 4px solid var(--green); }
+.rp-key-own { border-top: 3px dashed var(--ink-3); }
+
+.rp-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rp-grid { stroke: var(--line); stroke-width: 1.5; }
+.rp-axis { stroke: var(--ink-3); stroke-width: 1.5; }
+.rp-tick { fill: var(--ink-3); font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.rp-area { fill: var(--green-tint); }
+.rp-line-plan { fill: none; stroke: var(--green); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.rp-line-own { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; }
+.rp-end-dot { fill: var(--amber); stroke: var(--forest); stroke-width: 2; }
+.rp-end-label { fill: var(--forest); font-family: var(--font-display); font-size: 13px; font-weight: 800; }
+
+/* "Read more": the same figures, year by year. */
+.rp-more {
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+
+.rp-more summary {
+  display: block;
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rp-more > :not(summary) { padding: 0 var(--space-4) var(--space-4); }
+
+.rp-table-wrap { overflow-x: auto; }
+.rp-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rp-table th,
+.rp-table td { padding: var(--space-2) var(--space-2); border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.rp-table th:first-child { text-align: left; }
+.rp-table thead th { color: var(--ink-3); font-size: 0.85rem; }
+
+/* Interest saved, and what ₹1,000 more would do. */
+.rp-pair { display: grid; gap: var(--space-4); }
+.rp-label { margin: 0 0 var(--space-2); font-weight: 700; color: var(--ink-2); }
+.rp-amount { margin: 0 0 var(--space-3); font-size: 2rem; line-height: 1.1; }
+.rp-saved .rp-amount { color: var(--green-deep); }
+.rp-boost { border-left: 4px solid var(--amber); }
+
+
+/* 6. PURIFICATION AND ZAKAT ===============================================
+   Shows on: /plan/ — two cards: gold words for purification, blue for
+   zakat, each with its rows and a link to the page that goes deeper. */
+
+.rp-give { display: flex; flex-direction: column; }
+.rp-amber { color: var(--gold-deep); }
+.rp-sky { color: var(--sky-deep); }
+
+.rp-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.rp-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.rp-rows li:last-child { border-bottom: 0; }
+.rp-row-name { display: flex; flex-direction: column; }
+.rp-row-name small { color: var(--ink-3); }
+.rp-rows strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.rp-give .rp-more { margin: var(--space-2) 0 var(--space-3); }
+.rp-notes { margin: 0; padding-left: 1.2rem; color: var(--ink-2); }
+.rp-notes li + li { margin-top: var(--space-2); }
+
+.rp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: auto;
+  font-weight: 700;
+}
+
+
+/* 7. KEEPING SAVINGS CLEAN, AND THE 3 STEPS ===============================
+   Shows on: /plan/ — one card per thing that pays interest; then the 3
+   steps, each with its date in a gold tag. */
+
+.rp-clean,
+.rp-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-clean-row h3,
+.rp-step h3 { margin: 0 0 var(--space-2); }
+.rp-clean-row p,
+.rp-step p { margin: 0; color: var(--ink-2); }
+
+.rp-step { display: flex; flex-direction: column; }
+.rp-step-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+
+.rp-step-number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-ink);
+  font-weight: 800;
+}
+
+.rp-step-date {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: var(--gold-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.rp-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+
+/* 8. BIGGER SCREENS =======================================================
+   Shows on: /plan/ on a tablet or a computer (46rem, about 736px, and up).
+   Everything above is the phone design; this only adds. */
+
+@media (min-width: 46rem) {
+  .rp-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rp-tile-value { font-size: 1.6rem; }
+  .rp-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .rp-order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-clean { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rp-chart-card { padding: var(--space-5); }
+}
