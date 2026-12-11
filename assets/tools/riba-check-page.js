@@ -22,8 +22,11 @@
    page as plain text (never as HTML), so a name like <b>x</b> shows as
    typed and does nothing.
 
+   5. "Copy my result link" (so the visitor can come back after paying), and
+      the plan code box: the right code opens the full plan at /plan/.
+
    Needs, before it, in this order: riba-settings.js, riba-check.js,
-   riba-words.js and riba-check-pdf.js (the page loads them so).
+   riba-plan.js, riba-words.js and riba-check-pdf.js (the page loads them so).
    ========================================================================== */
 
 (function () {
@@ -225,6 +228,11 @@
     document.getElementById('rc-cta').setAttribute('href', pitch.plan.href);
     document.getElementById('rc-cta-call').setAttribute('href', pitch.call.href);
     document.getElementById('rc-bar-link').setAttribute('href', pitch.plan.href);
+
+    // The "Plan + Call" box shows only when the settings file says so. With
+    // one box, it sits alone in the middle.
+    document.getElementById('rc-call-offer').hidden = !pitch.call.show;
+    document.getElementById('rc-offers').classList.toggle('rc-offers-one', !pitch.call.show);
   }
 
   // The closed Sources part at the bottom.
@@ -361,6 +369,85 @@
   }
 
 
+  /* 6b. KEEP YOUR LINK, AND THE PLAN CODE ================================= */
+
+  // The visitor's answers as one piece of text, without the # or ? in front
+  // (the same text the form put in the link).
+  function answersText() {
+    var hash = window.location.hash.replace(/^#/, '');
+    if (RibaCheck.readAnswers(window.location.hash).found) return hash;
+    return window.location.search.replace(/^\?/, '');
+  }
+
+  // This person's own result page, with the answers after the # (the part
+  // after # is never sent to any server). Used by "Copy my result link" and
+  // by the PDF's "Open my result again".
+  function resultAddress() {
+    return 'https://purevesting.com/result/#' + answersText();
+  }
+
+  // "Copy my result link": the phone's share sheet when it has one (on most
+  // phones: WhatsApp, notes…), otherwise copy to the clipboard.
+  function setUpKeepButton(view) {
+    var button = document.getElementById('rc-keep-button');
+    var status = document.getElementById('rc-keep-status');
+    var words = view.pitch.keep;
+
+    function copied() { status.textContent = words.copied; }
+    function failed() { status.textContent = words.failed; }
+
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(resultAddress()).then(copied, failed);
+      } else {
+        failed();
+      }
+    }
+
+    button.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'My Riba Check result', url: resultAddress() }).then(copied, function (error) {
+          // The visitor closed the share sheet: nothing to say. Anything
+          // else: try the clipboard.
+          if (error && error.name === 'AbortError') return;
+          copy();
+        });
+      } else {
+        copy();
+      }
+    });
+  }
+
+  // The plan code box. A right code opens /plan/ with the same answers and
+  // the code after the # (so a reload of the plan still works). A wrong one
+  // says so, kindly, and the visitor can try again.
+  function setUpCodeBox(view) {
+    var form = document.getElementById('rc-code-form');
+    var input = document.getElementById('rc-code-input');
+    var status = document.getElementById('rc-code-status');
+    var words = view.pitch.code;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var code = RibaPlan.normaliseCode(input.value);
+      if (code === '') {
+        status.textContent = words.empty;
+        input.focus();
+        return;
+      }
+      if (!RibaPlan.codeIsRight(code, RibaSettings)) {
+        status.textContent = words.wrong;
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      status.textContent = '';
+      window.location.href = '/plan/#' + answersText() + '&code=' + encodeURIComponent(code);
+    });
+  }
+
+
   /* 7. THE PDF BUTTON ====================================================== */
 
   function setUpPdfButton(view) {
@@ -403,8 +490,11 @@
   } else {
     var report = RibaCheck.analyse(answers, RibaSettings, new Date());
     var view = RibaWords.build(report, RibaSettings, new Date());
+    view.resultLink = resultAddress();   // the PDF's "Open my result again"
     fillPage(view);
     setUpPdfButton(view);
+    setUpKeepButton(view);
+    setUpCodeBox(view);
     setUpPhoneBar();
     setUpTeaserLink();
 

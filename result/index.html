@@ -405,22 +405,57 @@
             </div>
           </div>
 
-          <div class="rc-offers">
+          <!-- THE PRICE: ₹149 struck through, less the ₹49 already paid, and
+               "You pay ₹100" (riba-settings.js: planPrice − paidRupees). The
+               button opens Topmate in a new tab, so this page, with the
+               visitor's answers, stays open behind it. -->
+          <div class="rc-offers" id="rc-offers">
             <div class="rc-offer rc-offer-main">
               <p class="rc-offer-tag" data-text="pitch.plan.tag"></p>
               <p class="rc-offer-name" data-text="pitch.plan.name"></p>
-              <p class="rc-offer-price" data-text="pitch.plan.price"></p>
-              <a class="button rc-offer-button" id="rc-cta" href="/ask/" rel="noopener noreferrer" data-text="pitch.plan.button"></a>
+              <p class="visually-hidden" data-text="pitch.plan.priceSpoken"></p>
+              <div class="rc-price" aria-hidden="true">
+                <s class="rc-price-full" data-text="pitch.plan.fullPrice"></s>
+                <span class="rc-price-paid" data-text="pitch.plan.paid"></span>
+              </div>
+              <p class="rc-offer-price" aria-hidden="true" data-text="pitch.plan.priceLine"></p>
+              <a class="button rc-offer-button" id="rc-cta" href="/ask/" target="_blank" rel="noopener noreferrer" data-text="pitch.plan.button"></a>
             </div>
-            <div class="rc-offer">
+            <!-- THE PLAN + CALL BOX: hidden while riba-settings.js says
+                 showCallOption: false. Change it to true to show it again. -->
+            <div class="rc-offer" id="rc-call-offer" hidden>
               <p class="rc-offer-tag" data-text="pitch.call.tag"></p>
               <p class="rc-offer-name" data-text="pitch.call.name"></p>
               <p class="rc-offer-price" data-text="pitch.call.price"></p>
-              <a class="button rc-offer-button rc-offer-quiet" id="rc-cta-call" href="/ask/" rel="noopener noreferrer" data-text="pitch.call.button"></a>
+              <a class="button rc-offer-button rc-offer-quiet" id="rc-cta-call" href="/ask/" target="_blank" rel="noopener noreferrer" data-text="pitch.call.button"></a>
             </div>
           </div>
 
           <p class="rc-coupon" data-text="pitch.coupon"></p>
+
+          <!-- KEEP YOUR LINK: after paying, people come back to THIS page to
+               type their code. This button copies the page's own address (or
+               opens the phone's share sheet), so it is never lost. -->
+          <div class="rc-keep">
+            <p data-text="pitch.keep.text"></p>
+            <button type="button" class="button rc-keep-button" id="rc-keep-button" data-text="pitch.keep.button"></button>
+            <p class="rc-keep-status" id="rc-keep-status" role="status"></p>
+          </div>
+
+          <!-- THE PLAN CODE: a paid visitor types the code Topmate gave them.
+               When it matches one in riba-settings.js (planCodes), the full
+               plan opens at /plan/, with the same answers. Small letters and
+               spaces do not matter. -->
+          <form class="rc-code" id="rc-code-form" novalidate>
+            <h3 data-text="pitch.code.title"></h3>
+            <label for="rc-code-input" data-text="pitch.code.label"></label>
+            <div class="rc-code-row">
+              <input id="rc-code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="rc-code-help rc-code-status">
+              <button type="submit" class="button rc-code-button" data-text="pitch.code.button"></button>
+            </div>
+            <p class="rc-code-help" id="rc-code-help" data-text="pitch.code.help"></p>
+            <p class="rc-code-status" id="rc-code-status" role="alert"></p>
+          </form>
 
         </div>
       </div>
@@ -477,7 +512,7 @@
          near the plan section (riba-check-page.js, "the phone bar"). -->
     <div class="rc-bar" id="rc-bar" hidden>
       <p class="rc-bar-text"><span data-text="pitch.barLabel"></span> <strong data-text="pitch.plan.price"></strong></p>
-      <a class="button rc-bar-button" id="rc-bar-link" href="/ask/" rel="noopener noreferrer" data-text="pitch.barButton"></a>
+      <a class="button rc-bar-button" id="rc-bar-link" href="/ask/" target="_blank" rel="noopener noreferrer" data-text="pitch.barButton"></a>
     </div>
 
   </div>
@@ -601,6 +636,7 @@
 <script src="/assets/site.js"></script>
 <script src="/assets/calc/riba-settings.js"></script>
 <script src="/assets/calc/riba-check.js"></script>
+<script src="/assets/calc/riba-plan.js"></script>
 <script src="/assets/tools/riba-words.js"></script>
 <script src="/assets/tools/riba-check-pdf.js"></script>
 <script src="/assets/tools/riba-check-page.js"></script>

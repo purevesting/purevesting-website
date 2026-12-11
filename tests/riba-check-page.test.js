@@ -230,16 +230,32 @@ test('words: each light has its own word, and the words are the three in the bri
   });
 });
 
-test('words: the full plan shows the two prices and the coupon line exactly as asked', () => {
+test('words: the full plan shows ₹149 struck, ₹49 already paid, and "you pay ₹100"', () => {
   const pitch = viewFor(ASHA_LINK).pitch;
   assert.equal(pitch.plan.name, 'Loan & Riba Free Plan');
-  assert.equal(pitch.plan.price, '₹' + RibaSettings.planPrice);
-  assert.equal(pitch.plan.tag, 'Founding price');
+  assert.equal(pitch.plan.fullPrice, '₹149');
+  assert.equal(pitch.plan.paid, '− ₹49 already paid');
+  assert.equal(pitch.plan.price, '₹100');
+  assert.equal(pitch.plan.priceLine, 'You pay ₹100');
+  assert.equal(pitch.plan.tag, 'Your ₹49 already counts');
+  assert.equal(pitch.pdf.price, 'Loan & Riba Free Plan: ₹149 − ₹49 already paid = ₹100');
   assert.equal(pitch.call.name, 'Plan + Call');
   assert.equal(pitch.call.price, '₹' + RibaSettings.callPrice);
+  assert.equal(pitch.call.show, RibaSettings.showCallOption === true);
   assert.match(pitch.call.tag, new RegExp(RibaSettings.callMinutes + '-minute call'));
-  assert.equal(pitch.coupon, 'Your ₹49 is adjusted — use code RIBA49 within 7 days.');
+  assert.equal(pitch.coupon, 'On Topmate, use code RIBA49 within 7 days: ₹149 becomes ₹100.');
   assert.equal(pitch.barButton, 'Get my full plan →');
+});
+
+test('words: the Plan + Call box is switched by the settings file, and stays ready', () => {
+  const on = Object.assign({}, RibaSettings, { showCallOption: true });
+  const off = Object.assign({}, RibaSettings, { showCallOption: false });
+  const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), RibaSettings, TODAY);
+  assert.equal(RibaWords.build(report, on, TODAY).pitch.call.show, true);
+  assert.equal(RibaWords.build(report, off, TODAY).pitch.call.show, false);
+  // The box is still in the page, only hidden.
+  assert.match(read('result/index.html'), /id="rc-call-offer"/);
+  assert.match(read('assets/tools/riba-check-page.js'), /rc-call-offer'\)\.hidden = !pitch\.call\.show/);
 });
 
 test('words: the plan prices, call length and both links come from the settings file', () => {
@@ -248,7 +264,8 @@ test('words: the plan prices, call length and both links come from the settings 
   });
   const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed, TODAY);
   const pitch = RibaWords.build(report, changed, TODAY).pitch;
-  assert.equal(pitch.plan.price, '₹199');
+  assert.equal(pitch.plan.fullPrice, '₹199');
+  assert.equal(pitch.plan.price, '₹150');
   assert.equal(pitch.call.price, '₹599');
   assert.match(pitch.call.tag, /45-minute call/);
   assert.equal(pitch.plan.href, '/plan-x/');
@@ -281,7 +298,8 @@ test('words: the coupon line follows the settings (amount, code and days)', () =
   const changed = Object.assign({}, RibaSettings, { paidRupees: 99, couponCode: 'TEST99', couponDays: 3 });
   const report = RibaCheck.analyse(RibaCheck.readAnswers(ASHA_LINK), changed, TODAY);
   const view = RibaWords.build(report, changed, TODAY);
-  assert.equal(view.pitch.coupon, 'Your ₹99 is adjusted — use code TEST99 within 3 days.');
+  assert.equal(view.pitch.coupon, 'On Topmate, use code TEST99 within 3 days: ₹149 becomes ₹50.');
+  assert.equal(view.pitch.plan.price, '₹50');
 });
 
 test('pitch: Asha has loans, so she is teased with a locked loan-free date and her own numbers', () => {
@@ -577,6 +595,7 @@ test('page: the scripts load in this order, and every file is there', () => {
     '/assets/site.js',
     '/assets/calc/riba-settings.js',
     '/assets/calc/riba-check.js',
+    '/assets/calc/riba-plan.js',
     '/assets/tools/riba-words.js',
     '/assets/tools/riba-check-pdf.js',
     '/assets/tools/riba-check-page.js'
@@ -598,9 +617,16 @@ test('page: the analysing screen has the five steps from the brief', () => {
   ]);
 });
 
-test('page: nothing is asked for — no form, no box to type in', () => {
+test('page: nothing personal is asked for — the only box is the plan code, and it is never sent', () => {
   const main = PAGE_HTML.match(/<main[\s\S]*?<\/main>/)[0];
-  assert.equal(/<(form|input|textarea|select)\b/i.test(main), false);
+  const boxes = [...main.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].map((match) => match[0]);
+  assert.equal(boxes.length, 1);
+  assert.match(boxes[0], /id="rc-code-input"/);
+  const forms = [...main.matchAll(/<form\b[^>]*>/gi)].map((match) => match[0]);
+  assert.equal(forms.length, 1);
+  // No address to send it to: the page's script checks it on the phone.
+  assert.equal(/\b(action|method)=/i.test(forms[0]), false);
+  assert.match(read('assets/tools/riba-check-page.js'), /form\.addEventListener\('submit', function \(event\) \{\s*event\.preventDefault\(\);/);
 });
 
 test('page: nothing is loaded from another website', () => {
@@ -732,6 +758,7 @@ function codeOf(file) {
 const RIBA_SCRIPTS = [
   'assets/calc/riba-settings.js',
   'assets/calc/riba-check.js',
+  'assets/calc/riba-plan.js',
   'assets/tools/riba-words.js',
   'assets/tools/riba-check-pdf.js',
   'assets/tools/riba-check-page.js'
@@ -757,8 +784,12 @@ test('privacy: the Riba Check scripts never use the network, storage, cookies or
     [/\blocation\.(?!hash\b|search\b)\w+\s*(=|\()/, 'moving to another address'],
     [/history\.(push|replace)State/, 'history.pushState / replaceState']
   ];
+  // The one move allowed: a right plan code opens the full plan, /plan/, on
+  // this same site, with the answers after the # (never sent to a server).
+  const ONE_MOVE = "window.location.href = '/plan/#' + answersText() + '&code=' + encodeURIComponent(code);";
+  assert.ok(codeOf('assets/tools/riba-check-page.js').includes(ONE_MOVE));
   RIBA_SCRIPTS.forEach((file) => {
-    const code = codeOf(file);
+    const code = codeOf(file).replace(ONE_MOVE, '');
     forbidden.forEach((rule) => {
       assert.equal(rule[0].test(code), false, file + ' uses ' + rule[1]);
     });

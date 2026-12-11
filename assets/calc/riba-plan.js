@@ -401,7 +401,9 @@ var RibaPlan = (function (Check, Zakat) {
 
 })(
   typeof RibaCheck !== 'undefined' ? RibaCheck : require('./riba-check.js'),
-  typeof Zakat !== 'undefined' ? Zakat : require('./zakat.js')
+  // The zakat maths is not loaded on /result/, which uses only the plan
+  // code part of this file; there it is simply left out.
+  typeof Zakat !== 'undefined' ? Zakat : (typeof require === 'function' ? require('./zakat.js') : null)
 );
 
 // Lets the tests (in Node) load this same file. In a browser this line

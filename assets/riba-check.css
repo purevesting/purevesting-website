@@ -715,7 +715,7 @@
 
 .rc-plan .rc-offer-quiet:hover { background: transparent; border-color: var(--amber); color: var(--amber); }
 
-/* "Your ₹49 is adjusted…" under the buttons, in the middle. */
+/* "On Topmate, use code RIBA49…" under the button, in the middle. */
 .rc-coupon {
   max-width: none;
   margin: var(--space-4) 0 0;
@@ -723,6 +723,87 @@
   text-align: center;
   color: var(--amber-soft);
 }
+
+/* The price: ₹149 struck through and "− ₹49 already paid" on one line,
+   then "You pay ₹100" in big gold. */
+.rc-price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--forest-text-2);
+  font-weight: 700;
+}
+
+.rc-price-full { font-family: var(--font-display); font-size: 1.35rem; text-decoration-thickness: 2px; }
+.rc-price-paid { font-size: 0.95rem; }
+.rc-offer .rc-offer-price { margin-top: var(--space-1) !important; font-size: 2.25rem; }
+
+/* With the Plan + Call box hidden, the one box sits in the middle. */
+.rc-offers-one { max-width: 26rem; margin-left: auto; margin-right: auto; }
+
+/* "Copy my result link", and the plan code box: below the price, on a
+   lighter line, so the way back is easy to find after paying. */
+.rc-keep,
+.rc-code {
+  max-width: 32rem;
+  margin: var(--space-6) auto 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--forest-text-2);
+  text-align: center;
+}
+
+.rc-keep p { max-width: none; margin: 0 0 var(--space-3); color: var(--forest-text-2); }
+
+.rc-plan .rc-keep-button {
+  min-height: var(--tap);
+  border: 2px solid var(--forest-text-2);
+  background: transparent;
+  color: var(--forest-text);
+}
+
+.rc-plan .rc-keep-button:hover { border-color: var(--amber); color: var(--amber); background: transparent; }
+
+.rc-keep-status,
+.rc-code-status { min-height: 1.5em; margin: var(--space-2) 0 0 !important; color: var(--amber-soft); font-weight: 600; }
+
+.rc-code h3 { margin: 0 0 var(--space-3); font-size: 1.15rem; }
+.rc-code label { display: block; margin-bottom: var(--space-2); color: var(--forest-text-2); font-weight: 600; }
+
+.rc-code-row { display: flex; gap: var(--space-2); }
+
+.rc-code-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap-main);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--forest-text-2);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rc-code-row input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.rc-code-row input[aria-invalid="true"] { border-color: var(--amber); }
+
+.rc-plan .rc-code-button {
+  flex: none;
+  min-height: var(--tap-main);
+  border: 2px solid var(--amber);
+  background: var(--amber);
+  color: var(--forest);
+  font-weight: 800;
+}
+
+.rc-plan .rc-code-button:hover { background: var(--amber-soft); border-color: var(--amber-soft); }
+
+.rc-code-help { max-width: none; margin: var(--space-2) 0 0; color: var(--forest-text-2); font-size: 0.9rem; }
 
 /* The phone bar. Hidden until the page's script shows it. It sits right
    above the phone's five tabs and is not on a bigger screen at all. */
@@ -791,7 +872,7 @@
   .rc-step { flex-direction: column; }
   .rc-differ-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .rc-plan-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
-  .rc-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-offers:not(.rc-offers-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rc-bar { display: none !important; }
   .rc-areas { max-width: 48rem; }
 }

@@ -680,11 +680,18 @@ var RibaWords = (function () {
     return /^https?:\/\//.test(href) ? href : 'https://purevesting.com' + (href.charAt(0) === '/' ? '' : '/') + href;
   }
 
+  // What the visitor pays: the plan's price less the ₹49 already paid for
+  // the Riba Check (149 − 49 = 100). Never below zero.
+  function priceToPay(settings) {
+    return Math.max(0, settings.planPrice - settings.paidRupees);
+  }
+
   function pitchBlock(report, settings) {
     var kind = pitchKind(report);
     var teaser = teaserWords(kind, report);
-    var coupon = 'Your ₹' + settings.paidRupees + ' is adjusted — use code ' + settings.couponCode +
-      ' within ' + settings.couponDays + ' days.';
+    var toPay = priceToPay(settings);
+    var coupon = 'On Topmate, use code ' + settings.couponCode + ' within ' + settings.couponDays +
+      ' days: ' + priceText(settings.planPrice) + ' becomes ' + priceText(toPay) + '.';
     return {
       kind: kind,
       teaser: {
@@ -702,12 +709,20 @@ var RibaWords = (function () {
       peek: pitchPeek(kind, report),
       plan: {
         name: settings.planName,
-        tag: 'Founding price',
-        price: priceText(settings.planPrice),
+        tag: 'Your ' + priceText(settings.paidRupees) + ' already counts',
+        fullPrice: priceText(settings.planPrice),
+        paid: '− ' + priceText(settings.paidRupees) + ' already paid',
+        price: priceText(toPay),
+        priceLine: 'You pay ' + priceText(toPay),
+        // Read out by a screen reader, which does not see the struck price.
+        priceSpoken: 'Price ' + priceText(settings.planPrice) + ', less ' + priceText(settings.paidRupees) +
+          ' already paid: you pay ' + priceText(toPay) + '.',
         button: 'Get my full plan',
         href: settings.planLink
       },
+      // The "Plan + Call" box: shown only when showCallOption is true.
       call: {
+        show: settings.showCallOption === true,
         name: 'Plan + Call',
         tag: 'Your plan, plus a ' + settings.callMinutes + '-minute call',
         price: priceText(settings.callPrice),
@@ -715,12 +730,30 @@ var RibaWords = (function () {
         href: settings.callLink
       },
       coupon: coupon,
+      // Keep the result link: after paying, people come back to this page
+      // to open the plan.
+      keep: {
+        text: 'Before you pay, keep this page’s link: after paying, you come back here and type your plan code.',
+        button: 'Copy my result link',
+        copied: 'Copied. Paste it in your notes, or send it to yourself on WhatsApp.',
+        failed: 'Could not copy here. Do this instead: bookmark this page, or keep your PDF: it has the link too.'
+      },
+      // The box where a paid visitor types the plan code.
+      code: {
+        title: 'Already paid? Open your plan',
+        label: 'Your plan code',
+        help: 'Topmate shows the code right after you pay.',
+        button: 'Open my plan',
+        wrong: 'That code does not match. Check it on your Topmate page, or write to salam@purevesting.com.',
+        empty: 'Please type your plan code first.'
+      },
       barLabel: 'Full plan',
       barButton: 'Get my full plan →',
       // The box at the end of the PDF.
       pdf: {
         hook: (teaser.lead ? teaser.lead + ' ' + teaser.mask : '') + teaser.tail,
-        price: settings.planName + ': ' + priceText(settings.planPrice) + ' founding price',
+        price: settings.planName + ': ' + priceText(settings.planPrice) + ' − ' + priceText(settings.paidRupees) +
+          ' already paid = ' + priceText(toPay),
         coupon: coupon,
         linkText: 'Get my full plan: ' + fullAddress(settings.planLink).replace(/^https?:\/\//, ''),
         href: fullAddress(settings.planLink)

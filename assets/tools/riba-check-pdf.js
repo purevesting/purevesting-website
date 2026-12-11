@@ -259,8 +259,15 @@ var RibaPdf = (function () {
         h += paragraph(pitch.items.join('  ·  '), left + pad, boxTop + h, inner, '400', 8.5, colours['forest-text-2']) + u(8);
 
         line(pitch.plan.name, left + pad, boxTop + h + u(5), '700', 9.5, colours['forest-text']);
+        // On the right: the full price struck through, then what they pay.
         var priceWidth = line(pitch.plan.price, left + width - pad, boxTop + h, '800', 20, colours.amber, 'right', fonts.display);
-        line(pitch.plan.tag, left + width - pad - priceWidth - u(8), boxTop + h + u(8), '600', 8, colours['forest-text-2'], 'right');
+        var struckRight = left + width - pad - priceWidth - u(8);
+        var struckWidth = line(pitch.plan.fullPrice, struckRight, boxTop + h + u(6), '700', 11, colours['forest-text-2'], 'right');
+        if (painting) {
+          ctx.fillStyle = colours['forest-text-2'];
+          ctx.fillRect(struckRight - struckWidth, boxTop + h + u(12), struckWidth, u(1.2));
+        }
+        line(pitch.plan.tag, struckRight - struckWidth - u(8), boxTop + h + u(8), '600', 8, colours['forest-text-2'], 'right');
         h += u(28);
 
         h += paragraph(pitch.coupon, left + pad, boxTop + h, inner, '700', 9, colours['amber-soft']) + u(8);
@@ -502,6 +509,10 @@ var RibaPdf = (function () {
   }
 
   // Draws the page's footer line at the very bottom (always the same place).
+  // On the right: "Open my result again", a link to this person's own result
+  // page (view.resultLink, set by the page), so the PDF always leads back to
+  // the result, where the full plan is opened. Without it: purevesting.com.
+  // Gives back where the link is ({ x, top, width, height, href }), or null.
   function drawFooter(ctx, view, colours, fonts) {
     var y = PAGE_HEIGHT - MARGIN - 8;
     ctx.fillStyle = colours.line;
@@ -514,11 +525,15 @@ var RibaPdf = (function () {
     ctx.textAlign = 'right';
     ctx.fillStyle = colours['green-deep'];
     ctx.font = '800 8px ' + fonts.display;
-    ctx.fillText('purevesting.com', PAGE_WIDTH - MARGIN, y);
+    var words = view.resultLink ? 'Open my result again  →' : 'purevesting.com';
+    ctx.fillText(words, PAGE_WIDTH - MARGIN, y);
+    if (!view.resultLink) return null;
+    var w = ctx.measureText(words).width;
+    return { x: PAGE_WIDTH - MARGIN - w - 4, top: y - 6, width: w + 8, height: 20, href: view.resultLink };
   }
 
   // Draws one page on a new canvas in the way `mode` says (see
-  // layoutReport) at size `k`, and gives back { canvas, link }.
+  // layoutReport) at size `k`, and gives back { canvas, links }.
   function paintPage(view, colours, fonts, mode, k) {
     var canvas = document.createElement('canvas');
     canvas.width = Math.round(PAGE_WIDTH * PIXELS_PER_POINT);
@@ -532,9 +547,14 @@ var RibaPdf = (function () {
     ctx.save();
     ctx.scale(PIXELS_PER_POINT, PIXELS_PER_POINT);
     layoutReport(ctx, view, colours, fonts, k, true, mode, out);
-    drawFooter(ctx, view, colours, fonts);
+    var footerLink = drawFooter(ctx, view, colours, fonts);
     ctx.restore();
-    return { canvas: canvas, link: out.link };
+    var links = [];
+    if (out.link) {
+      links.push({ x: out.link.x, top: out.link.top, width: out.link.width, height: out.link.height, href: view.pitch.pdf.href });
+    }
+    if (footerLink) links.push(footerLink);
+    return { canvas: canvas, links: links };
   }
 
   // The largest size (from LARGEST_SIZE down) at which `mode` fits on a page.
@@ -555,7 +575,7 @@ var RibaPdf = (function () {
   // Draws the pages: one page with the report and the full-plan box at the
   // end if that fits at a good size; otherwise the report on page 1 (as big as
   // it fits) and the full-plan box on page 2.
-  // Gives back a list of { canvas, link }.
+  // Gives back a list of { canvas, links }.
   function drawPages(view) {
     var colours = readColours();
     var fonts = { display: token('font-display'), body: token('font-body') };
@@ -595,19 +615,34 @@ var RibaPdf = (function () {
     return bytes;
   }
 
-  // A link address made safe to write inside a PDF text string: plain
-  // letters only, and the signs ( ) \\ marked so they do not end the string.
+  // A link address made safe to write inside a PDF text string. An address
+  // that is already written with %20 and the like stays exactly as it is
+  // (the old way, encodeURI, turned %20 into %2520 and broke the link). Only
+  // letters outside plain English are turned into %.. codes, and the signs
+  // ( ) \\ are marked so they do not end the string.
   function pdfText(text) {
-    return encodeURI(text).replace(/[()\\]/g, function (sign) { return '\\' + sign; });
+    var plain = String(text).replace(/[^\x21-\x7e]+/g, function (part) { return encodeURIComponent(part); });
+    return plain.replace(/[()\\]/g, function (sign) { return '\\' + sign; });
+  }
+
+  // The tappable links of one page, as a list of { x, top, width, height,
+  // href }. A page gives either `links` (a list), or one `link` with its
+  // address in `href`, or neither.
+  function linksOf(page) {
+    if (page.links) return page.links;
+    if (page.link) {
+      return [{ x: page.link.x, top: page.link.top, width: page.link.width, height: page.link.height, href: page.href }];
+    }
+    return [];
   }
 
   // A small, correct PDF. Each page is one picture that fills it. A page may
-  // also have one link: a tappable box over the picture that opens an address.
-  // pages: [{ jpeg, pixelWidth, pixelHeight, link: { x, top, width, height } | null, href }]
+  // also have links: tappable boxes over the picture that open an address.
+  // pages: [{ jpeg, pixelWidth, pixelHeight, links: [{ x, top, width, height, href }] }]
+  // (or the older way: link: { x, top, width, height } and href)
   // Objects: 1 catalogue, 2 list of pages, 3 title, then for each page its
-  // page, its picture, its "draw the picture" instruction and (if it has a
-  // link) the link. The table (xref) at the end says where each object starts.
-  function pdfWithPictures(pages) {
+  // page, its picture, its "draw the picture" instruction and its links. The table (xref) at the end says where each object starts.
+  function pdfWithPictures(pages, title) {
     var parts = [];
     var length = 0;
     var starts = {};
@@ -620,7 +655,8 @@ var RibaPdf = (function () {
 
     // Give every page its object numbers first, so the page list can name them.
     var numbered = pages.map(function (page) {
-      var numbers = { page: ++count, picture: ++count, draw: ++count, link: page.link ? ++count : 0 };
+      var numbers = { page: ++count, picture: ++count, draw: ++count, links: [] };
+      linksOf(page).forEach(function () { numbers.links.push(++count); });
       return { data: page, numbers: numbers };
     });
 
@@ -634,7 +670,7 @@ var RibaPdf = (function () {
       '] /Count ' + numbered.length + ' >>\nendobj\n');
 
     startObject(3);
-    addText('<< /Title (Riba Check report) /Producer (Purevesting) >>\nendobj\n');
+    addText('<< /Title (' + (title || 'Riba Check report') + ') /Producer (Purevesting) >>\nendobj\n');
 
     numbered.forEach(function (entry) {
       var page = entry.data;
@@ -643,7 +679,8 @@ var RibaPdf = (function () {
       startObject(n.page);
       addText('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PAGE_WIDTH + ' ' + PAGE_HEIGHT + '] ' +
         '/Resources << /XObject << /Im0 ' + n.picture + ' 0 R >> >> /Contents ' + n.draw + ' 0 R' +
-        (n.link ? ' /Annots [' + n.link + ' 0 R]' : '') + ' >>\nendobj\n');
+        (n.links.length ? ' /Annots [' + n.links.map(function (number) { return number + ' 0 R'; }).join(' ') + ']' : '') +
+        ' >>\nendobj\n');
 
       startObject(n.picture);
       addText('<< /Type /XObject /Subtype /Image /Width ' + page.pixelWidth + ' /Height ' + page.pixelHeight +
@@ -655,16 +692,15 @@ var RibaPdf = (function () {
       startObject(n.draw);
       addText('<< /Length ' + drawIt.length + ' >>\nstream\n' + drawIt + 'endstream\nendobj\n');
 
-      if (n.link) {
+      linksOf(page).forEach(function (link, i) {
         // PDF measures from the bottom of the page; the drawing from the top.
-        var link = page.link;
         var bottom = PAGE_HEIGHT - link.top - link.height;
         var rect = [link.x, bottom, link.x + link.width, bottom + link.height]
           .map(function (number) { return number.toFixed(2); }).join(' ');
-        startObject(n.link);
+        startObject(n.links[i]);
         addText('<< /Type /Annot /Subtype /Link /Rect [' + rect + '] /Border [0 0 0] ' +
-          '/A << /S /URI /URI (' + pdfText(page.href) + ') >> >>\nendobj\n');
-      }
+          '/A << /S /URI /URI (' + pdfText(link.href) + ') >> >>\nendobj\n');
+      });
     });
 
     var tableAt = length;
@@ -691,8 +727,7 @@ var RibaPdf = (function () {
             jpeg: jpegs[i],
             pixelWidth: page.canvas.width,
             pixelHeight: page.canvas.height,
-            link: page.link,
-            href: view.pitch.pdf.href
+            links: page.links
           };
         });
         return new Blob([pdfWithPictures(pages)], { type: 'application/pdf' });
@@ -704,23 +739,46 @@ var RibaPdf = (function () {
   // { url, fileName } so the page can offer "open it here" if the phone
   // does not save it by itself (some in-app browsers do not).
   function download(view) {
-    return make(view).then(function (blob) {
-      var url = URL.createObjectURL(blob);
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = view.fileName;
-      link.rel = 'noopener';
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return { url: url, fileName: view.fileName };
-    });
+    return make(view).then(function (blob) { return saveBlob(blob, view.fileName); });
+  }
+
+  // Starts the phone's download of a ready PDF Blob, named `fileName`.
+  // Gives back { url, fileName }.
+  function saveBlob(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.rel = 'noopener';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return { url: url, fileName: fileName };
   }
 
   return {
     make: make,
-    download: download
+    download: download,
+    // The small parts the full plan's PDF (riba-plan-pdf.js) uses too, so
+    // both PDFs are made the same way.
+    parts: {
+      PAGE_WIDTH: PAGE_WIDTH,
+      PAGE_HEIGHT: PAGE_HEIGHT,
+      PIXELS_PER_POINT: PIXELS_PER_POINT,
+      token: token,
+      readColours: readColours,
+      loadFonts: loadFonts,
+      jpegBytes: jpegBytes,
+      pdfText: pdfText,
+      pdfWithPictures: pdfWithPictures,
+      saveBlob: saveBlob
+    }
   };
 
 })();
+
+// For the tests (Node), which check the PDF's own small parts.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = RibaPdf;
+}
