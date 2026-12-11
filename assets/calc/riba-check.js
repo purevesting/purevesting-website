@@ -692,6 +692,8 @@ var RibaCheck = (function () {
   //   cumulative  the interest paid so far, after 0, 1, 2 … months
   //   closedIn    for every loan, the month it closed, or null if it did
   //               not close within `months`
+  //   owed        the total still owed, after 0, 1, 2 … months (the full
+  //               plan, /plan/, draws its chart from this)
   function runMonths(loans, extra, passOn, months) {
     var states = loans.map(function (loan) {
       return { owed: loan.balance, rate: loan.rate, pay: loan.pay, closedIn: null };
@@ -699,6 +701,7 @@ var RibaCheck = (function () {
     var order = priorityOrder(loans);
     var cumulative = [0];
     var interestTotal = 0;
+    var owed = [states.reduce(function (sum, state) { return sum + state.owed; }, 0)];
 
     for (var month = 1; month <= months; month++) {
 
@@ -739,11 +742,13 @@ var RibaCheck = (function () {
       }
 
       cumulative.push(interestTotal);
+      owed.push(states.reduce(function (sum, state) { return sum + state.owed; }, 0));
     }
 
     return {
       cumulative: cumulative,
-      closedIn: states.map(function (state) { return state.closedIn; })
+      closedIn: states.map(function (state) { return state.closedIn; }),
+      owed: owed
     };
   }
 
@@ -1010,6 +1015,12 @@ var RibaCheck = (function () {
     balanceFromEmi: balanceFromEmi,
     interestOver: interestOver,
     compareWays: compareWays,
+    // Used by the full plan (assets/calc/riba-plan.js), so the plan and the
+    // result page always work the loans out the same way.
+    simulationLoans: simulationLoans,
+    priorityOrder: priorityOrder,
+    runMonths: runMonths,
+    costliestOf: costliestOf,
     withIndianCommas: withIndianCommas,
     formatRupees: formatRupees,
     formatPercent: formatPercent,

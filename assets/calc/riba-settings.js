@@ -137,7 +137,24 @@ var RibaSettings = {
   // you hear about it.
   planLink: '/ask/',
 
-  // The plan plus a call.
+  // THE PLAN CODE. After paying on Topmate, people get this code and type
+  // it on their result page; the full plan (/plan/) then opens.
+  // Put the NEW week's code FIRST, between quote marks, and keep the older
+  // ones after it: someone who paid last month can still open their plan.
+  // Delete a code only when you no longer want it to work. Small letters
+  // and spaces typed by people do not matter (riba49 = RIBA49).
+  // NOTE: this file can be read by anyone who looks at the website's code,
+  // so the code is an honour lock, not a safe.
+  planCodes: ['NOOR1211'],
+
+  // "What if you found a little more money each month?" When someone has
+  // loans but no free money, the plan shows what this much extra a month
+  // (in rupees) would do.
+  planBoost: 1000,
+
+  // The plan plus a call. Hidden for now: change false to true to show the
+  // "Plan + Call" box again on the result page.
+  showCallOption: false,
   callPrice: 499,
   callMinutes: 30,
   // PUT YOUR "PLAN + CALL" LINK HERE (same idea as above).
