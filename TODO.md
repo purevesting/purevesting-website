@@ -1686,6 +1686,11 @@ decision only he can make.
          assets/calc/riba-settings.js (keep the old ones after it), and
          change the Topmate message to the new code.
       5. To show the Plan + Call box again: `showCallOption: true`.
+      **H. Send people straight to /plan/ (added 20 Dec, not live until
+      "go live").** In Topmate, set the redirect after payment (or the link
+      in the message after booking) to **https://purevesting.com/plan/**.
+      On the same phone they used for their result, they only type the
+      code. On another phone, /plan/ asks them to paste their result link.
       **C. Connect Tally.**
       1. Open your Riba Check form in Tally → its settings → **Redirect on
          completion**.

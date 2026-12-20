@@ -598,6 +598,7 @@ test('page: the scripts load in this order, and every file is there', () => {
     '/assets/calc/riba-plan.js',
     '/assets/tools/riba-words.js',
     '/assets/tools/riba-check-pdf.js',
+    '/assets/tools/riba-memory.js',
     '/assets/tools/riba-check-page.js'
   ]);
   scripts.forEach((src) => assert.ok(fs.existsSync(path.join(SITE, src)), src + ' is missing'));

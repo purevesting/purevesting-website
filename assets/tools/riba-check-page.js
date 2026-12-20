@@ -491,6 +491,9 @@
     var report = RibaCheck.analyse(answers, RibaSettings, new Date());
     var view = RibaWords.build(report, RibaSettings, new Date());
     view.resultLink = resultAddress();   // the PDF's "Open my result again"
+    // Keep the answers on this phone, so the full plan (/plan/) can open
+    // from Topmate with only the plan code (riba-memory.js). Never sent.
+    RibaMemory.save(answersText());
     fillPage(view);
     setUpPdfButton(view);
     setUpKeepButton(view);

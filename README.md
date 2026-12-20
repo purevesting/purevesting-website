@@ -1429,7 +1429,17 @@ kept. Not in the menu, not in `sitemap.xml`, marked noindex, never saved by
    Opening /plan/ without the code shows a code box; without answers, a
    friendly "we could not find your answers".
 
-**What is in the plan.** The loan-free month and year, against paying only
+**Straight from Topmate to /plan/ (added 20 Dec 2026).** The result page
+keeps the person's answers in their **own browser** (localStorage, on their
+phone; `assets/tools/riba-memory.js`). Nothing is sent to any server, and the
+plan code is never kept. So Topmate can send people straight to
+`https://purevesting.com/plan/`, and they only type the code. On another
+phone, another browser or a private window the answers are not there: /plan/
+then says so, shows a box to paste their result link, and gives
+salam@purevesting.com. A pasted link is read on the phone and kept there too.
+The newest result opened on a phone is the one kept.
+
+ The loan-free month and year, against paying only
 EMIs · the order to close the loans (costliest first) with the month each
 closes · a timeline chart (what is still owed, year by year, also as a table
 under "Read more") · total interest saved · what ₹1,000 more a month would

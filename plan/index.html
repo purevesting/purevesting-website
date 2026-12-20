@@ -378,17 +378,28 @@
 
 
   <!-- ====================================================================
-       3. NO ANSWERS IN THE LINK
-       Shows on: /plan/ when it is opened without the form's answers.
+       3. NO ANSWERS FOUND
+       Shows on: /plan/ when neither the link nor this phone has the
+       visitor's answers (another phone or browser, or a private window).
+       The visitor pastes their result link; riba-plan-page.js reads it
+       right here on the phone, keeps it on this phone, and opens the code
+       box. Nothing is sent anywhere.
        ==================================================================== -->
   <section class="section" id="rp-empty" hidden>
     <div class="wrap">
       <div class="card rp-gate-card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
-        <h1>We could not find your answers</h1>
-        <p>Salaam! Your plan is made from your Riba Check answers, which live in your result link. Open your result page (the link from the form, or "Open my result again" in your PDF), then type your plan code there.</p>
-        <a class="button" href="https://purevesting.com/">Go to purevesting.com</a>
-        <p class="meta">Lost your result link? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>.</p>
+        <p class="eyebrow">Loan &amp; Riba Free Plan</p>
+        <h1>Paste your result link</h1>
+        <p>Salaam! Your plan is made from your Riba Check answers, and we could not find them on this phone or browser. Paste the link of your result page here (the link from the form, or "Open my result again" in your PDF).</p>
+        <form class="rp-gate-form" id="rp-paste-form" novalidate>
+          <label for="rp-paste-input">Your result link</label>
+          <div class="rp-gate-row">
+            <input id="rp-paste-input" type="url" autocomplete="off" spellcheck="false" placeholder="https://purevesting.com/result/#…" aria-describedby="rp-paste-status">
+            <button type="submit" class="button">Continue</button>
+          </div>
+          <p class="rp-gate-status" id="rp-paste-status" role="alert"></p>
+        </form>
+        <p class="meta">Can't find your link? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> and we will help.</p>
       </div>
     </div>
   </section>
@@ -502,6 +513,7 @@
 <script src="/assets/tools/riba-plan-words.js"></script>
 <script src="/assets/tools/riba-check-pdf.js"></script>
 <script src="/assets/tools/riba-plan-pdf.js"></script>
+<script src="/assets/tools/riba-memory.js"></script>
 <script src="/assets/tools/riba-plan-page.js"></script>
 
 <!-- Visitor counting: Cloudflare Web Analytics is switched on in the

@@ -433,3 +433,7 @@
   .rp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rp-chart-card { padding: var(--space-5); }
 }
+
+/* The "paste your result link" box: a link is shown as typed, not in
+   capitals like the plan code. Shows on: /plan/, when no answers are found. */
+.rp-gate-row #rp-paste-input { text-transform: none; letter-spacing: normal; font-weight: 500; }

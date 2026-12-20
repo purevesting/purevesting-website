@@ -20,8 +20,9 @@
      6. Draws the PDF when the visitor taps "Download my plan"
         (riba-plan-pdf.js).
 
-   PRIVACY (README.md, "How the full plan works"): the answers are read,
-   used and forgotten. The only thing fetched is /assets/data/prices.json
+   PRIVACY (README.md, "How the full plan works"): the answers come from
+   the link, or from the copy the result page kept on this same phone
+   (riba-memory.js), or from a result link the visitor pastes. The only thing fetched is /assets/data/prices.json
    from this same site, and nothing is sent with it. Nothing is written to
    the phone's storage or cookies. Every word goes into the page as plain
    text, never as HTML.
@@ -41,21 +42,45 @@
 
   /* 1. FINDING THE ANSWERS AND THE CODE ==================================== */
 
-  // The answers, or null when the link has none.
-  function findAnswers() {
-    var fromHash = RibaCheck.readAnswers(window.location.hash);
-    if (fromHash.found) return fromHash;
-    var fromSearch = RibaCheck.readAnswers(window.location.search);
-    return fromSearch.found ? fromSearch : null;
+  // Where the answers came from, as the answers text (what the result
+  // link holds after the #, without the code). Set at the start: from the
+  // link, else from this phone's memory (riba-memory.js), else from a
+  // pasted result link.
+  var answersSource = '';
+
+  // The answers text in a piece of text (a page address or a pasted link),
+  // without the code, or '' when it has no answers.
+  function answersIn(text) {
+    text = String(text || '').trim();
+    var parts = [];
+    var hashAt = text.indexOf('#');
+    if (hashAt !== -1) parts.push(text.slice(hashAt + 1));
+    var askAt = text.indexOf('?');
+    if (askAt !== -1) parts.push(text.slice(askAt + 1, hashAt > askAt ? hashAt : undefined));
+    if (hashAt === -1 && askAt === -1) parts.push(text);
+    for (var i = 0; i < parts.length; i++) {
+      var clean = parts[i].split('&').filter(function (part) {
+        return part !== '' && part.indexOf('code=') !== 0;
+      }).join('&');
+      if (clean && RibaCheck.readAnswers('#' + clean).found) return clean;
+    }
+    return '';
   }
 
-  // The answers as one piece of text, without the # or ? and without the
-  // code: exactly what the result page's link holds.
+  // The answers: from the link first, then from this phone's memory.
+  // Gives back the answers, or null.
+  function findAnswers() {
+    answersSource = answersIn(window.location.hash) || answersIn(window.location.search);
+    if (answersSource) {
+      RibaMemory.save(answersSource);
+    } else {
+      answersSource = answersIn(RibaMemory.load());
+    }
+    return answersSource ? RibaCheck.readAnswers('#' + answersSource) : null;
+  }
+
   function answersText() {
-    var text = RibaCheck.readAnswers(window.location.hash).found
-      ? window.location.hash.replace(/^#/, '')
-      : window.location.search.replace(/^\?/, '');
-    return text.split('&').filter(function (part) { return part !== '' && part.indexOf('code=') !== 0; }).join('&');
+    return answersSource;
   }
 
   function codeInLink() {
@@ -516,11 +541,8 @@
 
   /* 8. START =============================================================== */
 
-  var answers = findAnswers();
-
-  if (answers === null) {
-    show('empty');
-  } else {
+  // With the answers: the plan (right code) or the code box.
+  function start(answers) {
     fillBackLinks();
     setUpGate(answers);
     if (RibaPlan.codeIsRight(codeInLink(), RibaSettings)) {
@@ -529,6 +551,40 @@
       show('gate');
       if (codeInLink() !== '') byId('rp-gate-status').textContent = 'That code does not match. Check it on your Topmate page, or write to salam@purevesting.com.';
     }
+  }
+
+  // No answers on this phone: a box to paste the result link. A link with
+  // answers is remembered on this phone and the code box opens. Nothing is
+  // sent anywhere: the pasted text is only read here.
+  function setUpPasteBox() {
+    var form = byId('rp-paste-form');
+    var input = byId('rp-paste-input');
+    var status = byId('rp-paste-status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var found = answersIn(input.value);
+      if (!found) {
+        status.textContent = input.value.trim() === ''
+          ? 'Please paste your result link first.'
+          : 'That link has no Riba Check answers in it. Paste the link of your result page, or write to salam@purevesting.com.';
+        input.focus();
+        return;
+      }
+      status.textContent = '';
+      answersSource = found;
+      RibaMemory.save(found);
+      start(RibaCheck.readAnswers('#' + found));
+      byId('rp-code-input').focus();
+    });
+  }
+
+  var answers = findAnswers();
+
+  if (answers === null) {
+    setUpPasteBox();
+    show('empty');
+  } else {
+    start(answers);
   }
 
 })();

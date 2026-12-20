@@ -309,6 +309,7 @@ test('page: the scripts load in this order, and every file is there', () => {
     '/assets/tools/riba-plan-words.js',
     '/assets/tools/riba-check-pdf.js',
     '/assets/tools/riba-plan-pdf.js',
+    '/assets/tools/riba-memory.js',
     '/assets/tools/riba-plan-page.js'
   ]);
   scripts.forEach((src) => assert.ok(fs.existsSync(path.join(SITE, src)), src));
@@ -324,12 +325,46 @@ test('page: every place the script fills exists in the page', () => {
   });
 });
 
-test('page: the only box is the plan code, and it is never sent', () => {
+test('page: the only boxes are the plan code and the pasted result link, and nothing is sent', () => {
   const main = PLAN_HTML.match(/<main[\s\S]*?<\/main>/)[0];
   const boxes = [...main.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].map((match) => match[0]);
-  assert.equal(boxes.length, 1);
-  assert.match(boxes[0], /id="rp-code-input"/);
+  assert.equal(boxes.length, 2);
+  assert.match(boxes[0], /id="rp-paste-input"|id="rp-code-input"/);
+  assert.ok(boxes.some((box) => /id="rp-paste-input"/.test(box)) && boxes.some((box) => /id="rp-code-input"/.test(box)));
   assert.equal(/<form\b[^>]*\b(action|method)=/i.test(main), false);
+  // The "no answers" screen gives the email to write to.
+  assert.match(main.match(/id="rp-empty"[\s\S]*?<\/section>/)[0], /salam@purevesting\.com/);
+});
+
+test('memory: the answers are kept only on the phone, under one name, never the code, never sent', () => {
+  const code = codeOf('assets/tools/riba-memory.js');
+  assert.equal(/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|document\.cookie|sessionStorage|indexedDB/.test(code), false);
+  const uses = [...code.matchAll(/localStorage\.(\w+)\(/g)].map((match) => match[1]).sort();
+  assert.deepEqual(uses, ['getItem', 'removeItem', 'setItem']);
+  assert.match(code, /indexOf\('code='\) !== 0/);
+  // The pages only reach storage through riba-memory.js.
+  ['assets/tools/riba-check-page.js', 'assets/tools/riba-plan-page.js'].forEach((file) => {
+    assert.equal(/localStorage/.test(codeOf(file)), false, file);
+    assert.match(codeOf(file), /RibaMemory\.save\(/, file);
+  });
+});
+
+test('memory: save, load and forget work, and a code is never kept', () => {
+  const store = {};
+  global.window = { localStorage: {
+    setItem: (k, v) => { store[k] = String(v); }, getItem: (k) => (k in store ? store[k] : null), removeItem: (k) => { delete store[k]; }
+  } };
+  delete require.cache[require.resolve('../assets/tools/riba-memory.js')];
+  const RibaMemory = require('../assets/tools/riba-memory.js');
+  RibaMemory.save(ASHA_LINK + '&code=NOOR1211');
+  assert.equal(RibaMemory.load(), ASHA_LINK);
+  RibaMemory.forget();
+  assert.equal(RibaMemory.load(), '');
+  // A browser that refuses storage: nothing breaks.
+  global.window = { get localStorage() { throw new Error('blocked'); } };
+  assert.doesNotThrow(() => RibaMemory.save('name=A'));
+  assert.equal(RibaMemory.load(), '');
+  delete global.window;
 });
 
 test('privacy: sw.js never saves /plan/, and the page maker needs no answer block for it', () => {
