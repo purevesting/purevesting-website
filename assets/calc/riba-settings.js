@@ -139,7 +139,8 @@ var RibaSettings = {
   planLink: 'https://topmate.io/purevesting/2463342?coupon_code=RIBA49',
 
   // The Riba Check itself on Topmate (₹49): for any place that asks people
-  // to buy or start the Riba Check. (No page does yet: MAS, 20 Dec 2026.)
+  // to buy or start the Riba Check. Today: the button on /riba-check/,
+  // where the same address is typed in the HTML (change both).
   checkLink: 'https://topmate.io/purevesting/2462333',
 
   // HELP: shown with the email wherever the result page, the plan page and
@@ -166,8 +167,8 @@ var RibaSettings = {
   // The plan plus a call. Hidden for now: change false to true to show the
   // "Plan + Call" box again on the result page.
   showCallOption: false,
-  callPrice: 499,
-  callMinutes: 30,
+  callPrice: 300,
+  callMinutes: 20,
   // PUT YOUR "PLAN + CALL" LINK HERE (same idea as above).
   callLink: '/ask/',
 

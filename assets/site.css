@@ -7667,6 +7667,35 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .notify-box .button:disabled { opacity: 0.6; cursor: default; }
 
 
+/* THE RIBA CHECK PAGE (/riba-check/, 20 Dec 2026). The price, the one
+   button (full width on a phone), "What you get" as a white box with ticks,
+   and the three numbered steps. Shows on: /riba-check/. */
+.rck-price { margin: var(--space-4) 0 var(--space-2); color: var(--ink-2); }
+.rck-price strong { font-size: 1.6rem; color: var(--green-deep); }
+.rck-button { width: 100%; max-width: 24rem; justify-content: center; min-height: 48px; }
+.rck-list {
+  max-width: 38rem;
+  margin: 0;
+  padding: var(--space-4);
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.rck-list li { position: relative; padding-left: 1.75rem; margin-bottom: var(--space-3); }
+.rck-list li:last-child { margin-bottom: 0; }
+.rck-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.rck-steps { max-width: 38rem; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.rck-steps li { display: flex; align-items: center; gap: var(--space-3); }
+.rck-steps .icon { flex: none; width: 2.5rem; height: 2.5rem; font-weight: 700; }
+.rck-note { max-width: 38rem; margin-top: var(--space-4); color: var(--ink-2); font-size: 0.95rem; }
+
+/* THE SMALL RIBA CHECK LINK on the home page, under the search box.
+   Shows on: the home page. */
+.home-rck { margin: var(--space-3) 0 0; }
+.home-rck a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+
 /* ==========================================================================
    DARK MODE GOES HERE LATER.
    It is a copy of the :root block from section 2 with different values,

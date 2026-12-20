@@ -1665,8 +1665,10 @@ decision only he can make.
       is there.
       **B. Plan link: done (20 Dec).** `planLink` is the Topmate plan
       link with RIBA49 already applied. `checkLink` (the ₹49 Riba Check)
-      is stored too, but no page asks people to start the Riba Check yet:
-      tell me where it should show. `callLink` (₹499) is still /ask/.
+      is the button on the new /riba-check/ page (20 Dec). The Plan + Call
+      is now ₹300 for a 20-minute call, still hidden: when its Topmate
+      product is ready, put its link in `callLink` and set
+      `showCallOption: true`.
       **G. The full plan, ₹149 (added 11 Dec).** In Topmate:
       1. Make the "Loan & Riba Free Plan" service at ₹149, and a discount
          code **RIBA49** for ₹49 off, valid 7 days.

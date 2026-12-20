@@ -32,6 +32,7 @@
 {"url":"/official/","q":"Is it really Purevesting?","a":"Only these four channels","sign":"none","room":"help","words":["official","fake","fraud","scam","real","verify","channels"]},
 {"url":"/privacy/","q":"What does Purevesting collect?","a":"No accounts, no adverts","sign":"none","room":"help","words":["privacy","data","cookies","tracking","ads","personal data"]},
 {"url":"/purification-calculator/","q":"How much do I give away to purify shares?","a":"Your share of the interest","sign":"none","room":"invest","words":["purification","purify","purify shares","dividend","give away","cleanse"]},
+{"url":"/riba-check/","q":"What is the Riba Check?","a":"Your riba on one page","sign":"none","room":"riba","words":["riba check","riba audit","check my riba","is my money halal","my riba","riba report"]},
 {"url":"/riba/","q":"What is riba?","a":"Riba is interest","sign":"none","room":"riba","words":["riba","ribaa","interest","byaj","sood","usury","loan","loans","bank interest","loans and riba"]},
 {"url":"/save/","q":"Is my saving scheme halal?","a":"EPF, PPF, NPS and gold","sign":"none","room":"save","words":["save","saving","savings","bank","savings account","bachat","scheme"]},
 {"url":"/screener/","q":"Is my stock halal?","a":"Halal or not, per company","sign":"none","room":"invest","words":["screener","stock screener","check stock","stock","stocks","share","shares","company","nse list","shariah list"]},
