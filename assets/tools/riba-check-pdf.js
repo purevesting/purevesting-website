@@ -277,7 +277,10 @@ var RibaPdf = (function () {
         roundedBox(left + pad, boxTop + h, inner, buttonHeight, u(8), colours.amber, null);
         line(pitch.pdf.linkText, left + pad + inner / 2, boxTop + h + u(8), '800', 9, colours.forest, 'center');
         if (out) out.link = { x: left + pad, top: boxTop + h, width: inner, height: buttonHeight };
-        h += buttonHeight;
+        h += buttonHeight + u(8);
+        // Where to get help: the email and WhatsApp (riba-settings.js).
+        line(pitch.pdf.help, left + pad + inner / 2, boxTop + h, '600', 8.5, colours['forest-text'], 'center');
+        h += u(12);
         return h + pad;
       });
     }

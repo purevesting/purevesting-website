@@ -1395,6 +1395,8 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
 | **The full-plan and plan + call links, and both prices** | `planLink`, `callLink`, `planPrice`, `callPrice`, `callMinutes` in `assets/calc/riba-settings.js`: put the address between the quote marks. Until you do, the buttons open /ask/. The page shows `planPrice` struck through, less `paidRupees`, and "You pay" the difference (149 − 49 = 100) |
 | **Show or hide the Plan + Call box** | `showCallOption` in `assets/calc/riba-settings.js`: `false` hides it (today), `true` shows it again |
 | **The plan code** | `planCodes` in `assets/calc/riba-settings.js` (see "How the full plan works") |
+| **The Topmate links** | `planLink` (the ₹149 plan, with the RIBA49 code already in it) and `checkLink` (the ₹49 Riba Check; no page shows it yet) in `assets/calc/riba-settings.js` |
+| **The help email and WhatsApp** | `helpEmail` and `helpWhatsApp` in `assets/calc/riba-settings.js` (used by the code messages and both PDFs). The same two are also typed in `result/index.html` and `plan/index.html` (for phones without JavaScript): change those too |
 | **The words of the pitch** (teaser, headline, what is inside, the peek) | `assets/tools/riba-words.js`, section 9 |
 | The code RIBA49, the ₹49, the 7 days | `couponCode`, `paidRupees`, `couponDays` in `assets/calc/riba-settings.js`; the words of the line are in `assets/tools/riba-words.js` |
 | How long the analysing screen shows | `analysingSeconds` in `assets/calc/riba-settings.js` |
@@ -1462,9 +1464,10 @@ figures always agree) · `assets/tools/riba-plan-words.js` (every sentence)
 `riba-check-pdf.js`) · `tests/riba-plan.test.js`.
 
 **The plan code.** In `assets/calc/riba-settings.js`:
-`planCodes: ['NOOR1211'],`. To start a new week's code, put it **first** and
-keep the old ones after it, so people who paid earlier can still open their
-plan: `planCodes: ['SABR1812', 'NOOR1211'],`. Delete a code only when you no
+`planCodes: ['NOOR1211'],`. Since 20 Dec 2026 the code stays fixed (no weekly
+change). If you ever add a new one, put it **first** and keep the old ones
+after it, so people who paid earlier can still open their plan:
+`planCodes: ['SABR1812', 'NOOR1211'],`. Delete a code only when you no
 longer want it to work. Use letters and numbers only.
 
 **Honest limits.** The code sits in a file anyone can read in the website's

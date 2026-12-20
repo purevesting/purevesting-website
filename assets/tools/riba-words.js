@@ -744,7 +744,8 @@ var RibaWords = (function () {
         label: 'Your plan code',
         help: 'Topmate shows the code right after you pay.',
         button: 'Open my plan',
-        wrong: 'That code does not match. Check it on your Topmate page, or write to salam@purevesting.com.',
+        wrong: 'That code does not match. Check it on your Topmate page, or write to ' + settings.helpEmail +
+          ' or WhatsApp ' + settings.helpWhatsApp + '.',
         empty: 'Please type your plan code first.'
       },
       barLabel: 'Full plan',
@@ -755,7 +756,8 @@ var RibaWords = (function () {
         price: settings.planName + ': ' + priceText(settings.planPrice) + ' − ' + priceText(settings.paidRupees) +
           ' already paid = ' + priceText(toPay),
         coupon: coupon,
-        linkText: 'Get my full plan: ' + fullAddress(settings.planLink).replace(/^https?:\/\//, ''),
+        help: 'Questions? ' + settings.helpEmail + '  ·  WhatsApp ' + settings.helpWhatsApp,
+        linkText: 'Get my full plan: ' + fullAddress(settings.planLink).replace(/^https?:\/\//, '').replace(/\?.*$/, ''),
         href: fullAddress(settings.planLink)
       }
     };

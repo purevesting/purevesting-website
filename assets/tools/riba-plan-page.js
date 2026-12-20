@@ -83,6 +83,11 @@
     return answersSource;
   }
 
+  // "write to salam@purevesting.com or WhatsApp 9440013753" (settings).
+  function helpWords() {
+    return 'write to ' + RibaSettings.helpEmail + ' or WhatsApp ' + RibaSettings.helpWhatsApp;
+  }
+
   function codeInLink() {
     return RibaPlan.codeInAddress(window.location.hash) || RibaPlan.codeInAddress(window.location.search);
   }
@@ -527,7 +532,7 @@
         return;
       }
       if (!RibaPlan.codeIsRight(code, RibaSettings)) {
-        status.textContent = 'That code does not match. Check it on your Topmate page, or write to salam@purevesting.com.';
+        status.textContent = 'That code does not match. Check it on your Topmate page, or ' + helpWords() + '.';
         input.setAttribute('aria-invalid', 'true');
         input.focus();
         return;
@@ -549,7 +554,7 @@
       openPlan(answers);
     } else {
       show('gate');
-      if (codeInLink() !== '') byId('rp-gate-status').textContent = 'That code does not match. Check it on your Topmate page, or write to salam@purevesting.com.';
+      if (codeInLink() !== '') byId('rp-gate-status').textContent = 'That code does not match. Check it on your Topmate page, or ' + helpWords() + '.';
     }
   }
 
@@ -566,7 +571,7 @@
       if (!found) {
         status.textContent = input.value.trim() === ''
           ? 'Please paste your result link first.'
-          : 'That link has no Riba Check answers in it. Paste the link of your result page, or write to salam@purevesting.com.';
+          : 'That link has no Riba Check answers in it. Paste the link of your result page, or ' + helpWords() + '.';
         input.focus();
         return;
       }

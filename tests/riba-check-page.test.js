@@ -419,8 +419,9 @@ test('pitch: the PDF box has the personal line, the price, the code and a full w
   assert.match(pdf.hook, /loan-free by ●●●●●●● 20●●/);
   assert.match(pdf.price, new RegExp('₹' + RibaSettings.planPrice));
   assert.match(pdf.coupon, /RIBA49/);
-  assert.match(pdf.href, /^https:\/\/purevesting\.com\//);
-  assert.match(pdf.linkText, /purevesting\.com\//);
+  assert.equal(pdf.href, 'https://topmate.io/purevesting/2463342?coupon_code=RIBA49');
+  assert.equal(pdf.linkText, 'Get my full plan: topmate.io/purevesting/2463342');
+  assert.equal(pdf.help, 'Questions? salam@purevesting.com  ·  WhatsApp 9440013753');
 });
 
 test('words: the big number is the saving when there are loans, and the riba to give away when there are none', () => {
@@ -828,7 +829,10 @@ test('privacy: no address of another website is written in any of the scripts', 
       // http://www.w3.org/2000/svg and …/1999/xlink are the name tags a
       // drawing needs when a script makes one; no phone ever visits them.
       const nameTags = ['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'];
-      const allowed = address.startsWith('https://purevesting.com') || nameTags.indexOf(address) >= 0;
+      // Topmate (where people pay) and WhatsApp (help) are links a visitor
+      // taps, written only in the settings file. Nothing loads from them.
+      const tapOnly = file === 'assets/calc/riba-settings.js' && /^https:\/\/(topmate\.io\/purevesting\/|wa\.me\/)/.test(address);
+      const allowed = address.startsWith('https://purevesting.com') || nameTags.indexOf(address) >= 0 || tapOnly;
       assert.ok(allowed, file + ' names ' + address);
     });
   });

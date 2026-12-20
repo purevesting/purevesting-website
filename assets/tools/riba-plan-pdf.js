@@ -521,7 +521,9 @@ var RibaPlanPdf = (function () {
     var y = PAGE_HEIGHT - MARGIN - 6;
     pen.rule(MARGIN, y - 10, WIDTH, c.line);
     var who = view.firstName ? ' · ' + view.firstName : '';
-    pen.line('Loan & Riba Free Plan' + who + ' · page ' + number + ' of ' + count, MARGIN, y, '600', 7.5, c['ink-3']);
+    var help = typeof RibaSettings !== 'undefined'
+      ? ' · Help: ' + RibaSettings.helpEmail + ' · WhatsApp ' + RibaSettings.helpWhatsApp : '';
+    pen.line('Loan & Riba Free Plan' + who + ' · page ' + number + ' of ' + count + help, MARGIN, y, '600', 7.5, c['ink-3']);
     var words = view.resultLink ? 'Open my result again  →' : 'purevesting.com';
     var w = pen.line(words, PAGE_WIDTH - MARGIN, y, '800', 8, c['green-deep'], 'right', pen.fonts.display);
     if (!view.resultLink) return null;

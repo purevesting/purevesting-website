@@ -1663,14 +1663,10 @@ decision only he can make.
       Cloudflare publishes it a minute later. CLAUDE.md asks for a branch
       named after the step; this session was given that name, so the work
       is there.
-      **B. Put your plan link in.** On github.com open
-      **assets/calc/riba-settings.js** → the pencil → find the line
-      `planLink: '/ask/',` (under "THE FULL PLAN") → change `/ask/` to the
-      address of your full plan, keeping the quote marks; do the same for
-      `callLink` (the Plan + Call, ₹499) → **Commit changes**. The prices
-      are `planPrice` and `callPrice` just above. Until you do, both buttons
-      open /ask/, so nobody is stuck. The tests print a reminder
-      while it is still /ask/.
+      **B. Plan link: done (20 Dec).** `planLink` is the Topmate plan
+      link with RIBA49 already applied. `checkLink` (the ₹49 Riba Check)
+      is stored too, but no page asks people to start the Riba Check yet:
+      tell me where it should show. `callLink` (₹499) is still /ask/.
       **G. The full plan, ₹149 (added 11 Dec).** In Topmate:
       1. Make the "Loan & Riba Free Plan" service at ₹149, and a discount
          code **RIBA49** for ₹49 off, valid 7 days.
@@ -1680,11 +1676,9 @@ decision only he can make.
          Check result page (the same link, or tap "Open my result again" in
          your PDF), scroll to "Already paid? Open your plan", type the code
          and tap "Open my plan". Lost your link? Write to
-         salam@purevesting.com."
+         salam@purevesting.com or WhatsApp 9440013753."
       3. Copy the service's link and put it in `planLink` (part B).
-      4. Each week: think of a new code, put it **first** in `planCodes` in
-         assets/calc/riba-settings.js (keep the old ones after it), and
-         change the Topmate message to the new code.
+      4. The code NOOR1211 stays fixed (decided 20 Dec): no weekly change.
       5. To show the Plan + Call box again: `showCallOption: true`.
       **H. Send people straight to /plan/ (added 20 Dec, not live until
       "go live").** In Topmate, set the redirect after payment (or the link

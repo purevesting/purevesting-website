@@ -133,15 +133,25 @@ var RibaSettings = {
   // The plan.
   planName: 'Loan & Riba Free Plan',
   planPrice: 149,          // the founding price
-  // PUT YOUR FULL-PLAN LINK HERE, between the quote marks: the address the
-  // plan button opens. Until you do, it opens /ask/, so nobody is stuck and
-  // you hear about it.
-  planLink: '/ask/',
+  // The full plan on Topmate (₹149, with the RIBA49 code already applied,
+  // so people pay ₹100). The "Get my full plan" buttons and the result PDF
+  // open it.
+  planLink: 'https://topmate.io/purevesting/2463342?coupon_code=RIBA49',
+
+  // The Riba Check itself on Topmate (₹49): for any place that asks people
+  // to buy or start the Riba Check. (No page does yet: MAS, 20 Dec 2026.)
+  checkLink: 'https://topmate.io/purevesting/2462333',
+
+  // HELP: shown with the email wherever the result page, the plan page and
+  // the PDFs say where to get help. Digits only; the WhatsApp link is
+  // made from it (wa.me/91…).
+  helpEmail: 'salam@purevesting.com',
+  helpWhatsApp: '9440013753',
 
   // THE PLAN CODE. After paying on Topmate, people get this code and type
-  // it on their result page; the full plan (/plan/) then opens.
-  // Put the NEW week's code FIRST, between quote marks, and keep the older
-  // ones after it: someone who paid last month can still open their plan.
+  // it on /plan/ (or their result page); the full plan then opens.
+  // The code stays fixed (MAS, 20 Dec 2026: no weekly change). A new code
+  // can still be put FIRST, keeping the older ones after it.
   // Delete a code only when you no longer want it to work. Small letters
   // and spaces typed by people do not matter (riba49 = RIBA49).
   // NOTE: this file can be read by anyone who looks at the website's code,
