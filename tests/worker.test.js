@@ -469,6 +469,15 @@ check('all six names on the fixed list are counted', async () => {
   assert.equal(env.DB.rows('SELECT * FROM counts').length, 6);
 });
 
+check('the Riba Check counts keep the spot a visitor came from (22 Dec 2026)', async () => {
+  const env = newEnv();
+  assert.equal((await post(env, '/api/count', { name: 'rck_visit', page: '/from/home-card' })).status, 204);
+  assert.equal((await post(env, '/api/count', { name: 'rck_tap', page: '/from/home-card' })).status, 204);
+  assert.equal((await post(env, '/api/count', { name: 'rck_slide', page: '/from/slide-epf' })).status, 204);
+  assert.equal((await post(env, '/api/count', { name: 'rck_visit', page: '/from/?x=1' })).status, 400);
+  assert.equal(env.DB.rows('SELECT * FROM counts').length, 3);
+});
+
 check('/api/count refuses a name off the list, a messy page address, and other websites', async () => {
   const env = newEnv();
   const refusedPosts = [

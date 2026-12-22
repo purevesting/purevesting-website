@@ -41,7 +41,7 @@
       "url": "https://purevesting.com/privacy/",
       "image": "https://purevesting.com/assets/og/privacy.jpg",
       "datePublished": "2026-10-12",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-22",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://purevesting.com/#website"
@@ -133,7 +133,7 @@
           <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
           <a href="/debt-planner/">When will I be debt-free?</a>
           <a href="/your-rights/">What may a loan recovery agent do?</a>
-          <a href="/riba-check/">Riba Check: see the riba in my money</a>
+          <a href="/riba-check/?from=menu">Riba Check: see the riba in my money</a>
         </div>
       </div>
       <div class="nav-item">
@@ -219,7 +219,7 @@
 
       <!-- A legal page: no name line (README.md), but the date stays — the
            "When this page changes" card below promises it. -->
-      <p class="meta">Last updated <time datetime="2026-12-09">9 December 2026</time></p>
+      <p class="meta">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
 
       <h2 id="short">In short</h2>
 
@@ -410,6 +410,11 @@
                notification is tapped, the site adds one to a counter in the same
                Cloudflare database, for that day.</p>
 
+            <p>The same goes for the Riba Check: when its small bar is shown on
+               an article, when its page is opened, and when its button is
+               tapped. For these, the count also keeps which spot on this site
+               the visitor came from, like "footer" or "home-card".</p>
+
             <p>What is counted is only the name of the thing, from a fixed
                list, and the address of the page, like /zakat-calculator/. No
                number you typed, no word you searched for, no cookie, and nothing
@@ -477,9 +482,11 @@
 
             <p>The site also keeps one small note on your phone: how many pages
                you have opened, and when you last closed the install card or the
-               notifications card, so a card does not come back too soon.</p>
+               notifications card, so a card does not come back too soon. A
+               second note remembers that you have already seen the Riba Check
+               bar or its page, so the bar does not come back.</p>
 
-            <p>The copies and that note stay on your device and are never sent
+            <p>The copies and those notes stay on your device and are never sent
                anywhere. To delete them, clear this site's data in your browser's
                settings, or uninstall the app.</p>
             </div>
@@ -540,7 +547,9 @@
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
           <h3>Nothing is sold</h3>
             <p>Purevesting doesn't sell, rent or trade anything about you. There
-         are no adverts on the site and no advertising trackers.</p>
+         are no adverts from other companies and no advertising trackers.
+         The site does show its own paid service, the
+         <a href="/riba-check/">Riba Check</a>.</p>
 
 
         </div>
@@ -593,6 +602,11 @@
       </div>
       <a class="button" href="/join/">Join free</a>
     </div>
+
+    <!-- THE RIBA CHECK LINE (22 Dec 2026): one line to /riba-check/ with
+         ?from=footer. site.js takes it off /riba-check/, /result/ and
+         /plan/, where people already have it. -->
+    <p class="footer-rck"><a href="/riba-check/?from=footer"><span>How much riba is in your money?</span> <span class="footer-rck-go">Find out for ₹49 &rarr;</span></a></p>
 
     <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
          rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the

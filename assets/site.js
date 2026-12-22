@@ -3,7 +3,7 @@
    Save at:  /assets/site.js   (every page loads it, at the bottom)
 
    The site works completely without it: every number, every table and
-   every link is in the HTML. This file only adds polish, in eleven parts:
+   every link is in the HTML. This file only adds polish, in thirteen parts:
 
      0. The menu — marks the menu word for the page you are on.
      1. Rising cards — sections fade in as you scroll to them, and their
@@ -29,6 +29,9 @@
     11. The install and notification cards — catches the browser's
         install offer early, and loads /assets/app-prompts.js, which shows
         the cards at a good moment.
+    12. The Riba Check — the slide-in on an article (once per visitor),
+        the footer line taken off where it is not needed, and the count of
+        which spot sent a visitor to /riba-check/ (since 22 Dec 2026).
 
    All the movement is light and quick, and none of it happens when the
    reader's phone asks for less motion (README.md, "The look").
@@ -58,7 +61,8 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   for (var i = 0; i < menuWords.length; i++) {
     var links = menuWords[i].querySelectorAll('a[href]');
     for (var j = 0; j < links.length; j++) {
-      if (links[j].getAttribute('href') === here) {
+      // A menu link may carry a ?from= word (the Riba Check): it is left out here.
+      if (links[j].getAttribute('href').split('?')[0] === here) {
         menuWords[i].classList.add('is-current');
         var mainLink = menuWords[i].querySelector('a');
         if (mainLink && mainLink.getAttribute('href') === here) mainLink.setAttribute('aria-current', 'page');
@@ -675,6 +679,10 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
      search_miss   the search box says "We don't have this yet". Once for
                    each different thing typed, after the typing pauses.
      want_this     the visitor taps "Tell me when it exists".
+     rck_visit, rck_tap, rck_slide   the Riba Check (part 12, 22 Dec 2026):
+                   someone arrives on /riba-check/, taps its Topmate button,
+                   or is shown the slide-in. Its "page" is the spot, like
+                   /from/home-card: the ?from= word of the link they came by.
 
    The message holds ONLY the name from that list and the page's address
    (like /zakat-calculator/). It never holds a number, a word the visitor
@@ -696,8 +704,10 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   // the page is closing. Where a phone lacks it, "fetch" does the same job.
   // The message is plain text on purpose, so the browser sends it at once,
   // with no extra check first.
-  function count(name) {
-    var message = JSON.stringify({ name: name, page: thisPage });
+  // `page` is normally left out (this page). Part 12 gives its own, like
+  // "/from/home-card", to say which spot sent a visitor to /riba-check/.
+  function count(name, page) {
+    var message = JSON.stringify({ name: name, page: page || thisPage });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(COUNT_ADDRESS, new Blob([message], { type: 'text/plain' }))) return;
       fetch(COUNT_ADDRESS, { method: 'POST', body: message, keepalive: true, credentials: 'omit' }).catch(function () {});
@@ -873,5 +883,103 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   script.src = '/assets/app-prompts.js';
   script.async = true;
   document.head.appendChild(script);
+
+})();
+
+
+/* 12. THE RIBA CHECK, ADVERTISED (22 Dec 2026) ============================
+   Shows on: the articles (the slide-in), every page (the footer line) and
+   /riba-check/ (the counting). Nothing here pops up when a page opens.
+
+   (a) THE SLIDE-IN. On a page with a box marked data-rck-slide (the end of
+       an article), once the reader is halfway down, a small dark green bar
+       slides up: "How much riba is in your money? Find out for ₹49 →",
+       with × to close it. It shows ONCE per visitor: one note in the
+       phone's own storage ("pv-riba-check") says it was shown, and also
+       when the visitor has already seen /riba-check/. It never shows while
+       the install or notification card is open, nor when the box at the
+       end of the article is already on the screen. Without JavaScript, or
+       with storage switched off, it never shows.
+   (b) THE FOOTER LINE comes off /riba-check/, /result/ and /plan/.
+   (c) THE COUNT. On /riba-check/, the ?from= word (letters, digits and "-"
+       only, else "direct") is counted once as rck_visit, and again as
+       rck_tap when the Topmate button is tapped. Only that word is sent:
+       nothing about the person.
+   ========================================================================== */
+
+(function () {
+
+  var MEMORY = 'pv-riba-check';
+  var path = location.pathname.replace(/index\.html$/, '');
+
+  function remembered() {
+    try { return !!localStorage.getItem(MEMORY); } catch (problem) { return true; }
+  }
+  function remember(what) {
+    try { localStorage.setItem(MEMORY, what); } catch (problem) { /* no storage */ }
+  }
+  function countIt(name, from) {
+    if (window.pvCount) window.pvCount(name, '/from/' + from);
+  }
+
+  // (b) The footer line, where it is not needed.
+  if (path === '/riba-check/' || path.indexOf('/result/') === 0 || path.indexOf('/plan/') === 0) {
+    var line = document.querySelector('.footer-rck');
+    if (line) line.parentNode.removeChild(line);
+  }
+
+  // (c) Counting on /riba-check/, and no slide-in ever after.
+  if (path === '/riba-check/') {
+    var match = /[?&]from=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
+    var from = match ? match[1] : 'direct';
+    remember('seen');
+    countIt('rck_visit', from);
+    var button = document.querySelector('.rck-button');
+    if (button) button.addEventListener('click', function () { countIt('rck_tap', from); });
+    return;
+  }
+
+  // (a) The slide-in.
+  var box = document.querySelector('.rck-box[data-rck-slide]');
+  if (!box || remembered()) return;
+  var boxLink = box.querySelector('a');
+  var tag = 'slide-' + ((/from=([a-z0-9-]+)/.exec(boxLink ? boxLink.getAttribute('href') : '') || [])[1] || 'article');
+
+  function boxOnScreen() {
+    var r = box.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
+
+  function show() {
+    var bar = document.createElement('div');
+    bar.className = 'rck-slide';
+    bar.setAttribute('role', 'complementary');
+    bar.setAttribute('aria-label', 'Riba Check');
+    bar.innerHTML = '<a href="/riba-check/?from=' + tag + '"><strong>How much riba is in your money?</strong><span>Find out for ₹49 &rarr;</span></a>' +
+                    '<button type="button" aria-label="Close">&times;</button>';
+    bar.querySelector('button').addEventListener('click', function () {
+      bar.parentNode.removeChild(bar);
+    });
+    document.body.appendChild(bar);
+    remember('shown');
+    countIt('rck_slide', tag);
+  }
+
+  function check() {
+    var scrolled = window.scrollY + window.innerHeight;
+    var halfway = document.documentElement.scrollHeight / 2;
+    if (scrolled < halfway) return;
+    if (document.querySelector('.app-card') || boxOnScreen()) return;   // try again on the next scroll
+    window.removeEventListener('scroll', onScroll);
+    show();
+  }
+
+  var waiting = false;
+  function onScroll() {
+    if (waiting) return;
+    waiting = true;
+    setTimeout(function () { waiting = false; check(); }, 200);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
 })();

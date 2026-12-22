@@ -536,7 +536,9 @@ var AppPrompts = (function () {
 
     gathered.then(function () {
       var kind = chooseCard(facts, memory, Date.now());
-      if (kind && !openCard) showCard(kind, memory);
+      // Never two cards at once: the Riba Check slide-in (site.js, part 12)
+      // may already be open.
+      if (kind && !openCard && !document.querySelector('.rck-slide')) showCard(kind, memory);
     });
   }
 

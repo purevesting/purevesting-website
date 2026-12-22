@@ -1777,6 +1777,13 @@ decision only he can make.
          measured. I could not see your dashboard, so I cannot give the
          clicks. This is your call; nothing here needs it.
 
+- [ ] **45b. See which spot sells the Riba Check (added 22 Dec).** Once a
+      week or so, open
+      `https://purevesting.com/api/export?key=YOUR-KEY&table=counts` and
+      look at the rows named `rck_visit` and `rck_tap`: the `page` column
+      says which spot sent them. README.md, "How the Riba Check is
+      advertised", explains each word. It needs item 46 done (the helper).
+
 - [ ] **46. Step 2.7: set up the helper, then test it (added 8 Dec,
       step 2.7).** Six jobs only you can do, in this order. Each says what
       you should see when it worked. Cloudflare and Resend sometimes rename

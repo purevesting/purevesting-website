@@ -139,7 +139,7 @@
   /* --- Surfaces --- */
   --bone:   #FAF7F0;   /* the cream page */
   --white:  #FFFFFF;   /* cards, tables, the search box */
-  --forest: #123B30;   /* the footer, the videos band, and the full-plan teaser, section and bar on /result/ (MAS, 10 Dec 2026), and the top of the full plan, /plan/ */
+  --forest: #123B30;   /* the footer, the videos band, and the full-plan teaser, section and bar on /result/ (MAS, 10 Dec 2026), and the top of the full plan, /plan/, and the Riba Check card on the home page and slide-in on articles (MAS, 22 Dec 2026) */
 
   /* --- Text --- */
   --ink:    #1A1814;   /* body text */
@@ -177,7 +177,9 @@
      receive. And, MAS 10 Dec 2026: the gold on the deep green of the
      full-plan teaser, section and bar on /result/: its words, lines,
      price and button; and the same on the top of the full plan, /plan/,
-     with its loan-free dot on the timeline.) --- */
+     with its loan-free dot on the timeline. And, MAS 22 Dec 2026: the same
+     gold on the deep green of the Riba Check card on the home page, the
+     slide-in on articles and the Riba Check line in the footer.) --- */
   --amber:  #F5A524;
   --amber-soft: #FDE1AE;  /* the highlighter wash behind a word */
 
@@ -7689,6 +7691,191 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .rck-steps li { display: flex; align-items: center; gap: var(--space-3); }
 .rck-steps .icon { flex: none; width: 2.5rem; height: 2.5rem; font-weight: 700; }
 .rck-note { max-width: 38rem; margin-top: var(--space-4); color: var(--ink-2); font-size: 0.95rem; }
+
+/* THE RIBA CHECK, ADVERTISED (22 Dec 2026). Calm, never in the way:
+   nothing pops up when a page opens. Every link goes to /riba-check/ with
+   its own ?from= word, so the counter can tell which spot sent people
+   (README.md, "How the Riba Check is advertised").
+
+   (a) THE HOME CARD. Deep green with gold, like the full-plan box on the
+       result page, with a small drawing of the five areas and their
+       lights. Shows on: the home page, under the four rooms. */
+.rck-home { padding-block: var(--space-3) var(--space-5); }
+.rck-card {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  color: var(--forest-text);
+  background: var(--forest);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.rck-card .rck-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.rck-card h2 { margin: 0 0 var(--space-2); color: var(--forest-text); }
+.rck-card p { margin: 0 0 var(--space-4); color: var(--forest-text-2); }
+.rck-card .rck-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-main);
+  padding: 0.6rem 1.35rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: var(--amber);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.rck-card .rck-card-go:hover { text-decoration: none; filter: brightness(1.05); }
+.rck-card .rck-card-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+/* The drawing: five rows, each an area, a light and the light's word
+   (the same words as the result page). An example, and it says so. */
+.rck-areas {
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+}
+.rck-areas ul { margin: 0; padding: 0; list-style: none; }
+.rck-card .rck-areas-title { margin: 0; font-size: 0.8rem; }
+.rck-areas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 0.95rem;
+}
+.rck-areas li:last-child { border-bottom: 0; }
+.rck-areas span { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.85rem; color: var(--forest-text-2); }
+.rck-areas i { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+.rck-areas .is-red i { background: var(--danger); }
+.rck-areas .is-amber i { background: var(--amber); }
+@media (min-width: 46em) {
+  .rck-card { grid-template-columns: 1.4fr 1fr; align-items: center; padding: var(--space-6); }
+}
+
+/* (b) THE BOX inside a page: one calm line and a link, near the end.
+   Shows on: /riba/, the loan, debt, interest and purification tools, and
+   at the end of the articles. */
+.rck-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  max-width: 38rem;
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.rck-box .icon { width: 2.5rem; height: 2.5rem; }
+.rck-box p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+.rck-box p strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.rck-box a {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+@media (min-width: 46em) {
+  .rck-box { grid-template-columns: auto 1fr auto; }
+  .rck-box a { grid-column: auto; }
+}
+
+/* (c) THE SLIDE-IN on an article: once per visitor, after half the page,
+   and closed with ×. Sits above the phone's bottom bar; at the bottom
+   right on a computer. site.js, part 12. Shows on: the articles. */
+.rck-slide {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  color: var(--forest-text);
+  background: var(--forest);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: app-card-in 320ms var(--ease) both;
+}
+.rck-slide[hidden] { display: none; }
+.rck-slide a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--tap);
+  color: var(--forest-text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rck-slide a span { color: var(--amber); white-space: nowrap; }
+.rck-slide button {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--forest-text-2);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.rck-slide button:hover { color: var(--forest-text); background: rgba(255, 255, 255, 0.08); }
+@media (max-width: 45.99em) {
+  .rck-slide { bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
+  .keyboard-open .rck-slide { display: none; }
+}
+@media (min-width: 46em) {
+  .rck-slide { left: auto; right: var(--space-4); bottom: var(--space-4); margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rck-slide { animation: none; } }
+@media print { .rck-slide, .rck-box { display: none !important; } }
+
+/* (d) THE FOOTER LINE, on every page (site.js takes it off /riba-check/,
+   /result/ and /plan/, where it is not needed). */
+.footer-rck { margin: var(--space-4) 0 var(--space-2); }
+.footer-rck a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  column-gap: var(--space-2);
+  min-height: var(--tap);
+  color: var(--forest-text);
+  font-weight: 600;
+}
+.footer-rck-go { color: var(--amber); }
+
+/* (e) WHAT COMES NEXT, on /riba-check/: one quiet box. */
+.rck-next {
+  max-width: 38rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--gold-tint);
+  border-radius: var(--radius);
+  color: var(--gold-ink);
+}
+.rck-next p { margin: 0; }
+
 
 /* THE SMALL RIBA CHECK LINK on the home page, under the search box.
    Shows on: the home page. */

@@ -769,7 +769,9 @@ ten lines:
    code. Success is shown only when the email to salam@ really went.
 6. **`POST /api/count`** adds one to a counter, by day. It takes only a name
    from a fixed list (`tool_result`, `share_tap`, `join_tap`, `search_miss`,
-   `want_this`, `ask_sent`) and the page's address. No person, no cookie.
+   `want_this`, `ask_sent`; the cards' six; and since 22 Dec 2026 the Riba
+   Check's three, `rck_visit`, `rck_tap`, `rck_slide`) and the page's
+   address. No person, no cookie.
    `assets/site.js` part 10 sends five of the names; the helper counts
    `ask_sent` itself when a question arrives.
 7. **`GET /api/export?key=…`** gives the questions as CSV, to paste into your
@@ -1409,6 +1411,37 @@ The rates are typical rates, not the visitor's own. Check them every quarter
 TODO.md, section 0b, has the list. After you change a rate, change
 `ratesAsOf` to that day: the page and the PDF show it.
 
+
+### How the Riba Check is advertised
+
+Since 22 Dec 2026. Only the ₹49 Riba Check is advertised on the site; the
+plan is offered on the result page, and the call stays hidden. Every link goes
+to /riba-check/ (never straight to Topmate) with its own `?from=` word:
+
+| Spot | `?from=` | Where to change it |
+|---|---|---|
+| Line under the home search box | `home-top` | `index.html` |
+| Card on the home page | `home-card` | `index.html`, "THE RIBA CHECK CARD" |
+| Box on a tool or at the end of an article | the page's name, like `loan-calculator`, `epf`, `zakat-gold` | "THE RIBA CHECK BOX" in that page |
+| Tile on /riba/ | `riba-tile` | `riba/index.html` |
+| Slide-in on an article | `slide-` and the page's name, like `slide-epf` | `assets/site.js`, part 12 |
+| Footer line | `footer` | `partials/footer.html`, then run the page maker |
+| Menu on a computer | `menu` | `partials/header.html`, then run the page maker |
+
+**The slide-in** shows once per visitor, after half the page, on a page whose
+box has `data-rck-slide`. It never shows again after it was shown, or after
+the visitor opened /riba-check/. To stop it on one page, delete the word
+`data-rck-slide` there.
+
+**To see which spot brings people:** open
+`/api/export?key=YOUR-KEY&table=counts`. The `page` column holds the spot, as
+`/from/home-card`. `rck_visit` = opened /riba-check/ from there; `rck_tap` =
+then tapped the Topmate button; `rck_slide` = the slide-in was shown.
+`/from/direct` = came without a `?from=` word (Google, a shared link, the
+search box). A tap is not a payment: Topmate shows those.
+
+**A new article:** copy the box from `instruments/epf/index.html`, and change
+the word after `?from=` (small letters, digits and "-").
 
 ### How the full plan works
 

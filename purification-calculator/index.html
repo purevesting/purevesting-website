@@ -148,7 +148,7 @@
           <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
           <a href="/debt-planner/">When will I be debt-free?</a>
           <a href="/your-rights/">What may a loan recovery agent do?</a>
-          <a href="/riba-check/">Riba Check: see the riba in my money</a>
+          <a href="/riba-check/?from=menu">Riba Check: see the riba in my money</a>
         </div>
       </div>
       <div class="nav-item">
@@ -423,6 +423,14 @@
         </div>
       </details>
 
+      <!-- THE RIBA CHECK BOX (22 Dec 2026): one calm line to /riba-check/.
+           ?from=purification-calculator tells the counter this page sent the visitor. Shows on: this page. -->
+      <aside class="rck-box" aria-label="Riba Check">
+        <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/><path d="M8 11l2 2 4-4"/></svg></span>
+        <p><strong>How much riba is in your money?</strong> Loans, savings, investments, insurance and salary, on one page.</p>
+        <a href="/riba-check/?from=purification-calculator">Find out for ₹49 &rarr;</a>
+      </aside>
+
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
 
@@ -502,6 +510,11 @@
       </div>
       <a class="button" href="/join/">Join free</a>
     </div>
+
+    <!-- THE RIBA CHECK LINE (22 Dec 2026): one line to /riba-check/ with
+         ?from=footer. site.js takes it off /riba-check/, /result/ and
+         /plan/, where people already have it. -->
+    <p class="footer-rck"><a href="/riba-check/?from=footer"><span>How much riba is in your money?</span> <span class="footer-rck-go">Find out for ₹49 &rarr;</span></a></p>
 
     <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
          rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the
