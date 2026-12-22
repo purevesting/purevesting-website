@@ -1,0 +1,357 @@
+/* ==========================================================================
+   THE RIBA CHECK PAGE — the look of /riba-check/ only (22 Dec 2026)
+   Linked after site.css. Class names start with "rck-". Every colour, font
+   and gap comes from site.css, section 2, by its name.
+   The page sells one thing, so it looks different from the articles on
+   purpose: a deep green top with gold (like the full-plan box on /result/),
+   and the report itself shown as people really get it.
+
+     1. The top          4. The PDF
+     2. The report       5. How it works, and the questions
+     3. The four parts   6. The last box, and the phone's bar
+   ========================================================================== */
+
+
+/* 1. THE TOP ==============================================================
+   Shows on: /riba-check/, the deep green part. The report hangs over its
+   lower edge, so the eye is led down into the page. */
+
+.rck-top {
+  padding: var(--space-6) 0 0;
+  color: var(--forest-text);
+  /* green down to 5rem above the end; the rest is the cream page */
+  background: linear-gradient(var(--forest) calc(100% - 5rem), var(--bone) 0);
+}
+
+.rck-top .room-link { color: var(--forest-text-2); }
+
+.rck-top h1 {
+  margin-bottom: var(--space-4);
+  font-size: min(2.5rem, 10vw);      /* two lines, even on a 360px phone */
+  color: var(--forest-text);
+}
+.rck-top h1 span { display: block; color: var(--amber); }
+
+.rck-lead {
+  max-width: 30em;
+  margin-bottom: var(--space-5);
+  font-size: 1.1rem;
+  color: var(--forest-text);
+}
+
+/* The gold button. Same shape as every button (.button in site.css). */
+.rck-top .rck-button,
+.rck-last .rck-button,
+.rck-bar .rck-button {
+  min-height: var(--tap-main);
+  font-weight: 800;
+  color: var(--forest);
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: none;
+}
+.rck-top .rck-button:hover,
+.rck-last .rck-button:hover,
+.rck-bar .rck-button:hover { background: var(--amber-soft); border-color: var(--amber-soft); }
+
+.rck-top .rck-button,
+.rck-last .rck-button { width: 100%; font-size: 1.1rem; }
+
+.rck-under-button {
+  margin: var(--space-3) 0 0;
+  font-size: 0.93rem;
+  color: var(--forest-text-2);
+}
+
+
+/* 2. THE REPORT ============================================================
+   Shows on: /riba-check/, in the top. The example person's result, drawn
+   with the same parts as the real result page. */
+
+.rck-report {
+  margin: var(--space-6) 0 0;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  color: var(--ink);
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.rck-report p { margin: 0; max-width: none; }
+
+.rck-report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.rck-example {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.8rem;
+  color: var(--gold-ink);
+  background: var(--gold-tint);
+  border-radius: 999px;
+}
+
+.rck-label { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+.rck-report .rck-label { margin-top: var(--space-4); }
+
+.rck-total {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.rck-share { font-weight: 700; }
+
+/* The bar: the riba paid (red) and received (amber), by their share. */
+.rck-split {
+  display: flex;
+  height: 0.875rem;
+  margin: var(--space-4) 0 var(--space-3);
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 999px;
+}
+.rck-split span:first-child { width: 85%; background: var(--danger); }
+.rck-split span:last-child { width: 15%; background: var(--amber); }
+
+.rck-money { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: 0; }
+.rck-money dt { display: flex; align-items: center; gap: var(--space-2); font-size: 0.9rem; color: var(--ink-2); }
+.rck-money dd { margin: 0; font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* The coloured dot, and the word in a pill: the result page's lights. */
+.rck-dot { flex: none; width: 0.7rem; height: 0.7rem; background: var(--danger); border-radius: 50%; }
+.is-amber .rck-dot { background: var(--amber); }
+
+.rck-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--danger-ink);
+  background: var(--danger-tint);
+  border-radius: 999px;
+}
+.is-amber .rck-pill,
+.rck-pill.is-amber { color: var(--gold-ink); background: var(--amber-soft); }
+
+.rck-rows { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.rck-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+
+.rck-report figcaption {
+  padding-top: var(--space-3);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  border-top: 1px solid var(--line);
+}
+
+
+/* 3. THE FOUR PARTS ========================================================
+   Shows on: /riba-check/, "What your report shows you". Each has the part as
+   it looks in the report, then its name and one line. */
+
+.rck-parts { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+
+.rck-part {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.rck-part > div {                      /* the piece of the report */
+  flex: 1;
+  padding: var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.rck-part > div p { margin: 0; }
+.rck-part h3 { margin: var(--space-4) var(--space-4) var(--space-1); }
+.rck-part > p { margin: 0 var(--space-4) var(--space-4); color: var(--ink-2); }
+
+.rck-part-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.rck-figure { font-size: 2.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.rck-small { font-size: 0.9rem; color: var(--ink-2); }
+
+/* The EMI pressure bar: 0–20% light, 20–40% medium, over 40% heavy. It ends
+   at 60%, as on the result page, so 33% sits 55% of the way along. */
+.rck-meter {
+  position: relative;
+  height: 0.875rem;
+  margin: var(--space-4) 0 var(--space-3);
+  background: linear-gradient(90deg, var(--green) 33.3%, var(--amber) 0 66.6%, var(--danger) 0);
+  border-radius: 999px;
+}
+.rck-meter span {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -0.7rem 0 0 -0.7rem;
+  background: var(--white);
+  border: 0.28rem solid var(--ink);
+  border-radius: 50%;
+}
+
+.rck-part .rck-part-save { background: var(--green-tint); }
+.rck-part-save .rck-figure { color: var(--green-ink); }
+.rck-part-save .rck-label,
+.rck-part-save .rck-small { color: var(--green-ink); }
+
+.rck-part .rck-part-differ { background: var(--gold-tint); }
+.rck-part-differ ul { margin: 0; padding: 0; list-style: none; }
+.rck-part-differ li { padding: var(--space-2) 0; border-top: 1px solid var(--amber-soft); }
+.rck-part-differ li:first-child { padding-top: 0; border-top: 0; }
+.rck-part-differ strong { display: block; color: var(--gold-ink); }
+
+.rck-part-steps ol { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.rck-part-steps li { display: flex; gap: var(--space-3); font-weight: 600; }
+.rck-part-steps .rck-small { display: block; font-weight: 400; }
+.rck-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 800;
+  color: var(--green-ink);
+  background: var(--green-tint);
+  border-radius: 50%;
+}
+
+
+/* 4. THE PDF ===============================================================
+   Shows on: /riba-check/, the blue band: a picture of the PDF's first page. */
+
+.rck-pdf { display: grid; gap: var(--space-5); }
+.rck-pdf h2 { margin-top: 0; }
+.rck-pdf p { margin-bottom: 0; }
+.rck-pdf img {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+
+/* 5. HOW IT WORKS, AND THE QUESTIONS =======================================
+   Shows on: /riba-check/. Three steps, joined by a line; then short answers,
+   all open, so nobody has to tap to find them. */
+
+.rck-steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.rck-steps li { position: relative; display: flex; gap: var(--space-4); }
+.rck-steps li:not(:last-child)::before {      /* the line to the next step */
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: calc(-1 * var(--space-4));
+  left: 1rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--green-tint);
+}
+.rck-steps strong { display: block; line-height: 2rem; }
+.rck-steps p { margin: 0; color: var(--ink-2); }
+
+.rck-questions { display: grid; gap: var(--space-5); margin: 0; }
+.rck-questions dt { margin-bottom: var(--space-1); font-weight: 700; }
+.rck-questions dd { margin: 0; max-width: 34em; color: var(--ink-2); }
+
+
+/* 6. THE LAST BOX, AND THE PHONE'S BAR =====================================
+   Shows on: /riba-check/. The last box repeats the one button. The bar is
+   for phones only: it sits on top of the bottom bar while no other gold
+   button is on the screen (site.js, part 12). */
+
+.rck-last {
+  margin: var(--space-7) 0 var(--space-6);
+  padding: var(--space-6) var(--space-5);
+  color: var(--forest-text);
+  background: var(--forest);
+  border-radius: var(--radius);
+}
+.rck-last h2 { margin: 0 0 var(--space-2); color: var(--forest-text); }
+.rck-last p { margin: 0 0 var(--space-5); color: var(--forest-text-2); }
+.rck-last .rck-next { margin: var(--space-4) 0 0; font-size: 0.93rem; }
+
+.rck-bar {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 19;                         /* under the install card */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  color: var(--forest-text);
+  background: var(--forest);
+}
+.rck-bar[hidden] { display: none; }
+.rck-bar p { margin: 0; font-weight: 600; }
+.rck-bar strong { color: var(--amber); }
+.keyboard-open .rck-bar { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rck-bar { animation: app-card-in 0.25s var(--ease); }
+  .rck-report { animation: rck-rise 0.6s var(--ease); }
+}
+/* Only a small move, never a fade: the report can not stay invisible. */
+@keyframes rck-rise { from { transform: translateY(24px); } }
+
+
+/* A TABLET OR A COMPUTER (736px and wider). */
+@media (min-width: 46em) {
+  .rck-bar { display: none; }
+
+  .rck-top { padding-top: var(--space-7); }
+  .rck-top .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--space-7); }
+  .rck-top h1 { font-size: 3.25rem; }
+  .rck-lead { font-size: 1.2rem; }
+  .rck-words { padding-bottom: 5rem; }          /* centres the words on the green */
+  .rck-report { margin: 0; padding: var(--space-5); }
+  .rck-top .rck-button,
+  .rck-last .rck-button { width: auto; padding-inline: var(--space-6); }
+
+  .rck-parts { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .rck-part > div { padding: var(--space-5); }
+  .rck-part h3 { margin-inline: var(--space-5); }
+  .rck-part > p { margin: 0 var(--space-5) var(--space-5); }
+
+  .rck-pdf { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-7); }
+
+  .rck-steps { grid-template-columns: repeat(3, 1fr); }
+  .rck-steps li { display: block; }
+  .rck-steps li:not(:last-child)::before { top: 1rem; right: 0; bottom: auto; left: 3rem; width: auto; height: 2px; margin: -1px 0 0; }
+  .rck-steps strong { margin-top: var(--space-2); }
+
+  .rck-questions { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-7); }
+  .rck-last { padding: var(--space-7) var(--space-6); }
+}
+
+@media print { .rck-bar { display: none !important; } }

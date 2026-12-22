@@ -905,6 +905,8 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
        only, else "direct") is counted once as rck_visit, and again as
        rck_tap when the Topmate button is tapped. Only that word is sent:
        nothing about the person.
+   (d) THE PHONE BAR on /riba-check/: "Riba Check ₹49 · Get mine", above the
+       bottom bar, only while no other gold button is on the screen.
    ========================================================================== */
 
 (function () {
@@ -934,8 +936,24 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
     var from = match ? match[1] : 'direct';
     remember('seen');
     countIt('rck_visit', from);
-    var button = document.querySelector('.rck-button');
-    if (button) button.addEventListener('click', function () { countIt('rck_tap', from); });
+    var buttons = document.querySelectorAll('.rck-button');
+    var bar = document.getElementById('rck-bar');
+    var others = [];          // the gold buttons that are part of the page
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () { countIt('rck_tap', from); });
+      if (bar && !bar.contains(buttons[i])) others.push(buttons[i]);
+    }
+    // (d) The phone bar: shown only while none of those is on the screen.
+    if (bar && 'IntersectionObserver' in window) {
+      var onScreen = [];
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          onScreen[others.indexOf(entry.target)] = entry.isIntersecting;
+        });
+        bar.hidden = onScreen.indexOf(true) >= 0;
+      });
+      others.forEach(function (button) { watcher.observe(button); });
+    }
     return;
   }
 

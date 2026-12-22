@@ -43,7 +43,7 @@
       "url": "https://purevesting.com/riba-check/",
       "image": "https://purevesting.com/assets/og/riba.jpg",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "inLanguage": "en-IN",
       "isPartOf": { "@id": "https://purevesting.com/#website" },
       "publisher": { "@id": "https://purevesting.com/#organization" }
@@ -66,6 +66,7 @@
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/riba-check-page.css">
 
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -204,51 +205,163 @@
 <main>
   <!-- ============================================================
        THE RIBA CHECK, ₹49. Shows on: /riba-check/.
-       What the Riba Check is, what people get (the same parts the
-       result page shows), how it works, and ONE button to Topmate.
-       The button's address is also checkLink in
-       assets/calc/riba-settings.js: if it changes, change both.
-       Works without JavaScript.
+       The page shows the report itself: an example person's result, with
+       the same words and figures the real tools give for the made-up
+       person in README.md ("The test link"), worked out on 22 Dec 2026. If
+       the report changes, change the example here and the PDF picture
+       (assets/img/riba-check-report.webp).
+       The button is here three times (top, last box, phone bar). Its
+       address is also checkLink in assets/calc/riba-settings.js: if it
+       changes, change them all. Its look: assets/riba-check-page.css.
+       Works without JavaScript (only the phone bar needs it).
        ============================================================ -->
-  <section class="section rck-page">
+
+  <!-- 1. THE TOP: the question, the button, and the example report. -->
+  <section class="rck-top">
     <div class="wrap">
-      <p class="eyebrow room-link"><a href="/riba/">Loans &amp; riba</a></p>
-      <h1>Riba <span class="word-green">Check</span></h1>
-      <p class="standfirst">See how much riba (interest) you pay and receive in a year, across your whole money, on one page.</p>
 
-      <!-- THE ONE BUTTON: opens the Riba Check on Topmate, in a new tab. -->
-      <p class="rck-price"><strong>₹49</strong>, one time</p>
-      <a class="button rck-button" href="https://topmate.io/purevesting/2462333" target="_blank" rel="noopener">Get my Riba Check — ₹49</a>
+      <div class="rck-words">
+        <p class="eyebrow room-link"><a href="/riba/">Loans &amp; riba</a></p>
+        <h1>How much riba is <span>in your money?</span></h1>
+        <p class="rck-lead">The Riba Check adds up the interest you pay and receive in a year, and shows you where it comes from.</p>
+        <a class="button rck-button" href="https://topmate.io/purevesting/2462333" target="_blank" rel="noopener">Get my Riba Check — ₹49</a>
+        <p class="rck-under-button">One payment. Your report opens on your phone, with a PDF to keep.</p>
+      </div>
 
-      <!-- WHAT YOU GET: the parts of the result page (/result/). -->
-      <h2>What you get</h2>
-      <ul class="rck-list">
-        <li><strong>Your riba in a year</strong>: what you pay, what you receive, and the total, as a share of your salary.</li>
-        <li><strong>Five areas, checked</strong>: loans, savings, investments, insurance and salary, each with a light.</li>
-        <li><strong>Your EMI pressure</strong>: how much of your salary goes to EMIs.</li>
-        <li><strong>Where scholars differ</strong>: both views, side by side.</li>
-        <li><strong>Your 3 steps for today</strong>, and the one biggest saving you could make.</li>
-        <li><strong>A 2-page PDF</strong> to keep: your result, and how your numbers were worked out.</li>
+      <figure class="rck-report">
+        <div class="rck-report-head"><p>Riba Check report</p><span class="rck-example">Example</span></div>
+        <p class="rck-label">Your riba in a year</p>
+        <p class="rck-total">₹1,78,822</p>
+        <p class="rck-share">24.8% of your yearly salary</p>
+        <div class="rck-split" aria-hidden="true"><span></span><span></span></div>
+        <dl class="rck-money">
+          <div><dt><span class="rck-dot" aria-hidden="true"></span>You pay</dt><dd>₹1,52,177</dd></div>
+          <div class="is-amber"><dt><span class="rck-dot" aria-hidden="true"></span>You receive</dt><dd>₹26,645</dd></div>
+        </dl>
+        <ul class="rck-rows">
+          <li>Loans <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
+          <li>Savings <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
+          <li>Investments <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
+          <li class="is-amber">Insurance <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Scholars differ</span></li>
+          <li class="is-amber">Salary <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Scholars differ</span></li>
+        </ul>
+        <figcaption>A made-up person with a ₹60,000 salary and 5 loans. Your report is made from your own answers.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+
+  <!-- 2. FOUR PARTS OF THE REPORT, as they look in it. Same example person. -->
+  <section class="section rck-inside">
+    <div class="wrap">
+      <h2>What else your report shows you</h2>
+      <ul class="rck-parts">
+
+        <li class="rck-part">
+          <div>
+            <div class="rck-part-top"><p class="rck-label">EMI pressure</p><span class="rck-pill is-amber"><span class="rck-dot" aria-hidden="true"></span>Medium</span></div>
+            <p class="rck-figure">33%</p>
+            <div class="rck-meter" aria-hidden="true"><span></span></div>
+            <p class="rck-small">₹19,500 of a ₹60,000 monthly salary goes to loan payments.</p>
+          </div>
+          <h3>How heavy your EMIs are</h3>
+          <p>The share of your salary that goes to loans every month.</p>
+        </li>
+
+        <li class="rck-part">
+          <div class="rck-part-save">
+            <p class="rck-label">Interest you could save</p>
+            <p class="rck-figure">₹10,20,425</p>
+            <p class="rck-small">By putting ₹7,750 a month of free money on the costliest loan first, over the life of the loans.</p>
+          </div>
+          <h3>One big number to act on</h3>
+          <p>The interest you could stop paying, or the riba you have to give away.</p>
+        </li>
+
+        <li class="rck-part">
+          <div class="rck-part-differ">
+            <ul>
+              <li><strong>EPF</strong> <span class="rck-small">₹4,50,000 balance, about ₹37,125 interest a year</span></li>
+              <li><strong>Term insurance</strong> <span class="rck-small">₹12,000 premium a year</span></li>
+              <li><strong>Chit fund</strong> <span class="rck-small">₹2,000 a month</span></li>
+            </ul>
+          </div>
+          <h3>Where scholars differ</h3>
+          <p>Shown on its own and never mixed into your total, so you know what to ask.</p>
+        </li>
+
+        <li class="rck-part">
+          <div class="rck-part-steps">
+            <ol>
+              <li><span class="rck-num" aria-hidden="true">1</span><div>Stop adding to your credit card <span class="rck-small">Every new spend adds interest at about 42% a year.</span></div></li>
+              <li><span class="rck-num" aria-hidden="true">2</span><div>Close your costliest loan first <span class="rck-small">Put ₹7,750 a month on your credit card.</span></div></li>
+              <li><span class="rck-num" aria-hidden="true">3</span><div>Give away the interest you receive <span class="rck-small">About ₹26,645 a year.</span></div></li>
+            </ol>
+          </div>
+          <h3>3 steps you can take today</h3>
+          <p>Picked from your own answers, with your own amounts.</p>
+        </li>
+
       </ul>
+    </div>
+  </section>
 
-      <!-- HOW IT WORKS: three steps. -->
+
+  <!-- 3. THE PDF: a picture of its first page (the same example person). -->
+  <section class="section band">
+    <div class="wrap rck-pdf">
+      <div>
+        <h2>A report you can keep</h2>
+        <p>Download it as a 2-page PDF. The first page is your result. The second shows how your numbers were worked out, line by line. This picture is the same example.</p>
+      </div>
+      <img src="/assets/img/riba-check-report.webp" width="1000" height="1415" loading="lazy" decoding="async" alt="The first page of an example Riba Check PDF: riba paid and received in a year, EMI pressure, the five areas, where scholars differ, and three steps.">
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="wrap">
+
+      <!-- 4. HOW IT WORKS: three steps. -->
       <h2>How it works</h2>
       <ol class="rck-steps">
-        <li><span class="icon" aria-hidden="true">1</span><span>Pay ₹49 on Topmate.</span></li>
-        <li><span class="icon" aria-hidden="true">2</span><span>Fill in a short form about your money.</span></li>
-        <li><span class="icon icon-gold" aria-hidden="true">3</span><span>See your result on your phone, and download your PDF.</span></li>
+        <li><span class="rck-num" aria-hidden="true">1</span><div><strong>Pay ₹49</strong><p>On Topmate, our payment page.</p></div></li>
+        <li><span class="rck-num" aria-hidden="true">2</span><div><strong>Fill in the form</strong><p>Your salary, loans, savings, investments and insurance.</p></div></li>
+        <li><span class="rck-num" aria-hidden="true">3</span><div><strong>See your report</strong><p>It opens on your phone right after the form.</p></div></li>
       </ol>
-      <!-- WHAT COMES NEXT (22 Dec 2026): the optional plan, in one line.
-           No price here: the result page shows it. -->
-      <div class="rck-next">
-        <p><strong>What comes next?</strong> After your result, you can add a personal plan for your loans and riba. It is optional.</p>
+
+      <!-- 5. SHORT ANSWERS to what people ask before paying. How answers are
+           kept is said only on /privacy/ (MAS, 22 Dec 2026): link, don't
+           repeat it. -->
+      <h2>Before you start</h2>
+      <dl class="rck-questions">
+        <div><dt>Will you ask for my bank details?</dt><dd>No. We never ask for PAN, Aadhaar, account or card numbers, or statements. <a href="/privacy/#riba-check">How we treat your answers</a></dd></div>
+        <div><dt>What if I don't know an exact number?</dt><dd>Your best estimate is fine. If you don't know an interest rate, the report uses a typical one and tells you.</dd></div>
+        <div><dt>What if I have no loans?</dt><dd>It still checks your savings, investments, insurance and salary. Interest a bank pays you counts too.</dd></div>
+        <div><dt>Does it tell me what is halal?</dt><dd>It works out the interest from your numbers. Where scholars differ, it says so and leaves that question for a scholar you trust.</dd></div>
+      </dl>
+
+      <!-- 6. THE LAST BOX: the same button, and what comes next (no price:
+           the result page shows it). -->
+      <div class="rck-last">
+        <h2>See your own number</h2>
+        <p>Your riba in a year, area by area, for ₹49.</p>
+        <a class="button rck-button" href="https://topmate.io/purevesting/2462333" target="_blank" rel="noopener">Get my Riba Check</a>
+        <p class="rck-next">After your result, you can add a personal plan for your loans and riba. It is optional.</p>
       </div>
-      <p class="rck-note">We never ask for PAN, Aadhaar, account or card numbers, or statements. Your result is worked out on your own phone.</p>
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
     </div>
   </section>
+
+  <!-- THE PHONE BAR: shows only while no other gold button is on the screen
+       (assets/site.js, part 12). Never on a computer. -->
+  <div class="rck-bar" id="rck-bar" hidden>
+    <p>Riba Check <strong>₹49</strong></p>
+    <a class="button rck-button" href="https://topmate.io/purevesting/2462333" target="_blank" rel="noopener">Get mine</a>
+  </div>
 </main>
 
 

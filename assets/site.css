@@ -139,7 +139,7 @@
   /* --- Surfaces --- */
   --bone:   #FAF7F0;   /* the cream page */
   --white:  #FFFFFF;   /* cards, tables, the search box */
-  --forest: #123B30;   /* the footer, the videos band, and the full-plan teaser, section and bar on /result/ (MAS, 10 Dec 2026), and the top of the full plan, /plan/, and the Riba Check card on the home page and slide-in on articles (MAS, 22 Dec 2026) */
+  --forest: #123B30;   /* the footer, the videos band, and the full-plan teaser, section and bar on /result/ (MAS, 10 Dec 2026), and the top of the full plan, /plan/, and the Riba Check card on the home page, the slide-in on articles, and the top of /riba-check/ (MAS, 22 Dec 2026) */
 
   /* --- Text --- */
   --ink:    #1A1814;   /* body text */
@@ -179,7 +179,8 @@
      price and button; and the same on the top of the full plan, /plan/,
      with its loan-free dot on the timeline. And, MAS 22 Dec 2026: the same
      gold on the deep green of the Riba Check card on the home page, the
-     slide-in on articles and the Riba Check line in the footer.) --- */
+     slide-in on articles, the Riba Check line in the footer, and the
+     top, last box and phone bar of /riba-check/.) --- */
   --amber:  #F5A524;
   --amber-soft: #FDE1AE;  /* the highlighter wash behind a word */
 
@@ -7669,29 +7670,6 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .notify-box .button:disabled { opacity: 0.6; cursor: default; }
 
 
-/* THE RIBA CHECK PAGE (/riba-check/, 20 Dec 2026). The price, the one
-   button (full width on a phone), "What you get" as a white box with ticks,
-   and the three numbered steps. Shows on: /riba-check/. */
-.rck-price { margin: var(--space-4) 0 var(--space-2); color: var(--ink-2); }
-.rck-price strong { font-size: 1.6rem; color: var(--green-deep); }
-.rck-button { width: 100%; max-width: 24rem; justify-content: center; min-height: 48px; }
-.rck-list {
-  max-width: 38rem;
-  margin: 0;
-  padding: var(--space-4);
-  list-style: none;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.rck-list li { position: relative; padding-left: 1.75rem; margin-bottom: var(--space-3); }
-.rck-list li:last-child { margin-bottom: 0; }
-.rck-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-.rck-steps { max-width: 38rem; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
-.rck-steps li { display: flex; align-items: center; gap: var(--space-3); }
-.rck-steps .icon { flex: none; width: 2.5rem; height: 2.5rem; font-weight: 700; }
-.rck-note { max-width: 38rem; margin-top: var(--space-4); color: var(--ink-2); font-size: 0.95rem; }
-
 /* THE RIBA CHECK, ADVERTISED (22 Dec 2026). Calm, never in the way:
    nothing pops up when a page opens. Every link goes to /riba-check/ with
    its own ?from= word, so the counter can tell which spot sent people
@@ -7864,18 +7842,6 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   font-weight: 600;
 }
 .footer-rck-go { color: var(--amber); }
-
-/* (e) WHAT COMES NEXT, on /riba-check/: one quiet box. */
-.rck-next {
-  max-width: 38rem;
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  background: var(--gold-tint);
-  border-radius: var(--radius);
-  color: var(--gold-ink);
-}
-.rck-next p { margin: 0; }
-
 
 /* THE SMALL RIBA CHECK LINK on the home page, under the search box.
    Shows on: the home page. */
