@@ -1754,12 +1754,11 @@ decision only he can make.
       name. (k) The saving is worked out for the same number of months
       both ways, at most 360 (30 years).
       **F. Two things to decide.**
-      1. **A line in /privacy/.** The page sends nothing, but two things
-         are outside its control: Tally keeps the answers in the form's
-         own results, and the phone's history keeps the link. Say "add the
-         Riba Check line to /privacy/" and the website chat adds one short
-         sentence saying so. I did not change /privacy/ (CLAUDE.md: never add
-         what nobody asked for).
+      1. **A line in /privacy/: done (22 Dec 2026).** The card "The Riba
+         Check" says what Tally, Topmate and the browser keep.
+         **Your part, when someone asks for deletion:** in Tally, open the
+         form's submissions, delete theirs, and empty the Trash. If Tally
+         also emails you each submission, delete that email too.
       2. **Links for the rates.** The page's closed Sources part lists every
          rate with its date, as "typical rates, set by Purevesting". The
          small-savings rates (PPF 7.1%, Sukanya Samriddhi 8.2%, post office

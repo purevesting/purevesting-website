@@ -1364,8 +1364,10 @@ instead". No "not advice" line: the footer has the only one. To change a
 sentence, change it in `assets/tools/riba-words.js` (not in the page).
 
 **Privacy: what is true.**
-- The page never sends or saves the answers. Its five scripts use no network
-  call, no cookie and no storage, and a test checks that. The answers are put
+- The page never sends the answers. Its five scripts use no network call and
+  no cookie, and a test checks that. Since 20 Dec 2026 it keeps one copy of
+  the answers in the visitor's own browser (`assets/tools/riba-memory.js`), so
+  /plan/ can open without the result link. The answers are put
   on the page as plain text, never as markup.
 - `sw.js` never saves `/result/`, so the answers are not kept in the app's
   saved pages either (a test runs `sw.js` to check).
@@ -1387,8 +1389,8 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
   tells it nothing at all (`noreferrer`).
 - What this page cannot do: Tally keeps the answers in the form's own results
   (every form does), the phone's browser history keeps the link, and anyone
-  who is given the link can read the answers in it. A line saying so in
-  /privacy/ is waiting for MAS's say (TODO.md, section 0, item 45).
+  who is given the link can read the answers in it. /privacy/ says so, in the
+  card "The Riba Check" (22 Dec 2026).
 
 **What to change, and where.**
 
