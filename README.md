@@ -301,6 +301,7 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `map/missing/` | "What does not exist in India yet" (step 3.3, 22 Dec 2026): one card each for an Islamic bank, a halal home loan, takaful, a Shariah pension, a Shariah debt fund and a halal credit card. Each says what is true today, with its source and the day it was checked, what people do meanwhile, and has a "Tell me when it exists" button to /join/. Made by the page maker from `data/missing.csv`. See "India as squares, and the missing list". |
 | `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A deep green top with the question, the gold button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
@@ -310,7 +311,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 46 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 47 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
@@ -340,7 +341,7 @@ purevesting.com/ask/.
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`. |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
-| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). Since step 2.1. |
+| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). `map-missing.html` is /map/missing/, and `map-squares.html` is the squares, the city box and the A-to-Z list that /map/ pulls in (since step 3.3). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
 | `scripts/make-push-keys.js` | Makes the pair of keys that prove a notification comes from purevesting.com. You run it **once**: `node scripts/make-push-keys.js`, and paste the two lines it prints into Cloudflare as secrets (TODO.md, item 48). Since 9 Dec 2026. |
 | `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. Since 9 Dec 2026 it also reads `worker/notifications.txt` (see "Install popup and notifications"). |
@@ -355,6 +356,8 @@ purevesting.com/ask/.
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
+| `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one card and one answer in the search box. See "India as squares, and the missing list". |
+| `data/state-squares.csv` | **Where each state's square sits on /map/** (step 3.3): `state,short,row,column`. Row 1 is the top, column 1 is the left, and both go up to 7. |
 | `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. Since 9 Dec 2026 `wrangler.jsonc` has a second timer, every minute, for the notification sender. |
@@ -1044,6 +1047,50 @@ is no longer made), then run the page maker.
 Google reads them, they load with no JavaScript and they work with the helper
 switched off. The database only keeps what people send.
 
+
+### India as squares, and the missing list (step 3.3)
+
+**The squares.** One square for each of the 28 states and 8 union
+territories, 7 across and 7 down. There is no outline and there are no
+borders. `data/state-squares.csv` says where each square sits: to move one,
+change its row or column and run the page maker. It stops if two squares sit
+on one spot or a state is missing.
+
+| Square | What it means |
+|---|---|
+| pale | Nothing yet |
+| blue | At least one place whose registration was checked |
+| green | At least one place MAS has visited |
+| dashed edge | Only places that are listed but not checked yet. The key shows this one only when it is needed. |
+
+The best place in a state decides its colour. Who does what:
+
+- `templates/map-squares.html` draws the squares and the A-to-Z list. The
+  list holds every city and place, so it works without JavaScript.
+- `assets/calc/map.js` holds the rules: which colour, which places fit Save,
+  Borrow or Give, which cities match what is typed. Old city names
+  ("Bangalore") are at its top; add a line for a new one.
+- `assets/tools/map-page.js` is the screen code. It reads the A-to-Z list
+  that is already on the page and fetches nothing.
+- `tests/map.test.js` checks the rules and the 36 squares.
+
+**The missing list.** `data/missing.csv` makes /map/missing/ and one answer
+in the search box for each line. To change a card, change its line, then run
+`python3 scripts/build_site.py`.
+
+| Column | What goes in it |
+|---|---|
+| `slug` | The card's address: `takaful` makes `/map/missing/#takaful`. |
+| `name`, `means` | What it is, and what that means in simple words. |
+| `question`, `short_answer`, `room`, `search_words` | What the search box shows and finds. Put `;` between the words. |
+| `true_today` | What is true today, in one or two short sentences. |
+| `meanwhile`, `meanwhile_link` | What people do meanwhile: the words, and one of our own pages. |
+| `checked_on` | The day somebody looked, like `2026-12-22`. |
+| `source_1`, `source_1_link`, `source_2`, `source_2_link` | Where it is written. The second may stay empty. |
+
+**When one starts to exist:** delete its line and run the page maker. The
+card and the search answer both go. Check the whole list again every three
+months (TODO.md, "Every quarter").
 
 ### How the debt planner works
 

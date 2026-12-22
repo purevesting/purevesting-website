@@ -189,8 +189,20 @@ test('real file: nisab → nisab today', () => {
 });
 
 test('real file: a word with no answer finds nothing, so the box offers "Ask me"', () => {
-  assert.deepEqual(AnswerBox.search(real, 'bima', 6), []);
   assert.deepEqual(AnswerBox.search(real, 'xyzzyq', 6), []);
+});
+
+// Step 3.3: the things that do not exist in India yet. "bima" (insurance)
+// had no answer before; now it finds the takaful card.
+test('real file: each missing thing opens its own card on /map/missing/', () => {
+  const first = (typed) => AnswerBox.search(real, typed, 6)[0].url;
+  assert.equal(first('islamic bank'), '/map/missing/#islamic-bank');
+  assert.equal(first('halal home loan'), '/map/missing/#halal-home-loan');
+  assert.equal(first('takaful'), '/map/missing/#takaful');
+  assert.equal(first('bima'), '/map/missing/#takaful');
+  assert.equal(first('halal pension'), '/map/missing/#shariah-pension');
+  assert.equal(first('sukuk'), '/map/missing/#shariah-debt-fund');
+  assert.equal(first('halal credit card'), '/map/missing/#halal-credit-card');
 });
 
 test('real file: never more than 6 answers in the drop-down', () => {

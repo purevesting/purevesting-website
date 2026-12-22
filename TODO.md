@@ -596,6 +596,16 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       real-browser push test passes. **Not tested here:** real delivery
       through Google, Apple and Mozilla (item 48). What is left for MAS:
       item 48.
+- [ ] **3.3 India as squares, and the missing list** — STARTED 22 Dec 2026,
+      on branch claude/great-lamport-t7apn4, NOT finished, not live.
+      **Built and tested:** /map/missing/ (from `data/missing.csv`), its
+      six answers in the search box, and the squares, the city box, the
+      Save / Borrow / Give buttons and the A-to-Z list
+      (`templates/map-squares.html`), tried with made-up places. **Not
+      done:** putting the squares on /map/ and linking /map/missing/ from
+      it. Why: step 3.1 (the /map/ page and its places sheet) is not on
+      GitHub yet. Until it is, the checker shows 2 ERRORs: /map/missing/
+      links to /map/. Do not go live before that.
 
 ---
 
@@ -2182,6 +2192,24 @@ decision only he can make.
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
 
+- [ ] **49. Step 3.3: four finds from the web search (added 22 Dec).** None
+      of the six missing things was confirmed to exist. Look at these:
+      (a) A website, "Al-khair Finance" (Aurangabad), says it gives halal
+      home finance up to ₹15 lakh and is RBI-registered. It shows no
+      registration number, asks a ₹1,750 fee, and several sites look like
+      it. I could not confirm it, so the page does not name it. RBI's list
+      of finance companies did not open here: open it on rbi.org.in, search
+      the name, and tell me what you find.
+      (b) One life insurer's ULIP uses a Shariah-certified fund, but its own
+      note says the insurance part is ordinary insurance. So it is not
+      takaful, and the page still says there is none.
+      (c) An old pension fund was called Shariah-certified around 2009. I
+      found no certificate for today. So the pension card speaks only
+      about NPS.
+      (d) Two cards (the home loan and the credit card) rest on guides
+      written by others and on my own search, because no official list
+      exists. That is why they say "We searched and found…".
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -2377,6 +2405,11 @@ Each one says what to send or change, and where.
       in .assetsignore.
 
 ### Every quarter
+
+- [ ] **The missing list** (since step 3.3). Look again for the six things in
+      `data/missing.csv`: open each source, search the web once, and change
+      `checked_on`. If one now exists, delete its line and tell people on
+      the email list. Next: end of March 2027.
 
 - [ ] **The compare page's returns — six fund cards since part 3.** After
       each quarter-end, redo them the same way: one end date for every

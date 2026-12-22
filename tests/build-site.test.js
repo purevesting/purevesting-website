@@ -33,6 +33,8 @@
       (a long question, a school's name, a link to a page that does not
       exist, a date that is not a date …) stops everything and is named,
       with its line number.
+  10. (Step 3.3) The missing list: data/missing.csv makes /map/missing/ and
+      one search answer for each line; a wrong line stops everything.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
    never touched. The page maker ends a normal run by running the checker on
    that small copy, whose pages are bare on purpose, so these tests read the
@@ -61,6 +63,8 @@ const FILES_IT_NEEDS = [
   // Step 2.7: the "People asked" pages are made from these two templates.
   'templates/asked.html',
   'templates/asked-index.html',
+  // Step 3.3: /map/missing/ is made from this one.
+  'templates/map-missing.html',
 ];
 
 // A page's own short answer, as every page keeps it in its <head> (step 2.3).
@@ -123,7 +127,15 @@ function run(folder, ...args) {
 // The header line of data/asked.csv (step 2.7). A small site starts with no question.
 const ASKED_HEADER = 'slug,question,short_answer,sign,room,full_answer,links,date,video\n';
 
-function makeSite(pages, askedCsv = ASKED_HEADER) {
+// Step 3.3: the header line of data/missing.csv, and one good line. A small
+// site starts with an empty list, which still makes /map/missing/.
+const MISSING_HEADER = 'slug,name,means,question,short_answer,room,search_words,true_today,meanwhile,meanwhile_link,checked_on,source_1,source_1_link,source_2,source_2_link\n';
+const MISSING_LINE = 'islamic-bank,An Islamic bank,A bank without interest.,Is there an Islamic bank in India?,"No, not yet",save,islamic bank;Halal Bank,The list has none.,See the home page,/,2026-12-22,The list,https://example.com/list,,\n';
+
+// The two list pages every small site gets, even from empty lists.
+const MADE_EVERY_TIME = ['/asked/', '/map/missing/'];
+
+function makeSite(pages, askedCsv = ASKED_HEADER, missingCsv = MISSING_HEADER) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'build-site-'));
   FILES_IT_NEEDS.forEach((rel) => {
     fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
@@ -134,6 +146,7 @@ function makeSite(pages, askedCsv = ASKED_HEADER) {
   fs.writeFileSync(path.join(folder, 'data', 'stock-names.csv'), STOCK_NAMES);
   fs.writeFileSync(path.join(folder, 'data', 'search-words.csv'), SEARCH_WORDS);
   fs.writeFileSync(path.join(folder, 'data', 'asked.csv'), askedCsv);
+  fs.writeFileSync(path.join(folder, 'data', 'missing.csv'), missingCsv);
   Object.entries(pages).forEach(([page, text]) => {
     fs.mkdirSync(path.dirname(path.join(folder, page)), { recursive: true });
     fs.writeFileSync(path.join(folder, page), text);
@@ -159,7 +172,7 @@ test('the real site is up to date: no file is waiting for the page maker', () =>
 test('it fills the header, footer and bottom bar, and leaves the rest alone', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'about/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /Header, footer and bottom bar: 3 pages looked at, 3 changed/, result.out);
+  assert.match(result.out, /Header, footer and bottom bar: 4 pages looked at, 4 changed/, result.out);
 
   ['index.html', 'about/index.html'].forEach((page) => {
     const text = read(folder, page);
@@ -305,10 +318,10 @@ function answers(folder) {
 test('answers file: made from each page\'s pv-answer block, with its address', () => {
   const folder = makeSite({ 'instruments/epf/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /answers\.json: 2 pages and 3 companies, rewritten/, result.out);
+  assert.match(result.out, /answers\.json: 3 pages and 3 companies, rewritten/, result.out);
   const made = answers(folder);
   // (The list page /asked/ is made in every site, even with no question in it.)
-  assert.deepEqual(made.pages.filter((page) => page.url !== '/asked/'), [{
+  assert.deepEqual(made.pages.filter((page) => !MADE_EVERY_TIME.includes(page.url)), [{
     url: '/instruments/epf/', q: 'Is EPF halal?', a: 'Scholars differ', sign: 'differ',
     room: 'save', words: ['pf', 'epf']
   }]);
@@ -374,7 +387,7 @@ test('answers file: 404.html and offline/ need no pv-answer block', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, '404.html': bare, 'offline/index.html': bare });
   const result = run(folder);
   assert.equal(result.code === 0 || result.code === 1, true);
-  assert.equal(answers(folder).pages.filter((page) => page.url !== '/asked/').length, 1, 'only the page with a block is in the file');
+  assert.equal(answers(folder).pages.filter((page) => !MADE_EVERY_TIME.includes(page.url)).length, 1, 'only the page with a block is in the file');
 });
 
 test('answers file: a wrong sign, room, long answer or bad JSON is refused and says which', () => {
@@ -593,4 +606,37 @@ test('people asked: the real list: both example rows make a page, and /learn/ li
   assert.ok(lines.length >= 3, 'the header and the two example rows');
   assert.ok(fs.existsSync(path.join(SITE, 'asked', 'index.html')));
   assert.match(read(SITE, 'learn/index.html'), /<a class="tile" href="\/asked\/">/);
+});
+
+
+/* 10. THE MISSING LIST (step 3.3): data/missing.csv → /map/missing/ ====== */
+
+test('missing list: each line makes a card and an answer in the search box', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, MISSING_HEADER + MISSING_LINE);
+  run(folder);
+  const page = read(folder, 'map/missing/index.html');
+  assert.equal(count(page, 'class="card missing-card"'), 1);
+  assert.ok(page.includes('id="islamic-bank"'));
+  assert.ok(page.includes('<a href="https://example.com/list">The list</a>. Checked <time datetime="2026-12-22">22 December 2026</time>'));
+  assert.match(page, /href="\/join\/">Tell me when it exists/);
+  const answer = JSON.parse(read(folder, 'assets/data/answers.json')).pages.find((one) => one.url === '/map/missing/#islamic-bank');
+  assert.deepEqual(answer, { url: '/map/missing/#islamic-bank', q: 'Is there an Islamic bank in India?', a: 'No, not yet', sign: 'no', room: 'save', words: ['islamic bank', 'halal bank'] });
+});
+
+test('missing list: a wrong line stops everything, and is named with its line number', () => {
+  const wrongLines = [
+    [MISSING_LINE.replace('2026-12-22', '22/12/2026'), /missing\.csv, line 2: checked_on must be like/],
+    [MISSING_LINE.replace('2026-12-22', '2999-01-01'), /line 2: checked_on is in the future/],
+    [MISSING_LINE.replace(',/,', ',/nowhere/,'), /line 2: \/nowhere\/ is not a page of this site/],
+    [MISSING_LINE.replace('https://example.com/list', ''), /line 2: source_1_link is empty/],
+    [MISSING_LINE.replace('The list has none.', 'We recommend a bank.'), /line 2: it says "We recommend"/],
+    [MISSING_LINE + MISSING_LINE, /line 3: slug "islamic-bank" must be/]
+  ];
+  wrongLines.forEach(([lines, message]) => {
+    const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, MISSING_HEADER + lines);
+    const result = run(folder);
+    assert.notEqual(result.code, 0);
+    assert.match(result.out, message);
+    assert.equal(fs.existsSync(path.join(folder, 'map')), false, 'nothing is written');
+  });
 });
