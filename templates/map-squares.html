@@ -4,10 +4,11 @@
   (scripts/build_site.py, states_for_map) gives it `india`: one entry for
   each state, A to Z, with its square's place in the grid
   (data/state-squares.csv) and its cities and places (data/places.csv).
+  /map/ has already loaded the shared parts under the name `parts`.
   Shows on: /map/
 
   THE A-TO-Z LIST AT THE BOTTOM HOLDS EVERYTHING, and works without
-  JavaScript. The city box, the buttons and the opened state are drawn by
+  JavaScript. The city box and the opened state are drawn by
   /assets/tools/map-page.js from that same list, so no fact is written twice.
 #}
 <div class="india" id="india">
@@ -22,16 +23,10 @@
     <p class="city-note" id="city-note" aria-live="polite"></p>
   </div>
 
-  {# 2. SAVE · BORROW · GIVE. Hidden without JavaScript. #}
-  <fieldset class="india-choice" hidden>
-    <legend class="visually-hidden">What do you want to do?</legend>
-    <div class="pick-group">
-      <label class="pick"><input type="radio" name="india-choice" value="all" checked><span>All</span></label>
-      <label class="pick"><input type="radio" name="india-choice" value="save"><span>Save</span></label>
-      <label class="pick"><input type="radio" name="india-choice" value="borrow"><span>Borrow</span></label>
-      <label class="pick"><input type="radio" name="india-choice" value="give"><span>Give</span></label>
-    </div>
-  </fieldset>
+  {# 2. ALL · SAVE · BORROW · GIVE: the same chips as on a city page
+     (templates/map-parts.html). Without JavaScript they still shorten the
+     A-to-Z list; with it, they also change the squares. #}
+  {{ parts.filter() }}
 
   <div class="india-side-by-side">
     <div class="india-map">
@@ -39,7 +34,7 @@
       {# 3. THE SQUARES. Each is a link to its state in the list below. #}
       <div class="india-squares" role="group" aria-label="The states of India as squares">
         {% for state in india %}
-        <a class="india-square is-{{ state.look }}" href="#state-{{ state.slug }}" data-state="{{ state.slug }}" style="grid-area: {{ state.row }} / {{ state.column }}" aria-label="{{ state.name }}: {{ state.count_words }}"><span aria-hidden="true">{{ state.short }}</span><span class="india-square-count" aria-hidden="true">{{ state.count or "" }}</span></a>
+        <a class="india-square is-{{ state.look }}" href="#state-{{ state.slug }}" data-state="{{ state.slug }}" style="grid-area: {{ state.row }} / {{ state.column }}" aria-label="{{ state.name }}: {{ state.count_words }}{{ {"visited": ", visited by Moin", "registered": ", registered", "listed": ", not checked yet"}.get(state.look, "") }}"><span aria-hidden="true">{{ state.short }}</span><span class="india-square-count" aria-hidden="true">{{ state.count or "" }}</span></a>
         {% endfor %}
       </div>
 
@@ -62,17 +57,17 @@
       <h2 id="states">States, A to Z</h2>
       <ul class="state-list">
         {% for state in india %}
-        <li class="state-line" data-state="{{ state.slug }}" data-name="{{ state.name }}">
+        <li class="state-line" data-do="{{ state.action_keys | join(' ') }}" data-state="{{ state.slug }}" data-name="{{ state.name }}">
           {% if state.cities %}
           <details>
-            <summary><span class="state-name">{{ state.name }}</span> <span class="state-count">{{ state.count }}</span></summary>
+            <summary><span class="state-name">{{ state.name }}</span> <span class="state-count">{{ parts.count(state.counts) }}</span></summary>
             <div class="state-cities" id="state-{{ state.slug }}">
               {% for city in state.cities %}
-              <div class="state-city" data-city="{{ city.name }}">
-                <h3><a href="{{ city.url }}">{{ city.name }}</a></h3>
+              <div class="state-city" data-do="{{ city.action_keys | join(' ') }}" data-city="{{ city.city }}">
+                <h3><a class="map-city" href="{{ city.url }}">{{ city.city }}</a></h3>
                 <ul>
                   {% for place in city.places %}
-                  <li data-does="{{ place.does | join(' ') }}" data-badge="{{ place.badge }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }}</span></li>
+                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }} · {{ place.badge | replace(" ·", ",") }}</span></li>
                   {% endfor %}
                 </ul>
               </div>
@@ -80,7 +75,7 @@
             </div>
           </details>
           {% else %}
-          <p id="state-{{ state.slug }}"><span class="state-name">{{ state.name }}</span> <span class="state-count">0</span></p>
+          <p id="state-{{ state.slug }}"><span class="state-name">{{ state.name }}</span> <span class="state-count">0 places</span></p>
           {% endif %}
         </li>
         {% endfor %}

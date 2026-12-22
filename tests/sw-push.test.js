@@ -182,8 +182,8 @@ test('when the browser changes the phone\'s address, a new one is made with the 
   assert.equal(nothing.posts.length, 0);
 });
 
-test('the older rules are untouched: the helper\'s /api/ and the Riba Check /result/ are never saved, and VERSION is still v9', () => {
+test('the older rules are untouched: the helper\'s /api/ and the Riba Check /result/ are never saved, and VERSION is v11 (the halal map and its scripts joined the list)', () => {
   assert.match(SOURCE, /if \(url\.pathname\.indexOf\('\/api\/'\) === 0\) return;/);
   assert.match(SOURCE, /url\.pathname === '\/result'/);
-  assert.match(SOURCE, /var VERSION = 'v9';/);
+  assert.match(SOURCE, /var VERSION = 'v11';/);
 });

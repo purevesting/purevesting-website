@@ -45,9 +45,9 @@
       var city = {
         name: block.dataset.city,
         state: state.name,
-        url: block.querySelector('h3 a').getAttribute('href'),
+        link: block.querySelector('h3 a'),      // map-filter.js keeps the chip's word in this link
         places: Array.prototype.map.call(block.querySelectorAll('li'), function (item) {
-          return { does: item.dataset.does.split(' '), badge: item.dataset.badge, item: item };
+          return { does: item.dataset.do.split(' '), badge: item.dataset.badge, item: item };
         })
       };
       state.cities.push(city);
@@ -81,7 +81,7 @@
       var places = placesIn(state);
       square.className = 'india-square is-' + IndiaMap.lookOf(places);
       square.querySelector('.india-square-count').textContent = places.length || '';
-      square.setAttribute('aria-label', state.name + ': ' + IndiaMap.placesInWords(places.length));
+      square.setAttribute('aria-label', IndiaMap.squareInWords(state.name, places));
       square.setAttribute('aria-expanded', String(state === openState));
     });
   }
@@ -104,9 +104,7 @@
       if (!places.length) return;
       var block = make('div', 'state-city');
       var title = make('h3');
-      var link = make('a', '', city.name);
-      link.href = city.url;
-      title.appendChild(link);
+      title.appendChild(city.link.cloneNode(true));
       block.appendChild(title);
       var list = make('ul');
       places.forEach(function (place) { list.appendChild(place.item.cloneNode(true)); });
@@ -155,13 +153,17 @@
 
   /* 4. SAVE · BORROW · GIVE ================================================ */
 
-  map.querySelectorAll('input[name="india-choice"]').forEach(function (button) {
-    button.addEventListener('change', function () {
-      choice = button.value;
-      colourSquares();
-      drawOpenState();
-    });
-    if (button.checked) choice = button.value;    // the browser may remember the last one
+  // The chips are the ones every map page has. Each is a round button named
+  // do-all, do-save, do-borrow or do-give.
+  function readChoice() {
+    choice = map.querySelector('.map-filter input:checked').id.replace('do-', '');
+  }
+
+  map.querySelector('.map-filter').addEventListener('change', function () {
+    readChoice();
+    colourSquares();
+    drawOpenState();
+    showMatches();
   });
 
 
@@ -175,7 +177,7 @@
     found.forEach(function (city) {
       var line = make('li');
       var link = make('a', 'city-match');
-      link.href = city.url;
+      link.href = city.link.getAttribute('href');
       link.appendChild(make('strong', '', city.name));
       link.appendChild(make('span', '', city.state + ' · ' + IndiaMap.placesInWords(city.places.length)));
       line.appendChild(link);
@@ -203,7 +205,7 @@
   /* 6. START =============================================================== */
 
   map.querySelector('.india-find').hidden = false;
-  map.querySelector('.india-choice').hidden = false;
+  readChoice();        // map-filter.js may have turned a chip on, from the address
   colourSquares();
   if (cityBox.value) showMatches();
 })();

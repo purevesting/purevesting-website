@@ -57,12 +57,21 @@ const FILES_IT_NEEDS = [
   '.assetsignore',
   'scripts/build_site.py',
   'scripts/check_site.py',
+  'scripts/check_places.py',   // the three badges are spelled there (step 3.1)
   'partials/header.html',
   'partials/footer.html',
   'partials/bottom-bar.html',
   // Step 2.7: the "People asked" pages are made from these two templates.
   'templates/asked.html',
   'templates/asked-index.html',
+  // Step 3.1: the halal map.
+  'templates/map.html',
+  'templates/map-city.html',
+  'templates/map-place.html',
+  'templates/map-parts.html',
+  // Step 3.3: the squares inside the map, and where each one sits.
+  'templates/map-squares.html',
+  'data/state-squares.csv',
   // Step 3.3: /map/missing/ is made from this one.
   'templates/map-missing.html',
 ];
@@ -127,15 +136,18 @@ function run(folder, ...args) {
 // The header line of data/asked.csv (step 2.7). A small site starts with no question.
 const ASKED_HEADER = 'slug,question,short_answer,sign,room,full_answer,links,date,video\n';
 
+// The header line of data/places.csv (step 3.1). A small site starts with no place.
+const PLACES_HEADER = fs.readFileSync(path.join(SITE, 'data', 'places.csv'), 'utf8').split(/\r?\n/)[0] + '\n';
+
 // Step 3.3: the header line of data/missing.csv, and one good line. A small
 // site starts with an empty list, which still makes /map/missing/.
 const MISSING_HEADER = 'slug,name,means,question,short_answer,room,search_words,true_today,meanwhile,meanwhile_link,checked_on,source_1,source_1_link,source_2,source_2_link\n';
 const MISSING_LINE = 'islamic-bank,An Islamic bank,A bank without interest.,Is there an Islamic bank in India?,"No, not yet",save,islamic bank;Halal Bank,The list has none.,See the home page,/,2026-12-22,The list,https://example.com/list,,\n';
 
-// The two list pages every small site gets, even from empty lists.
-const MADE_EVERY_TIME = ['/asked/', '/map/missing/'];
+// The three list pages every small site gets, even from empty lists.
+const MADE_EVERY_TIME = ['/asked/', '/map/', '/map/missing/'];
 
-function makeSite(pages, askedCsv = ASKED_HEADER, missingCsv = MISSING_HEADER) {
+function makeSite(pages, askedCsv = ASKED_HEADER, placesCsv = PLACES_HEADER, missingCsv = MISSING_HEADER) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'build-site-'));
   FILES_IT_NEEDS.forEach((rel) => {
     fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
@@ -146,6 +158,7 @@ function makeSite(pages, askedCsv = ASKED_HEADER, missingCsv = MISSING_HEADER) {
   fs.writeFileSync(path.join(folder, 'data', 'stock-names.csv'), STOCK_NAMES);
   fs.writeFileSync(path.join(folder, 'data', 'search-words.csv'), SEARCH_WORDS);
   fs.writeFileSync(path.join(folder, 'data', 'asked.csv'), askedCsv);
+  fs.writeFileSync(path.join(folder, 'data', 'places.csv'), placesCsv);
   fs.writeFileSync(path.join(folder, 'data', 'missing.csv'), missingCsv);
   Object.entries(pages).forEach(([page, text]) => {
     fs.mkdirSync(path.dirname(path.join(folder, page)), { recursive: true });
@@ -172,7 +185,7 @@ test('the real site is up to date: no file is waiting for the page maker', () =>
 test('it fills the header, footer and bottom bar, and leaves the rest alone', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE, 'about/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /Header, footer and bottom bar: 4 pages looked at, 4 changed/, result.out);
+  assert.match(result.out, /Header, footer and bottom bar: 5 pages looked at, 5 changed/, result.out);
 
   ['index.html', 'about/index.html'].forEach((page) => {
     const text = read(folder, page);
@@ -318,9 +331,9 @@ function answers(folder) {
 test('answers file: made from each page\'s pv-answer block, with its address', () => {
   const folder = makeSite({ 'instruments/epf/index.html': EMPTY_PAGE });
   const result = run(folder);
-  assert.match(result.out, /answers\.json: 3 pages and 3 companies, rewritten/, result.out);
+  assert.match(result.out, /answers\.json: 4 pages and 3 companies, rewritten/, result.out);
   const made = answers(folder);
-  // (The list page /asked/ is made in every site, even with no question in it.)
+  // (The three list pages are made in every site, even with nothing in them.)
   assert.deepEqual(made.pages.filter((page) => !MADE_EVERY_TIME.includes(page.url)), [{
     url: '/instruments/epf/', q: 'Is EPF halal?', a: 'Scholars differ', sign: 'differ',
     room: 'save', words: ['pf', 'epf']
@@ -609,10 +622,98 @@ test('people asked: the real list: both example rows make a page, and /learn/ li
 });
 
 
+/* ==========================================================================
+   THE HALAL MAP (step 3.1) — data/places.csv makes /map/, one page for each
+   city and one for each place.
+   ========================================================================== */
+
+// One good line of data/places.csv, as a function so a test can change one part.
+function placeLine(change = {}) {
+  const place = {
+    slug: 'noor-society', name: 'Noor Credit Society', official_name: 'Noor Credit Society Ltd', type: 'cooperative',
+    can_do: 'save; borrow', about: 'Members save here.', state: 'Telangana', city: 'Hyderabad', area: 'Malakpet',
+    registration_number: 'TS/1', badge: 'Listed · not checked yet', found_on: '2026-12-20',
+    sources: 'Its own page https://example.org/noor', private_notes: 'SECRET-NOTE', ...change,
+  };
+  return PLACES_HEADER.trim().split(',').map((column) => '"' + (place[column] || '').replace(/"/g, '""') + '"').join(',') + '\n';
+}
+
+function mapSite(...lines) {
+  return makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER + lines.join(''));
+}
+
+const PLACE_NOTE = 'Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.';
+
+test('the halal map: a line makes a place page, a city page and the map', () => {
+  const folder = mapSite(placeLine(), placeLine({ slug: 'amal-trust', name: 'Amal Trust', type: 'trust', can_do: 'give', area: 'Begumpet' }));
+  const result = run(folder);
+  assert.equal(count(result.out, 'Stopped'), 0, result.out);
+
+  const society = read(folder, 'map/place/noor-society/index.html');
+  assert.ok(society.includes(PLACE_NOTE));
+  assert.ok(society.includes('Not a bank. Savings here are not insured.'));
+  assert.ok(society.includes('https://www.google.com/maps/search/?api=1&amp;query=Noor+Credit+Society'));
+  assert.match(society, /We did not find a cost/, 'an empty cell is said, never guessed');
+
+  const trust = read(folder, 'map/place/amal-trust/index.html');
+  assert.ok(trust.includes(PLACE_NOTE));
+  assert.ok(!trust.includes('Not a bank'), 'only a cooperative gets this line');
+
+  const city = read(folder, 'map/telangana/hyderabad/index.html');
+  assert.equal(count(city, '<article'), 2);
+  assert.ok(city.indexOf('Amal Trust') < city.indexOf('Noor Credit Society'), 'A to Z');
+  assert.equal(count(city, 'place-listed'), 2, 'not checked yet: grey cards');
+
+  const map = read(folder, 'map/index.html');
+  assert.match(map, /2 places in 1 city/);
+  assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
+  assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
+});
+
+test('the halal map: private notes reach no page and no search answer', () => {
+  const folder = mapSite(placeLine());
+  run(folder);
+  ['map/index.html', 'map/telangana/hyderabad/index.html', 'map/place/noor-society/index.html', ANSWERS]
+    .forEach((file) => assert.ok(!read(folder, file).includes('SECRET-NOTE'), file));
+});
+
+test('the halal map: places and cities are in the search box answers, never with a "yes" sign', () => {
+  const folder = mapSite(placeLine());
+  run(folder);
+  const pages = answers(folder).pages.filter((page) => page.url.startsWith('/map/') && !page.url.startsWith('/map/missing/'));
+  assert.deepEqual(pages.map((page) => page.url).sort(), ['/map/', '/map/place/noor-society/', '/map/telangana/hyderabad/']);
+  assert.ok(pages.every((page) => page.sign === 'none'));
+});
+
+test('the halal map: a date Excel turned round (22-12-2026) is still read', () => {
+  const folder = mapSite(placeLine({ badge: 'Visited by Moin', checked_on: '21-12-2026' }));
+  run(folder);
+  assert.match(read(folder, 'map/place/noor-society/index.html'), /Visited 21 December 2026/);
+});
+
+[
+  ['a badge with other words', { badge: 'Trusted' }, /badge must be one of/],
+  ['a visited badge with no date', { badge: 'Visited by Moin' }, /needs its date in checked_on/],
+  ['a cooperative called a bank', { about: 'A bank for all.' }, /Never call a cooperative a bank/],
+  ['a word of praise', { about: 'The best place.' }, /no praise and no promise/],
+  ['a source with no link', { sources: 'I heard it' }, /sources must be like/],
+  ['a latitude alone', { latitude: '17.38' }, /go together/],
+  ['an unknown type', { type: 'club' }, /type must be one of/],
+].forEach(([what, change, message]) => {
+  test('the halal map: ' + what + ' stops everything and is named', () => {
+    const folder = mapSite(placeLine(change));
+    const result = run(folder);
+    assert.equal(result.code, 1);
+    assert.match(result.out, message);
+    assert.ok(!fs.existsSync(path.join(folder, 'map')), 'nothing was made');
+  });
+});
+
+
 /* 10. THE MISSING LIST (step 3.3): data/missing.csv → /map/missing/ ====== */
 
 test('missing list: each line makes a card and an answer in the search box', () => {
-  const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, MISSING_HEADER + MISSING_LINE);
+  const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER, MISSING_HEADER + MISSING_LINE);
   run(folder);
   const page = read(folder, 'map/missing/index.html');
   assert.equal(count(page, 'class="card missing-card"'), 1);
@@ -633,7 +734,7 @@ test('missing list: a wrong line stops everything, and is named with its line nu
     [MISSING_LINE + MISSING_LINE, /line 3: slug "islamic-bank" must be/]
   ];
   wrongLines.forEach(([lines, message]) => {
-    const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, MISSING_HEADER + lines);
+    const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER, MISSING_HEADER + lines);
     const result = run(folder);
     assert.notEqual(result.code, 0);
     assert.match(result.out, message);

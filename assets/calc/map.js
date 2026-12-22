@@ -79,6 +79,15 @@ var IndiaMap = (function () {
     return count + (count === 1 ? ' place' : ' places');
   }
 
+  // What a square's colour means, for a screen reader.
+  var LOOK_WORDS = { visited: 'visited by Moin', registered: 'registered', listed: 'not checked yet' };
+
+  // "Telangana: 5 places, not checked yet" or "Kerala: Nothing yet".
+  function squareInWords(stateName, places) {
+    var look = LOOK_WORDS[lookOf(places)];
+    return stateName + ': ' + placesInWords(places.length) + (look ? ', ' + look : '');
+  }
+
   // Small letters, no dots or extra spaces: " New  Delhi." → "new delhi".
   function tidy(text) {
     return String(text || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
@@ -124,6 +133,7 @@ var IndiaMap = (function () {
     placesFor: placesFor,
     lookOf: lookOf,
     placesInWords: placesInWords,
+    squareInWords: squareInWords,
     tidy: tidy,
     findCities: findCities
   };

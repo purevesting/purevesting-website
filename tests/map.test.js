@@ -44,6 +44,8 @@ test('Counts in words', () => {
   assert.equal(IndiaMap.placesInWords(0), 'Nothing yet');
   assert.equal(IndiaMap.placesInWords(1), '1 place');
   assert.equal(IndiaMap.placesInWords(11), '11 places');
+  assert.equal(IndiaMap.squareInWords('Goa', [places[1]]), 'Goa: 1 place, not checked yet');
+  assert.equal(IndiaMap.squareInWords('Goa', []), 'Goa: Nothing yet');
 });
 
 const cities = [
@@ -87,18 +89,17 @@ test('data/state-squares.csv has 36 squares and no mistake', () => {
 
 test('The states come A to Z with their cities, counts and colour; a wrong state is named', () => {
   const { india, problems } = askPython(`
-def place(name, state, city, badge):
-    return dict(name=name, url="/x/", kind="Society", does=["save"], badge=badge, state=state, city=city, city_url="/y/")
-india = b.states_for_map([place("B", "Telangana", "Warangal", "listed"), place("A", "Telangana", "Hyderabad", "registered"),
-                          place("C", "Goa", "Panaji", "visited"), place("D", "Bihar", "Patna", "listed"),
-                          place("Lost one", "Telengana", "Hyderabad", "listed")])
-print(json.dumps({"india": india, "problems": b.problems}, default=list))`);
+def city(state, name, *badges):
+    return dict(state=state, city=name, places=[dict(name=badge, badge_key=badge, action_keys=["save"]) for badge in badges])
+india = b.states_for_map([city("Bihar", "Patna", "listed"), city("Goa", "Panaji", "visited", "listed"), city("Telangana", "Hyderabad", "registered"),
+                          city("Telangana", "Warangal", "listed"), city("Telengana", "Lost city", "listed")])
+print(json.dumps({"india": india, "problems": b.problems}))`);
   const state = (name) => india.find((s) => s.name === name);
   assert.equal(india.length, 36);
   assert.deepEqual(india.map((s) => s.name), india.map((s) => s.name).sort());
-  assert.deepEqual(state('Telangana').cities.map((c) => c.name), ['Hyderabad', 'Warangal']);
+  assert.deepEqual(state('Telangana').cities.map((c) => c.city), ['Hyderabad', 'Warangal']);
   assert.equal(state('Telangana').count_words, '2 places');
   assert.deepEqual(['Telangana', 'Goa', 'Bihar', 'Kerala'].map((n) => state(n).look), ['registered', 'visited', 'listed', 'none']);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /Lost one.*Telengana/);
+  assert.match(problems[0], /Telengana.*Lost city/);
 });
