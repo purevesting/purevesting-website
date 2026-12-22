@@ -1389,8 +1389,8 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
   tells it nothing at all (`noreferrer`).
 - What this page cannot do: Tally keeps the answers in the form's own results
   (every form does), the phone's browser history keeps the link, and anyone
-  who is given the link can read the answers in it. /privacy/ says so, in the
-  card "The Riba Check" (22 Dec 2026).
+  who is given the link can read the answers in it. /privacy/ has one
+  short card, "Riba Check", in MAS's own words (22 Dec 2026).
 
 **What to change, and where.**
 

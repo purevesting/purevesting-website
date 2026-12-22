@@ -1754,8 +1754,8 @@ decision only he can make.
       name. (k) The saving is worked out for the same number of months
       both ways, at most 360 (30 years).
       **F. Two things to decide.**
-      1. **A line in /privacy/: done (22 Dec 2026).** The card "The Riba
-         Check" says what Tally, Topmate and the browser keep.
+      1. **A line in /privacy/: done (22 Dec 2026).** The card "Riba
+         Check" says it in MAS's own words, and nowhere else on the site.
          **Your part, when someone asks for deletion:** in Tally, open the
          form's submissions, delete theirs, and empty the Trash. If Tally
          also emails you each submission, delete that email too.
