@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+{#
+  THE HALAL MAP (step 3.1). Made by scripts/build_site.py from every line of
+  data/places.csv. Never edit map/index.html by hand: change the CSV (or
+  this template), then run the page maker.
+  Shows on: /map/. It is a hub page: no byline (README.md).
+#}
+{% import "templates/map-parts.html" as parts %}
+{{ parts.head("The halal map of India", "Interest-free societies, zakat trusts and scholarships in India, city by city, with what the public registers show about each place.", "/map/", first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"]], pv_answer) }}
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <section class="section">
+    <div class="wrap map-page">
+
+      <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
+      <h1>The halal map of <span class="word-green">India</span></h1>
+
+      <!-- THE ANSWER: how many places, how many are checked, and when we last looked. -->
+      <div class="answer">
+        <p class="part-word">{{ counts.all }} in {{ city_count }}</p>
+        <p>{{ badge_counts.registered }} registered, checked online<br>{{ badge_counts.visited }} visited by Moin<br>{{ badge_counts.listed }} listed, not checked yet</p>
+        {% if newest_iso %}<p class="meta">Newest check of the public lists: <time datetime="{{ newest_iso }}">{{ newest_text }}</time></p>{% endif %}
+      </div>
+
+      <!-- THE STATES: a tile for each, with its cities. The chips filter them. -->
+      {% if states %}
+      {{ parts.filter() }}
+      <div class="map-states">
+        {% for state in states %}
+        <div class="card map-state" data-do="{{ state.action_keys|join(' ') }}">
+          <h2>{{ state.name }}</h2>
+          <p class="meta">{{ parts.count(state.counts) }}</p>
+          {% for city in state.cities %}
+          <a class="map-city" data-do="{{ city.action_keys|join(' ') }}" href="{{ city.url }}">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <span class="map-city-words"><strong>{{ city.city }}</strong> <span class="meta">{{ parts.count(city.counts) }}</span></span>
+            <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>No place is listed yet.</p>
+      {% endif %}
+
+    </div>
+  </section>
+
+  <!-- HOW WE CHECK A PLACE: the three badges, in plain words. -->
+  <section class="section band" id="how-we-check">
+    <div class="wrap">
+      <div class="card map-badges">
+        <h2>How we check a place</h2>
+        <dl>
+          <dt><span class="chip chip-registered">Registered · checked online</span></dt>
+          <dd>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</dd>
+          <dt><span class="chip chip-visited">Visited by Moin</span></dt>
+          <dd>I went there myself.</dd>
+          <dt><span class="chip chip-listed">Listed · not checked yet</span></dt>
+          <dd>We found it on the web, but no official list we can open shows it yet. These cards are grey, with a dashed edge.</dd>
+        </dl>
+      </div>
+
+      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
+      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+<script src="/assets/tools/map-filter.js"></script>
+
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

@@ -2,5 +2,9 @@ Page templates for the page maker (scripts/build_site.py): one Jinja2 file for e
 
 - `asked.html` — one answered question, made from one line of `data/asked.csv` (step 2.7): /asked/<slug>/.
 - `asked-index.html` — the list of every answered question, grouped by room: /asked/.
+- `map.html` — the halal map, made from every line of `data/places.csv` (step 3.1): /map/.
+- `map-city.html` — one city: /map/<state>/<city>/.
+- `map-place.html` — one place: /map/place/<name>/.
+- `map-parts.html` — the parts those three share (the top of the page, the chips, the badge). Not a page by itself.
 
-(See README.md, "People asked", and the list PAGES_FROM_DATA at the top of scripts/build_site.py.)
+(See README.md, "People asked" and "The halal map", and the list PAGES_FROM_DATA at the top of scripts/build_site.py.)
