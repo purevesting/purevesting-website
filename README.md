@@ -355,7 +355,7 @@ purevesting.com/ask/.
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
-| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). |
+| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. Since 9 Dec 2026 `wrangler.jsonc` has a second timer, every minute, for the notification sender. |
 
@@ -819,6 +819,33 @@ exist, the form says "not working right now" and gives salam@.)
 against a real small SQLite database, with Resend and Turnstile pretended.
 `node --test tests/` runs it with all the others.
 
+
+### The map's helper (step 3.2 — only this half is built)
+
+`worker/places.js` is the part of the helper that looks after the halal map.
+The forms on the pages, the 3-month re-check and the autopilot are not built
+yet: they need the map itself (step 3.1).
+
+| Address | What it does |
+| --- | --- |
+| `POST /api/place/suggest` | "Suggest a place". Saves name, city, phone or website, and registration number. Nothing goes on the map from here. |
+| `POST /api/place/report` | "Report a problem". Saves which place and one of four reasons: closed, wrong, money, other. |
+| `GET /api/place/hidden` | The places to leave off the map now. The map pages will read it. |
+| `/api/place/work` | For the autopilot only, with the secret `MAP_KEY`: what waits to be checked, and "this one is done". |
+
+**The rule of 2.** When 2 different people report one place, it is hidden at
+once and you get an email. The same person twice counts once. The number is
+`REPORTS_TO_HIDE` at the top of the file. The place shows again only when it
+has been checked and its reports are closed.
+
+**The monthly email** goes to salam@ on the 1st, about the month before: new
+suggestions, reports, places hidden, places that changed badge.
+
+**Privacy.** The forms ask for no name and no email. A report keeps a one-way
+code, never the internet address, and the code is wiped when the report is
+closed. Finished suggestions and closed reports are deleted after 11 months.
+
+Its tests: `tests/places.test.js`.
 
 ### Install popup and notifications (9 Dec 2026)
 

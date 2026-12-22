@@ -86,3 +86,48 @@ CREATE TABLE IF NOT EXISTS push_sends (
   failed      INTEGER NOT NULL DEFAULT 0,
   done        INTEGER NOT NULL DEFAULT 0
 );
+
+-- ==========================================================================
+-- THE HALAL MAP (step 3.2) — three more small tables, used by
+-- worker/places.js. Paste THIS WHOLE FILE again into the Console and press
+-- Execute: it is safe to run again, and only the new tables are added.
+-- ==========================================================================
+
+-- THE SUGGESTIONS from "Suggest a place". Nothing here is on the map. "done"
+-- turns 1 when the autopilot has looked at it. No name or email of the person
+-- who sent it is asked for or kept.
+CREATE TABLE IF NOT EXISTS place_suggestions (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  sent_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+  name     TEXT    NOT NULL,
+  city     TEXT    NOT NULL,
+  contact  TEXT    NOT NULL,
+  reg_no   TEXT    NOT NULL DEFAULT '',
+  done     INTEGER NOT NULL DEFAULT 0
+);
+
+-- THE REPORTS from "Report a problem". "place" is the last part of the place
+-- page's address. "who" is a one-way code (never the internet address
+-- itself), so that one person counts once for one place; it is wiped when the
+-- report is closed. "open" turns 0 when the place has been checked again.
+CREATE TABLE IF NOT EXISTS place_reports (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  sent_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+  place    TEXT    NOT NULL,
+  reason   TEXT    NOT NULL,
+  who      TEXT    NOT NULL,
+  open     INTEGER NOT NULL DEFAULT 1
+);
+
+-- The rule "one person, one open report for one place".
+CREATE UNIQUE INDEX IF NOT EXISTS one_report_each ON place_reports (place, who) WHERE open = 1;
+
+-- THE MAP'S NEWS: what changed, for the monthly email. "what" is added,
+-- hidden, shown or badge.
+CREATE TABLE IF NOT EXISTS place_news (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  at      TEXT    NOT NULL DEFAULT (datetime('now')),
+  place   TEXT    NOT NULL,
+  what    TEXT    NOT NULL,
+  detail  TEXT    NOT NULL DEFAULT ''
+);

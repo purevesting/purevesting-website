@@ -581,6 +581,20 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       finished on [that date]" here. What is left for MAS: section 0,
       item 47.
 
+- [ ] **3.2 Visitors help keep the map right** — STARTED 22 Dec 2026, on
+      branch claude/exciting-hamilton-kl4f46, NOT finished, not live.
+      **Built and tested:** the helper's half (`worker/places.js`):
+      saving suggestions and reports, hiding a place after 2 reports with
+      an email to salam@, and the monthly email. **Not built:** the two
+      forms on the pages, hiding on the pages, the 3-month re-check, the
+      autopilot, the words on /privacy/. Why: step 3.1 (the map, its
+      places sheet and check_places.py) was not on GitHub yet, and no
+      autopilot (step 1.6) exists in this repo. **Before the forms can
+      work, MAS must:** finish item 46 (Turnstile and Resend: the live
+      helper still answers "not working right now"), paste
+      `worker/schema.sql` into the database again, and add the secret
+      `MAP_KEY`. The exact clicks come when the step is finished.
+
 - [x] **Extra, 9 Dec 2026: install popup and notifications** — done 9 Dec
       2026, on branch claude/pwa-install-notifications-qbiglk (not merged:
       waits for MAS's "go live"). **Install card:** on Android a real
