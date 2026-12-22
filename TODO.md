@@ -597,6 +597,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       through Google, Apple and Mozilla (item 48). What is left for MAS:
       item 48.
 
+- [x] **3.4 Three answer pages that make the map safe to use** — done 22
+      Dec 2026, on branch claude/serene-maxwell-qy44hv (the branch this
+      session was given; waits for MAS's "go live"). New: /halal-bank-india/
+      ("No. Not yet."), /save/how-a-cooperative-works/ (a drawing, five
+      questions, two views on the service charge) and /is-it-registered/
+      (seven warning signs, how to check, 1930 if you already paid). All
+      three are in the search box, on /save/ and in the Save & bank menu
+      list, with a link picture each. **Not done, because the pages do not
+      exist yet:** the links to /map/ and /map/missing/, and the links from
+      every place page (steps 3.1 to 3.3 are not on main or on any branch).
+      They are ready and waiting: item 49. What is left for MAS: section 0,
+      item 49.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -610,7 +623,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 8 December 2026, step 2.8 of the plan above: the trust page
+Last updated: 22 December 2026, step 3.4 of the plan above: the three
+answer pages /halal-bank-india/, /save/how-a-cooperative-works/ and
+/is-it-registered/ (what is left for MAS: section 0, item 49). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
 /how-we-work/, "My own road" built (switched off) on /about/, and "How we
 work" in every footer (what is left for MAS: section 0, item 47). Before that, 8 December 2026, an extra step after 2.5: the Riba Check
 result page at /result/ (not live until MAS says "go live"), with its sums
@@ -2182,6 +2197,25 @@ decision only he can make.
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
 
+- [ ] **49. Step 3.4: look, test three links, then say "go live" (added 22
+      Dec, step 3.4).**
+      1. Read the three pages on your phone: /halal-bank-india/,
+         /save/how-a-cooperative-works/ and /is-it-registered/.
+      2. On /is-it-registered/, tap these three and see that each opens
+         (they did not answer the website chat's computer): **National
+         Cooperative Database** (cooperatives.gov.in), **RBI's Sachet
+         website** (sachet.rbi.org.in) and **Open the website**
+         (cybercrime.gov.in). Tell the chat if one does not.
+      3. Tap **Call 1930 now**: your phone should show 1930, ready to
+         dial. Do not press call.
+      4. **When /map/ and /map/missing/ are live**, say "do item 49, part
+         4". The chat then: (a) on /halal-bank-india/ changes the
+         "Interest-free cooperatives" card to /map/ and removes the comment
+         marks around the /map/missing/ tile; (b) on
+         /save/how-a-cooperative-works/ removes the comment marks around
+         the /map/ tile; (c) puts the "Before you join" block from
+         `_template.html` on every place page.
+
 ---
 
 ## 0b. Monthly to-do — and the other jobs that repeat
@@ -2423,6 +2457,12 @@ Each one says what to send or change, and where.
 
 ### Every few months
 
+- [ ] **The three safety pages (since step 3.4).** Search for anything new
+      from RBI, Parliament or the government on interest-free or Islamic
+      banking. If there is, /halal-bank-india/ changes the same day; if
+      not, only its "as of" date changes. Then open every link on
+      /is-it-registered/ and in the Sources of all three pages, and check
+      that the helpline is still 1930. Tell the website chat what changed.
 - [ ] **The Riba Check's other typical rates (since 8 Dec 2026).** Once or
       twice a year, look at the rest of the list in
       `assets/calc/riba-settings.js`: the loan rates (home, personal, car or

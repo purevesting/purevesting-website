@@ -301,6 +301,9 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `halal-bank-india/` | "Is there a halal bank in India?" — "No. Not yet." first, then why, in one short card (RBI's rule on interest, the law, RBI's 2017 decision), then "What exists instead": a current account (explained lower on the page), interest-free cooperatives, Shariah-screened funds. A tile to /map/missing/ waits inside comment marks until that page is live. Since 22 Dec 2026 (step 3.4). |
+| `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the drawing (members pay in, one shared pool, a member borrows); five questions to ask before joining; the two views on the service charge, each with the ruling's own words. A tile to /map/ waits inside comment marks. Since 22 Dec 2026 (step 3.4). |
+| `is-it-registered/` | "Is this "halal" scheme real?" — seven warning signs, three steps to check, four cards with the official search pages (SEBI, RBI, the registrars of cooperatives), and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
 | `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A deep green top with the question, the gold button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
@@ -1549,6 +1552,28 @@ number and explains that the lender comes first. Which lenders RBI's
 complaint system covers is written the way RBI's own explanation says it
 (a short list in "Read more").
 
+### How the three safety pages are kept right
+
+/halal-bank-india/, /save/how-a-cooperative-works/ and /is-it-registered/
+(step 3.4, 22 Dec 2026). They make the map safe to use.
+
+- **"No. Not yet." has one job: to be true today.** If RBI, Parliament or
+  the government says anything new, change the answer, the "Why not yet?"
+  card, its "as of" date and the `pv-answer` line together.
+- **Never write that a cooperative is safe, or that registered means
+  safe.** Registered means an office knows who they are. Savings there are
+  not insured. Never call a cooperative a "bank".
+- **The two views on the service charge** come from one ruling, and its
+  words in quotes stay word for word. We do not pick a side.
+- **Real cases:** only in the agency's or the court's own words, with the
+  link. If you cannot open the agency's own page, leave the case out.
+- **No names of fake schemes, no blame, no politics.**
+- **Every place page** gets the "Before you join" block (two tiles, to
+  /save/how-a-cooperative-works/ and /is-it-registered/): it waits in
+  `_template.html`, inside comment marks, right above the ask line.
+- **When /map/ is live:** TODO.md, section 0, item 49, has the three small
+  changes.
+
 ### How /how-we-work/ and "My own road" are kept true
 
 /how-we-work/ and the new part of /about/ (step 2.8, 8 Dec 2026). They are
@@ -1964,6 +1989,15 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
   `<a class="tile next-tool">` with an icon, a `tile-text` holding
   `tile-question` and `tile-name`, and the `tile-arrow`.
 
+Added in step 3.4 (22 December 2026) — the three safety pages:
+
+- **"Before you join"** (`_template.html`, inside comment marks): two
+  `tile next-tool` tiles for every place page.
+- **Three wider green-edged cards** (`halal-bank-india/`): `<div
+  class="do-instead do-instead-wide">`, for cards with long words.
+- **Steps with a number** (`is-it-registered/`, `your-rights/`): `<ol
+  class="rule-steps">` with one `<li class="card">` per step.
+
 Added in step 2.8 (8 December 2026) — the trust page and "My own road":
 
 - **A trust card** (`how-we-work/`): the icon card of /about/, `<div
@@ -1983,4 +2017,4 @@ Added in step 2.8 (8 December 2026) — the trust page and "My own road":
   same number.
 - **The wide tile to the next page** (`your-rights/`, `how-we-work/`,
   `official/`): `<a class="tile next-tool">`, unchanged; site.css says it
-  is used on those three pages.
+  is used on those three pages, and on two of the step 3.4 pages.

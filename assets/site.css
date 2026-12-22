@@ -6859,8 +6859,8 @@ body:has(textarea:focus, input:is(:not([type]), [type="text"], [type="search"], 
 
 /* 44. WHAT PEOPLE DO INSTEAD ==============================================
    Shows on: right under the answer of /instruments/epf/, /ppf/, /nps/,
-   /sukanya-samriddhi/ and /digital-gold/, of /compare/shariah-mutual-funds/
-   and of /loan-calculator/; and on /screener/, under a "✗ Not halal"
+   /sukanya-samriddhi/ and /digital-gold/, of /compare/shariah-mutual-funds/,
+   of /loan-calculator/, /halal-bank-india/ and /is-it-registered/; and on /screener/, under a "✗ Not halal"
    answer.
    AFTER EVERY "NO", A WAY FORWARD (MAS, step 2.4, 6 Dec 2026). An answer
    page whose answer is "no" or "scholars differ" has this block right
@@ -7028,7 +7028,17 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 @media (min-width: 46em) {
   .do-instead-title { font-size: 1.4rem; }
   .do-instead-list { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+
+  /* Three cards with long words ("cooperatives", "Shariah-screened") need
+     more room, or a word breaks in two.
+     Shows on: /halal-bank-india/. */
+  .do-instead-wide { max-width: 60rem; }
+  .do-instead-wide .do-instead-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 }
+
+/* A card right above the block ("Why not yet?") gets a gap under it.
+   Shows on: /halal-bank-india/. */
+.card + .do-instead { margin-top: var(--space-5); }
 
 /* 5. UNDER THE SCREENER'S ANSWER: as wide as the answer there. */
 .do-instead-search {
@@ -7451,6 +7461,9 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 .rule-card .rule-instead { color: var(--sky-ink); }
 .rule-instead-wide { max-width: 44rem; margin: var(--space-4) 0 0; }
+/* On a blue band the pale blue line would vanish, so it turns white there.
+   Shows on: /is-it-registered/, under the seven warning signs. */
+.band .rule-instead-wide { background: var(--white); }
 
 /* The first card: which lenders. */
 .lenders-card { max-width: 44rem; }
@@ -7500,7 +7513,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 /* One wide tile in a row that leads on to the next page: the debt planner
    at the end of /your-rights/, "Is it really us?" at the end of
    /how-we-work/, and "How does Purevesting work?" at the end of /official/.
-   Shows on: /your-rights/, /how-we-work/ and /official/. */
+   Shows on: /your-rights/, /how-we-work/, /official/,
+   /save/how-a-cooperative-works/ and /is-it-registered/. */
 .next-tool {
   flex-direction: row;
   align-items: center;
