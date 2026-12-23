@@ -615,6 +615,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       all five places are "Listed · not checked yet", so Telangana has a
       dashed edge. Open points: section 0, item 50.
 
+- [x] **3.4 Three answer pages that make the map safe to use** — done 22
+      Dec 2026, on branch claude/serene-maxwell-qy44hv (the branch this
+      session was given), live since 23 Dec 2026. New: /halal-bank-india/
+      ("No. Not yet."), /save/how-a-cooperative-works/ (a drawing, five
+      questions, two views on the service charge) and /is-it-registered/
+      (seven warning signs, how to check, 1930 if you already paid). All
+      three are in the search box, on /save/ and in the Save & bank menu
+      list, with a link picture each. Every place page has "Before you
+      join": two tiles, to how a cooperative works and to "Is it real?"
+      (`templates/map-place.html`). The links to /map/ and /map/missing/
+      are switched off while the map is hidden: they wait in "Show the
+      map", section 0a, step 6. What is left for MAS: section 0, item 51.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -628,7 +641,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 8 December 2026, step 2.8 of the plan above: the trust page
+Last updated: 23 December 2026, step 3.4 of the plan above: the three
+answer pages /halal-bank-india/, /save/how-a-cooperative-works/ and
+/is-it-registered/ (what is left for MAS: section 0, item 51). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
 /how-we-work/, "My own road" built (switched off) on /about/, and "How we
 work" in every footer (what is left for MAS: section 0, item 47). Before that, 8 December 2026, an extra step after 2.5: the Riba Check
 result page at /result/ (not live until MAS says "go live"), with its sums
@@ -2216,6 +2231,16 @@ decision only he can make.
       written by others and on my own search, because no official list
       exists. That is why they say "We searched and found…".
 
+- [ ] **51. Step 3.4: test three links on your phone (added 22 Dec, step
+      3.4).**
+      1. On /is-it-registered/, tap these three and see that each opens
+         (they did not answer the website chat's computer): **National
+         Cooperative Database** (cooperatives.gov.in), **RBI's Sachet
+         website** (sachet.rbi.org.in) and **Open the website**
+         (cybercrime.gov.in). Tell the chat if one does not.
+      2. Tap **Call 1930 now**: your phone should show 1930, ready to
+         dial. Do not press call.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2244,7 +2269,8 @@ Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
 ```
 
 **3. The two tiles.** The same tile goes on two pages. On
-`save/index.html`: right after the tile "Is digital gold halal?". On
+`save/index.html`: the last tile, right after "How does an interest-free
+cooperative work?". On
 `tools/index.html`: right before the tile "Purevesting on my phone".
 
 ```html
@@ -2258,13 +2284,13 @@ Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
 
 **4. Google's list on the same two pages** (the block near the top with
 `"@type": "ListItem"`). Add this item. On `save/index.html` it is the last
-one, position 7. On `tools/index.html` it is position 9, before "Install the
+one, position 10. On `tools/index.html` it is position 9, before "Install the
 app", which becomes 10. Put a comma between two items.
 
 ```json
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 10,
             "name": "The halal map of India",
             "url": "https://purevesting.com/map/"
           }
@@ -2285,7 +2311,41 @@ one (v9 becomes v10). Under the line that starts `var DEBT_URL`, add
 In the last test of `tests/sw-push.test.js`, change `v9` to the new number
 (two places).
 
-**6. Finish.** Run `python3 scripts/build_site.py`, then
+**6. The three safety pages (step 3.4).** Their links to the map are kept
+here, not in the pages. Add all three:
+
+(a) `halal-bank-india/index.html`, "What exists instead": on the card
+"Interest-free cooperatives", change the address
+`/save/how-a-cooperative-works/` to `/map/`.
+
+(b) The same page: right under the comment "WHAT IS STILL MISSING", add:
+
+```html
+      <a class="tile next-tool" href="/map/missing/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M12 8v4.5M12 16h.01"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">What is still missing in India?</span>
+          <span class="tile-name">The halal options that do not exist yet</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+(c) `save/how-a-cooperative-works/index.html`, near the end: right above the
+tile "Is it real? Check in three minutes", add:
+
+```html
+      <a class="tile next-tool" href="/map/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">Find one near you</span>
+          <span class="tile-name">The halal map: save, borrow, give</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+**7. Finish.** Run `python3 scripts/build_site.py`, then
 `node --test tests/`, then `python3 scripts/check_site.py`. The tests know
 the switch: no other test needs a change. Then take "Hidden for now" out of
 README.md (two places; the `sw.js` row there also gets the new version
@@ -2542,6 +2602,12 @@ Each one says what to send or change, and where.
 
 ### Every few months
 
+- [ ] **The three safety pages (since step 3.4).** Search for anything new
+      from RBI, Parliament or the government on interest-free or Islamic
+      banking. If there is, /halal-bank-india/ changes the same day; if
+      not, only its "as of" date changes. Then open every link on
+      /is-it-registered/ and in the Sources of all three pages, and check
+      that the helpline is still 1930. Tell the website chat what changed.
 - [ ] **The Riba Check's other typical rates (since 8 Dec 2026).** Once or
       twice a year, look at the rest of the list in
       `assets/calc/riba-settings.js`: the loan rates (home, personal, car or
