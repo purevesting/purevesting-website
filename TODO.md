@@ -597,20 +597,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       through Google, Apple and Mozilla (item 48). What is left for MAS:
       item 48.
 - [x] **3.1 The halal map** — built 22 Dec 2026, on branch
-      claude/gifted-hawking-2chpoe; live once MAS says "go live":
+      claude/gifted-hawking-2chpoe; live since 23 Dec 2026, but HIDDEN
+      (see "Show the map", section 0a):
       `data/places.csv` (five places in Hyderabad),
       `scripts/check_places.py` (sets the badges), and /map/, a page for
-      each city and one for each place, made by the page maker. In the
-      menu, on /save/ and /tools/, in the search box, and saved for flight
-      mode (`sw.js` v10). README.md, "The halal map". All five places are
+      each city and one for each place, made by the page maker. README.md, "The halal map". All five places are
       "Listed · not checked yet": the lists of trusts and cooperatives do
       not open for a program. Open points: section 0, item 49.
 - [x] **3.3 India as squares, and the missing list** — built 22 Dec 2026,
-      on branch claude/great-lamport-t7apn4, which also holds step 3.1; live
-      once MAS says "go live". /map/ shows one square for each state, a
+      on branch claude/great-lamport-t7apn4, live since 23 Dec 2026, but HIDDEN
+      (see "Show the map", section 0a). /map/ shows one square for each state, a
       "Type your city" box, the chips and every state A to Z (it works
       without JavaScript). /map/missing/ is made from `data/missing.csv`,
-      with six answers in the search box. `sw.js` is v11. README.md, "India
+      with six answers for the search box, off for now. README.md, "India
       as squares, and the missing list". No square is blue or green yet:
       all five places are "Listed · not checked yet", so Telangana has a
       dashed edge. Open points: section 0, item 50.
@@ -2199,33 +2198,98 @@ decision only he can make.
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
-- [ ] **49. Step 3.1: the halal map. Look, then decide (added 22 Dec
-      2026).** (a) Look at /map/, /map/telangana/hyderabad/ and one place
-      page, then say "go live". (b) This repo is public on GitHub, so the
-      `private_notes` in `data/places.csv` can be read there. Nothing in
-      them is secret today. (c) Some places were left out on
-      purpose. The list and the reasons are in the hand-over message of
-      22 Dec 2026, not here, because this file is public too. (d) Assumed: a charity's card
-      says "How to reach them", not "How to join"; "Get help" is on the
-      cards but is not a filter chip, because you asked for three.
-
-- [ ] **50. Step 3.3: four finds from the web search (added 22 Dec).** None
-      of the six missing things was confirmed to exist. Look at these:
-      (a) A website, "Al-khair Finance" (Aurangabad), says it gives halal
-      home finance up to ₹15 lakh and is RBI-registered. It shows no
-      registration number, asks a ₹1,750 fee, and several sites look like
-      it. I could not confirm it, so the page does not name it. RBI's list
-      of finance companies did not open here: open it on rbi.org.in, search
-      the name, and tell me what you find.
-      (b) One life insurer's ULIP uses a Shariah-certified fund, but its own
+- [ ] **49. Look at the hidden map on your phone (added 23 Dec 2026).**
+      Type purevesting.com/map/ and purevesting.com/map/missing/ in the
+      browser. Also open one city and one place. When you like it, say
+      "show the map" (section 0a). Good to know: a charity's card says "How
+      to reach them", not "How to join"; "Get help" is on the cards but is
+      not a chip, because you asked for three.
+- [ ] **50. The missing list: three things to know (added 22 Dec).** None of
+      the six missing things was confirmed to exist.
+      (a) One life insurer's ULIP uses a Shariah-certified fund, but its own
       note says the insurance part is ordinary insurance. So it is not
       takaful, and the page still says there is none.
-      (c) An old pension fund was called Shariah-certified around 2009. I
+      (b) An old pension fund was called Shariah-certified around 2009. I
       found no certificate for today. So the pension card speaks only
       about NPS.
-      (d) Two cards (the home loan and the credit card) rest on guides
+      (c) Two cards (the home loan and the credit card) rest on guides
       written by others and on my own search, because no official list
       exists. That is why they say "We searched and found…".
+
+---
+
+## 0a. Show the map — how to switch it on
+
+Hidden by MAS on 23 Dec 2026. The pages are live, but only somebody who
+types the address finds them. When MAS says **"show the map"**, do all of
+these steps, in this order, then hand over and wait for "go live".
+
+**1. The switch.** In `scripts/build_site.py`, change
+`SHOW_THE_MAP = False` to `SHOW_THE_MAP = True`. This takes off noindex and
+puts every map page in `sitemap.xml` and in the search box, with the six
+answers of the missing list.
+
+**2. The menu.** In `partials/header.html`, add two lines.
+Under `<a href="/instruments/">All of them, checked</a>`:
+
+```html
+          <a href="/map/">The halal map: places near you</a>
+```
+
+Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
+(just above "Install the app"):
+
+```html
+          <a href="/map/">The halal map</a>
+```
+
+**3. The two tiles.** The same tile goes on two pages. On
+`save/index.html`: right after the tile "Is digital gold halal?". On
+`tools/index.html`: right before the tile "Purevesting on my phone".
+
+```html
+        <a class="tile" href="/map/">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="tile-question">Is there a halal place near me?</span>
+          <span class="tile-name">The halal map: save, borrow, give</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+```
+
+**4. Google's list on the same two pages** (the block near the top with
+`"@type": "ListItem"`). Add this item. On `save/index.html` it is the last
+one, position 7. On `tools/index.html` it is position 9, before "Install the
+app", which becomes 10. Put a comma between two items.
+
+```json
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "The halal map of India",
+            "url": "https://purevesting.com/map/"
+          }
+```
+
+**5. The app, so the map opens in flight mode.** In `sw.js`: raise VERSION by
+one (v9 becomes v10). Under the line that starts `var DEBT_URL`, add
+`var MAP_URL = '/map/';`. Add `MAP_URL,` after `DEBT_URL,` in **both** lists
+(PRECACHE and PRECACHE_PAGES). In PRECACHE, above
+`'/assets/tools/answer-box.js',`, add:
+
+```js
+  '/assets/tools/map-filter.js',
+  '/assets/calc/map.js',
+  '/assets/tools/map-page.js',
+```
+
+In the last test of `tests/sw-push.test.js`, change `v9` to the new number
+(two places).
+
+**6. Finish.** Run `python3 scripts/build_site.py`, then
+`node --test tests/`, then `python3 scripts/check_site.py`. The tests know
+the switch: no other test needs a change. Then take "Hidden for now" out of
+README.md (two places; the `sw.js` row there also gets the new version
+number), and tick this section off.
 
 ---
 

@@ -16,6 +16,10 @@
      PER-PAGE BLOCK — these six lines change on every page.
      ================================================================== -->
 
+{% if not show_the_map %}
+<!-- Hidden for now: not for Google. See SHOW_THE_MAP in scripts/build_site.py. -->
+<meta name="robots" content="noindex">
+{% endif %}
 <title>What does not exist in halal finance in India yet</title>
 <meta name="description" content="An Islamic bank, a halal home loan, takaful, a Shariah pension: what is true in India today, with sources, and what people do meanwhile.">
 <link rel="canonical" href="https://purevesting.com/map/missing/">
