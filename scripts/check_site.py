@@ -117,6 +117,7 @@ CAREFUL_FILES = [
     "_template.html",
     "partials/*.html",
     "templates/*.html",
+    "assets/*.css",
     "assets/*.js",
     "assets/calc/*.js",
     "assets/tools/*.js",

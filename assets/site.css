@@ -4301,7 +4301,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
         <div class="step-field">
           <label class="step-label" for="cash">Cash and bank balance</label>
           <div class="unit-box"><span class="unit-chip">₹</span><input id="cash" class="step-input"></div>
-          <p class="step-help">Your numbers stay on this phone.</p>
+          <p class="step-help">All your accounts together.</p>
         </div>
       ₹ sits before the number; g, kg, tola and % after it. A unit the
       visitor can change is a "unit-pick": two buttons, the chosen one
@@ -4323,7 +4323,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
    5. THE ANSWER CARD: white, with a gold edge (gold is for zakat): a
       label, the amount big, and short lines under it.
    6. THE RANGE ANSWER: two numbers side by side, the scales between
-      them, "Ask a scholar you trust" under them. Never an average.
+      them. Never an average.
    7. THE PARTS BAR: one bar in parts, one colour per part, and the same
       figures as text with a colour key each (the .key of section 23).
    8. SAVE · SHARE · WHAT NEXT: three buttons in a row, always in that
