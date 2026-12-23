@@ -655,7 +655,7 @@ Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
 Last updated: 23 December 2026, the five stock and fund pages in the new
-look (site.css section 52; waiting for MAS's yes: section 0, item 57).
+look (site.css section 52; live).
 Before that, the same day, the seven zakat pages in the new look
 (site.css section 49; live).
 Before that, the same day, the new look: the shared fixes in
@@ -2335,11 +2335,9 @@ decision only he can make.
       23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish". The
       six pages are live, and ticked in REDESIGN.md.
 
-- [ ] **57. The five stock and fund pages in the new look: say yes or no
-      (added 23 Dec).** /screener/, /halal-stocks/, /methodology/,
-      /compare/shariah-mutual-funds/ and /invest/. The before and after
-      pictures are in the website chat. Say "publish", or say what to
-      change. Nothing is live until then.
+- [x] ~~**57. The five stock and fund pages in the new look: say yes or no
+      (added 23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish".
+      The five pages are live, and ticked in REDESIGN.md.
 
 ---
 
