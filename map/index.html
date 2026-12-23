@@ -194,7 +194,7 @@
       <h1>The halal map of <span class="word-green">India</span></h1>
 
       <!-- THE ANSWER: how many places, and when we last looked. -->
-      <p class="standfirst">5 places in 1 city. Last looked up <time datetime="2026-12-22">22 December 2026</time>.</p>
+      <p class="standfirst"><span data-count="all">5 places</span> in 1 city. Last looked up <time datetime="2026-12-22">22 December 2026</time>.</p>
 
       <!-- INDIA AS SQUARES: the city box, the chips, one square for each
            state, and every state A to Z (templates/map-squares.html). -->
@@ -526,15 +526,15 @@
                 <h3><a class="map-city" href="/map/telangana/hyderabad/">Hyderabad</a></h3>
                 <ul>
                   
-                  <li data-do="give" data-badge="listed"><a href="/map/place/feed-hyderabad/">FEED</a><span class="state-place-kind">Charity · Listed, not checked yet</span></li>
+                  <li data-do="give" data-badge="listed" data-place="feed-hyderabad"><a href="/map/place/feed-hyderabad/">FEED</a><span class="state-place-kind">Charity · Listed, not checked yet</span></li>
                   
-                  <li data-do="give" data-badge="listed"><a href="/map/place/helping-hand-foundation/">Helping Hand Foundation</a><span class="state-place-kind">Charity · Listed, not checked yet</span></li>
+                  <li data-do="give" data-badge="listed" data-place="helping-hand-foundation"><a href="/map/place/helping-hand-foundation/">Helping Hand Foundation</a><span class="state-place-kind">Charity · Listed, not checked yet</span></li>
                   
-                  <li data-do="give" data-badge="listed"><a href="/map/place/hyderabad-zakat-and-charitable-trust/">Hyderabad Zakat and Charitable Trust</a><span class="state-place-kind">Charity trust · Listed, not checked yet</span></li>
+                  <li data-do="give" data-badge="listed" data-place="hyderabad-zakat-and-charitable-trust"><a href="/map/place/hyderabad-zakat-and-charitable-trust/">Hyderabad Zakat and Charitable Trust</a><span class="state-place-kind">Charity trust · Listed, not checked yet</span></li>
                   
-                  <li data-do="give" data-badge="listed"><a href="/map/place/safa-baitul-maal/">Safa Baitul Maal</a><span class="state-place-kind">Charity trust · Listed, not checked yet</span></li>
+                  <li data-do="give" data-badge="listed" data-place="safa-baitul-maal"><a href="/map/place/safa-baitul-maal/">Safa Baitul Maal</a><span class="state-place-kind">Charity trust · Listed, not checked yet</span></li>
                   
-                  <li data-do="save borrow" data-badge="listed"><a href="/map/place/seva-credit-society-hyderabad/">Seva Thrift and Credit Society</a><span class="state-place-kind">Cooperative society · Listed, not checked yet</span></li>
+                  <li data-do="save borrow" data-badge="listed" data-place="seva-credit-society-hyderabad"><a href="/map/place/seva-credit-society-hyderabad/">Seva Thrift and Credit Society</a><span class="state-place-kind">Cooperative society · Listed, not checked yet</span></li>
                   
                 </ul>
               </div>
@@ -593,14 +593,21 @@
       <div class="card map-badges">
         <h2>How we check a place</h2>
         <dl>
-          <dt><span class="chip chip-registered">Registered · checked online</span> <span class="meta">0 now</span></dt>
+          <dt><span class="chip chip-registered">Registered · checked online</span> <span class="meta"><span data-badge-count="registered">0</span> now</span></dt>
           <dd>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</dd>
-          <dt><span class="chip chip-visited">Visited by Moin</span> <span class="meta">0 now</span></dt>
+          <dt><span class="chip chip-visited">Visited by Moin</span> <span class="meta"><span data-badge-count="visited">0</span> now</span></dt>
           <dd>I went there myself.</dd>
-          <dt><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">5 now</span></dt>
+          <dt><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta"><span data-badge-count="listed">5</span> now</span></dt>
           <dd>We found it on the web, but no official list we can open shows it yet. These cards are grey, with a dashed edge.</dd>
         </dl>
       </div>
+
+      
+<div class="map-form" id="suggest">
+  <h2>Know a place we missed?</h2>
+  <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
+</div>
+
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
@@ -683,6 +690,7 @@
 <script src="/assets/tools/map-filter.js"></script>
 <script src="/assets/calc/map.js"></script>
 <script src="/assets/tools/map-page.js"></script>
+
 
 <!-- BOTTOM BAR START -->
 <!-- THE BOTTOM BAR — the same on every page. It is made from

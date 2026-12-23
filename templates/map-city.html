@@ -11,7 +11,7 @@
   Shows on: /map/<state>/<city>/, like /map/telangana/hyderabad/.
 #}
 {% import "templates/map-parts.html" as parts %}
-{{ parts.head("Halal money places in " ~ city, "Interest-free societies, zakat trusts and scholarships in " ~ city ~ ": what you can do at each, and what the public registers show.", url, places|map(attribute="found_iso")|min, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, url]], pv_answer) }}
+{{ parts.head("Halal money places in " ~ city, "Interest-free societies, zakat trusts and scholarships in " ~ city ~ ": what you can do at each, and what the public registers show.", url, first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, url]], pv_answer) }}
 </head>
 
 <body>
@@ -33,7 +33,7 @@
       <!-- THE PLACES: one card each. A grey card is not checked yet. -->
       <div class="place-cards">
         {% for place in places %}
-        <article class="card place-card place-{{ place.badge_key }}" data-do="{{ place.action_keys|join(' ') }}">
+        <article class="card place-card place-{{ place.badge_key }}" data-do="{{ place.action_keys|join(' ') }}" data-badge="{{ place.badge_key }}" data-place="{{ place.slug }}">
           <h2><a href="{{ place.url }}">{{ place.name }}</a></h2>
           {% if place.area %}<p class="meta">{{ place.area }}</p>{% endif %}
           {{ parts.actions(place) }}
@@ -41,10 +41,14 @@
           {% if place.cooperative %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
           <a class="place-more" href="{{ place.url }}#join">{{ place.join_words }} <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: {{ place.name }}</span></a>
         </article>
+        {% else %}
+        <p data-place-is-hidden>No place to show here right now.</p>
         {% endfor %}
       </div>
 
       <p><a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a></p>
+
+      {{ parts.suggest() }}
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
@@ -59,7 +63,7 @@
 
 <script src="/assets/site.js"></script>
 <script src="/assets/tools/map-filter.js"></script>
-
+{{ parts.form_scripts() }}
 <!-- BOTTOM BAR START -->
 <!-- BOTTOM BAR END -->
 

@@ -39,7 +39,13 @@
   var states = {};         // by short address: { slug, name, cities }
   var cities = [];         // every city, for the box
 
-  map.querySelectorAll('.state-line').forEach(function (line) {
+  function readTheList() {
+    states = {};
+    cities = [];
+    map.querySelectorAll('.state-line').forEach(readOneState);
+  }
+
+  function readOneState(line) {
     var state = { slug: line.dataset.state, name: line.dataset.name, cities: [] };
     line.querySelectorAll('.state-city').forEach(function (block) {
       var city = {
@@ -54,6 +60,17 @@
       cities.push(city);
     });
     states[state.slug] = state;
+  }
+
+  readTheList();
+
+  // Step 3.2: map-hidden.js took a place out of the list, so read it again.
+  document.addEventListener('places-changed', function () {
+    readTheList();
+    openState = openState && states[openState.slug];
+    colourSquares();
+    drawOpenState();
+    showMatches();
   });
 
   // A state's places that fit the Save / Borrow / Give button.

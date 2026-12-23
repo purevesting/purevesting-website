@@ -97,6 +97,87 @@
 {% endmacro %}
 
 
+{# SUGGEST A PLACE (step 3.2). Shows on: /map/ and every city page.
+   map_forms_key comes from the page maker: empty while the forms are off
+   (MAP_FORMS_ON in scripts/build_site.py), and then only the link shows. The
+   form itself needs JavaScript (the human check does), so it starts hidden
+   and assets/tools/map-forms.js swaps it with the link. #}
+{% macro suggest() %}
+<div class="map-form" id="suggest">
+  <h2>Know a place we missed?</h2>
+  <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
+  {%- if map_forms_key %}
+  <form class="form-stack" data-map-form="/api/place/suggest" data-turnstile-key="{{ map_forms_key }}" hidden>
+    <div>
+      <label for="s-name">Name of the place</label>
+      <input id="s-name" type="text" name="name" maxlength="120" required>
+    </div>
+    <div>
+      <label for="s-city">City</label>
+      <input id="s-city" type="text" name="city" maxlength="60" required>
+    </div>
+    <div>
+      <label for="s-contact">Its phone or website</label>
+      <input id="s-contact" type="text" name="contact" maxlength="200" autocapitalize="none" required>
+    </div>
+    <div>
+      <label for="s-reg">Its registration number <span class="optional">(if you know it)</span></label>
+      <input id="s-reg" type="text" name="regNo" maxlength="80">
+    </div>
+    <div class="human-check" hidden></div>
+    <button class="button" type="submit">Suggest this place</button>
+    <p class="form-status" role="status" data-sent="Sent. I check every place before it goes on the map." hidden></p>
+    <p class="meta">I don't ask for your name or email. <a href="/privacy/#map-forms">Privacy, in plain words</a></p>
+  </form>
+  {%- endif %}
+</div>
+{% endmacro %}
+
+
+{# REPORT A PROBLEM (step 3.2). Shows on: every place page. On and off like
+   the form above. The four words are the ones worker/places.js knows. #}
+{% macro report(slug) %}
+<div class="map-form" id="report">
+  <h2>Is something wrong here?</h2>
+  <p class="map-form-link"><a class="place-more" href="/ask/">Tell me what is wrong <span aria-hidden="true">&rarr;</span></a></p>
+  {%- if map_forms_key %}
+  <form class="form-stack" data-map-form="/api/place/report" data-turnstile-key="{{ map_forms_key }}" hidden>
+    <input type="hidden" name="place" value="{{ slug }}">
+    <fieldset class="choice-block choice-plain">
+      <legend class="choice-legend">Report a problem</legend>
+      <div class="choice-options">
+        <label class="pick"><input type="radio" name="reason" value="closed" required><span>It is closed</span></label>
+        <label class="pick"><input type="radio" name="reason" value="wrong"><span>Wrong details</span></label>
+        <label class="pick"><input type="radio" name="reason" value="money"><span>Asked for money upfront, or promised a profit</span></label>
+        <label class="pick"><input type="radio" name="reason" value="other"><span>Other</span></label>
+      </div>
+    </fieldset>
+    <div class="human-check" hidden></div>
+    <button class="button" type="submit">Send report</button>
+    <p class="form-status" role="status" data-sent="Sent. Thank you. I will check this place." hidden></p>
+    <p class="meta">I don't ask for your name or email. <a href="/privacy/#map-forms">Privacy, in plain words</a></p>
+  </form>
+  {%- endif %}
+</div>
+{% endmacro %}
+
+
+{# THE TWO SCRIPTS, only while the forms are on (step 3.2). #}
+{% macro form_scripts() %}
+{%- if map_forms_key %}
+<script src="/assets/tools/map-hidden.js"></script>
+<script src="/assets/tools/map-forms.js"></script>
+{%- endif %}
+{% endmacro %}
+
+
+{# THE NOTE ON A HIDDEN PLACE (step 3.2). #}
+{% macro hidden_note() %}
+<p>This place is hidden from the map while we check it again.</p>
+<p><a class="place-more" href="/map/">See the other places <span aria-hidden="true">&rarr;</span></a></p>
+{% endmacro %}
+
+
 {# THE BADGE: one of the three, with its date. #}
 {% macro badge(place) %}
 <p class="place-badge"><span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span>{% if place.badge_date %} <span class="meta">{{ place.badge_date }}</span>{% endif %}</p>

@@ -5,6 +5,10 @@ public lists, and sets its badge in data/places.csv. Since step 3.1
 
     python3 scripts/check_places.py            looks, then writes the badges
     python3 scripts/check_places.py --check    looks, and changes nothing
+    python3 scripts/check_places.py --recheck REPORT.json
+                                               the 3-month run that GitHub does by
+                                               itself (step 3.2); see "THE
+                                               3-MONTH RE-CHECK" below
 
 (Run it from the purevesting-website folder. On Windows, if "python3" is
 not found, type "python" or "py" instead of "python3". It needs the
@@ -26,6 +30,9 @@ WHAT IT DOES
                                        changes it. Only MAS types it.
   4. It writes the day it looked (checked_on) and what it found
      (checked_how) beside the badge.
+  5. (Step 3.2) If a place HAD the badge "Registered" and the list no longer
+     shows it, it also fills in "hidden". The page maker then takes the place
+     off the map. Only a person empties "hidden" again.
 
 WHICH LISTS IT CAN REALLY READ (tested on 22 Dec 2026)
   Yes:   the company register, through the government's open data website,
@@ -279,9 +286,10 @@ def lists_for(place, companies, cooperatives):
 # THE BADGE.
 # ==========================================================================
 
-def check_one_place(place, lists, today):
+def check_one_place(place, lists, today, keep_if_shut=False):
     """What the sheet should say for this place: {badge, checked_on,
-    checked_how}, or None to leave its line exactly as it is."""
+    checked_how}, or None to leave its line exactly as it is. With
+    keep_if_shut, a list that did not open changes nothing at all."""
     if place["badge"] == VISITED:
         return None
     opened, closed = [], []
@@ -296,13 +304,53 @@ def check_one_place(place, lists, today):
             opened.append(official_list.title)
         except ListDidNotOpen:
             closed.append(official_list.title)
-    if closed and place["badge"] == REGISTERED:
+    if closed and (keep_if_shut or place["badge"] == REGISTERED):
         return None                       # a list that is shut proves nothing
     parts = [f"We found no matching record in {title}." for title in opened]
     parts += [f"We tried {title}, but it did not open." for title in closed]
     if opened and place["type"] in ("trust", "charity"):
         parts.append("That list has companies only. The public lists of trusts do not let a program look inside.")
     return {"badge": LISTED, "checked_on": today, "checked_how": " ".join(parts)}
+
+
+# ==========================================================================
+# THE 3-MONTH RE-CHECK (step 3.2). GitHub runs it by itself
+# (.github/workflows/check-places.yml) and reads the report it writes.
+# ==========================================================================
+
+def put_result_in(row, result, today):
+    """Writes the answer into the place's line. Gives back what changed:
+    {place, what, detail} with "hidden" or "badge", or None."""
+    before = row["badge"]
+    row.update(result)
+    if before == REGISTERED and row["badge"] == LISTED:
+        if not row["hidden"]:
+            row["hidden"] = f"{today}: the official list no longer shows it"
+        return {"place": row["slug"], "what": "hidden", "detail": "the official list no longer shows it"}
+    if before != row["badge"]:
+        return {"place": row["slug"], "what": "badge", "detail": row["badge"]}
+    return None
+
+
+def make_report(news, left_alone, today):
+    """What GitHub needs: "news" for the monthly email, and the title and the
+    words of the note to MAS. No title means there is nothing to tell him."""
+    hidden = [item["place"] for item in news if item["what"] == "hidden"]
+    badges = [f'{item["place"]}: {item["detail"]}' for item in news if item["what"] == "badge"]
+    parts = []
+    if hidden:
+        parts.append("**Hidden from the map.** The official list no longer shows them:\n"
+                     + "\n".join(f"- {place}" for place in hidden)
+                     + "\n\nTo show one again, ask the website chat to look at it (README.md, \"A place that is hidden\").")
+    if badges:
+        parts.append("**The badge changed:**\n" + "\n".join(f"- {line}" for line in badges))
+    if left_alone:
+        parts.append("**Not looked up this time**, because the official list did not open. Nothing changed for them:\n"
+                     + "\n".join(f"- {place}" for place in left_alone))
+    title = ""
+    if parts:
+        title = f"The map's 3-month check, {today}: {len(hidden)} hidden, {len(badges)} changed badge, {len(left_alone)} not looked up"
+    return {"news": news, "title": title, "words": "\n\n".join(parts)}
 
 
 # ==========================================================================
@@ -343,10 +391,12 @@ def main():
         sys.stdout.reconfigure(errors="replace")     # Windows: never stop on a letter it can't show
     parser = argparse.ArgumentParser(description="Looks up each place in the official public lists and sets its badge.")
     parser.add_argument("--check", action="store_true", help="look, but change nothing")
+    parser.add_argument("--recheck", metavar="REPORT", help="the 3-month run: also write what changed to this file")
     args = parser.parse_args()
 
     columns, rows, line_break = read_sheet(PLACES_FILE)
-    needed = ["name", "official_name", "type", "state", "city", "registration_number", "badge", "checked_on", "checked_how"]
+    needed = ["name", "official_name", "type", "state", "city", "registration_number", "badge", "checked_on", "checked_how",
+              "slug", "hidden"]
     missing = [column for column in needed if column not in columns]
     if missing:
         print(f"Stopped, nothing changed. data/places.csv has no column {', '.join(missing)}.")
@@ -361,17 +411,21 @@ def main():
         companies = ShutList(companies.title, str(problem))
 
     today = datetime.date.today().isoformat()
+    news, left_alone = [], []
     print()
     for row in rows:
-        before = row["badge"]
-        result = check_one_place(row, lists_for(row, companies, cooperatives), today)
+        result = check_one_place(row, lists_for(row, companies, cooperatives), today, keep_if_shut=bool(args.recheck))
         if result is None:
-            print(f"{row['name']}: {before}. Left as it is.")
+            print(f"{row['name']}: {row['badge']}. Left as it is.")
+            if row["badge"] != VISITED:
+                left_alone.append(row["slug"])
             continue
-        row.update(result)
+        change = put_result_in(row, result, today)
         print(f"{row['name']}: {row['badge']}. {row['checked_how']}")
-        if before == REGISTERED and row["badge"] == LISTED:
-            print("  LOOK AT THIS ONE: it was registered before, and is not found now.")
+        if change:
+            news.append(change)
+        if change and change["what"] == "hidden":
+            print("  LOOK AT THIS ONE: it was registered before, and is not found now. It is hidden from the map.")
 
     for state, saved in cooperatives.rows_of_state.items():
         print()
@@ -388,6 +442,8 @@ def main():
         print("--check: nothing was changed.")
         return 0
     write_sheet(PLACES_FILE, columns, rows, line_break)
+    if args.recheck:
+        Path(args.recheck).write_text(json.dumps(make_report(news, left_alone, today), ensure_ascii=False), encoding="utf-8")
     print("Written: data/places.csv. Now run the page maker: python3 scripts/build_site.py")
     return 0
 
