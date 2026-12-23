@@ -2351,12 +2351,10 @@ decision only he can make.
       no (added 23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes,
       publish". The five pages are live, and ticked in REDESIGN.md.
 
-- [ ] **60. The last 27 pages in the new look: say yes or no (added 23 Dec).**
-      Start, Learn, Search, Videos, Ask, About, How we work, Official, Links,
-      App, the map, Corrections, Disclaimer, Privacy, Offline, 404 and Stop
-      the genocide (group 8 of REDESIGN.md). They wait on the branch
-      `step-redesign-everything-else`. Say "publish" and Claude puts them
-      live and ticks them.
+- [x] ~~**60. The last 27 pages in the new look: say yes or no (added 23
+      Dec).**~~ DONE by MAS, 23 Dec 2026: he said "Yes publish". The 27
+      pages are live, and ticked in REDESIGN.md. All 63 pages now have the
+      new look.
 
 ---
 

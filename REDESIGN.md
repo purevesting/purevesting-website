@@ -8,7 +8,7 @@ Made on 23 Dec 2026. No page was changed to make this list.
 
 **Must stay the same:** facts, numbers, words of fatwas, page addresses, the four rooms, the menu and the bottom bar.
 
-**Update, 23 Dec 2026.** The shared fixes and the new home page are live (MAS said "publish"). In list 1, `[x]` means fixed for every page; `[ ]` means still to do, page by page. In list 2, a page is ticked when its own new look is live.
+**Update, 23 Dec 2026.** All 63 pages have the new look, and everything on both lists is ticked. MAS said "publish" for each group. In list 1, `[x]` means fixed for every page; `[ ]` means still to do, page by page. In list 2, a page is ticked when its own new look is live.
 
 ---
 
@@ -21,8 +21,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
 - [x] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
 - [x] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
-- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages, the sign-up pages, the calculators, the stock and fund pages, the savings pages and the loans and banking pages have theirs. Still to draw: the other pages' own.
-- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check, sign-up, calculator, stock, fund, savings, loans and banking pages use fewer of them. The other pages still have to.
+- [x] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Done:** all 63 pages have their own drawing (measured 23 Dec 2026).
+- [x] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Done:** the kinds of block look different, and every page uses them.
 - [x] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
 - [x] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
 - [x] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)* **Decided:** both fonts stay (MAS, 23 Dec 2026).
@@ -32,7 +32,7 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **9. Numbers you can tap are too small.** Pages: 19. The dotted numbers that open a source are mostly 18 to 29px tall. Our rule is 44px. *Fix once:* `button.figure-button` in `assets/site.css`, section 21. *(eye)*
 - [x] **10. Some calculator boxes and buttons are a little short.** Pages: 4 (loan, SIP, purification, stock check). They are 38 to 42px. Our rule is 44px. *(eye)*
 - [x] **11. The footer is very long on a phone.** Pages: 63. It is about one and a quarter phone screens. On 8 short pages it is longer than the page itself. *Fix once:* `partials/footer.html`. *(eye)*
-- [ ] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)* **Started:** the layout exists on the three zakat answer pages (site.css, section 49), and the stock, fund, savings, loans and banking pages use it too.
+- [x] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)* **Done:** 62 of the 63 pages are now under 6 phone screens, without the footer. Only "How to check a stock" is over: about 7, down from 10 (measured 23 Dec 2026).
 - [x] **13. The same links twice on one page.** Pages: 4, the room pages. "Start with these 3" shows links that come again just below, in "Everything in this room". *Fix once:* one room layout. *(eye)* **Done:** all four rooms, `/zakat/`, `/invest/`, `/save/` and `/riba/`, have it.
 
 ### Small finishing
@@ -110,42 +110,42 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 **Start and find**
 
-- [ ] **Start here** `/start/` — A plain list of buttons, and only the first one stands out.
-- [ ] **Learn** `/learn/` — Many small boxes, with no "read this first".
-- [ ] **Search** `/search/` — Shows only the four rooms until you type; it could show popular questions.
-- [ ] **Videos** `/videos/` — 24 small videos in one long list, with no groups by topic.
+- [x] **Start here** `/start/` — A plain list of buttons, and only the first one stands out. **Done: the three steps are milestones on a road. Live since 23 Dec 2026.**
+- [x] **Learn** `/learn/` — Many small boxes, with no "read this first". **Done: "Read this first" with a drawing, then the rest. Live since 23 Dec 2026.**
+- [x] **Search** `/search/` — Shows only the four rooms until you type; it could show popular questions. **Done: six common questions before you type. Live since 23 Dec 2026.**
+- [x] **Videos** `/videos/` — 24 small videos in one long list, with no groups by topic. **Done: the newest three, then all 24 in folds by room. Live since 23 Dec 2026.**
 
 **Ask**
 
-- [ ] **Ask a question** `/ask/` — A long form for one question.
-- [ ] **People asked** `/asked/` — Shows only two test questions marked "EXAMPLE — delete".
-- [ ] **Example: EPF** `/asked/example-epf/` — A test page; delete it when real questions come.
-- [ ] **Example: gold coins** `/asked/example-gold-coins/` — A test page; delete it when real questions come.
+- [x] **Ask a question** `/ask/` — A long form for one question. **Done: the question first, the optional boxes folded, and MAS's photo in the drawing. Live since 23 Dec 2026.**
+- [x] **People asked** `/asked/` — Shows only two test questions marked "EXAMPLE — delete". **Done: the new look. The two test questions are still there, until MAS says "delete the two example questions". Live since 23 Dec 2026.**
+- [x] **Example: EPF** `/asked/example-epf/` — A test page; delete it when real questions come. **Done: the new look. Still a test page. Live since 23 Dec 2026.**
+- [x] **Example: gold coins** `/asked/example-gold-coins/` — A test page; delete it when real questions come. **Done: the new look. Still a test page. Live since 23 Dec 2026.**
 
 **About Purevesting**
 
-- [ ] **About** `/about/` — Opens with paragraphs, and MAS's face comes only in the second half.
-- [ ] **How we work** `/how-we-work/` — Four promises in four plain boxes; it should be the page that builds trust.
-- [ ] **Is it really us?** `/official/` — The real links are thin text lines and do not look official.
-- [ ] **Links** `/links/` — Clean, but a plain button list with no character.
-- [ ] **Install the app** `/app/` — Explains the steps in words, with no picture of the phone screen.
+- [x] **About** `/about/` — Opens with paragraphs, and MAS's face comes only in the second half. **Done: MAS's face and name first, then what it covers in five drawings. Live since 23 Dec 2026.**
+- [x] **How we work** `/how-we-work/` — Four promises in four plain boxes; it should be the page that builds trust. **Done: four promises, each with its own scene. Live since 23 Dec 2026.**
+- [x] **Is it really us?** `/official/` — The real links are thin text lines and do not look official. **Done: four boards with a green tick. Live since 23 Dec 2026.**
+- [x] **Links** `/links/` — Clean, but a plain button list with no character. **Done: the shop front, and a drawing on each button. Live since 23 Dec 2026.**
+- [x] **Install the app** `/app/` — Explains the steps in words, with no picture of the phone screen. **Done: each step is a small phone screen, and yellow is what to tap. Live since 23 Dec 2026.**
 
 **The halal map**
 
-- [ ] **Map of India** `/map/` — A grey map, then a long list where almost every state says "0 places".
-- [ ] **What does not exist yet** `/map/missing/` — Six tall boxes with the same shape, one after another.
-- [ ] **Hyderabad** `/map/telangana/hyderabad/` — Dashed grey boxes make real places look unfinished.
-- [ ] **FEED** `/map/place/feed-hyderabad/` — "We did not find this" takes as much space as the phone number.
-- [ ] **Helping Hand Foundation** `/map/place/helping-hand-foundation/` — Same as FEED: how to reach them is not first.
-- [ ] **Hyderabad Zakat and Charitable Trust** `/map/place/hyderabad-zakat-and-charitable-trust/` — Same as FEED: how to reach them is not first.
-- [ ] **Safa Baitul Maal** `/map/place/safa-baitul-maal/` — Same as FEED: how to reach them is not first.
-- [ ] **Seva Credit Society** `/map/place/seva-credit-society-hyderabad/` — Same as FEED, and the "Not a bank" warning looks like any other box.
+- [x] **Map of India** `/map/` — A grey map, then a long list where almost every state says "0 places". **Done: blue squares, and the 35 empty states in one closed line. Live since 23 Dec 2026.**
+- [x] **What does not exist yet** `/map/missing/` — Six tall boxes with the same shape, one after another. **Done: six lines you tap, each with a drawing that has a gap in it. Live since 23 Dec 2026.**
+- [x] **Hyderabad** `/map/telangana/hyderabad/` — Dashed grey boxes make real places look unfinished. **Done: the same pale blue card for every place, with a drawing of its kind. Live since 23 Dec 2026.**
+- [x] **FEED** `/map/place/feed-hyderabad/` — "We did not find this" takes as much space as the phone number. **Done: phone, email and website first; what we did not find is one line at the end. Live since 23 Dec 2026.**
+- [x] **Helping Hand Foundation** `/map/place/helping-hand-foundation/` — Same as FEED: how to reach them is not first. **Done: the same as FEED. Live since 23 Dec 2026.**
+- [x] **Hyderabad Zakat and Charitable Trust** `/map/place/hyderabad-zakat-and-charitable-trust/` — Same as FEED: how to reach them is not first. **Done: the same as FEED. Live since 23 Dec 2026.**
+- [x] **Safa Baitul Maal** `/map/place/safa-baitul-maal/` — Same as FEED: how to reach them is not first. **Done: the same as FEED. Live since 23 Dec 2026.**
+- [x] **Seva Credit Society** `/map/place/seva-credit-society-hyderabad/` — Same as FEED, and the "Not a bank" warning looks like any other box. **Done: the same as FEED, and "Not a bank" is a dark blue box at the top. Live since 23 Dec 2026.**
 
 **The rest**
 
-- [ ] **Stop the genocide** `/stop-the-genocide/` — The brand search comes after two paragraphs.
-- [ ] **Corrections** `/corrections/` — A plain log; fine as it is, it only needs the new look.
-- [ ] **Disclaimer** `/disclaimer/` — Opens with one heavy paragraph.
-- [ ] **Privacy** `/privacy/` — 6 screens, when the "In short" part says most of it.
-- [ ] **Offline** `/offline/` — Plain, with no friendly drawing.
-- [ ] **Page not found** `/404.html` — Plain, with no friendly drawing, and the hint in the search box is slightly pale.
+- [x] **Stop the genocide** `/stop-the-genocide/` — The brand search comes after two paragraphs. **Done: the search is right under the title. Live since 23 Dec 2026.**
+- [x] **Corrections** `/corrections/` — A plain log; fine as it is, it only needs the new look. **Done: each fix is one line with its date as a calendar leaf. Live since 23 Dec 2026.**
+- [x] **Disclaimer** `/disclaimer/` — Opens with one heavy paragraph. **Done: the same words, as five lines with drawings. Live since 23 Dec 2026.**
+- [x] **Privacy** `/privacy/` — 6 screens, when the "In short" part says most of it. **Done: the same words, folded; about 4 screens. Live since 23 Dec 2026.**
+- [x] **Offline** `/offline/` — Plain, with no friendly drawing. **Done: someone on the roof looks for a signal. Live since 23 Dec 2026.**
+- [x] **Page not found** `/404.html` — Plain, with no friendly drawing, and the hint in the search box is slightly pale. **Done: a door that leads nowhere, and a darker hint. Live since 23 Dec 2026.**
