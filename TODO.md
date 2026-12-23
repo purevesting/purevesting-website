@@ -654,7 +654,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, the seven savings pages in the new look
+Last updated: 23 December 2026, the five loans and banking pages in the new
+look (site.css section 54; waiting for MAS's yes, item 59).
+Before that, the same day, the seven savings pages in the new look
 (site.css section 53; live).
 Before that, the same day, the five stock and fund pages in the new look
 (site.css section 52; live).
@@ -2344,6 +2346,11 @@ decision only he can make.
 - [x] ~~**58. The seven savings pages in the new look: say yes or no (added
       23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish". The
       seven pages are live, and ticked in REDESIGN.md.
+
+- [ ] **59. The five loans and banking pages in the new look: say yes or no
+      (added 23 Dec).** Loans & riba, Your rights, Is there a halal bank,
+      Is this scheme real, How a cooperative works. They wait on the branch
+      `step-redesign-loans-banking`; purevesting.com still has the old look.
 
 ---
 

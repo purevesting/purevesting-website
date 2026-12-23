@@ -86,6 +86,8 @@
          squares, two streets, what is out, three tanks, the list of funds
      53. Savings guides, drawn — the money's walk, years as squares, two
          ways in, the cupboard, thick bars, three pots
+     54. Loans and banking guides, drawn — a story in drawings, the day as
+         24 squares, when a rule starts, help fast
    ========================================================================== */
 
 
@@ -5819,15 +5821,14 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
    room; the four chips at the top of /tools/ and /learn/ (MAS, step 2.2).
    Purevesting covers all of a family's money in four rooms: Loans & riba,
    Save & bank, Invest, Zakat & giving. A room page is short, three phone
-   screens at most: the room's name and one line, "Start with these 3"
-   (numbered tiles), "Everything in this room" (a tile for every page that
-   belongs to it), then the ask line and the join line.
+   screens at most: the room's name, one line and a drawing, "Start with
+   these 3", "Also in this room" (the other pages that belong to it), then
+   the ask line and the join line.
 
    1. THE ROOM LINK: the small blue line above a heading, a link back to
       its room.
-   2. START WITH THESE 3: numbered tiles, one under another on a phone.
-   3. EVERYTHING IN THIS ROOM: the ordinary tiles of section 9, on a blue
-      band.
+   2. START WITH THESE 3: three tiles, one under another on a phone.
+   3. ALSO IN THIS ROOM: the ordinary tiles of section 9, on a blue band.
    4. THE FOUR ROOM CHIPS: four small round links at the top of /tools/
       and /learn/.
    ========================================================================== */
@@ -5905,12 +5906,9 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   .room-chips { display: none !important; }
 }
 
-/* 2. START WITH THESE 3. <ol class="room-start">: three (or two) numbered
-   tiles, one under another on a phone, side by side on a computer. Each is
-   an ordinary tile (section 9) with its number in the circle where a tile
-   keeps its icon (<span class="icon">1</span>; a gold circle on the zakat
-   room, <span class="icon icon-gold">), then the question, and a small
-   grey line under it. */
+/* 2. START WITH THESE 3. <ul class="room-start">: three tiles, one under
+   another on a phone, side by side on a computer. Each has a small drawing,
+   then the question. */
 .room-page .wrap > h2 {
   margin: var(--space-6) 0 var(--space-3);
   font-size: var(--text-lg);
@@ -5934,14 +5932,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);   /* room for the arrow */
 }
 
-/* The number in its circle: the heading font, like the answer's figures. */
-.room-start .icon {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 800;
-  line-height: 1;
-}
-
 /* The question and the grey line under it sit in a <span class="tile-text">
    (section 36 makes them a column). Here the grey line needs no pull-up. */
 .room-start .tile-name { margin-top: 0; }
@@ -5949,7 +5939,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 /* The arrow sits in the middle of a row-shaped tile, not in its corner. */
 .room-start .tile-arrow { top: calc(50% - 0.625rem); }
 
-/* 3. EVERYTHING IN THIS ROOM. The ordinary tiles (section 9) on a blue
+/* 3. ALSO IN THIS ROOM. The ordinary tiles (section 9) on a blue
    band. Their heading is the same small H2 as "Start with these 3". */
 .room-all .wrap > h2 {
   margin: 0 0 var(--space-3);
@@ -6994,17 +6984,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 @media (min-width: 46em) {
   .do-instead-title { font-size: var(--text-lg); }
   .do-instead-list { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
-
-  /* Three cards with long words ("cooperatives", "Shariah-screened") need
-     more room, or a word breaks in two.
-     Shows on: /halal-bank-india/. */
-  .do-instead-wide { max-width: 60rem; }
-  .do-instead-wide .do-instead-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 }
-
-/* A card right above the block ("Why not yet?") gets a gap under it.
-   Shows on: /halal-bank-india/. */
-.card + .do-instead { margin-top: var(--space-5); }
 
 /* 5. UNDER THE SCREENER'S ANSWER: as wide as the answer there. */
 .do-instead-search {
@@ -7036,8 +7016,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
    7. A PHONE'S FIRST SCREEN: the first row, the extra box and the answer's
       big text, even on a 360px phone (less air, a smaller heading).
    8. PRINT MY PLAN: the printed page's tick boxes, one per month.
-   9. YOUR RIGHTS: one card per rule, with its sign, who it covers and its
-      RBI source and date.
+   9. YOUR RIGHTS: "In force now", "Do this instead" and the line about
+      lawyers. The rules themselves are in section 54.
    ========================================================================== */
 
 /* 1. THE PLANNER'S LAYOUT. */
@@ -7362,125 +7342,34 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 }
 
 
-/* 9. YOUR RIGHTS (/your-rights/). The answer at the top is section 32's
-   "answer drawn". Under it, one card per rule: a sign (green ✓ or grey ✗)
-   with the rule in a few words, one or two plain sentences, and a small
-   grey foot that says which lenders it covers and where it comes from
-   (RBI, and its date). "In force now" is green; a rule that starts later
-   says when. A card can also hold a "Do this instead" box. */
-.rule-grid { gap: var(--space-3); }
+/* 9. YOUR RIGHTS (/your-rights/). The rules themselves are folded lines
+   (sections 49 and 54). This part has the small things around them. */
 
-.rule-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-}
-
-.rule-card > * { margin: 0; }
-
-.rule-title {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: var(--text-body);
-  line-height: 1.3;
-}
-
-.rule-title .sign {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: 0.05rem;
-  background-size: 1rem;
-}
-
-.rule-card p {
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-/* The foot of a card: who it covers, then its source and date. It sits at
-   the bottom of the card, so a row of cards lines up. */
-.rule-card > .rule-meta {
-  display: grid;
-  gap: var(--space-1);
-  margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--line);
-  font-size: var(--text-xs);
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-
+/* "In force now", in green. */
 .rule-now { font-weight: 700; color: var(--green-ink); }
 
-/* "Do this instead": a pale blue box, inside a card or on its own. */
+/* "Do this instead": a pale green box, inside a folded line or on its own
+   ("rule-instead-wide").
+   Shows on: /your-rights/, /is-it-registered/ and
+   /save/how-a-cooperative-works/. */
 .rule-instead {
   padding: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.5;
-  color: var(--sky-ink);
-  background: var(--sky-tint);
+  color: var(--ink);
+  background: var(--green-tint);
   border-radius: var(--radius-sm);
 }
 
-.rule-card .rule-instead { color: var(--sky-ink); }
 .rule-instead-wide { max-width: 44rem; margin: var(--space-4) 0 0; }
-/* On a blue band the pale blue line would vanish, so it turns white there.
-   Shows on: /is-it-registered/, under the seven warning signs. */
-.band .rule-instead-wide { background: var(--white); }
-
-/* The first card: which lenders. */
-.lenders-card { max-width: 44rem; }
-.lenders-card .fatwa-answers { margin: 0; }
-
-/* IF A RULE IS BROKEN: two numbered cards, in order. */
-.rule-steps {
-  display: grid;
-  gap: var(--space-3);
-  max-width: 44rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: rule-step;
-}
-
-.rule-steps > li {
-  position: relative;
-  padding: var(--space-4) var(--space-4) var(--space-4) 3.5rem;
-  counter-increment: rule-step;
-}
-
-.rule-steps > li::before {            /* the step's number in a blue circle */
-  content: counter(rule-step);
-  position: absolute;
-  left: var(--space-4);
-  top: var(--space-4);
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  font-weight: 800;
-  color: var(--white);
-  background: var(--sky-deep);
-  border-radius: 50%;
-}
-
-.rule-steps h3 { margin: 0 0 var(--space-2); font-size: var(--text-body); }
-.rule-steps p { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: 1.5; }
-.rule-steps p:last-child { margin-bottom: 0; }
-
-.rule-note { max-width: 44rem; margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--ink-2); }
 
 /* The one line about lawyers. */
 .legal-line { margin: var(--space-5) 0 0; font-weight: 700; color: var(--sky-ink); }
 
-/* One wide tile in a row that leads on to the next page: the debt planner
-   at the end of /your-rights/, "Is it really us?" at the end of
-   /how-we-work/, and "How does Purevesting work?" at the end of /official/.
-   Shows on: /your-rights/, /how-we-work/, /official/,
-   /save/how-a-cooperative-works/ and /is-it-registered/. */
+/* One wide tile in a row that leads on to the next page: "Is it
+   really us?" at the end of /how-we-work/, and "How does Purevesting
+   work?" at the end of /official/.
+   Shows on: /how-we-work/, /official/ and the map pages. */
 .next-tool {
   flex-direction: row;
   align-items: center;
@@ -7698,8 +7587,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 }
 
 /* (b) THE BOX inside a page: one calm line and a link, near the end.
-   Shows on: /riba/, the loan, debt, interest and purification tools, and
-   at the end of the articles. */
+   Shows on: the loan, debt, interest and purification tools, and at the
+   end of the articles. */
 .rck-box {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -9555,4 +9444,98 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .answer-beside { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; gap: var(--space-6); }
   .answer-beside .do-instead { margin-top: var(--space-4); }
   .answer-beside .do-instead-list { grid-template-columns: 1fr; }
+}
+
+
+/* 54. LOANS AND BANKING GUIDES, DRAWN =====================================
+   Shows on: /riba/, /your-rights/, /halal-bank-india/, /is-it-registered/
+   and /save/how-a-cooperative-works/ (redrawn 23 Dec 2026). Their drawings
+   use the colour names of sections 41, 49, 51, 52 and 53; the answer, the
+   folded lines, the walk and the steps are from those sections too.
+
+   1. MORE LINES FOR DRAWINGS.
+   2. A STORY IN DRAWINGS ("story"): a big drawing, a few words under it.
+   3. THE DAY AS 24 SQUARES ("day-strip"): when an agent may call.
+   4. WHEN A RULE STARTS ("fold-when"), and where it comes from.
+   5. HELP, FAST: a button with one line beside it.
+   ========================================================================== */
+
+/* 1. MORE LINES FOR DRAWINGS. */
+.art .line-tick-thin { stroke: var(--white); stroke-width: 4; }
+
+/* 2. A STORY IN DRAWINGS. On a phone the drawing is on the left and its
+   words on the right; on a computer the words are under it, side by side.
+   "story-two" has two drawings and longer words: on a phone its list goes
+   under both. */
+.story {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 0 var(--space-4);
+  margin: 0;
+}
+
+.story .part-art { grid-row: 1 / 3; align-self: start; }
+.story h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: 1.25; }
+.story p { align-self: start; margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+.story-two .part-art { grid-row: 1; }
+.story-two .fatwa-answers { grid-column: 1 / -1; margin: var(--space-3) 0 0; }
+
+/* 3. THE DAY AS 24 SQUARES, from midnight to midnight. Green: an agent may
+   call. Dark blue: no calls. The words under the squares say the same. */
+.day-strip { max-width: 46rem; margin: var(--space-4) 0 0; }
+.day-strip h3 { margin: 0 0 var(--space-2); font-size: var(--text-base); }
+
+.day-strip ol,
+.day-hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-strip li { height: 2.25rem; margin: 0; background: var(--sky-ink); border-radius: 4px; }
+.day-strip .day-on { background: var(--green); }
+.day-hours { max-width: none; margin-top: var(--space-1); font-size: var(--text-xs); line-height: 1.4; text-align: center; color: var(--ink-2); }
+.day-hours span:first-child { grid-column: 1 / 9; }
+.day-hours strong { grid-column: 9 / 20; font-size: var(--text-base); line-height: 1.2; color: var(--green-ink); }
+.day-hours span:last-child { grid-column: 20 / -1; white-space: nowrap; }
+
+/* 4. WHEN A RULE STARTS, under its name; and its source, inside. */
+.fold-when { display: block; margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.fold-when.is-now { font-weight: 700; color: var(--green-ink); }
+.fold .source-body .fold-source { margin: 0; font-size: var(--text-xs); color: var(--ink-2); }
+
+/* Inside a folded line: a green button keeps its white words, and a link in
+   the middle of a sentence ("fold-link") sits on the line like the words
+   round it. The space above and below it can still be tapped. */
+.fold .source-body a[class="button"] { justify-content: center; color: var(--white); }
+.fold .source-body .fold-link { display: inline; padding-block: var(--space-3); }
+
+/* 5. HELP, FAST. */
+.help-line { max-width: 46rem; margin: var(--space-5) 0 0; }
+.help-line p { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+.help-steps { margin: var(--space-5) 0 0; }
+.help-steps .help-go { margin-top: var(--space-3); }
+
+@media (min-width: 46em) {
+  .story { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .story > li { display: block; }
+  .story h3 { margin-top: var(--space-3); }
+  .story p { font-size: var(--text-base); }
+  .help-line { display: flex; align-items: center; gap: var(--space-5); }
+  .help-line .button { flex: none; }
+  .help-line p { margin: 0; }
 }

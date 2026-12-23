@@ -240,16 +240,22 @@
   <!-- WRITING RULES: read the top of README.md before writing a word.
        Never name a madrasa, school of thought, council or mufti here.
        No politics and no blame: only what the rules say, with the date.
-       The answer · why, in one card · what exists instead · the current
-       account · ask and join · Read more · Sources (MAS, step 3.4). -->
+       The answer · what exists instead · why · the current account · ask
+       and join · Sources (MAS, step 3.4). -->
 
   <!-- ============================================================
-       THE ANSWER, DRAWN. Two parts side by side (site.css, section 32):
-       the "no", and what exists today. data-share-text is the same answer
-       in sentences, for "Share as image".
-       Shows on: /halal-bank-india/, the first screen of a phone.
+       THE ANSWER, DRAWN. Shows on: /halal-bank-india/ (redrawn 23 Dec 2026).
+       The "no" is a gap in a street, where a halal bank would stand. Beside
+       it, the three things that exist today, on one shelf. data-share-text is
+       the same answer in sentences, for "Download as image".
+       WHAT EXISTS INSTEAD (site.css, section 44): three small cards, each with
+       one link to our own pages, under the answer or beside it.
+       MAS: only when you say "show the map", the second card's address
+       changes from /save/how-a-cooperative-works/ to /map/ (TODO.md,
+       section 0a, step 6). The map is hidden until then.
        ============================================================ -->
-  <section class="section">
+
+  <section class="section answer-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to (README.md,
@@ -257,39 +263,43 @@
       <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
       <h1>Is there a <span class="word-green">halal bank</span> in India?</h1>
 
-      <div class="answer answer-parts" data-share-text="Is there a halal bank in India? No. Not yet. Three other things exist today: a current account, which pays no interest; interest-free cooperatives; and Shariah-screened funds.">
+      <div class="answer-beside">
+      <div>
+      <div class="answer answer-parts answer-rooms answer-blue" data-share-text="Is there a halal bank in India? No. Not yet. Three other things exist today: a current account, which pays no interest; interest-free cooperatives; and Shariah-screened funds.">
         <div class="part">
+          <div class="part-art wall-pale">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- a street with a gap: the plot where a halal bank would stand -->
+            <path class="fill-steel-light" d="M6 72h62v88H6zM252 60h62v100h-62z"/><path class="fill-white" d="M16 84h16v16H16zM42 84h16v16H42zM16 112h16v16H16zM42 112h16v16H42zM262 74h16v16h-16zM288 74h16v16h-16zM262 102h16v16h-16zM288 102h16v16h-16zM262 130h16v16h-16zM288 130h16v16h-16z"/>
+            <path class="line-dash-big" d="M92 72l68-42 68 42zM102 72v88M218 72v88M126 72v88M194 72v88M92 160h136"/>
+            <path class="line-question" d="M147 96a13 13 0 1 1 19 12q-6 4-6 12M160 138v.5"/>
+            </svg>
+          </div>
           <p class="part-what">A halal bank</p>
           <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>No. Not yet.</p>
           <p class="part-why">No bank in India runs without interest (riba).</p>
         </div>
         <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-sky-ink" d="M0 146h320v12H0z"/><path class="fill-floor" d="M0 158h320v22H0z"/>
+            <!-- a current account: a passbook with no interest line -->
+            <rect class="fill-sky-deep" x="20" y="58" width="66" height="88" rx="7"/><rect class="fill-white" x="31" y="74" width="44" height="18" rx="3"/><path class="line-white" d="M33 108h40M33 120h26"/>
+            <!-- people who save together -->
+            <g transform="translate(134 146) scale(0.4)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/></g><g transform="translate(188 146) scale(0.4)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/></g><g transform="translate(161 146) scale(0.86)"><path class="fill-clay" d="M-26 -22q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M-24 -26q24 9 48 0"/><path class="line-slit" d="M-9 -40h18"/></g><g transform="translate(161 82) scale(0.857143)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g>
+            <!-- a fund: a plant -->
+            <g transform="translate(262 146) scale(1.25)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g>
+            </svg>
+          </div>
           <p class="part-what">What exists today</p>
           <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Three other ways</p>
           <p class="part-why">See them below.</p>
         </div>
       </div>
-
-      <!-- WHY, in one short card. Every line is from RBI or a minister's
-           reply in Parliament (Sources). If RBI ever says something newer,
-           this card, the answer and the date all change together.
-           Shows on: this page, under the answer. -->
-      <div class="card narrow-card" id="why">
-        <h2 class="do-instead-title">Why not yet?</h2>
-        <ul class="fatwa-answers">
-          <li data-src="src-deposit-rules"><span class="sign sign-note" aria-hidden="true"></span><span>RBI's rules say a bank must pay interest on every deposit, except in a current account.</span></li>
-          <li data-src="src-law"><span class="sign sign-note" aria-hidden="true"></span><span>So a halal bank would first need changes in the law.</span></li>
-          <li data-src="src-rbi-2017"><span class="sign sign-note" aria-hidden="true"></span><span>In <span class="num">2017</span> RBI said it would not take the idea further. We found no newer decision, as of <time datetime="2026-12-22">22&nbsp;December&nbsp;2026</time>.</span></li>
-        </ul>
       </div>
 
-      <!-- WHAT EXISTS INSTEAD (site.css, section 44): three small cards,
-           each with one link to our own pages.
-           MAS: only when you say "show the map", the second card's address
-           changes from /save/how-a-cooperative-works/ to /map/ (TODO.md,
-           section 0a, step 6). The map is hidden until then.
-           Shows on: this page, after "Why not yet?". -->
-      <div class="do-instead do-instead-wide" id="do-instead">
+      <div class="do-instead" id="do-instead">
         <h2 class="do-instead-title">What exists instead</h2>
         <ul class="do-instead-list">
           <li>
@@ -315,6 +325,7 @@
           </li>
         </ul>
       </div>
+      </div>
 
       <div class="byline">
         <img src="/assets/img/byline-96.webp"
@@ -330,44 +341,133 @@
   </section>
 
   <!-- ============================================================
-       THE CURRENT ACCOUNT. The only one of the three with no page of its
-       own, so it is explained here. The second card is the honest gap,
-       with "Tell me when it exists" (README.md, step 2.4; those three
-       words are counted by site.js, part 10).
-       Shows on: this page, where the first small card leads.
+       WHY NOT YET? Three steps joined by dots. Every line is from RBI or a
+       minister's reply in Parliament (Sources). If RBI ever says something
+       newer, this part, the answer and the date all change together.
        ============================================================ -->
+
   <section class="section band reveal">
     <div class="wrap">
+
+      <h2 id="why">Why not yet?</h2>
+
+      <ol class="money-walk">
+        <li data-src="src-deposit-rules">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 12q20-8 40 2v50q-20-10-40-2zM88 12q-20-8-40 2v50q20-10 40-2z"/><path class="fill-white" d="M13 15q18-6 32 2v40q-16-7-32-2zM83 15q-18-6-32 2v40q16-7 32-2z"/><path class="line-bill" d="M20 27h17M20 37h17"/><path class="line-red" d="M75 25L60 46"/><circle class="fill-red" cx="61" cy="29" r="4.5"/><circle class="fill-red" cx="74" cy="42" r="4.5"/></svg>
+          <div>
+            <h3>The rule</h3>
+            <p>RBI's rules say a bank must pay interest on every deposit, except in a current account.</p>
+          </div>
+        </li>
+        <li data-src="src-law">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M20 58h56v9H20z"/><path class="fill-white" d="M24 48h48v9H24z"/><path class="fill-clay" d="M20 39h56v9H20z"/><g transform="rotate(-24 48 22)"><path class="fill-gold" d="M28 8h28v22H28z"/><path class="fill-gold-deep" d="M24 6h7v26h-7zM53 6h7v26h-7z"/><path class="line-handle" d="M60 19h26"/></g></svg>
+          <div>
+            <h3>The law</h3>
+            <p>So a halal bank would first need changes in the law.</p>
+          </div>
+        </li>
+        <li data-src="src-rbi-2017">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sun" d="M10 14h26l7 8h43v44H10z"/><path class="fill-gold" d="M10 28h76v38H10z"/><path class="line-lock" d="M41 45v-5a7 7 0 0 1 14 0v5"/><rect class="fill-ink" x="35" y="44" width="26" height="17" rx="4"/></svg>
+          <div>
+            <h3>The decision</h3>
+            <p>In <span class="num">2017</span> RBI said it would not take the idea further. We found no newer decision, as of <time datetime="2026-12-22">22&nbsp;December&nbsp;2026</time>.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 5l40 21v6H8z"/><circle class="fill-sun" cx="48" cy="20" r="6"/><path class="fill-sky-deep" d="M14 35h10v21H14zM33 35h10v21H33zM53 35h10v21H53zM72 35h10v21H72z"/><path class="fill-sky-ink" d="M8 58h80v9H8z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">What RBI and the government said</span>
+              <span class="fold-answer">Year by year, from 2015 to 2017</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-pib-2015"><strong>2015.</strong> The government told Parliament that a
+               group inside RBI had studied interest-free banking, and that RBI was
+               looking at its report.</p>
+            <p data-src="src-law"><strong>2016.</strong> RBI had suggested starting small, with a separate
+               "Islamic window" inside ordinary banks. A minister told Parliament that "even to
+               introduce limited products, various legal changes would be required."</p>
+            <p data-src="src-rbi-2017"><strong>2017.</strong> RBI's reply to a right-to-information request:
+               "Taking into account, the wider and equal opportunities available to
+               all citizens to access banking and financial services, it has been
+               decided not to pursue the proposal further."</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       THE CURRENT ACCOUNT. The only one of the three with no page of its
+       own, so it is explained here: a passbook where the interest line stays
+       empty, and someone asking at the counter.
+       Shows on: this page, where the first small card leads.
+       ============================================================ -->
+
+  <section class="section reveal">
+    <div class="wrap">
+
       <h2 id="current-account">What is a current account?</h2>
-      <div class="grid grid-2">
-        <div class="card" data-src="src-deposit-rules">
+
+      <ul class="story story-two">
+        <li data-src="src-deposit-rules">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- an open passbook: money in, money out, and no interest line -->
+            <path class="fill-sky-deep" d="M58 34q52-16 102 6v116q-50-22-102-6zM262 34q-52-16-102 6v116q50-22 102-6z"/>
+            <path class="fill-white" d="M66 40q48-13 90 6v102q-42-17-90-5zM254 40q-48-13-90 6v102q42-17 90-5z"/>
+            <path class="line-bill" d="M80 62q30-6 60 2M80 82q30-6 60 2M80 102q30-6 60 2M180 64q30-8 60-2M180 104q30-8 60-2"/>
+            <path class="line-dash-big" d="M180 84q30-8 60-2"/>
+            </svg>
+          </div>
           <h3>An ordinary bank's account that pays no interest</h3>
           <ul class="fatwa-answers">
             <li><span class="sign sign-yes" aria-hidden="true"></span><span>No interest comes in: that is RBI's rule, at every commercial bank</span></li>
             <li><span class="sign sign-yes" aria-hidden="true"></span><span>You can take money out any number of times</span></li>
             <li><span class="sign sign-note" aria-hidden="true"></span><span>It is not a halal bank: the bank's other work still runs on interest</span></li>
           </ul>
-        </div>
-        <div class="card">
+        </li>
+        <li>
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- you, asking at the bank's counter -->
+            <path class="fill-white" d="M150 30h150v78H150z"/><path class="fill-sky-soft" d="M160 40h130v68H160z"/>
+            <g transform="translate(236 160) scale(0.72)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky-deep" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/></g>
+            <path class="fill-sky-ink" d="M140 112h170v48H140z"/><path class="fill-white" d="M134 102h182v12H134z"/>
+            <g transform="translate(84 160) scale(0.72)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-white" d="M24 -98L58 -86"/><circle class="fill-skin" cx="64" cy="-85" r="8"/></g>
+            <path class="fill-white" d="M116 20h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-38l-12 12z" /><path class="line-ask" d="M136 34a7 7 0 1 1 10 6q-3 2-3 6M143 52v.3"/>
+            </svg>
+          </div>
           <h3>Ask the bank three things first</h3>
           <ul class="fatwa-answers">
             <li><span class="sign sign-open" aria-hidden="true"></span><span>Can a salaried person open one here?</span></li>
             <li><span class="sign sign-open" aria-hidden="true"></span><span>How much money must always stay in it?</span></li>
             <li><span class="sign sign-open" aria-hidden="true"></span><span>What are the charges in a year?</span></li>
           </ul>
-        </div>
-      </div>
+        </li>
+      </ul>
       <p class="after-cards">Already have a savings account?
          <a href="/interest-to-give-away/">Add up the interest to give away</a>.</p>
 
       <!-- WHAT IS STILL MISSING: a tile to the missing list goes here when
            MAS says "show the map" (TODO.md, section 0a, step 6). -->
+
     </div>
   </section>
 
-  <!-- The end of the page: the honest gap, one tile to the safety page, the
-       ask line and the join line, then Read more and Sources, closed. -->
-  <section class="section">
+  <!-- The end of the page: the honest gap, with "Tell me when it exists"
+       (README.md, step 2.4; those words are counted by site.js, part 10),
+       the way to the safety page, the ask line and the join line, then
+       Sources, closed. -->
+
+  <section class="section page-end">
     <div class="wrap">
 
       <div class="do-instead">
@@ -393,22 +493,6 @@
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
-
-      <details class="source">
-        <summary>Read more: what RBI and the government said, year by year</summary>
-        <div class="source-body">
-          <p data-src="src-pib-2015"><strong>2015.</strong> The government told Parliament that a
-             group inside RBI had studied interest-free banking, and that RBI was
-             looking at its report.</p>
-          <p data-src="src-law"><strong>2016.</strong> RBI had suggested starting small, with a separate
-             "Islamic window" inside ordinary banks. A minister told Parliament that "even to
-             introduce limited products, various legal changes would be required."</p>
-          <p data-src="src-rbi-2017"><strong>2017.</strong> RBI's reply to a right-to-information request:
-             "Taking into account, the wider and equal opportunities available to
-             all citizens to access banking and financial services, it has been
-             decided not to pursue the proposal further."</p>
-        </div>
-      </details>
 
       <details class="source sources" id="sources">
         <summary>Sources</summary>

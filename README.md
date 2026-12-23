@@ -260,6 +260,14 @@ Since the new look of the calculators (23 December 2026):
   is the growth.
 - **Before anything is typed, show an example**, marked "Example" (the debt
   planner), or the answer in words ("All of it", the interest tool).
+
+Since the new look of the loans and banking guides (23 December 2026):
+
+- **Help first, rules after.** Someone who comes scared sees three buttons
+  beside the answer ("An agent broke a rule"), then what to do, then the
+  rules. On /is-it-registered/ the check comes before the warning signs.
+- **People, not arrows.** A cooperative is drawn as members round one
+  gullak (a clay money box).
 - **Easy boxes before hard ones**, and a "Where do I find these?" link
   beside the hard ones (the purification calculator).
 - The maths did not change. It still sits in `assets/calc/` and `assets/tools/`,
@@ -275,12 +283,11 @@ the bottom bar:
   a page that fits two (the interest tool, the purification calculator) is
   listed in both rooms, and its blue room link goes to the first one.
 - **A room page** is short: at most three phone screens. The H1 is the
-  room's name with one simple line under it. Then "Start with these 3" —
-  three numbered tiles, the questions most people come with. Then
-  "Everything in this room" — a tile for every page of the room. Then the
-  Ask line and the Join line. Until step 2.5 adds the third loan question,
-  /riba/ says "Start with these 2". /zakat/ has the newer shape (23 Dec
-  2026): the top is a drawing (`room-door`), and no link comes twice.
+  room's name with one simple line under it, and a drawing (`room-door`).
+  Then "Start with these 3" — the questions most people come with. Then
+  "Also in this room" — the room's other pages. No link comes twice. Then
+  the Ask line and the Join line. All four rooms have this shape since
+  23 Dec 2026.
 - **The small blue line above a heading** (the "eyebrow") on a room's pages
   is a link to that room, so a visitor can always step back up to it.
 - **The menu on a computer** (736px wide and more): six words on one line —
@@ -364,16 +371,16 @@ purevesting.com/ask/.
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
 | `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; each on a shelf with its bars (7 silver bars, 1 gold bar: 612.36 g is 7 times 87.48 g); how it is worked out, as two one-line sums; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
-| `riba/`, `save/`, `invest/` | The three new room pages (since step 2.2): "Loans & riba", "Save & bank", "Invest". Each has the room's name and one simple line; "Start with these 3" (numbered tiles; /riba/ says "Start with these 2" until step 2.5); "Everything in this room" (a tile for every page of the room); the Ask line and the Join line. Under three phone screens. In the menu, the footer, /tools/ and /learn/. How to build one: "A room page", under Building blocks. |
+| `riba/`, `save/`, `invest/` | The three new room pages (since step 2.2): "Loans & riba", "Save & bank", "Invest". Each has the room's name, one simple line and a drawing; "Start with these 3"; "Also in this room" (the room's other pages, no link twice); the Ask line and the Join line. The drawing on /riba/: a family holds a long loan paper, blue for what they borrowed, red for the interest, and the daughter cuts between the two (since 23 Dec 2026). Under three phone screens. In the menu, the footer, /tools/ and /learn/. How to build one: "A room page", under Building blocks. |
 | `zakat/` | "Zakat & giving": the fourth room, its top is a drawing: a neighbour at the door is handed a pouch (since 23 Dec 2026). "Start with these 3" (the zakat calculator, Nisab today, Interest to give away), then "Is there zakat on…" (the three answer pages) and "Also in this room" (the checklist, the purification calculator); no link comes twice. Then, closed, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. First made on 30 Nov 2026 (step 1.3). |
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above), with its own drawings: the gold you keep and the gold you wear, 24K to 9K as rings; PF in a locked cage, and the years as squares; plants for shares. Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
 | `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). On screen each thing to gather is a line you tap (it turns green), and the nine questions are closed until you tap them; on paper everything is open, on one A4 page with lines to write on (site.css, sections 37 and 49). Nothing you tick is saved. A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked (folded, "How do I find these lines?"); where this money goes (drawn, with the two views as folds); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". Before anything is typed it shows the page's own example, drawn (since 23 Dec 2026). It only does arithmetic and never says to stop paying a loan. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
-| `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
-| `halal-bank-india/` | "Is there a halal bank in India?" — "No. Not yet." first, then why, in one short card (RBI's rule on interest, the law, RBI's 2017 decision), then "What exists instead": a current account (explained lower on the page), interest-free cooperatives, Shariah-screened funds. A tile to /map/missing/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
-| `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the drawing (members pay in, one shared pool, a member borrows); five questions to ask before joining; the two views on the service charge, each with the ruling's own words. A tile to /map/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
-| `is-it-registered/` | "Is this "halal" scheme real?" — seven warning signs, three steps to check, four cards with the official search pages (SEBI, RBI, the registrars of cooperatives), and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
+| `your-rights/` | "What may a loan recovery agent do?" — the answer first, as two drawings (what an agent may and may not do), with three buttons beside it ("What do you need now?"). Then "If a rule is broken" (write it down, the lender's complaint desk, then RBI's complaint system), what an agent may not do, what an agent may do (with the day as 24 squares), loan apps, and "Nobody can waive your loan for a fee". Each rule is one line you tap: it opens the rest, with RBI's source and date. "In force now" or "Starts 1 Jan 2027" is written on the line. Which lenders are covered is said once above each list. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Also in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `halal-bank-india/` | "Is there a halal bank in India?" — "No. Not yet." first, drawn, with "What exists instead" beside it: a current account (explained lower on the page), interest-free cooperatives, Shariah-screened funds. Then "Why not yet?" in three drawings (RBI's rule on interest, the law, RBI's 2017 decision). A tile to /map/missing/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
+| `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the story in three drawings (members pay in, one shared pool, a member borrows); five questions to ask before joining, one line each to tap; the two views on the service charge, each with the ruling's own words. A tile to /map/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
+| `is-it-registered/` | "Is this "halal" scheme real?" — three steps to check, four lines to tap with the official search pages (SEBI, RBI, the registrars of cooperatives), seven warning signs, and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
 | `map/missing/` | "What does not exist in India yet" (step 3.3, 22 Dec 2026): one card each for an Islamic bank, a halal home loan, takaful, a Shariah pension, a Shariah debt fund and a halal credit card. Each says what is true today, with its source and the day it was checked, what people do meanwhile, and has a "Tell me when it exists" button to /join/. Made by the page maker from `data/missing.csv`. See "India as squares, and the missing list". |
 | `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A gold top with the question, the green button and an example report, with a family looking at it and the five areas as drawings; four lines you tap for the rest of the report; how it works, with a picture of the PDF; four questions you tap; a last box. (Made shorter on 23 Dec 2026.) The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the total and its two parts, EMI pressure, five areas with a light each (a tap shows why), "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
@@ -384,7 +391,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 53 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 54 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). Section 54: the Loans & riba room and the loans and banking guides, drawn (the story in drawings, the day as 24 squares; since 23 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
@@ -571,7 +578,7 @@ or the checker, because GitHub's computer does not have Jinja2 yet.
    line under it, then Sources, closed. Copy any building block you need
    from `_template.html` or from a page that already has it (the list
    below says which).
-4. Add a tile for it under "Everything in this room" on its room's page
+4. Add a tile for it under "Also in this room" on its room's page
    (`/riba/`, `/save/`, `/invest/` or `/zakat/`), and make the small blue
    line above its H1 the room link (`room-link`, under Building blocks).
    Add a card for it on its hub page (`/instruments/`, `/tools/` or
@@ -1793,10 +1800,11 @@ and nothing else: the rulebooks of 28 November 2025 (the rules in force
 now) and the amendment directions of 6 August 2026 (in force from 1
 January 2027), for banks of every kind, finance companies and housing
 finance companies, plus RBI's rules on digital lending, its public
-cautions and its complaint pages. Every card says which lenders it
-covers and has RBI's date; the Sources part (closed) has the links.
+cautions and its complaint pages. Which lenders are covered is said once
+above each list, and in full under "Who is covered, and what changes".
+Every rule has RBI's date; the Sources part (closed) has the links.
 
-**The rule for new cards.** A rule goes on the page only if it can be read
+**The rule for new lines.** A rule goes on the page only if it can be read
 on RBI's own pages. If it cannot, leave it out. Write what RBI says, not
 what it means; do not add a name that is not RBI's. RBI calls two kinds of
 lender "co-operative banks"; the site never calls a co-operative a bank
@@ -1809,7 +1817,7 @@ repeating jobs). Change the "Last updated" date, `dateModified` and the
 date in `sitemap.xml` together.
 
 **Where it is linked.** The "Loans & riba" list of the menu, /riba/ (under
-"Everything in this room") and the debt planner's "What next". Its
+"Also in this room") and the debt planner's "What next". Its
 `pv-answer` line says "Contact you, politely", the first words of its
 answer card. If the answer card changes, change that line and run the page
 maker.
@@ -1817,7 +1825,7 @@ maker.
 **Complaints.** The page links RBI's complaint system and its toll-free
 number and explains that the lender comes first. Which lenders RBI's
 complaint system covers is written the way RBI's own explanation says it
-(a short list in "Read more").
+(the folded line "Does RBI's complaint system cover my lender?").
 
 ### How the three safety pages are kept right
 
@@ -1826,7 +1834,7 @@ complaint system covers is written the way RBI's own explanation says it
 
 - **"No. Not yet." has one job: to be true today.** If RBI, Parliament or
   the government says anything new, change the answer, the "Why not yet?"
-  card, its "as of" date and the `pv-answer` line together.
+  part, its "as of" date and the `pv-answer` line together.
 - **Never write that a cooperative is safe, or that registered means
   safe.** Registered means an office knows who they are. Savings there are
   not insured. Never call a cooperative a "bank".
@@ -2021,7 +2029,7 @@ Copy from the page named in brackets.
   not asked. The words beside a sign always say the answer too. In an
   icon card a sign can take the icon's place: `<span class="icon sign
   sign-no">` (`official/`).
-- **How it works, in cards** (`save/how-a-cooperative-works/`): `<ol
+- **How it works, in cards** (`_template.html`): `<ol
   class="money-path">` with three `<li class="step">`, each with a
   `step-head` (an icon and a heading). The savings pages draw it instead:
   "Your money's walk", below.
@@ -2174,22 +2182,15 @@ Added in step 2.2 (6 December 2026) — the four rooms, the menu and the
 bottom bar:
 
 - **A room page** (`riba/`, `save/`, `invest/`, `zakat/`): first a
-  `<section class="section room-page">` holding the H1 (the room's name,
-  one word in `word-green`), `<p class="standfirst">` (the one simple
-  line) and an H2, "Start with these 3", over `<ol class="room-start">`;
-  then `<section class="section band reveal room-all">` holding an H2,
-  "Everything in this room", a `<div class="tiles">` with one plain tile
-  for every page of the room, and the ask line and join line. At most
-  three phone screens. To put a page in a room, add its tile under
-  "Everything in this room", add it to the list in the page's structured
-  data, and add one line to the room's list in `partials/header.html`.
-  `/save/`, `/invest/` and `/zakat/` have a drawing at the top
-  (`room-door`), and no link comes twice: their second list is "Also in
-  this room" (`room-asks`).
-- **A numbered start tile** (`riba/`): `<li><a class="tile">` whose icon
-  holds the number (1, 2, 3) instead of a drawing, then `tile-text`
-  holding `tile-question` and `tile-name`, then `tile-arrow`. Number 2 on
-  /riba/ is gold, because it is about giving money away (`icon-gold`).
+  `<section class="room-door">` holding the H1 (the room's name, one word
+  in `word-green`), `<p class="standfirst">` (the one simple line) and the
+  drawing; then `<section class="section room-page">` with an H2, "Start
+  with these 3", over `<ul class="room-start">`; then `<section class="section band reveal
+  room-all">` holding an H2, "Also in this room", its tiles, and the ask
+  line and join line. Its tiles sit in a `room-asks`. At most three phone screens, and no
+  link comes twice. To put a page in a room, add its tile under "Also in
+  this room", add it to the list in the page's structured data, and add one
+  line to the room's list in `partials/header.html`.
 - **The room link** (`screener/`, `instruments/epf/`, every page of a
   room): the small blue line above the H1 is `<p class="eyebrow
   room-link"><a href="/invest/">Invest</a></p>`. It is block-shaped, and
@@ -2248,26 +2249,14 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
   `debt-headline` (the big month), `debt-order`
   (a numbered card per loan), `debt-squares` (one `<i>` per month),
   `debt-warning` (the red "never ends" line).
-- **A rule card** (`your-rights/`): `<div class="card rule-card">` with
-  `<h3 class="rule-title">` (a `sign` and the rule in a few words), one or
-  two sentences, and `<p class="rule-meta">` — who it covers, then RBI and
-  the date; `rule-now` makes "In force now" green. Cards sit in `<div
-  class="grid grid-2 rule-grid">`. A "Do this instead" box is `<p
-  class="rule-instead">` (`rule-instead-wide` on its own).
-- **Numbered steps as cards** (`your-rights/`): `<ol class="rule-steps">`;
-  the numbers sit in blue circles.
-- **A wide tile to the next tool** (`your-rights/`):
-  `<a class="tile next-tool">` with an icon, a `tile-text` holding
-  `tile-question` and `tile-name`, and the `tile-arrow`.
+- **"Do this instead" after a rule** (`your-rights/`): `<p
+  class="rule-instead">`, pale green, inside a folded line;
+  `rule-instead-wide` when it stands on its own.
 
 Added in step 3.4 (22 December 2026) — the three safety pages:
 
 - **"Before you join"** (`templates/map-place.html`): two
   `tile next-tool` tiles, on every place page.
-- **Three wider green-edged cards** (`halal-bank-india/`): `<div
-  class="do-instead do-instead-wide">`, for cards with long words.
-- **Steps with a number** (`is-it-registered/`, `your-rights/`): `<ol
-  class="rule-steps">` with one `<li class="card">` per step.
 
 Added in step 2.8 (8 December 2026) — the trust page and "My own road":
 
@@ -2286,9 +2275,9 @@ Added in step 2.8 (8 December 2026) — the trust page and "My own road":
   `<small>` "Updated" line holding a `<time datetime="2026-12">`),
   `bar-value` ("40% paid") and `bar-track`. The words and `--to` carry the
   same number.
-- **The wide tile to the next page** (`your-rights/`, `how-we-work/`,
-  `official/`): `<a class="tile next-tool">`, unchanged; site.css says it
-  is used on those three pages, and on two of the step 3.4 pages.
+- **The wide tile to the next page** (`how-we-work/`, `official/`): `<a
+  class="tile next-tool">` with an icon, a `tile-text` holding
+  `tile-question` and `tile-name`, and the `tile-arrow`.
 
 Added on 23 December 2026 — the stock and fund pages in the new look
 (site.css, section 52). Put `stocks-page` on the page's first section; the
@@ -2338,3 +2327,22 @@ section 53). These pages use `stocks-page` too:
   small drawing in each row. `is-interest` makes a bar red. `--from` and
   `--to` are the lowest and the highest share.
 - **Three pots** (`instruments/nps/`): `<ul class="three-pots">`.
+
+Added on 23 December 2026 — the loans and banking guides in the new look
+(site.css, section 54). They use `stocks-page`, `answer-beside`,
+`money-walk` and `fold-list` too:
+
+- **A story in drawings** (`save/how-a-cooperative-works/`): `<ol
+  class="story">`, one drawing per `<li>` with a heading and a line or two:
+  words beside it on a phone, under it on a computer. `story-two`
+  (`halal-bank-india/`) is for two drawings with a list under each.
+- **The day as 24 squares** (`your-rights/`): `<div class="day-strip">` with
+  an `<ol>` of 24 empty `<li>`, one per hour from midnight; `day-on` is
+  green (an agent may call). `day-hours` under it says the same in words.
+- **When a rule starts** (`your-rights/`): `<span class="fold-when">` under
+  the rule's name; `is-now` makes it green. `<p class="fold-source">` inside
+  the line holds RBI and the date.
+- **A link inside a folded sentence**: add `class="fold-link"`, so the line
+  keeps its height.
+- **Help, fast** (`your-rights/`): `<div class="help-line">`, a green
+  button with one line beside it.

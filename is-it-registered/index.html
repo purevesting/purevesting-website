@@ -244,12 +244,14 @@
        government (Sources). -->
 
   <!-- ============================================================
-       THE ANSWER, DRAWN (site.css, section 32), then three small cards that
-       jump to the three parts of the page, so someone who has already
+       THE ANSWER, DRAWN. Shows on: /is-it-registered/ (redrawn 23 Dec 2026).
+       Someone finds a name in a register; and a leaflet with a pretty stamp
+       that anyone can print. Under it (beside it on a computer) three small
+       cards jump to the three parts of the page, so someone who has already
        paid finds 1930 on the first screen or just under it.
-       Shows on: /is-it-registered/, the first screen of a phone.
        ============================================================ -->
-  <section class="section">
+
+  <section class="section answer-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to (README.md,
@@ -257,18 +259,42 @@
       <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
       <h1>Is this <span class="word-green">"halal"</span> scheme real?</h1>
 
-      <div class="answer answer-parts" data-share-text="Is this halal scheme real? Look it up before you pay. It takes three minutes on an official website. The word halal is not proof: anyone can print it. Already paid? Call 1930.">
+      <div class="answer-beside">
+      <div>
+      <div class="answer answer-parts answer-rooms answer-blue" data-share-text="Is this halal scheme real? Look it up before you pay. It takes three minutes on an official website. The word halal is not proof: anyone can print it. Already paid? Call 1930.">
         <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- a register of names; one line is found -->
+            <path class="fill-sky-ink" d="M120 22h150v128H120z"/><path class="fill-white" d="M130 30h130v112H130z"/>
+            <path class="line-bill" d="M146 50h60M146 70h84M146 112h72M146 130h50"/><path class="fill-green" d="M140 82h110v18H140z" opacity=".25"/><path class="line-bill" d="M146 91h70"/>
+            <g transform="translate(66 160) scale(0.72)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-green" d="M24 -104L70 -98"/><circle class="fill-skin" cx="76" cy="-98" r="8"/></g>
+            <path class="line-lens-hand" d="M124 88l24 2"/><circle class="fill-sky-field" cx="178" cy="91" r="27"/><path class="line-bill" d="M160 88h34M160 99h22"/><circle class="line-lens" cx="178" cy="91" r="27"/>
+            <g transform="translate(290 30) scale(0.708333)"><circle class="fill-green" cx="0" cy="0" r="24"/><path class="line-tick-white" d="M-11 0l8 9 15-18"/></g>
+            </svg>
+          </div>
           <p class="part-what">Before you pay</p>
           <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>Look it up</p>
           <p class="part-why">Three minutes, on an official website.</p>
         </div>
         <div class="part">
+          <div class="part-art wall-pale">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- a leaflet with a pretty stamp: anyone can print one -->
+            <path class="fill-sky-ink" d="M190 96h110v64H190z"/><path class="fill-ink" d="M204 82h82v16h-82z"/><path class="fill-white" d="M206 120h78v40h-78z"/><path class="line-bill" d="M218 134h40M218 146h54"/>
+            <g transform="rotate(-8 100 90)"><path class="fill-white" d="M46 20h108v136H46z"/><path class="fill-sun" d="M46 20h108v30H46z"/><path class="line-bill" d="M62 126h76M62 140h50"/>
+            <path class="fill-gold" d="M100 58l7 8 10-3 3 10 10 3-3 10 8 7-8 7 3 10-10 3-3 10-10-3-7 8-7-8-10 3-3-10-10-3 3-10-8-7 8-7-3-10 10-3 3-10 10 3z" transform="translate(16 13) scale(.84)"/><path class="line-ask" d="M94 84a7 7 0 1 1 10 6q-3 2-3 6M101 101v.3"/></g>
+            <g transform="translate(290 30) scale(0.708333)"><circle class="fill-ink" cx="0" cy="0" r="24"/><path class="line-tick-white" d="M-8 -8l16 16M8 -8l-16 16"/></g>
+            </svg>
+          </div>
           <p class="part-what">The word "halal"</p>
           <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>Is not proof</p>
           <p class="part-why">Anyone can print it on a leaflet.</p>
         </div>
         <p class="parts-foot">Registered does not mean your money is safe. It means an office knows who they are.</p>
+      </div>
       </div>
 
       <div class="do-instead" id="do-instead">
@@ -297,6 +323,7 @@
           </li>
         </ul>
       </div>
+      </div>
 
       <div class="byline">
         <img src="/assets/img/byline-96.webp"
@@ -312,178 +339,296 @@
   </section>
 
   <!-- ============================================================
-       THE SEVEN WARNING SIGNS: numbered cards (site.css, section 45,
-       "rule-steps"), the sign in a few words, then one or two lines. Then
-       the "Do this instead".
-       Shows on: this page.
+       HOW TO CHECK IN THREE MINUTES. Three steps joined by dots, then one line
+       for each kind of scheme; a tap shows the official search pages. EVERY FEW
+       MONTHS: open each link (TODO.md, section 0b).
+       Shows on: this page, where "I want to check it" leads.
        ============================================================ -->
+
   <section class="section band reveal">
     <div class="wrap">
-      <h2 id="signs">Seven warning signs</h2>
-      <ol class="rule-steps">
-        <li class="card" data-src="src-high-returns">
-          <h3>A promised profit</h3>
-          <p>"The same profit every month, for sure." A real business can lose
-             money too. SEBI says high returns "usually involve high risk
-             including fraud risk".</p>
+
+      <h2 id="check">How to check in three minutes</h2>
+
+      <ol class="money-walk">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="10" y="8" width="52" height="58" rx="5"/><path class="fill-sky-deep" d="M18 18h28v7H18z"/><path class="line-bill" d="M18 34h34M18 44h22"/><path class="fill-sun" d="M60 26h26a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H74l-9 9v-9h-5a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5z"/><path class="line-ask" d="M69 34a4.5 4.5 0 1 1 6 4q-2 1-2 3M73 46v.2"/></svg>
+          <div>
+            <h3>Ask for two things</h3>
+            <p>The registered name, and the registration number.</p>
+          </div>
         </li>
-        <li class="card" data-src="src-chain">
-          <h3>Pressure to bring others</h3>
-          <p>You earn when your cousin joins. RBI says taking money this way is
-             an offence, and that the chain falls on the people who joined
-             last.</p>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
+          <div>
+            <h3>Look them up yourself</h3>
+            <p>Use the links below, not a link or a photo they send you. SEBI has
+               seen <span data-src="src-high-returns">fake certificates</span>.</p>
+          </div>
         </li>
-        <li class="card" data-src="src-ponzi">
-          <h3>No registration number</h3>
-          <p>Or "it is coming soon". SEBI says most such frauds involve people
-             or firms that are not registered.</p>
-        </li>
-        <li class="card" data-src="src-valid-upi">
-          <h3>Money to a personal account</h3>
-          <p>The name on the UPI screen is a person, not the company. A broker
-             or fund registered with SEBI can give you a UPI ID with
-             <strong>@valid</strong> in it.</p>
-        </li>
-        <li class="card">
-          <h3>"It's halal, so it's safe"</h3>
-          <p>These are two different questions. A halal business can fail, and
-             a false one can use the word.</p>
-        </li>
-        <li class="card" data-src="src-audit">
-          <h3>No published accounts</h3>
-          <p>They will not show last year's audited accounts (checked by an
-             outside accountant). Real cooperatives and companies have them.</p>
-        </li>
-        <li class="card" data-src="src-loan-fee">
-          <h3>A fee before a loan</h3>
-          <p>"Pay the processing fee first." RBI has warned of people who take
-             this fee and disappear.</p>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M4 10h36v52H4zM56 10h36v52H56z"/><path class="line-bill" d="M11 22h22M11 34h22M11 46h14M63 22h22M63 34h22M63 46h14"/><circle class="fill-green" cx="48" cy="36" r="14"/><path class="line-tick-thin" d="M41 36l5 5 9-10"/></svg>
+          <div>
+            <h3>Match everything</h3>
+            <p>The name, the number and the bank account must all be the same. One
+               small difference can be a different company.</p>
+          </div>
         </li>
       </ol>
-      <p class="rule-instead rule-instead-wide"><strong>Saw even one? Do this instead:</strong>
-         do not pay today. Check it with the steps below. Something real
-         will still be there tomorrow.</p>
+
+      <h3 class="walk-title">What are they offering?</h3>
+      <div class="fold-list">
+        <details class="source fold" id="cooperative" data-src="src-cooperatives">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M4 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin" cx="19" cy="24" r="11"/><path class="fill-hair" d="M8 24q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><path class="fill-green" d="M62 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin-2" cx="77" cy="24" r="11"/><path class="fill-hair" d="M66 24q-1-13 11-13t11 13q-10 0-13-5-3 5-9 5z"/><circle class="fill-sun" cx="48" cy="48" r="12"/><path class="line-coin" d="M43 43h10M43 48h10M45 43q8 0 5 5t-5 2l6 6"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A cooperative</span>
+              <span class="fold-answer">The registrars of cooperatives</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Works in one state: call that state's registrar. Works in more
+               than one: look in the Central Registrar's list.</p>
+            <ul class="route-list">
+              <li><a href="https://crcs.gov.in/state_registrar">State registrars: phone and email</a></li>
+              <li><a href="https://crcs.gov.in/allsocietyreports">Central Registrar's list</a></li>
+              <li><a href="https://cooperatives.gov.in">National Cooperative Database</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-sebi-lists">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M8 52h22l-3 14H11zM37 52h22l-3 14H40zM66 52h22l-3 14H69z"/><path class="line-stem" d="M19 52v-8M48 52V36M77 52V24"/><path class="fill-leaf" d="M19 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM77 30Q62 29 63 12q14 1 14 18 0-17 14-18 1 17-14 18z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fund, shares or an adviser</span>
+              <span class="fold-answer">SEBI registers them</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>SEBI Check also tells you if a UPI ID or a
+               bank account is really theirs.</p>
+            <ul class="route-list">
+              <li><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes">SEBI's lists of registered names</a></li>
+              <li><a href="https://siportal.sebi.gov.in/intermediary/sebi-check">SEBI Check: UPI or bank account</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-rbi-lists">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="27" y="2" width="42" height="68" rx="8"/><rect class="fill-white" x="32" y="9" width="32" height="54" rx="3"/><rect class="fill-green" x="36" y="16" width="24" height="14" rx="2"/><circle class="fill-mint" cx="48" cy="23" r="4"/><path class="line-bill" d="M37 38h22M37 46h14"/><path class="fill-sky" d="M37 52h22v7H37z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A loan or a loan app</span>
+              <span class="fold-answer">RBI's lists</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>RBI keeps a list of finance companies, and a list of the loan apps
+               its lenders use.</p>
+            <ul class="route-list">
+              <li><a href="https://www.rbi.org.in/Scripts/BS_NBFCList.aspx">RBI's list of finance companies</a></li>
+              <li><a href="https://data.rbi.org.in/BOE/OpenDocument/opendoc/custom.jsp?sIDType=CUID&amp;iDocID=ARfEgy.WNSVIvFfvSIVmBCw">RBI's list of loan apps</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-sachet">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">Anyone else who takes savings</span>
+              <span class="fold-answer">RBI's website Sachet</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>RBI's website Sachet says who is allowed to take deposits. You can
+               also complain there.</p>
+            <ul class="route-list">
+              <li><a href="https://sachet.rbi.org.in">RBI's Sachet website</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <p class="rule-instead rule-instead-wide"><strong>Not on the list? Do this instead:</strong>
+         do not pay. Ask that office first, not the person offering it.</p>
+
     </div>
   </section>
 
   <!-- ============================================================
-       HOW TO CHECK IN THREE MINUTES. Two things to ask for, then one card
-       for each kind of scheme with the official search page. EVERY FEW
-       MONTHS: open each link (TODO.md, section 0b).
-       Shows on: this page, where "I want to check it" leads.
+       THE SEVEN WARNING SIGNS: a drawing and the sign in a few words; a tap
+       tells you why. Then the "Do this instead".
+       Shows on: this page, where "Something feels wrong" leads.
        ============================================================ -->
+
   <section class="section reveal">
     <div class="wrap">
-      <h2 id="check">How to check in three minutes</h2>
-      <ol class="rule-steps">
-        <li class="card">
-          <h3>Ask for two things</h3>
-          <p>The registered name, and the registration number.</p>
-        </li>
-        <li class="card">
-          <h3>Look them up yourself</h3>
-          <p>Use the links below, not a link or a photo they send you. SEBI has
-             seen <span data-src="src-high-returns">fake certificates</span>.</p>
-        </li>
-        <li class="card">
-          <h3>Match everything</h3>
-          <p>The name, the number and the bank account must all be the same. One
-             small difference can be a different company.</p>
-        </li>
-      </ol>
 
-      <h3 class="views-title">What are they offering?</h3>
-      <div class="grid grid-2 rule-grid">
+      <h2 id="signs">Seven warning signs</h2>
 
-        <div class="card rule-card" id="cooperative" data-src="src-cooperatives">
-          <h3 class="rule-title">A cooperative</h3>
-          <p>Works in one state: call that state's registrar. Works in more
-             than one: look in the Central Registrar's list.</p>
-          <ul class="route-list">
-            <li><a href="https://crcs.gov.in/state_registrar">State registrars: phone and email</a></li>
-            <li><a href="https://crcs.gov.in/allsocietyreports">Central Registrar's list</a></li>
-            <li><a href="https://cooperatives.gov.in">National Cooperative Database</a></li>
-          </ul>
-        </div>
-
-        <div class="card rule-card" data-src="src-sebi-lists">
-          <h3 class="rule-title">A fund, shares or an adviser</h3>
-          <p>SEBI registers them. SEBI Check also tells you if a UPI ID or a
-             bank account is really theirs.</p>
-          <ul class="route-list">
-            <li><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes">SEBI's lists of registered names</a></li>
-            <li><a href="https://siportal.sebi.gov.in/intermediary/sebi-check">SEBI Check: UPI or bank account</a></li>
-          </ul>
-        </div>
-
-        <div class="card rule-card" data-src="src-rbi-lists">
-          <h3 class="rule-title">A loan or a loan app</h3>
-          <p>RBI keeps a list of finance companies, and a list of the loan apps
-             its lenders use.</p>
-          <ul class="route-list">
-            <li><a href="https://www.rbi.org.in/Scripts/BS_NBFCList.aspx">RBI's list of finance companies</a></li>
-            <li><a href="https://data.rbi.org.in/BOE/OpenDocument/opendoc/custom.jsp?sIDType=CUID&amp;iDocID=ARfEgy.WNSVIvFfvSIVmBCw">RBI's list of loan apps</a></li>
-          </ul>
-        </div>
-
-        <div class="card rule-card" data-src="src-sachet">
-          <h3 class="rule-title">Anyone else who takes savings</h3>
-          <p>RBI's website Sachet says who is allowed to take deposits. You can
-             also complain there.</p>
-          <ul class="route-list">
-            <li><a href="https://sachet.rbi.org.in">RBI's Sachet website</a></li>
-          </ul>
-        </div>
-
+      <div class="fold-list">
+        <details class="source fold" data-src="src-high-returns">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 8h72v58H12z"/><path class="fill-sky-deep" d="M12 8h72v13H12z"/><circle class="fill-sun" cx="25" cy="33" r="7.5"/><circle class="fill-sun" cx="40.5" cy="33" r="7.5"/><circle class="fill-sun" cx="56" cy="33" r="7.5"/><circle class="fill-sun" cx="71.5" cy="33" r="7.5"/><circle class="fill-sun" cx="25" cy="52" r="7.5"/><circle class="fill-sun" cx="40.5" cy="52" r="7.5"/><circle class="fill-sun" cx="56" cy="52" r="7.5"/><circle class="fill-sun" cx="71.5" cy="52" r="7.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A promised profit</span>
+              <span class="fold-answer">"The same profit every month, for sure."</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A real business can lose
+               money too. SEBI says high returns "usually involve high risk
+               including fraud risk".</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-chain">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-skin" cx="48" cy="9" r="7"/><path class="fill-ink" d="M38 28q0-11 10-11t10 11z"/><circle class="fill-skin-2" cx="24" cy="44" r="7"/><path class="fill-sky" d="M14 63q0-11 10-11t10 11z"/><circle class="fill-skin" cx="48" cy="44" r="7"/><path class="fill-sky" d="M38 63q0-11 10-11t10 11z"/><circle class="fill-skin-2" cx="72" cy="44" r="7"/><path class="fill-sky" d="M62 63q0-11 10-11t10 11z"/><path class="line-bill" d="M42 31L30 36M48 31v5M54 31l12 5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Pressure to bring others</span>
+              <span class="fold-answer">You earn when your cousin joins.</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>RBI says taking money this way is
+               an offence, and that the chain falls on the people who joined
+               last.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-ponzi">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 6h72v60H12z"/><path class="line-bill" d="M22 18h34M22 28h24"/><path class="line-dash-big" d="M22 40h52v16H22z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">No registration number</span>
+              <span class="fold-answer">Or "it is coming soon".</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>SEBI says most such frauds involve people
+               or firms that are not registered.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-valid-upi">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="20" y="2" width="42" height="68" rx="8"/><rect class="fill-white" x="25" y="9" width="32" height="54" rx="3"/><circle class="fill-skin" cx="41" cy="24" r="7"/><path class="fill-sky" d="M30 43q0-11 11-11t11 11z"/><path class="fill-green" d="M29 50h24v8H29z"/><g transform="translate(76 46) scale(0.928571)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">Money to a personal account</span>
+              <span class="fold-answer">The name on the UPI screen is a person, not the company.</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A broker
+               or fund registered with SEBI can give you a UPI ID with
+               <strong>@valid</strong> in it.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-gold" d="M48 2l8 9 11-4 3 12 12 3-4 12 9 8-9 8 4 11-12 3-3 7H29l-3-7-12-3 4-11-9-8 9-8-4-12 12-3 3-12 11 4z" transform="translate(5 4) scale(.9)"/><circle class="fill-sun" cx="48" cy="38" r="19"/><path class="line-ask" d="M41 33a7 7 0 1 1 10 6q-3 2-3 5M48 51v.3"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">"It's halal, so it's safe"</span>
+              <span class="fold-answer">These are two different questions.</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A halal business can fail, and
+               a false one can use the word.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-audit">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 12q20-8 40 2v50q-20-10-40-2zM88 12q-20-8-40 2v50q20-10 40-2z"/><path class="fill-white" d="M13 15q18-6 32 2v40q-16-7-32-2zM83 15q-18-6-32 2v40q16-7 32-2z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">No published accounts</span>
+              <span class="fold-answer">They will not show last year's audited accounts.</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Audited accounts are checked by an
+               outside accountant. Real cooperatives and companies have them.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-loan-fee">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-sleeve-sm" d="M-2 58h18"/><path class="line-forearm-sm" d="M18 58h32"/><path class="fill-skin" d="M46 52h16q5 6 0 12H46z"/><g transform="translate(54 36) scale(0.928571)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g><path class="line-dash-big" d="M70 10h22v34H70z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fee before a loan</span>
+              <span class="fold-answer">"Pay the processing fee first."</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>RBI has warned of people who take
+               this fee and disappear.</p>
+          </div>
+        </details>
       </div>
-      <p class="rule-instead rule-instead-wide"><strong>Not on the list? Do this instead:</strong>
-         do not pay. Ask that office first, not the person offering it.</p>
+
+      <p class="rule-instead rule-instead-wide"><strong>Saw even one? Do this instead:</strong>
+         do not pay today. <a href="#check">Check it with the three steps</a>. Something real
+         will still be there tomorrow.</p>
+
     </div>
   </section>
 
   <!-- ============================================================
        IF YOU ALREADY PAID: 1930 first, as a button that calls on a phone,
-       then numbered cards.
+       then four steps, each with its drawing.
        Shows on: this page, where "I already paid" leads.
        ============================================================ -->
+
   <section class="section band reveal">
     <div class="wrap">
+
       <h2 id="paid">If you already paid</h2>
       <p>It is not your fault. Be quick: the faster you report it, the better
          the chance to stop the money.</p>
       <p><a class="button" href="tel:1930">Call 1930 now</a></p>
-      <ol class="rule-steps">
-        <li class="card" data-src="src-1930">
-          <h3>Call <span class="num">1930</span></h3>
-          <p>The government's free helpline for online money fraud.</p>
+
+      <ol class="do-steps help-steps">
+        <li data-src="src-1930">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="28" y="2" width="40" height="68" rx="9"/><path class="fill-white" d="M39 22q3-3 6 0l3 6q1 2-2 4 2 7 8 10 3-3 5-1l5 3q3 3 0 6-5 6-14 1Q38 43 36 30q0-5 3-8z"/><path class="line-ink" d="M78 22q7 14 0 28M18 22q-7 14 0 28"/></svg>
+          <div>
+            <h3>Call <span class="num">1930</span></h3>
+            <p>The government's free helpline for online money fraud.</p>
+          </div>
         </li>
-        <li class="card" data-src="src-1930">
-          <h3>Report it on cybercrime.gov.in</h3>
-          <p>The government's website for it. Write down your complaint number.</p>
-          <p><a class="button button-quiet" href="https://cybercrime.gov.in">Open the website</a></p>
+        <li data-src="src-1930">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="16" y="6" width="64" height="46" rx="6"/><rect class="fill-white" x="22" y="12" width="52" height="34" rx="2"/><path class="line-bill" d="M29 21h24M29 30h36"/><path class="fill-green" d="M29 36h18v6H29z"/><path class="fill-sky-ink" d="M6 54h84l-5 11H11z"/></svg>
+          <div>
+            <h3>Report it on cybercrime.gov.in</h3>
+            <p>The government's website for it. Write down your complaint number.</p>
+            <p class="help-go"><a class="button button-quiet" href="https://cybercrime.gov.in">Open the website</a></p>
+          </div>
         </li>
-        <li class="card">
-          <h3>Tell your bank</h3>
-          <p>Use the number on your card or in the bank's app. Keep every
-             message, receipt and screenshot.</p>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 5l40 21v6H8z"/><circle class="fill-sun" cx="48" cy="20" r="6"/><path class="fill-sky-deep" d="M14 35h10v21H14zM33 35h10v21H33zM53 35h10v21H53zM72 35h10v21H72z"/><path class="fill-sky-ink" d="M8 58h80v9H8z"/></svg>
+          <div>
+            <h3>Tell your bank</h3>
+            <p>Use the number on your card or in the bank's app. Keep every
+               message, receipt and screenshot.</p>
+          </div>
         </li>
-        <li class="card" data-src="src-chain">
-          <h3>Paid in cash, or joined a chain?</h3>
-          <p>Go to the police station too.
-             <span data-src="src-sachet">For savings taken without permission, you can also complain
-             on <a href="https://sachet.rbi.org.in">RBI's Sachet website</a>.</span></p>
+        <li data-src="src-chain">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M10 26h76v41H10z"/><path class="fill-sky-ink" d="M4 18h88v10H4z"/><path class="fill-white" d="M39 38h18v29H39z"/><path class="fill-sky-field" d="M18 38h14v13H18zM64 38h14v13H64z"/><path class="line-ink" d="M48 18V2"/><path class="fill-sky" d="M48 2h16v9H48z"/></svg>
+          <div>
+            <h3>Paid in cash, or joined a chain?</h3>
+            <p>Go to the police station too.
+               <span data-src="src-sachet">For savings taken without permission, you can also complain
+               on <a href="https://sachet.rbi.org.in">RBI's Sachet website</a>.</span></p>
+          </div>
         </li>
       </ol>
+
     </div>
   </section>
 
-  <!-- The end of the page: the ask line and the join line, then Sources,
-       closed. -->
+  <!-- The end of the page: the next page, the ask line and the join line,
+       then Sources, closed. -->
+
   <section class="section">
     <div class="wrap">
 
-      <a class="tile next-tool" href="/save/how-a-cooperative-works/">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
+      <a class="tile tool-next" href="/save/how-a-cooperative-works/">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M4 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin" cx="19" cy="24" r="11"/><path class="fill-hair" d="M8 24q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><path class="fill-green" d="M62 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin-2" cx="77" cy="24" r="11"/><path class="fill-hair" d="M66 24q-1-13 11-13t11 13q-10 0-13-5-3 5-9 5z"/><circle class="fill-sun" cx="48" cy="48" r="12"/><path class="line-coin" d="M43 43h10M43 48h10M45 43q8 0 5 5t-5 2l6 6"/></svg>
         <span class="tile-text">
           <span class="tile-question">Joining a cooperative?</span>
           <span class="tile-name">How it works, and five questions to ask</span>

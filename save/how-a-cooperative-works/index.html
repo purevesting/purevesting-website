@@ -245,12 +245,13 @@
        (MAS, step 3.4.) -->
 
   <!-- ============================================================
-       THE ANSWER, DRAWN: what it is and what it is not, side by side
-       (site.css, section 32). data-share-text is the same answer in
-       sentences, for "Share as image".
-       Shows on: /save/how-a-cooperative-works/, the first screen of a phone.
+       THE ANSWER, DRAWN: four members and the money pot that is theirs; and a
+       crossed-out bank. data-share-text is the same answer in sentences, for
+       "Download as image".
+       Shows on: /save/how-a-cooperative-works/ (redrawn 23 Dec 2026).
        ============================================================ -->
-  <section class="section">
+
+  <section class="section answer-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to (README.md,
@@ -258,14 +259,30 @@
       <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
       <h1>How does an <span class="nowrap">interest-free</span> <span class="word-green">cooperative</span> work?</h1>
 
-      <div class="answer answer-parts" data-share-text="An interest-free cooperative is a group of people who save together and lend to each other without interest. It is owned by its members. It is not a bank: savings are not insured, and there is never a promised profit.">
+      <div class="answer answer-parts answer-rooms answer-blue" data-share-text="An interest-free cooperative is a group of people who save together and lend to each other without interest. It is owned by its members. It is not a bank: savings are not insured, and there is never a promised profit.">
         <p class="parts-lead">People save together, and lend to each other without interest (riba).</p>
         <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- the members, and the pot that belongs to all of them -->
+            <g transform="translate(40 160) scale(0.62)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky-deep" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/></g><g transform="translate(98 160) scale(0.62)"><path class="fill-sun" d="M-36 0l14-104q22-20 44 0l14 104z"/><path class="fill-green" d="M-28 -152q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/><path class="fill-skin-2" d="M-15 -152q0-18 16-18t16 18-16 20-16-20z"/></g><g transform="translate(222 160) scale(0.62)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -160q0-10 6-14h34q6 4 6 14l-6-4h-34z"/><path class="fill-white" d="M-21 -170q0-19 21-19t21 19z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/></g><g transform="translate(280 160) scale(0.62)"><path class="fill-green" d="M-36 0l14-104q22-20 44 0l14 104z"/><path class="fill-sky-ink" d="M-28 -152q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/><path class="fill-skin" d="M-15 -152q0-18 16-18t16 18-16 20-16-20z"/></g>
+            <g transform="translate(160 160) scale(1.25)"><path class="fill-clay" d="M-26 -22q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M-24 -26q24 9 48 0"/><path class="line-slit" d="M-9 -40h18"/></g><g transform="translate(160 84) scale(0.928571)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g>
+            </svg>
+          </div>
           <p class="part-what">What it is</p>
           <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>Owned by its members</p>
           <p class="part-why" data-src="src-members">Each member has one vote.</p>
         </div>
         <div class="part">
+          <div class="part-art wall-pale">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- a bank, faded: this is not one -->
+            <g opacity=".55"><path class="fill-sky-ink" d="M62 72l98-50 98 50v12H62z"/><path class="fill-sky-deep" d="M78 88h22v56H78zM120 88h22v56h-22zM178 88h22v56h-22zM220 88h22v56h-22z"/><path class="fill-sky-ink" d="M62 146h196v14H62z"/></g>
+            <g transform="translate(160 104) scale(1.41667)"><circle class="fill-ink" cx="0" cy="0" r="24"/><path class="line-tick-white" d="M-8 -8l16 16M8 -8l-16 16"/></g>
+            </svg>
+          </div>
           <p class="part-what">What it is not</p>
           <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>Not a bank</p>
           <p class="part-why" data-src="src-not-insured">Savings are <strong>not insured</strong>. Never a promised profit.</p>
@@ -286,36 +303,60 @@
   </section>
 
   <!-- ============================================================
-       HOW IT WORKS, AS A DRAWING: members pay in → one shared pool → a
-       member borrows. The ₹10,000 is an example, not a real loan, so it
-       opens no source (data-src="none").
+       HOW IT WORKS, AS A STORY IN THREE DRAWINGS (site.css, section 54): the
+       members pay in, they choose who runs it, and one of them borrows. The
+       ₹10,000 is an example, not a real loan, so it opens no source
+       (data-src="none").
        Shows on: this page, under the answer.
        ============================================================ -->
+
   <section class="section band reveal">
     <div class="wrap">
+
       <h2 id="how-it-works">How it works</h2>
 
-      <ol class="money-path">
-        <li class="step">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
-            <h3>Members pay in</h3>
+      <ol class="story">
+        <li>
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- everyone puts money in -->
+            <g transform="translate(48 160) scale(0.66)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky-deep" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-sky" d="M24 -104L70 -96"/><circle class="fill-skin" cx="78" cy="-96" r="8"/></g><g transform="translate(112 86) scale(0.785714)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g>
+            <g transform="translate(272 160) scale(0.66)"><path class="fill-sun" d="M-36 0l14-104q22-20 44 0l14 104z"/><path class="fill-green" d="M-28 -152q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/><path class="fill-skin-2" d="M-15 -152q0-18 16-18t16 18-16 20-16-20z"/><path class="line-arm-sun" d="M-18 -102L-62 -96"/><circle class="fill-skin-2" cx="-70" cy="-95" r="8"/></g><g transform="translate(212 86) scale(0.785714)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g>
+            <g transform="translate(160 160) scale(1.5)"><path class="fill-clay" d="M-26 -22q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M-24 -26q24 9 48 0"/><path class="line-slit" d="M-9 -40h18"/></g><g transform="translate(160 62) scale(0.928571)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g>
+            </svg>
           </div>
+          <h3>Members pay in</h3>
           <p>Each member pays for a small share, and puts in savings.</p>
         </li>
-        <li class="step" data-src="src-members">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span>
-            <h3>One shared pool</h3>
+        <li data-src="src-members">
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- one hand up each: every member has one vote -->
+            <g transform="translate(48 160) scale(0.62)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky-deep" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-sky" d="M24 -112L38 -196"/><circle class="fill-skin" cx="39" cy="-204" r="8"/></g>
+            <g transform="translate(112 160) scale(0.62)"><path class="fill-sun" d="M-36 0l14-104q22-20 44 0l14 104z"/><path class="fill-green" d="M-28 -152q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/><path class="fill-skin-2" d="M-15 -152q0-18 16-18t16 18-16 20-16-20z"/><path class="line-arm-sun" d="M20 -100L46 -190"/><circle class="fill-skin-2" cx="48" cy="-198" r="8"/></g>
+            <g transform="translate(208 160) scale(0.62)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -160q0-10 6-14h34q6 4 6 14l-6-4h-34z"/><path class="fill-white" d="M-21 -170q0-19 21-19t21 19z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/><path class="line-arm-white" d="M-24 -112L-40 -196"/><circle class="fill-skin-2" cx="-41" cy="-204" r="8"/></g>
+            <g transform="translate(272 160) scale(0.62)"><path class="fill-green" d="M-36 0l14-104q22-20 44 0l14 104z"/><path class="fill-sky-ink" d="M-28 -152q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/><path class="fill-skin" d="M-15 -152q0-18 16-18t16 18-16 20-16-20z"/><path class="line-arm-green" d="M-18 -100L-40 -190"/><circle class="fill-skin" cx="-42" cy="-198" r="8"/></g>
+            <g transform="translate(160 160) scale(0.95)"><path class="fill-clay" d="M-26 -22q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M-24 -26q24 9 48 0"/><path class="line-slit" d="M-9 -40h18"/></g>
+            </svg>
           </div>
+          <h3>One shared pool</h3>
           <p>The savings sit together. The members choose the people who
              run it, one vote each.</p>
         </li>
-        <li class="step" data-src="none">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h13.5M14 3.5l4 4-4 4"/><path d="M20 16.5H6.5M10 20.5l-4-4 4-4"/></svg></span>
-            <h3>A member borrows</h3>
+        <li data-src="none">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="fill-floor" d="M0 160h320v20H0z"/>
+            <!-- one member borrows; the same money comes back -->
+            <g transform="translate(76 160) scale(1.45)"><path class="fill-clay" d="M-26 -22q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M-24 -26q24 9 48 0"/><path class="line-slit" d="M-9 -40h18"/></g>
+            <g transform="translate(258 160) scale(0.7)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -160q0-10 6-14h34q6 4 6 14l-6-4h-34z"/><path class="fill-white" d="M-21 -170q0-19 21-19t21 19z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/></g>
+            <path class="line-go" d="M120 62h80M188 50l13 12-13 12"/><g transform="translate(160 36) rotate(0)"><rect class="fill-green" x="-24" y="-13" width="48" height="26" rx="4"/><circle class="fill-mint" cx="0" cy="0" r="8"/></g>
+            <path class="line-go" d="M206 112h-80M138 100l-13 12 13 12"/><g transform="translate(166 140) rotate(0)"><rect class="fill-green" x="-24" y="-13" width="48" height="26" rx="4"/><circle class="fill-mint" cx="0" cy="0" r="8"/></g>
+            </svg>
           </div>
+          <h3>A member borrows</h3>
           <p>Borrow <span class="num">₹10,000</span>, give back
              <span class="num">₹10,000</span>. <strong>No interest.</strong>
              That money then helps the next member.</p>
@@ -325,46 +366,92 @@
       <p class="after-cards">The staff and the office cost money too. Some
          cooperatives ask the borrower for a <strong>service charge</strong>.
          <a href="#service-charge">Scholars differ on it</a>.</p>
+
     </div>
   </section>
 
   <!-- ============================================================
-       FIVE QUESTIONS BEFORE JOINING: numbered cards (site.css, section 45,
-       "rule-steps"), each a question to ask in these exact words, and why.
+       FIVE QUESTIONS BEFORE JOINING: one line each, a question to ask in these
+       exact words; a tap tells you why.
        Shows on: this page.
        ============================================================ -->
+
   <section class="section reveal">
     <div class="wrap">
+
       <h2 id="questions">Five questions to ask before you join</h2>
-      <ol class="rule-steps">
-        <li class="card" data-src="src-registrars">
-          <h3>"What is your registration number, and who gave it?"</h3>
-          <p>It comes from the state's registrar of cooperatives, or from the
-             Central Registrar if it works in more than one state.
-             <a href="/is-it-registered/#cooperative">Check it yourself</a>.</p>
-        </li>
-        <li class="card" data-src="src-not-insured">
-          <h3>"Will I be a full member, with a vote?"</h3>
-          <p>RBI has warned about cooperatives that take savings from people
-             who are not full members.</p>
-        </li>
-        <li class="card" data-src="src-members">
-          <h3>"Can I see last year's audited accounts?"</h3>
-          <p>Audited means checked by an outside accountant. A cooperative that
-             works in more than one state must do this every year.</p>
-        </li>
-        <li class="card">
-          <h3>"What is the service charge, and what does it pay for?"</h3>
-          <p>Ask for it in rupees. Ask what happens to the money left over.</p>
-        </li>
-        <li class="card">
-          <h3>"How do I take my savings out?"</h3>
-          <p>Ask how many days it takes, and what happens if many members ask
-             on the same day.</p>
-        </li>
-      </ol>
+
+      <div class="fold-list">
+        <details class="source fold" data-src="src-registrars">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 8h76v50H10z"/><path class="line-gold-ring" d="M15 13h66v40H15z"/><path class="line-bill" d="M30 24h36M36 33h24"/><circle class="fill-sun" cx="66" cy="50" r="10"/><path class="fill-gold" d="M60 58l-3 12 9-4 9 4-3-12z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">"What is your registration number, and who gave it?"</span>
+              <span class="fold-answer">Then check it yourself</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>It comes from the state's registrar of cooperatives, or from the
+               Central Registrar if it works in more than one state.
+               <a class="fold-link" href="/is-it-registered/#cooperative">Check it yourself</a>.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-not-insured">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M14 38h68v30H14z"/><path class="fill-sky-ink" d="M10 32h76v9H10z"/><path class="line-white" d="M34 36h28"/><path class="fill-white" d="M36 4h24v30H36z"/><path class="line-tick-small" d="M41 18l5 5 9-10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">"Will I be a full member, with a vote?"</span>
+              <span class="fold-answer">RBI has warned about this</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>RBI has warned about cooperatives that take savings from people
+               who are not full members.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-members">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M14 6h52v60H14z"/><path class="line-bill" d="M22 18h18M22 28h18M22 38h18M50 18h8M50 28h8M50 38h8"/><circle class="fill-green" cx="72" cy="52" r="14"/><path class="line-tick-thin" d="M65 52l5 5 9-10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">"Can I see last year's audited accounts?"</span>
+              <span class="fold-answer">Audited means checked by an outside accountant</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A cooperative that
+               works in more than one state must do this every year.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 3h42v64l-7-5-7 5-7-5-7 5-7-5-7 5z"/><path class="line-bill" d="M26 15h26M26 25h18"/><g transform="translate(66 46) scale(1.14286)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">"What is the service charge, and what does it pay for?"</span>
+              <span class="fold-answer">Ask for it in rupees</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Ask what happens to the money left over.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-6 0)"><path class="fill-clay" d="M8 46q0-24 26-24t26 24q0 22-14 22H22Q8 68 8 46z"/><path class="line-clay" d="M10 42q24 9 48 0"/><path class="line-slit" d="M25 28h18"/></g><g transform="translate(66 17) scale(0.785714)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g><path class="line-go" d="M66 50h22M79 41l10 9-10 9"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">"How do I take my savings out?"</span>
+              <span class="fold-answer">Ask how many days it takes</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Ask what happens if many members ask
+               on the same day.</p>
+          </div>
+        </details>
+      </div>
+
       <p class="rule-instead rule-instead-wide"><strong>No clear answer? Do this instead:</strong>
          do not pay yet. <a href="/is-it-registered/">See the seven warning signs</a> first.</p>
+
     </div>
   </section>
 
@@ -375,6 +462,7 @@
        exactly this question.
        Shows on: this page.
        ============================================================ -->
+
   <section class="section band reveal">
     <div class="wrap">
       <h2 id="service-charge">Is the service charge halal? Two views</h2>
@@ -416,15 +504,66 @@
     </div>
   </section>
 
-  <!-- The end of the page: the safety page, the ask line and the join line,
-       then Read more and Sources, closed.
-       "Find one near you", a tile to the map, goes first here when MAS says
-       "show the map" (TODO.md, section 0a, step 6). -->
-  <section class="section">
+  <!-- ============================================================
+       YOUR SAVINGS: what is not covered, one line each. Then the end of the
+       page: the safety page, the ask line and the join line, then Sources,
+       closed. "Find one near you", a tile to the map, goes above the safety
+       page's tile when MAS says "show the map" (TODO.md, section 0a, step 6).
+       ============================================================ -->
+
+  <section class="section reveal">
     <div class="wrap">
 
-      <a class="tile next-tool" href="/is-it-registered/">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5c0 4.4-2.9 7.6-7 9.2-4.1-1.6-7-4.8-7-9.2v-5z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+      <h2 id="your-savings">Your savings</h2>
+
+      <div class="fold-list">
+        <details class="source fold" data-src="src-not-insured">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-handle" d="M48 36v22a7 7 0 0 0 14 0"/><path class="fill-steel-light" d="M10 38a38 34 0 0 1 76 0q-6-6-13 0-6-6-12 0-7-6-13 0-6-6-13 0-6-6-12 0-7-6-13 0z"/><path class="line-cross" d="M20 10l54 52"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Are they insured?</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>Not insured</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>The insurance that protects savings in a bank does not
+               cover these cooperatives. RBI's words: it "is not available for deposits
+               placed with these entities."</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-own-risk">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M22 2h52v66H22z"/><path class="fill-white" d="M31 14h34v28H31z"/><path class="line-bill" d="M37 22h22M37 30h22M37 37h12"/><circle class="fill-sun" cx="66" cy="54" r="3.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Who takes the risk?</span>
+              <span class="fold-answer">At your own risk</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Cooperatives that work in more than one
+               state must put up a notice at their door. It tells members to decide "based on the
+               performance of the society at their own risk", because the
+               Central Registrar does not stand behind the savings.</p>
+          </div>
+        </details>
+        <details class="source fold" data-src="src-service-charge">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">And money that is not lent out?</span>
+              <span class="fold-answer">You can ask where that money is kept</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>The scholars also said that
+               placing it in fixed deposits, and using the interest, is not
+               allowed.</p>
+          </div>
+        </details>
+      </div>
+
+      <a class="tile tool-next" href="/is-it-registered/">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
         <span class="tile-text">
           <span class="tile-question">Is it real? Check in three minutes</span>
           <span class="tile-name">The warning signs, and the official search pages</span>
@@ -434,22 +573,6 @@
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
-
-      <details class="source">
-        <summary>Read more: your savings, and money that is not lent out</summary>
-        <div class="source-body">
-          <p data-src="src-not-insured"><strong>Not insured.</strong> The insurance that protects savings in a bank does not
-             cover these cooperatives. RBI's words: it "is not available for deposits
-             placed with these entities."</p>
-          <p data-src="src-own-risk"><strong>At your own risk.</strong> Cooperatives that work in more than one
-             state must put up a notice at their door. It tells members to decide "based on the
-             performance of the society at their own risk", because the
-             Central Registrar does not stand behind the savings.</p>
-          <p data-src="src-service-charge"><strong>Money that is not lent out.</strong> The scholars also said that
-             placing it in fixed deposits, and using the interest, is not
-             allowed. You can ask where that money is kept.</p>
-        </div>
-      </details>
 
       <details class="source sources" id="sources">
         <summary>Sources</summary>
