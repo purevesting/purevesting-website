@@ -1,0 +1,85 @@
+{#
+  INDIA AS SQUARES (step 3.3). A part that the /map/ template pulls in with
+  one line: include "templates/map-squares.html". The page maker
+  (scripts/build_site.py, states_for_map) gives it `india`: one entry for
+  each state, A to Z, with its square's place in the grid
+  (data/state-squares.csv) and its cities and places (data/places.csv).
+  /map/ has already loaded the shared parts under the name `parts`.
+  Shows on: /map/
+
+  THE A-TO-Z LIST AT THE BOTTOM HOLDS EVERYTHING, and works without
+  JavaScript. The city box and the opened state are drawn by
+  /assets/tools/map-page.js from that same list, so no fact is written twice.
+#}
+<div class="india" id="india">
+
+  {# 1. TYPE YOUR CITY. Hidden without JavaScript. #}
+  <div class="india-find" hidden>
+    <label class="india-find-label" for="city-box">Type your city</label>
+    <div class="one-box-field">
+      <input class="one-box-input" id="city-box" type="search" placeholder="Hyderabad" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" aria-describedby="city-note">
+    </div>
+    <ul class="city-matches" id="city-matches" hidden></ul>
+    <p class="city-note" id="city-note" aria-live="polite"></p>
+  </div>
+
+  {# 2. ALL · SAVE · BORROW · GIVE: the same chips as on a city page
+     (templates/map-parts.html). Without JavaScript they still shorten the
+     A-to-Z list; with it, they also change the squares. #}
+  {{ parts.filter() }}
+
+  <div class="india-side-by-side">
+    <div class="india-map">
+
+      {# 3. THE SQUARES. Each is a link to its state in the list below. #}
+      <div class="india-squares" role="group" aria-label="The states of India as squares">
+        {% for state in india %}
+        <a class="india-square is-{{ state.look }}" href="#state-{{ state.slug }}" data-state="{{ state.slug }}" style="grid-area: {{ state.row }} / {{ state.column }}" aria-label="{{ state.name }}: {{ state.count_words }}{{ {"visited": ", visited by Moin", "registered": ", registered", "listed": ", not checked yet"}.get(state.look, "") }}"><span aria-hidden="true">{{ state.short }}</span><span class="india-square-count" aria-hidden="true">{{ state.count or "" }}</span></a>
+        {% endfor %}
+      </div>
+
+      {# 4. THE KEY. #}
+      <ul class="india-key">
+        <li><span class="india-key-square is-none" aria-hidden="true"></span>Nothing yet</li>
+        <li><span class="india-key-square is-registered" aria-hidden="true"></span>Registered</li>
+        <li><span class="india-key-square is-visited" aria-hidden="true"></span>Visited by Moin</li>
+        {% if india | selectattr("look", "equalto", "listed") | list %}
+        <li><span class="india-key-square is-listed" aria-hidden="true"></span>Listed, not checked yet</li>
+        {% endif %}
+      </ul>
+
+      {# 5. THE STATE YOU TAPPED opens here, right under the squares. #}
+      <div class="india-open card" id="india-open" tabindex="-1" hidden></div>
+    </div>
+
+    {# 6. EVERY STATE, A TO Z, with its count. #}
+    <div class="india-list">
+      <h2 id="states">States, A to Z</h2>
+      <ul class="state-list">
+        {% for state in india %}
+        <li class="state-line" data-do="{{ state.action_keys | join(' ') }}" data-state="{{ state.slug }}" data-name="{{ state.name }}">
+          {% if state.cities %}
+          <details>
+            <summary><span class="state-name">{{ state.name }}</span> <span class="state-count">{{ parts.count(state.counts) }}</span></summary>
+            <div class="state-cities" id="state-{{ state.slug }}">
+              {% for city in state.cities %}
+              <div class="state-city" data-do="{{ city.action_keys | join(' ') }}" data-city="{{ city.city }}">
+                <h3><a class="map-city" href="{{ city.url }}">{{ city.city }}</a></h3>
+                <ul>
+                  {% for place in city.places %}
+                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }} · {{ place.badge | replace(" ·", ",") }}</span></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endfor %}
+            </div>
+          </details>
+          {% else %}
+          <p id="state-{{ state.slug }}"><span class="state-name">{{ state.name }}</span> <span class="state-count">0 places</span></p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

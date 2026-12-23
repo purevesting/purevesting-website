@@ -610,6 +610,24 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       real-browser push test passes. **Not tested here:** real delivery
       through Google, Apple and Mozilla (item 48). What is left for MAS:
       item 48.
+- [x] **3.1 The halal map** — built 22 Dec 2026, on branch
+      claude/gifted-hawking-2chpoe; live once MAS says "go live":
+      `data/places.csv` (five places in Hyderabad),
+      `scripts/check_places.py` (sets the badges), and /map/, a page for
+      each city and one for each place, made by the page maker. In the
+      menu, on /save/ and /tools/, in the search box, and saved for flight
+      mode (`sw.js` v10). README.md, "The halal map". All five places are
+      "Listed · not checked yet": the lists of trusts and cooperatives do
+      not open for a program. Open points: section 0, item 49.
+- [x] **3.3 India as squares, and the missing list** — built 22 Dec 2026,
+      on branch claude/great-lamport-t7apn4, which also holds step 3.1; live
+      once MAS says "go live". /map/ shows one square for each state, a
+      "Type your city" box, the chips and every state A to Z (it works
+      without JavaScript). /map/missing/ is made from `data/missing.csv`,
+      with six answers in the search box. `sw.js` is v11. README.md, "India
+      as squares, and the missing list". No square is blue or green yet:
+      all five places are "Listed · not checked yet", so Telangana has a
+      dashed edge. Open points: section 0, item 50.
 
 ---
 
@@ -2195,6 +2213,33 @@ decision only he can make.
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
+- [ ] **49. Step 3.1: the halal map. Look, then decide (added 22 Dec
+      2026).** (a) Look at /map/, /map/telangana/hyderabad/ and one place
+      page, then say "go live". (b) This repo is public on GitHub, so the
+      `private_notes` in `data/places.csv` can be read there. Nothing in
+      them is secret today. (c) Some places were left out on
+      purpose. The list and the reasons are in the hand-over message of
+      22 Dec 2026, not here, because this file is public too. (d) Assumed: a charity's card
+      says "How to reach them", not "How to join"; "Get help" is on the
+      cards but is not a filter chip, because you asked for three.
+
+- [ ] **50. Step 3.3: four finds from the web search (added 22 Dec).** None
+      of the six missing things was confirmed to exist. Look at these:
+      (a) A website, "Al-khair Finance" (Aurangabad), says it gives halal
+      home finance up to ₹15 lakh and is RBI-registered. It shows no
+      registration number, asks a ₹1,750 fee, and several sites look like
+      it. I could not confirm it, so the page does not name it. RBI's list
+      of finance companies did not open here: open it on rbi.org.in, search
+      the name, and tell me what you find.
+      (b) One life insurer's ULIP uses a Shariah-certified fund, but its own
+      note says the insurance part is ordinary insurance. So it is not
+      takaful, and the page still says there is none.
+      (c) An old pension fund was called Shariah-certified around 2009. I
+      found no certificate for today. So the pension card speaks only
+      about NPS.
+      (d) Two cards (the home loan and the credit card) rest on guides
+      written by others and on my own search, because no official list
+      exists. That is why they say "We searched and found…".
 
 ---
 
@@ -2391,6 +2436,16 @@ Each one says what to send or change, and where.
       in .assetsignore.
 
 ### Every quarter
+
+- [ ] **The halal map's check (since step 3.1).** Run
+      `python3 scripts/check_places.py`, then `python3 scripts/build_site.py`
+      (or tell the website chat: "run the places check"). It looks every
+      place up again and prints which official lists opened.
+
+- [ ] **The missing list** (since step 3.3). Look again for the six things in
+      `data/missing.csv`: open each source, search the web once, and change
+      `checked_on`. If one now exists, delete its line and tell people on
+      the email list. Next: end of March 2027.
 
 - [ ] **The compare page's returns — six fund cards since part 3.** After
       each quarter-end, redo them the same way: one end date for every
@@ -2646,7 +2701,8 @@ Each one says what to send or change, and where.
       record. The site's screener then grows from NSE's 500 to every company
       MAS has screened. Claude can write the Python; the open question is
       where the company accounts come from (free exports or a paid feed).
-- [ ] **Halal finance near you, by city** — merges with section 3's
+- [ ] **Halal finance near you, by city** — (started: step 3.1, the halal map,
+      Hyderabad) merges with section 3's
       "loans, cooperatives, by city" item. A reader picks a city and sees
       halal options near them: Islamic cooperatives and interest-free
       credit societies, local halal products and services. **Needs deep
@@ -3604,6 +3660,7 @@ In the order they matter, from the original plan.
       lets people send messages to that inbox. Still to do after the push:
       the test in section 0, and the shorter retention setting.
 - [ ] **Halal finance near you: loans, cooperatives, by city (MAS, 30 Sep).**
+      (Started: step 3.1, the halal map, Hyderabad.)
       The site so far covers investing. This adds borrowing and saving
       without interest:
       - **Loans and credit without interest** — Islamic cooperative credit
