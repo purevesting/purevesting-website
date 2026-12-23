@@ -77,6 +77,8 @@
      49. The zakat pages, drawn — a room page's front door, small drawings,
          the answer as rooms, the fold list, steps, the years, the gold
          rings, the nisab shelves, the checklist (23 Dec 2026)
+     50. The two sign-up pages, drawn — the envelope with MAS's photo as
+         its stamp, the example email (23 Dec 2026)
    ========================================================================== */
 
 
@@ -1536,7 +1538,7 @@ td:first-child { font-weight: 600; }
 
 /* THE JOIN PAGE — /join/, the one place to join the email list (MAS,
    17 Nov 2026, step 0.3): the heading, one line, Beehiiv's box and two
-   small grey lines, nothing else. On a 360px phone the heading and the
+   small grey lines; the drawing under them is in section 50. On a 360px phone the heading and the
    box show without scrolling. The two small lines sit close together,
    and their links are 44px tall, so they are easy to tap.
    Shows on: /join/ only. */
@@ -8919,4 +8921,97 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .decide { gap: 0.8mm; }
   .decide legend { margin-bottom: 0.5mm; }
   .decide .pick span { min-height: 0; padding: 0.3mm 2mm; font-size: 8pt; }
+}
+
+
+/* 50. THE TWO SIGN-UP PAGES, DRAWN ========================================
+   Shows on: /join/ and /newsletter/ (redrawn 23 Dec 2026).
+
+   1. THE ENVELOPE on /join/: the free guide and the weekly email come out
+      of it, and MAS's photo is its stamp.
+   2. THE POINTS ("mail-points"): a small drawing and few words, no boxes.
+      They use the steps of section 49, part 7.
+   3. THE EXAMPLE EMAIL on /newsletter/: a sheet half out of its envelope.
+      Three layers: the open flap, the sheet, the envelope's front.
+   ========================================================================== */
+
+/* 1. THE ENVELOPE. */
+.join-page { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+.join-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+
+.join-envelope {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sky-field);
+}
+
+.join-envelope .art { display: block; width: 100%; max-width: 28rem; height: auto; margin: 0 auto; padding-top: var(--space-4); }
+
+.join-envelope figcaption {
+  padding: var(--space-3) var(--space-4);
+  background: var(--green-deep);
+  color: var(--white);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.join-envelope figcaption strong { margin-right: var(--space-2); font-size: var(--text-base); }
+
+/* The holes round the stamp, and the words on the guide's cover. */
+.art .line-stamp { fill: none; stroke: var(--sky-deep); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 8.3; }
+.cover-words { fill: var(--white); font-family: var(--font-display); font-size: 17px; font-weight: 800; text-anchor: middle; }
+
+/* 2. THE POINTS. */
+.mail-points h2,
+.mail-points h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: 1.3; }
+.mail-points li { align-items: center; }
+.mail-points-tall li { align-items: flex-start; }
+
+.mail-more { margin: 0; }
+.mail-more a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+
+/* 3. THE EXAMPLE EMAIL. */
+.mail-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.mail-grid > h2 { margin-bottom: calc(var(--space-2) * -1); }
+.mail { max-width: 26rem; margin: 0; }
+.mail figcaption { margin-bottom: var(--space-3); font-size: var(--text-sm); font-weight: 600; color: var(--sky-ink); }
+
+.mail-out { position: relative; padding: 0 var(--space-4); }
+
+.mail-flap,
+.mail-front { position: absolute; left: 0; display: block; width: 100%; }
+.mail-flap { bottom: 5.9rem; height: 5rem; }
+.mail-front { bottom: 0; height: 6rem; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+
+.mail-sheet {
+  position: relative;
+  padding: var(--space-4) var(--space-4) 7rem;
+  background: var(--white);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.mail-from { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.mail-from img { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--sky-soft); object-fit: cover; }
+.mail-from p { margin: 0; line-height: 1.3; }
+.mail-from span { display: block; font-size: var(--text-sm); color: var(--ink-3); }
+
+.mail-subject { margin: var(--space-3) 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; line-height: 1.2; }
+
+.mail-answer { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.mail-answer strong { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); }
+.mail-answer .sign { width: 1.5rem; height: 1.5rem; background-size: 1rem; }
+.mail-what { display: block; font-size: var(--text-sm); color: var(--ink-2); }
+
+.mail-link { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--space-2); font-weight: 700; }
+
+/* On a computer: the words on the left, the drawing on the right. */
+@media (min-width: 46em) {
+  .join-page { padding-top: var(--space-6); }
+  .join-grid,
+  .mail-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
+  .do-steps.mail-points:not(.mail-points-tall) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .do-steps.mail-points-tall { grid-template-columns: minmax(0, 1fr); align-self: start; margin: 0; }
+  .mail-grid { grid-template-rows: 1fr 1.4fr; row-gap: var(--space-4); }
+  .mail-grid > h2 { align-self: end; margin: 0; }
+  .mail { grid-area: 1 / 2 / 3 / 3; justify-self: center; width: 100%; }
 }

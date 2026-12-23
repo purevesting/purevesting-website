@@ -190,6 +190,19 @@
   </svg>
 
 
+  <!-- THE LOGO'S THREE LEAVES, once: the plants on this page are copies.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+      <symbol id="logo-leaves" viewBox="336 121 592 984">
+      <g transform="translate(0,1254) scale(0.1,-0.1)">
+      <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+      <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+      <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+      </g>
+      </symbol>
+  </svg>
+
+
   <!-- ====================================================================
        1. THE ANALYSING SCREEN
        Shows on: /result/, for about 7 seconds (riba-settings.js,
@@ -234,44 +247,62 @@
         <h1 id="rc-heading" tabindex="-1"><span data-text="heading.lead"></span><span class="word-green" data-text="heading.accent"></span></h1>
         <p class="standfirst" data-text="warm"></p>
 
-        <!-- Riba you pay · Riba you receive -->
-        <div class="rc-money">
-          <div class="card">
-            <p class="rc-label"><span class="rc-dot rc-dot-red" aria-hidden="true"></span><span data-text="pay.label"></span></p>
-            <p class="big-number rc-amount"><span data-text="pay.amount"></span> <small data-text="pay.unit"></small></p>
-            <p class="rc-note" data-text="pay.line"></p>
-          </div>
-          <div class="card">
-            <p class="rc-label"><span class="rc-dot rc-dot-amber" aria-hidden="true"></span><span data-text="get.label"></span></p>
-            <p class="big-number rc-amount"><span data-text="get.amount"></span> <small data-text="get.unit"></small></p>
-            <p class="rc-note" data-text="get.line"></p>
-          </div>
-        </div>
-
         <div class="rc-pair">
 
-          <!-- The total, and what share of the yearly salary it is. -->
+          <!-- The total first, what share of the yearly salary it is, then
+               its two parts: riba you pay, riba you receive. -->
           <div class="card rc-total">
             <p class="rc-label" data-text="total.label"></p>
             <p class="big-number rc-amount" data-text="total.amount"></p>
             <p class="rc-share" data-text="total.share"></p>
             <div id="rc-split-block">
               <div class="rc-split" aria-hidden="true"><span class="rc-split-pay" id="rc-split-pay"></span><span class="rc-split-get" id="rc-split-get"></span></div>
-              <ul class="rc-legend">
-                <li><span class="rc-dot rc-dot-red" aria-hidden="true"></span>You pay <span id="rc-split-pay-text"></span></li>
-                <li><span class="rc-dot rc-dot-amber" aria-hidden="true"></span>You receive <span id="rc-split-get-text"></span></li>
-              </ul>
             </div>
+            <div class="rc-money">
+              <div>
+                <p class="rc-label"><span class="rc-dot rc-dot-red" aria-hidden="true"></span><span data-text="pay.label"></span></p>
+                <p class="rc-part-amount"><span data-text="pay.amount"></span> <small id="rc-split-pay-text"></small></p>
+              </div>
+              <div>
+                <p class="rc-label"><span class="rc-dot rc-dot-amber" aria-hidden="true"></span><span data-text="get.label"></span></p>
+                <p class="rc-part-amount"><span data-text="get.amount"></span> <small id="rc-split-get-text"></small></p>
+              </div>
+            </div>
+            <details class="source rc-more">
+              <summary>What is counted</summary>
+              <div class="source-body">
+                <p><strong data-text="pay.label"></strong>: <span data-text="pay.amount"></span> <span data-text="pay.unit"></span>. <span data-text="pay.line"></span></p>
+                <p><strong data-text="get.label"></strong>: <span data-text="get.amount"></span> <span data-text="get.unit"></span>. <span data-text="get.line"></span></p>
+              </div>
+            </details>
           </div>
 
-          <!-- EMI pressure: all monthly loan payments ÷ monthly salary. -->
+          <!-- EMI pressure: all monthly loan payments ÷ monthly salary. The
+               drawing: a man carries his EMIs on his head. The sack is small,
+               medium or big, like the light (data-light, set by
+               riba-check-page.js; no light, no drawing). -->
           <div class="card rc-pressure">
-            <div class="rc-row">
-              <p class="rc-label" data-text="pressure.label"></p>
-              <span class="rc-pill" id="rc-pressure-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-text="pressure.word"></span></span>
+            <div class="rc-pressure-top">
+              <div>
+                <p class="rc-label" data-text="pressure.label"></p>
+                <p class="big-number rc-amount" data-text="pressure.percent"></p>
+                <span class="rc-pill" id="rc-pressure-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-text="pressure.word"></span></span>
+              </div>
+              <svg class="art rc-load" id="rc-load" data-light="" viewBox="0 0 150 170" aria-hidden="true">
+                <path class="fill-green" d="M0 162h150v8H0z"/>
+                <g class="rc-load-green"><path class="fill-clay" d="M57 60q-8-22 8-28h20q16 6 8 28z"/><path class="fill-clay" d="M66 20h18l-4 12H70z"/><path class="line-clay" d="M68 33h14"/></g>
+                <g class="rc-load-amber"><path class="fill-clay" d="M42 60q-12-34 14-42h38q26 8 14 42z"/><path class="fill-clay" d="M60 4h30l-7 14H67z"/><path class="line-clay" d="M64 19h22"/><path class="line-white" d="M66 32h18M66 41h13M66 50h18"/></g>
+                <g class="rc-load-red"><path class="fill-clay" d="M22 60q-14-42 20-50h66q34 8 20 50z"/><path class="fill-clay" d="M58 0h34l-8 11H66z"/><path class="line-clay" d="M62 11h26"/><path class="line-white" d="M64 27h22M64 38h16M64 49h22"/></g>
+                <!-- the man -->
+                <path class="line-seat-leg" d="M66 128L58 160M84 128L92 160"/>
+                <path class="fill-sky-deep" d="M54 134v-34q0-16 16-16h10q16 0 16 16v34z"/>
+                <path class="fill-skin" d="M69 78h12v9q-6 5-12 0z"/>
+                <circle class="fill-skin" cx="75" cy="72" r="13"/>
+                <path class="fill-hair" d="M62 72q-2-14 13-14t13 14q-4-6-10-7-6 4-16 7z"/>
+                <path class="line-arm-sky" d="M60 94L48 80M90 94l12-14"/>
+                <path class="line-forearm" d="M47 78l6-12M103 78l-6-12"/>
+              </svg>
             </div>
-            <p class="big-number rc-amount" data-text="pressure.percent"></p>
-            <p class="rc-note" data-text="pressure.line"></p>
             <div id="rc-meter-block">
               <div class="rc-meter" aria-hidden="true">
                 <span class="rc-meter-green" id="rc-meter-green"></span>
@@ -281,6 +312,7 @@
               </div>
               <ul class="rc-scale" id="rc-scale"></ul>
             </div>
+            <p class="rc-note" data-text="pressure.line"></p>
             <p class="rc-note" data-text="pressure.advice"></p>
           </div>
 
@@ -312,41 +344,68 @@
         <h2 data-text="areas.title"></h2>
         <p class="rc-sub" id="rc-areas-sub"></p>
 
+        <!-- One line for each area: its drawing, its name, its light. A tap
+             shows why. -->
         <ul class="rc-areas">
-          <li class="card rc-area" data-area="loans">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18z"/><path d="M5 11v7M9.5 11v7M14.5 11v7M19 11v7"/><path d="M3 21h18"/></svg></span>
-            <div class="rc-area-body">
-              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
-              <p data-area-text="line"></p>
-            </div>
+          <li data-area="loans">
+            <details class="source fold">
+              <summary>
+                <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-soft" d="M24 8h48v56l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 8h48v13H24z"/><path class="line-red" d="M57 30L40 50"/><circle class="line-red" cx="40" cy="33" r="4"/><circle class="line-red" cx="57" cy="47" r="4"/></svg>
+                <span class="fold-words">
+                  <span class="fold-question" data-area-text="name"></span>
+                  <span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span>
+                </span>
+              </summary>
+              <div class="source-body"><p data-area-text="line"></p></div>
+            </details>
           </li>
-          <li class="card rc-area" data-area="savings">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></svg></span>
-            <div class="rc-area-body">
-              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
-              <p data-area-text="line"></p>
-            </div>
+          <li data-area="savings">
+            <details class="source fold">
+              <summary>
+                <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+                <span class="fold-words">
+                  <span class="fold-question" data-area-text="name"></span>
+                  <span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span>
+                </span>
+              </summary>
+              <div class="source-body"><p data-area-text="line"></p></div>
+            </details>
           </li>
-          <li class="card rc-area" data-area="investments">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/><path d="M3 20h18"/></svg></span>
-            <div class="rc-area-body">
-              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
-              <p data-area-text="line"></p>
-            </div>
+          <li data-area="investments">
+            <details class="source fold">
+              <summary>
+                <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M48 52V40"/><use href="#logo-leaves" x="34" y="0" width="28" height="46"/><path class="fill-sky-deep" d="M28 48h40l-6 22H34z"/></svg>
+                <span class="fold-words">
+                  <span class="fold-question" data-area-text="name"></span>
+                  <span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span>
+                </span>
+              </summary>
+              <div class="source-body"><p data-area-text="line"></p></div>
+            </details>
           </li>
-          <li class="card rc-area" data-area="insurance">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6z"/></svg></span>
-            <div class="rc-area-body">
-              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
-              <p data-area-text="line"></p>
-            </div>
+          <li data-area="insurance">
+            <details class="source fold">
+              <summary>
+                <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-handle" d="M48 36v22a7 7 0 0 0 14 0"/><path class="fill-sky" d="M10 38a38 34 0 0 1 76 0z"/><path class="fill-sky-ink" d="M35 38q0-28 13-34 13 6 13 34z"/></svg>
+                <span class="fold-words">
+                  <span class="fold-question" data-area-text="name"></span>
+                  <span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span>
+                </span>
+              </summary>
+              <div class="source-body"><p data-area-text="line"></p></div>
+            </details>
           </li>
-          <li class="card rc-area" data-area="salary">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
-            <div class="rc-area-body">
-              <div class="rc-row"><h3 data-area-text="name"></h3><span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span></div>
-              <p data-area-text="line"></p>
-            </div>
+          <li data-area="salary">
+            <details class="source fold">
+              <summary>
+                <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="14" y="10" width="72" height="38" rx="5"/><rect class="fill-leaf" x="8" y="22" width="72" height="40" rx="5"/><circle class="fill-white" cx="44" cy="42" r="12"/><path class="line-rupee" d="M39 36h10M39 40h10M41 36q8 0 5 5t-5 3l6 6"/></svg>
+                <span class="fold-words">
+                  <span class="fold-question" data-area-text="name"></span>
+                  <span class="rc-pill" data-light=""><span class="rc-dot" aria-hidden="true"></span><span data-area-text="word"></span></span>
+                </span>
+              </summary>
+              <div class="source-body"><p data-area-text="line"></p></div>
+            </details>
           </li>
         </ul>
 
@@ -356,11 +415,19 @@
 
         <!-- WHERE SCHOLARS DIFFER: EPF, NPS, insurance and a chit fund.
              Never in the total. Hidden when none of them is in the answers. -->
-        <div class="card rc-differ" id="rc-differ" hidden>
-          <h3><span class="rc-dot rc-dot-amber" aria-hidden="true"></span><span data-text="differ.title"></span></h3>
-          <p data-text="differ.intro"></p>
-          <ul class="rc-differ-list" id="rc-differ-list"></ul>
-        </div>
+        <details class="source fold rc-differ" id="rc-differ" hidden>
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+            <span class="fold-words">
+              <span class="fold-question" data-text="differ.title"></span>
+              <span class="fold-answer">Not in your total</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-text="differ.intro"></p>
+            <ul class="rc-differ-list" id="rc-differ-list"></ul>
+          </div>
+        </details>
 
       </div>
     </section>
@@ -373,10 +440,32 @@
         <!-- (a) The one big number: the interest you could save, or the
              riba received that needs purification. -->
         <div class="card rc-save" id="rc-save" data-state="">
-          <p class="rc-label" data-text="save.label"></p>
-          <p class="big-number rc-amount" data-text="save.amount"></p>
-          <p data-text="save.text"></p>
-          <p class="rc-small" data-text="save.small"></p>
+          <div class="rc-save-top">
+            <div class="rc-save-words">
+              <p class="rc-label" data-text="save.label"></p>
+              <p class="big-number rc-amount" data-text="save.amount"></p>
+            </div>
+            <!-- Three plants, each taller: money that stays at home grows. -->
+            <svg class="art rc-plants" viewBox="0 -24 150 140" aria-hidden="true">
+              <path class="line-stem" d="M22 84V72M66 82V60M118 80V46"/>
+              <use href="#logo-leaves" x="11" y="42" width="22" height="36"/>
+              <use href="#logo-leaves" x="48" y="14" width="36" height="56"/>
+              <use href="#logo-leaves" x="93" y="-22" width="50" height="80"/>
+              <path class="fill-white" d="M6 82h32l-5 28H11z"/>
+              <path class="fill-sun" d="M46 80h40l-6 30H52z"/>
+              <path class="fill-sky-deep" d="M94 76h48l-7 34h-34z"/>
+              <path class="fill-clay" d="M0 110h150v6H0z"/>
+            </svg>
+          </div>
+          <!-- Folded when there is a saving. Open, with no line to tap,
+               when these words are the answer (riba-check-page.js). -->
+          <details class="source rc-more" id="rc-save-more">
+            <summary>How you save it</summary>
+            <div class="source-body">
+              <p data-text="save.text"></p>
+              <p class="rc-small" data-text="save.small"></p>
+            </div>
+          </details>
           <a id="rc-save-link" href="/interest-to-give-away/" hidden></a>
         </div>
 
@@ -384,7 +473,7 @@
     </section>
 
 
-    <!-- THE FULL PLAN: a deep green section with gold, right after the big
+    <!-- THE FULL PLAN: a full gold block, right after the big
          number. The headline, what is inside and the peek are made from the
          person's own numbers (riba-words.js, "pitch"); the prices and links
          come from riba-settings.js. -->
@@ -392,21 +481,32 @@
       <div class="wrap">
         <div class="rc-plan-card">
 
-          <p class="rc-plan-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rc-lock"/></svg><span data-text="pitch.eyebrow"></span></p>
-          <h2 data-text="pitch.headline"></h2>
-          <p class="rc-plan-sub" data-text="pitch.sub"></p>
-
           <div class="rc-plan-body">
             <div>
+              <p class="rc-plan-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rc-lock"/></svg><span data-text="pitch.eyebrow"></span></p>
+              <h2 data-text="pitch.headline"></h2>
               <h3 data-text="pitch.itemsTitle"></h3>
               <ul class="rc-plan-items" id="rc-plan-items"></ul>
+              <!-- A peek: real loan names, the numbers are dots. -->
+              <details class="source rc-more rc-peek">
+                <summary data-text="pitch.peek.title"></summary>
+                <ul class="source-body" id="rc-peek-rows"></ul>
+              </details>
             </div>
 
-            <!-- A blurred peek: real loan names, the numbers are dots. -->
-            <div class="rc-peek" aria-hidden="true">
-              <p class="rc-peek-title" data-text="pitch.peek.title"></p>
-              <ul id="rc-peek-rows"></ul>
-            </div>
+            <!-- The plan as a wall calendar: its dates are still covered. -->
+            <svg class="art rc-calendar" viewBox="0 0 240 230" aria-hidden="true">
+              <path class="line-ink" d="M120 8L84 34M120 8l36 26"/>
+              <circle class="fill-ink" cx="120" cy="8" r="6"/>
+              <rect class="fill-white" x="24" y="32" width="192" height="190" rx="14"/>
+              <path class="fill-sky-deep" d="M38 32h164a14 14 0 0 1 14 14v34H24V46a14 14 0 0 1 14-14z"/>
+              <path class="line-white" d="M84 32v16M156 32v16"/>
+              <path class="line-dots-white" d="M76 64h89"/>
+              <path class="fill-sky-tint" d="M44 98h32v28H44zM84 98h32v28H84zM124 98h32v28h-32zM164 98h32v28h-32zM44 134h32v28H44zM84 134h32v28H84zM164 134h32v28h-32zM44 170h32v28H44zM84 170h32v28H84zM124 170h32v28h-32zM164 170h32v28h-32z"/>
+              <path class="fill-green" d="M124 134h32v28h-32z"/>
+              <path class="line-lock-small" d="M134 146v-4a6 6 0 0 1 12 0v4"/>
+              <rect class="fill-white" x="131" y="145" width="18" height="12" rx="3"/>
+            </svg>
           </div>
 
           <!-- THE PRICE: ₹149 struck through, less the ₹49 already paid, and
@@ -530,9 +630,23 @@
   <section class="section" id="rc-empty" hidden>
     <div class="wrap">
       <div class="card rc-empty-card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+        <!-- The letterbox at the front door: its little door is open and
+             there is nothing inside. -->
+        <svg class="art rc-letterbox" viewBox="0 0 240 180" aria-hidden="true">
+          <path class="fill-sky-soft" d="M0 0h240v170H0z"/>
+          <path class="fill-green" d="M0 170h240v10H0z"/>
+          <path class="fill-sky-ink" d="M66 34l54-20 54 20v10H66z"/>
+          <path class="fill-sky-deep" d="M72 44h96v104H72z"/>
+          <path class="line-white" d="M96 62h48"/>
+          <path class="fill-sky-ink" d="M84 80h72v58H84z"/>
+          <path class="fill-sky" d="M84 80L48 90v58l36-10z"/>
+          <circle class="fill-sun" cx="56" cy="118" r="4"/>
+          <path class="line-stem" d="M206 144v-14"/>
+          <use href="#logo-leaves" x="190" y="86" width="32" height="54"/>
+          <path class="fill-clay" d="M190 142h32l-5 28h-22z"/>
+        </svg>
         <h1>We could not find your answers</h1>
-        <p>Salaam! This page shows your Riba Check after you fill in the form. Please open the link that comes right after the form, and your result will appear.</p>
+        <p>Salaam! Open the link that comes right after the form, and your result will appear here.</p>
         <a class="button" href="https://purevesting.com/">Go to purevesting.com</a>
         <p class="meta">Filled in the form and still see this? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> or <a href="https://wa.me/919440013753">WhatsApp 9440013753</a>.</p>
       </div>

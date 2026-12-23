@@ -6,9 +6,12 @@
    purpose: a full gold top (like the full-plan box on /result/),
    and the report itself shown as people really get it.
 
-     1. The top          4. The PDF
-     2. The report       5. How it works, and the questions
-     3. The four parts   6. The last box, and the phone's bar
+   Redrawn 23 Dec 2026: a family leans over the report, the five areas are
+   drawn, and the long parts are folded (the fold list, site.css section 49).
+
+     1. The top, and the family       4. How it works, and the PDF
+     2. The report                    5. The last box, and the phone's bar
+     3. Inside the folds
    ========================================================================== */
 
 
@@ -61,8 +64,21 @@
    Shows on: /riba-check/, in the top. The example person's result, drawn
    with the same parts as the real result page. */
 
+/* The family leans on the report's top edge: their hands hang over it. */
+.rck-show { margin-top: var(--space-5); }
+
+.rck-family {
+  position: relative;                  /* the hands lie on top of the report */
+  z-index: 1;
+  display: block;
+  width: min(100% - 2rem, 21rem);
+  height: auto;
+  margin: 0 auto -1px;
+  overflow: visible;
+}
+
 .rck-report {
-  margin: var(--space-6) 0 0;
+  margin: 0;
   padding: var(--space-5) var(--space-4) var(--space-4);
   color: var(--ink);
   background: var(--white);
@@ -138,51 +154,43 @@
 .is-amber .rck-pill,
 .rck-pill.is-amber { color: var(--gold-ink); background: var(--amber-soft); }
 
-.rck-rows { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
-.rck-rows li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
-  font-weight: 600;
-  border-top: 1px solid var(--line);
+/* The five areas, drawn: three where riba was found, two where scholars
+   differ. The word stands once, on top of its group. */
+.rck-five { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+
+.rck-area-group {
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  background: var(--danger-tint);
+  border-radius: var(--radius-sm);
 }
+.rck-area-group.is-amber { background: var(--gold-tint); }
+
+.rck-report .rck-area-group .rck-pill { background: none; padding-inline: var(--space-2); font-size: var(--text-sm); }
+
+.rck-area-group ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rck-area-group.is-amber ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.rck-area-group li { font-size: var(--text-sm); font-weight: 700; text-align: center; }
+.rck-area-group .spot { width: 4rem; height: 3rem; margin: 0 auto var(--space-1); }
 
 .rck-report figcaption {
   padding-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-3);
-  border-top: 1px solid var(--line);
 }
 
 
-/* 3. THE FOUR PARTS ========================================================
-   Shows on: /riba-check/, "What your report shows you". Each has the part as
-   it looks in the report, then its name and one line. */
+/* 3. INSIDE THE FOLDS ======================================================
+   Shows on: /riba-check/, "What else your report shows you": each line opens
+   to the part as it looks in the report. */
 
-.rck-parts { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-
-.rck-part {
-  display: flex;
-  flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.rck-part > div {                      /* the piece of the report */
-  flex: 1;
-  padding: var(--space-5) var(--space-4);
-  border-bottom: 1px solid var(--line);
-}
-.rck-part > div p { margin: 0; }
-.rck-part h3 { margin: var(--space-4) var(--space-4) var(--space-1); }
-.rck-part > p { margin: 0 var(--space-4) var(--space-4); color: var(--ink-2); }
-
-.rck-part-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
-.rck-figure { font-size: var(--text-2xl); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
 .rck-small { font-size: var(--text-sm); color: var(--ink-2); }
 
 /* The EMI pressure bar: 0–20% light, 20–40% medium, over 40% heavy. It ends
@@ -206,20 +214,13 @@
   border-radius: 50%;
 }
 
-.rck-part .rck-part-save { background: var(--green-tint); }
-.rck-part-save .rck-figure { color: var(--green-ink); }
-.rck-part-save .rck-label,
-.rck-part-save .rck-small { color: var(--green-ink); }
+.rck-differ { margin: 0; padding: 0; list-style: none; }
+.rck-differ li { padding: var(--space-2) 0; border-top: 1px solid var(--sky-soft); }
+.rck-differ strong,
+.rck-today strong { display: block; color: var(--ink); }
 
-.rck-part .rck-part-differ { background: var(--gold-tint); }
-.rck-part-differ ul { margin: 0; padding: 0; list-style: none; }
-.rck-part-differ li { padding: var(--space-2) 0; border-top: 1px solid var(--amber-soft); }
-.rck-part-differ li:first-child { padding-top: 0; border-top: 0; }
-.rck-part-differ strong { display: block; color: var(--gold-ink); }
-
-.rck-part-steps ol { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.rck-part-steps li { display: flex; gap: var(--space-3); font-weight: 600; }
-.rck-part-steps .rck-small { display: block; font-weight: 400; }
+.rck-today { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.rck-today li { display: flex; gap: var(--space-3); }
 .rck-num {
   flex: none;
   display: grid;
@@ -233,49 +234,32 @@
 }
 
 
-/* 4. THE PDF ===============================================================
-   Shows on: /riba-check/, the blue band: a picture of the PDF's first page. */
+/* 4. HOW IT WORKS, AND THE PDF =============================================
+   Shows on: /riba-check/, the blue band: three steps, each with a drawing,
+   then a picture of the PDF's first page beside two short lines. */
 
-.rck-pdf { display: grid; gap: var(--space-5); }
-.rck-pdf h2 { margin-top: 0; }
-.rck-pdf p { margin-bottom: 0; }
+.rck-how { display: grid; gap: var(--space-6); }
+
+.rck-steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.rck-steps li { display: flex; align-items: center; gap: var(--space-4); }
+.rck-steps .spot { width: 5rem; height: 3.75rem; }
+.rck-steps strong { display: block; font-size: var(--text-md); line-height: 1.3; }
+.rck-steps p { margin: var(--space-1) 0 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+
+.rck-pdf { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+.rck-pdf h3 { margin: 0 0 var(--space-2); }
+.rck-pdf p { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
 .rck-pdf img {
   display: block;
   width: 100%;
-  max-width: 24rem;
   height: auto;
-  margin: 0 auto;
   background: var(--white);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow);
 }
 
 
-/* 5. HOW IT WORKS, AND THE QUESTIONS =======================================
-   Shows on: /riba-check/. Three steps, joined by a line; then short answers,
-   all open, so nobody has to tap to find them. */
-
-.rck-steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.rck-steps li { position: relative; display: flex; gap: var(--space-4); }
-.rck-steps li:not(:last-child)::before {      /* the line to the next step */
-  content: "";
-  position: absolute;
-  top: 2rem;
-  bottom: calc(-1 * var(--space-4));
-  left: 1rem;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--green-tint);
-}
-.rck-steps strong { display: block; line-height: 2rem; }
-.rck-steps p { margin: 0; color: var(--ink-2); }
-
-.rck-questions { display: grid; gap: var(--space-5); margin: 0; }
-.rck-questions dt { margin-bottom: var(--space-1); font-weight: 700; }
-.rck-questions dd { margin: 0; max-width: 34em; color: var(--ink-2); }
-
-
-/* 6. THE LAST BOX, AND THE PHONE'S BAR =====================================
+/* 5. THE LAST BOX, AND THE PHONE'S BAR =====================================
    Shows on: /riba-check/. The last box repeats the one button. The bar is
    for phones only: it sits on top of the bottom bar while no other green
    button is on the screen (site.js, part 12). */
@@ -327,23 +311,21 @@
   .rck-top h1 { font-size: var(--text-4xl); }
   .rck-lead { font-size: var(--text-md); }
   .rck-words { padding-bottom: 5rem; }          /* centres the words on the gold */
-  .rck-report { margin: 0; padding: var(--space-5); }
+  .rck-show { margin: 0; }
+  .rck-family { width: min(100% - 2rem, 25rem); }
+  .rck-report { padding: var(--space-5); }
+  .rck-five { grid-template-columns: 1.75fr 1fr; }
+  .rck-area-group { padding-inline: var(--space-1); }
+  .rck-area-group li { font-size: var(--text-xs); }
   .rck-top .rck-button,
   .rck-last .rck-button { width: auto; padding-inline: var(--space-6); }
 
-  .rck-parts { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
-  .rck-part > div { padding: var(--space-5); }
-  .rck-part h3 { margin-inline: var(--space-5); }
-  .rck-part > p { margin: 0 var(--space-5) var(--space-5); }
-
-  .rck-pdf { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-7); }
-
-  .rck-steps { grid-template-columns: repeat(3, 1fr); }
-  .rck-steps li { display: block; }
-  .rck-steps li:not(:last-child)::before { top: 1rem; right: 0; bottom: auto; left: 3rem; width: auto; height: 2px; margin: -1px 0 0; }
-  .rck-steps strong { margin-top: var(--space-2); }
-
-  .rck-questions { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-7); }
+  .rck-how { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
+  .rck-steps { gap: var(--space-5); }
+  .rck-steps .spot { width: 6.5rem; height: 4.875rem; }
+  .rck-steps p,
+  .rck-pdf p { font-size: var(--text-base); }
+  .rck-pdf { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); }
   .rck-last { padding: var(--space-7) var(--space-6); }
 }
 

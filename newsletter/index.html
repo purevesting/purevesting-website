@@ -219,15 +219,26 @@
 
 <main>
 
+  <!-- THE LOGO'S THREE LEAVES, once: the drawings on this page are copies.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+      <symbol id="logo-leaves" viewBox="336 121 592 984">
+      <g transform="translate(0,1254) scale(0.1,-0.1)">
+      <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+      <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+      <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+      </g>
+      </symbol>
+  </svg>
+
   <section class="section">
     <div class="wrap">
 
       <h1>HalalEdge: <span class="word-green">one email a week</span> on halal finance in India</h1>
 
       <!-- Not an article: no byline (README.md). -->
-      <p class="standfirst">One real question each issue — a stock screen, a
-         savings scheme, a calculation — worked through, with the sources on
-         the page. Free, and never a sales pitch.</p>
+      <p class="standfirst">One real question each issue, worked through, with
+         the sources on the page. Free, and never a sales pitch.</p>
 
       <!-- THE SIGN-UP FORM. This is Beehiiv's own embedded form — the form
            called "Website" in Beehiiv → Subscribers → Subscribe forms. To
@@ -253,31 +264,65 @@
 
 
   <!-- ============================================================
-       WHAT'S IN AN ISSUE — two icon cards on a blue band.
+       WHAT'S IN AN ISSUE: an example email comes out of its envelope,
+       with two short points beside it. The example says that it is one.
+       Its words are the answer on /instruments/epf/: if that answer
+       changes, change it here too.
        ============================================================ -->
 
-  <section class="section band reveal">
-    <div class="wrap">
+  <section class="section band">
+    <div class="wrap mail-grid">
 
       <h2>What's in an issue</h2>
 
-      <div class="grid grid-2">
+      <figure class="mail">
+        <figcaption>An example, made from our EPF page</figcaption>
+        <div class="mail-out">
+          <svg class="art mail-flap" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><path class="fill-sky-ink" d="M0 90L180 0l180 90z"/></svg>
 
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
-          <h3>One question, worked through</h3>
-          <p>How a screen treats a company, what a ruling actually says, how
-             a purification amount is worked out: one thing per issue.</p>
+          <div class="mail-sheet">
+            <div class="mail-from">
+              <img src="/assets/img/byline-96.webp"
+                   srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x"
+                   width="44" height="44" alt="">
+              <p><strong>Moin Ali Syed</strong><span>HalalEdge</span></p>
+            </div>
+            <p class="mail-subject">Is EPF halal?</p>
+            <ul class="mail-answer">
+              <li>
+                <span class="mail-what">Compulsory EPF</span>
+                <strong><span class="sign sign-differ" aria-hidden="true"></span>Scholars differ</strong>
+              </li>
+              <li>
+                <span class="mail-what">VPF, by choice</span>
+                <strong><span class="sign sign-no" aria-hidden="true"></span>Most say riba</strong>
+              </li>
+            </ul>
+            <a class="mail-link" href="/instruments/epf/">Read the full answer, and what people do instead &rarr;</a>
+          </div>
+
+          <svg class="art mail-front" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true"><path class="fill-sky-deep" d="M0 0l180 60L360 0v96H0z"/></svg>
         </div>
+      </figure>
 
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
-          <h3>Every figure sourced</h3>
-          <p>Each number comes with where it is from and the date it was
-             checked, so you can check it yourself.</p>
-        </div>
-
-      </div>
+      <ul class="do-steps mail-points mail-points-tall">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M14 6h68a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H42L26 70V56H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path class="line-white" d="M40 24q0-8 9-8t9 8q0 6-9 9v4"/><circle class="fill-white" cx="49" cy="46" r="3"/></svg>
+          <div>
+            <h3>One question, worked through</h3>
+            <p>How a screen treats a company, what a ruling actually says, how
+               a purification amount is worked out: one thing per issue.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+          <div>
+            <h3>Every figure sourced</h3>
+            <p>Each number comes with where it is from and the date it was
+               checked, so you can check it yourself.</p>
+          </div>
+        </li>
+      </ul>
 
     </div>
   </section>

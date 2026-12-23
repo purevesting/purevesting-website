@@ -159,16 +159,26 @@
 
   /* 4. THE PARTS OF THE PLAN =============================================== */
 
-  // The top: up to four tiles, each a label and a figure.
+  // The top: up to four figures. The loan-free month gets its own class: it
+  // is drawn as a page of a wall calendar. The others are short lines.
   function fillTiles(view) {
     var list = byId('rp-tiles');
     list.textContent = '';
+    var hasDate = false;
     view.hero.tiles.forEach(function (tile) {
-      var item = make('li', 'rp-tile rp-tone-' + tile.tone);
+      var isDate = tile.label === 'Loan-free by';
+      hasDate = hasDate || isDate;
+      var item = make('li', 'rp-tile rp-tone-' + tile.tone + (isDate ? ' rp-tile-date' : ''));
       item.appendChild(make('span', 'rp-tile-label', tile.label));
       item.appendChild(make('span', 'rp-tile-value', tile.value));
       list.appendChild(item);
     });
+    byId('rp-hero-grid').classList.toggle('has-date', hasDate);
+    // The drawing: the sack is put down only when the plan closes the loans
+    // ("free"); it is still carried when it does not yet ("load"); and there
+    // is no sack at all for someone with no loans ("clear").
+    var scene = view.kind === 'loanFree' ? 'free' : (view.kind === 'tight' || view.kind === 'noEnd' ? 'load' : 'clear');
+    byId('rp-scene').setAttribute('data-scene', scene);
   }
 
   // Your money each month: one bar in parts, and a legend under it.
@@ -195,41 +205,50 @@
       item.appendChild(make('strong', '', RibaCheck.formatRupees(part.amount)));
       legend.appendChild(item);
     });
+    // With no extra for the loans, the sentence is the answer: keep it open.
+    var isAnswer = !parts.some(function (part) { return part.id === 'extra'; });
+    byId('rp-money-more').open = isAnswer;
+    byId('rp-money-more').classList.toggle('rp-row-open', isAnswer);
   }
 
-  // The order to close the loans: one card per loan, costliest first.
+  // The order to close the loans: one line per loan, costliest first: its
+  // place, its name and rate, and the month it closes. A tap opens the rest.
   function fillOrder(view) {
     var section = byId('rp-order-section');
     var order = view.order;
     section.hidden = !order;
     if (!order) return;
+    byId('rp-order-sub').hidden = order.rows.length === 0;
+    byId('rp-order-more').hidden = order.rows.length === 0;
     var list = byId('rp-order');
     list.textContent = '';
     order.rows.forEach(function (row) {
-      var card = make('li', 'card rp-loan');
-      card.appendChild(make('span', 'rp-place', String(row.place)));
+      var fold = make('details', 'source fold rp-loan');
 
-      var body = make('div', 'rp-loan-body');
-      var top = make('div', 'rp-loan-top');
-      top.appendChild(make('h3', '', row.name));
+      var line = make('summary');
+      line.appendChild(make('span', 'rp-place', String(row.place)));
+      var words = make('span', 'fold-words');
+      var top = make('span', 'rp-loan-top');
+      top.appendChild(make('span', 'fold-question', row.name));
       top.appendChild(make('span', 'rp-rate', row.rate));
-      body.appendChild(top);
+      words.appendChild(top);
+      var date = make('span', 'fold-answer', order.planHeading + ': ');
+      date.appendChild(make('strong', 'rp-date-plan', row.plan));
+      words.appendChild(date);
+      line.appendChild(words);
+      fold.appendChild(line);
+
+      var body = make('div', 'source-body');
       body.appendChild(make('p', 'rp-owed', row.owed));
-
-      var dates = make('dl', 'rp-dates');
-      var planBox = make('div', 'rp-date rp-date-plan');
-      planBox.appendChild(make('dt', '', order.planHeading));
-      planBox.appendChild(make('dd', '', row.plan));
-      var ownBox = make('div', 'rp-date rp-date-own');
-      ownBox.appendChild(make('dt', '', order.ownHeading));
-      ownBox.appendChild(make('dd', '', row.own));
-      dates.appendChild(planBox);
-      dates.appendChild(ownBox);
-      body.appendChild(dates);
+      var own = make('p', 'rp-date-own', order.ownHeading + ': ');
+      own.appendChild(make('strong', '', row.own));
+      body.appendChild(own);
       if (row.ownNote) body.appendChild(make('p', 'rp-small', row.ownNote.charAt(0).toUpperCase() + row.ownNote.slice(1) + '.'));
+      fold.appendChild(body);
 
-      card.appendChild(body);
-      list.appendChild(card);
+      var item = make('li');
+      item.appendChild(fold);
+      list.appendChild(item);
     });
   }
 
@@ -277,7 +296,7 @@
     // A date too close to the last one is left out, so two never overlap.
     var lastX = x(points[picks[picks.length - 1]].month);
     picks = picks.filter(function (index, n) {
-      return n === 0 || n === picks.length - 1 || lastX - x(points[index].month) > 75;
+      return n === 0 || n === picks.length - 1 || lastX - x(points[index].month) > 90;
     });
     picks.forEach(function (index, n) {
       var point = points[index];
@@ -364,7 +383,7 @@
     list.hidden = rows.length === 0;
   }
 
-  function fillGiving(view) {
+  function fillGiving(view, plan) {
     fillRows('rp-purify-rows', view.purification.rows, 'name', 'detail');
     fillLink('rp-purify-link', view.purification.link);
     fillRows('rp-zakat-rows', view.zakat.rows, 'label');
@@ -372,6 +391,11 @@
     notes.textContent = '';
     view.zakat.notes.forEach(function (note) { notes.appendChild(make('li', '', note)); });
     fillLink('rp-zakat-link', view.zakat.link);
+    // The words stay folded when there is an amount to give. When there is
+    // none, or the nisab could not be checked, the words are the answer:
+    // they are open.
+    byId('rp-purify-more').open = plan.purification.total === 0;
+    byId('rp-zakat-more').open = plan.zakat.status !== 'due';
   }
 
   function fillClean(view) {
@@ -382,7 +406,7 @@
     var list = byId('rp-clean');
     list.textContent = '';
     clean.rows.forEach(function (row) {
-      var item = make('li', 'card rp-clean-row');
+      var item = make('li', 'rp-clean-row');
       item.appendChild(make('h3', '', row.name));
       item.appendChild(make('p', '', row.text));
       if (row.href) {
@@ -394,23 +418,31 @@
     });
   }
 
-  // The 3 steps, each with its date in a gold tag.
+  // The 3 steps: a number, the date and the step. A tap shows how.
   function fillSteps(view) {
     var list = byId('rp-steps');
     list.textContent = '';
     view.steps.items.forEach(function (step, index) {
-      var item = make('li', 'card rp-step');
-      var head = make('div', 'rp-step-head');
-      head.appendChild(make('span', 'rp-step-number', String(index + 1)));
-      head.appendChild(make('span', 'rp-step-date', step.date));
-      item.appendChild(head);
-      item.appendChild(make('h3', '', step.title));
-      item.appendChild(make('p', '', step.text));
+      var fold = make('details', 'source fold rp-step');
+      var line = make('summary');
+      line.appendChild(make('span', 'rp-step-number', String(index + 1)));
+      var words = make('span', 'fold-words');
+      words.appendChild(make('span', 'rp-step-date', step.date));
+      words.appendChild(make('span', 'fold-question', step.title));
+      line.appendChild(words);
+      fold.appendChild(line);
+
+      var body = make('div', 'source-body');
+      body.appendChild(make('p', '', step.text));
       if (step.href) {
         var link = make('a', 'rp-link', step.linkText + ' →');
         link.setAttribute('href', step.href);
-        item.appendChild(link);
+        body.appendChild(link);
       }
+      fold.appendChild(body);
+
+      var item = make('li');
+      item.appendChild(fold);
       list.appendChild(item);
     });
   }
@@ -429,13 +461,13 @@
     });
   }
 
-  function fillPage(view) {
+  function fillPage(view, plan) {
     fillMarkedPlaces(view);
     fillTiles(view);
     fillMoney(view);
     fillOrder(view);
     fillTimeline(view);
-    fillGiving(view);
+    fillGiving(view, plan);
     fillClean(view);
     fillSteps(view);
     fillSources(view);
@@ -507,7 +539,7 @@
       var plan = RibaPlan.build(answers, report, RibaSettings, today, rates);
       var view = RibaPlanWords.build(plan, RibaSettings);
       view.resultLink = 'https://purevesting.com/result/#' + answersText();
-      fillPage(view);
+      fillPage(view, plan);
       setUpPdfButtons(view);
       show('plan');
       drawChart(view);

@@ -217,20 +217,35 @@
 
 <main>
 
+  <!-- THE LOGO'S THREE LEAVES, once: the drawings on this page are copies.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+      <symbol id="logo-leaves" viewBox="336 121 592 984">
+      <g transform="translate(0,1254) scale(0.1,-0.1)">
+      <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+      <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+      <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+      </g>
+      </symbol>
+  </svg>
+
   <!-- ============================================================
        THE JOIN PAGE (MAS, 17 Nov 2026, step 0.3): the one place to
        join the email list. The Join pill at the top of every page,
        "Join free" in the footer, the home page's newsletter part and
        the line under "Still have a doubt? Ask me" all lead here.
-       Nothing else on the page: the heading, one line, Beehiiv's
-       sign-up box and two small grey lines. On a 360px phone the
-       heading and the box show without scrolling, so put anything new
-       under the box. Not an article: no byline (README.md). The
+       Redrawn 23 Dec 2026: the heading, one line, Beehiiv's sign-up
+       box and two small grey lines; then an envelope with the free
+       guide coming out and MAS's photo as its stamp; then what each
+       email is like. On a 360px phone the heading and the box show
+       without scrolling, so put anything new under the box. Not an article: no byline (README.md). The
        footer's own sign-up hides on this page (site.css, section 8).
        ============================================================ -->
 
   <section class="section join-page">
-    <div class="wrap">
+    <div class="wrap join-grid">
+
+      <div class="join-words">
 
       <!-- MAS: say this your way. -->
       <h1>Halal money, made simple. <span class="word-green">One email a week.</span></h1>
@@ -283,6 +298,80 @@
       <!--
       <p class="join-whatsapp"><a class="button button-quiet" href="PASTE-YOUR-WHATSAPP-CHANNEL-LINK-HERE">Follow on WhatsApp</a></p>
       -->
+
+      </div>
+
+      <!-- THE ENVELOPE: the free guide comes out of it, MAS's photo is the
+           stamp, and his name stands under it. Only a drawing: its words
+           are in the text. -->
+      <figure class="join-envelope">
+        <svg class="art" viewBox="0 0 360 290" aria-hidden="true">
+          <path class="fill-green" d="M0 276h360v14H0z"/>
+          <!-- the open flap, behind everything -->
+          <path class="fill-sky-ink" d="M40 132L180 34l140 98z"/>
+          <!-- the weekly email -->
+          <g transform="rotate(6 236 130)">
+            <rect class="fill-white" x="186" y="42" width="104" height="150" rx="6"/>
+            <path class="line-bill" d="M202 66h54M202 82h72M202 98h66"/>
+          </g>
+          <!-- the free guide -->
+          <g transform="rotate(-5 130 120)">
+            <rect class="fill-leaf" x="78" y="20" width="112" height="170" rx="6"/>
+            <rect class="fill-green" x="72" y="16" width="112" height="170" rx="6"/>
+            <circle class="fill-white" cx="128" cy="62" r="29"/>
+            <use href="#logo-leaves" x="113" y="37" width="30" height="50"/>
+            <text class="cover-words" x="128" y="114">Free guide</text>
+          </g>
+          <!-- the envelope's front -->
+          <path class="fill-sky-deep" d="M40 132h280v144H40z"/>
+          <path class="fill-sky" d="M40 132l140 76 140-76v12l-140 76L40 144z"/>
+          <path class="line-white" d="M62 232h84M62 248h58"/>
+          <!-- the stamp: MAS -->
+          <rect class="fill-white" x="230" y="176" width="78" height="88"/>
+          <rect class="line-stamp" x="230" y="176" width="78" height="88"/>
+          <rect class="fill-sun" x="238" y="184" width="62" height="72"/>
+          <image href="/assets/img/byline-192.webp" x="238" y="189" width="62" height="67" preserveAspectRatio="xMidYMid slice"/>
+        </svg>
+        <figcaption><strong>Moin Ali Syed</strong> Founder, Purevesting</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHAT EACH EMAIL IS LIKE: three short points, no boxes, and
+       the way to a drawn example on /newsletter/.
+       ============================================================ -->
+
+  <section class="section">
+    <div class="wrap">
+
+      <ul class="do-steps mail-points">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M14 6h68a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H42L26 70V56H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path class="line-white" d="M40 24q0-8 9-8t9 8q0 6-9 9v4"/><circle class="fill-white" cx="49" cy="46" r="3"/></svg>
+          <div>
+            <h2>One real question</h2>
+            <p>Worked through, one thing per issue.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+          <div>
+            <h2>Every figure sourced</h2>
+            <p>With the date it was checked.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18h72v48H8z"/><path class="fill-sky" d="M8 18h72L44 44z"/><path class="line-lock" d="M61 40v-8a9 9 0 0 1 18 0v8"/><rect class="fill-sun" x="54" y="38" width="32" height="26" rx="5"/><circle class="fill-ink" cx="70" cy="51" r="3.5"/></svg>
+          <div>
+            <h2>Your address, never sold</h2>
+            <p>Used only to send the newsletter.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="mail-more"><a href="/newsletter/">See what an issue looks like &rarr;</a></p>
 
     </div>
   </section>

@@ -121,8 +121,9 @@
     block.hidden = !view.total.hasBar;
     document.getElementById('rc-split-pay').style.width = view.total.payPercent + '%';
     document.getElementById('rc-split-get').style.width = view.total.getPercent + '%';
-    document.getElementById('rc-split-pay-text').textContent = view.total.payPercent + '%';
-    document.getElementById('rc-split-get-text').textContent = view.total.getPercent + '%';
+    // Each part's share, beside its amount (only when there is a bar).
+    document.getElementById('rc-split-pay-text').textContent = view.total.hasBar ? view.total.payPercent + '%' : '';
+    document.getElementById('rc-split-get-text').textContent = view.total.hasBar ? view.total.getPercent + '%' : '';
   }
 
   // EMI pressure: the pill, the coloured bar and where the marker goes.
@@ -132,6 +133,9 @@
     var pill = document.getElementById('rc-pressure-pill');
     pill.setAttribute('data-light', pressure.light || '');
     pill.hidden = !pressure.light;
+    // The man with the sack: small, medium or big, like the light. No EMIs:
+    // no sack, so no drawing.
+    document.getElementById('rc-load').setAttribute('data-light', pressure.percent === '0%' ? '' : pressure.light || '');
 
     var meterBlock = document.getElementById('rc-meter-block');
     meterBlock.hidden = !pressure.meter;
@@ -166,6 +170,9 @@
   // give away, plain when there is nothing to show.
   function fillSave(view) {
     document.getElementById('rc-save').setAttribute('data-state', view.save.state);
+    // A saving folds its explanation. Without one, the words are the answer:
+    // they stay open.
+    document.getElementById('rc-save-more').open = view.save.state !== 'saving';
     var link = document.getElementById('rc-save-link');
     link.hidden = !view.save.link;
     if (view.save.link) {
@@ -174,12 +181,12 @@
     }
   }
 
-  // One numbered card per step, each with its own link if it has one.
+  // One numbered line per step, each with its own link if it has one.
   function fillSteps(view) {
     var list = document.getElementById('rc-steps');
     list.textContent = '';
     view.steps.items.forEach(function (step) {
-      var card = make('li', 'card rc-step');
+      var card = make('li', 'rc-step');
       var body = make('div');
       body.appendChild(make('h3', '', step.title));
       body.appendChild(make('p', '', step.text));

@@ -238,6 +238,17 @@ Since the new look of the zakat pages (23 December 2026):
   A tap opens the rest, with the ruling's own words.
 - **"What people do" has no boxes** (`do-steps`): an icon, a few words.
 
+Since the new look of the Riba Check and sign-up pages (23 December 2026):
+
+- **EMIs are a sack someone carries.** On /result/ it is small, medium or
+  big, like the light. On /plan/ it is put down on the ground when the plan
+  closes the loans. The loan-free month is a page of a wall calendar.
+- **The number first, its parts under it, the reasons folded** ("What is
+  counted", "How you save it"). When the words are the answer (no saving,
+  no money left), they stay open.
+- **An example is marked as an example** (the report on /riba-check/, the
+  email on /newsletter/), and its figures and words are the site's own.
+
 Added by MAS for step 2.2 (6 December 2026) — the four rooms, the menu and
 the bottom bar:
 
@@ -326,8 +337,8 @@ purevesting.com/ask/.
 | `sip-calculator/`, `loan-calculator/` | The two calculators. |
 | `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. |
-| `join/` | "Join": the one place to join the email list. Only the heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
-| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with what an issue holds; the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
+| `join/` | "Join": the one place to join the email list. The heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. Under them (since 23 Dec 2026): an envelope with the free guide coming out and MAS's photo as its stamp, three short points, and a link to the example email on /newsletter/. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
+| `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with an example email coming out of its envelope (made from the answer on /instruments/epf/: if that answer changes, change it here too; since 23 Dec 2026); the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `map/` | **The halal map** (step 3.1): `/map/`, one page for each city (`map/<state>/<city>/`) and one for each place (`map/place/<name>/`). **Made by the page maker from `data/places.csv`; never edit these pages by hand.** Since step 3.3 /map/ shows India as squares, with a "Type your city" box and every state A to Z. **Hidden for now:** see "The halal map". |
 | `asked/` | **People asked** (step 2.7): the questions I answered, grouped by room, newest first (`/asked/`), and one answer page for each (`asked/<slug>/`), in the answer-page pattern: the answer, then the words around it, "Where to look next" (after a "no", "What people do instead"), ask and join, and the closed Sources. **Made by the page maker from `data/asked.csv`; never edit these pages by hand.** A tile on /learn/. See "People asked". |
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Since step 2.7 `privacy/` also says what the Ask form keeps, where, who sends the emails, the 12 months, and the counting. |
@@ -348,8 +359,8 @@ purevesting.com/ask/.
 | `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the drawing (members pay in, one shared pool, a member borrows); five questions to ask before joining; the two views on the service charge, each with the ruling's own words. A tile to /map/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
 | `is-it-registered/` | "Is this "halal" scheme real?" — seven warning signs, three steps to check, four cards with the official search pages (SEBI, RBI, the registrars of cooperatives), and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
 | `map/missing/` | "What does not exist in India yet" (step 3.3, 22 Dec 2026): one card each for an Islamic bank, a halal home loan, takaful, a Shariah pension, a Shariah debt fund and a halal credit card. Each says what is true today, with its source and the day it was checked, what people do meanwhile, and has a "Tell me when it exists" button to /join/. Made by the page maker from `data/missing.csv`. See "India as squares, and the missing list". |
-| `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A gold top with the question, the green button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
-| `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
+| `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A gold top with the question, the green button and an example report, with a family looking at it and the five areas as drawings; four lines you tap for the rest of the report; how it works, with a picture of the PDF; four questions you tap; a last box. (Made shorter on 23 Dec 2026.) The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
+| `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the total and its two parts, EMI pressure, five areas with a light each (a tap shows why), "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
 
@@ -357,7 +368,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 49 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 50 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
@@ -1545,18 +1556,20 @@ month the same way as in the debt planner (`assets/calc/debt.js`), and a test
 checks the two agree.
 
 **Top to bottom, the page shows:** the analysing screen with five ticking
-steps · "[Name], here is your Riba Check" · two cards (riba you pay, riba you
-receive) · the total with its share of the salary, and the EMI pressure card
-with its bar · "Riba found in N of 5 areas" with the five areas · "Where
-scholars differ" · the one big saving number · **the full plan** (a deep
-green and gold section: a headline from the person's own numbers, what is
-inside, a blurred peek, the two prices, "Your ₹49 is adjusted — use code
+steps · "[Name], here is your Riba Check" · the total with its share of the
+salary and its two parts (riba you pay, riba you receive; "What is counted"
+is folded), and the EMI pressure card with a man carrying a sack and the bar ·
+"Riba found in N of 5 areas", one line for each area (a tap shows why) ·
+"Where scholars differ", folded · the one big saving number ("How you save
+it" is folded) · **the full plan** (a gold section with a wall calendar: a
+headline from the person's own numbers, what is inside, a blurred peek
+(folded), the two prices, "Your ₹49 is adjusted — use code
 RIBA49 within 7 days.") · "3 steps you can take today" · "Download my report
 (PDF)" · Sources, closed, with every rate and its date. Nothing on this
 page fades in on scroll (a fade that waits can stay invisible on some phones
 and leave a big empty gap). A small **teaser** sits right under the total, and on a phone a
 **"Get my full plan →" bar** appears above the tabs once the visitor has
-scrolled past the two riba cards (it hides while the plan section is on the
+scrolled past the top (it hides while the plan section is on the
 screen, and it is not shown on a bigger screen at all).
 
 **The full-plan pitch (10 Dec 2026).** Everything about it is in two places:
@@ -1704,8 +1717,8 @@ kept. Not in the menu, not in `sitemap.xml`, marked noindex, never saved by
 4. After paying, Topmate shows the **plan code**. They go back to the result
    page, type it in "Already paid? Open your plan", and the plan opens at
    `/plan/#…their answers…&code=…`. Small letters and spaces do not matter.
-   Opening /plan/ without the code shows a code box; without answers, a
-   friendly "we could not find your answers".
+   Opening /plan/ without the code shows a door with a lock and the code
+   box; without answers, a box to paste the result link.
 
 **Straight from Topmate to /plan/ (added 20 Dec 2026).** The result page
 keeps the person's answers in their **own browser** (localStorage, on their
@@ -1717,9 +1730,10 @@ then says so, shows a box to paste their result link, and gives
 salam@purevesting.com. A pasted link is read on the phone and kept there too.
 The newest result opened on a phone is the one kept.
 
- The loan-free month and year, against paying only
-EMIs · the order to close the loans (costliest first) with the month each
-closes · a timeline chart (what is still owed, year by year, also as a table
+**What the plan shows.** The loan-free month as a page of a wall calendar,
+beside a drawing · the salary as one note cut in parts · the order to close
+the loans (costliest first), one line each with the month it closes; a tap
+shows what is left on it and what happens with EMIs only · a timeline chart (what is still owed, year by year, also as a table
 under "Read more") · total interest saved · what ₹1,000 more a month would
 do (when money is tight) · purification (the interest received in a year,
 item by item) · a zakat estimate for this year (savings, deposits,

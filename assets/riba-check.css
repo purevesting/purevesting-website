@@ -13,14 +13,18 @@
    Class names all start with "rc-" (Riba Check), so none of them can clash
    with another page.
 
+   Redrawn 23 Dec 2026: the total comes first, the EMIs are a sack someone
+   carries, each area is one line you tap (the fold list, site.css section
+   49), and the plan is a wall calendar.
+
    CONTENTS
      1. The three states: analysing, result, no answers
      2. The analysing screen
-     3. The top: the two cards, the total, EMI pressure
+     3. The top: the total and its two parts, EMI pressure
      4. The lights: a dot and a pill
      5. The 5 areas, the notes and "where scholars differ"
      6. The big number, the steps and the PDF button
-     7. The full plan: the teaser, the green plan section, the phone bar
+     7. The full plan: the teaser, the gold plan section, the phone bar
      8. The "no answers" and "no JavaScript" messages
      9. Bigger screens
    ========================================================================== */
@@ -51,7 +55,6 @@
   margin: 0 auto;
   padding: var(--space-6) var(--space-5);
   text-align: center;
-  box-shadow: var(--shadow);
 }
 
 .rc-ring {
@@ -149,8 +152,10 @@
 }
 
 
-/* 3. THE TOP: TWO CARDS, THE TOTAL, EMI PRESSURE ==========================
+/* 3. THE TOP: THE TOTAL, AND EMI PRESSURE ==================================
    Shows on: /result/ — the first screen of the result. */
+
+.section.rc-hero { padding-top: var(--space-5); }
 
 /* The heading can hold a long name with no spaces: let it break. */
 .rc-hero h1 {
@@ -163,17 +168,25 @@
    it needs no frame around it. */
 .rc-hero h1:focus { outline: none; }
 
-/* Riba you pay · Riba you receive. One under the other on a phone, side by
-   side when there is room for two (a big rupee figure needs the width). */
+/* Riba you pay · Riba you receive: the two parts of the total, side by
+   side under its bar. */
 .rc-money {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
-.rc-money > *,
+.rc-money .rc-label { gap: var(--space-1); margin: 0; font-weight: 600; white-space: nowrap; }
+.rc-part-amount { margin: 0; font-size: var(--text-md); font-weight: 800; font-variant-numeric: tabular-nums; }
+.rc-part-amount { white-space: nowrap; }
+.rc-part-amount small { font-size: var(--text-sm); font-weight: 600; color: var(--ink-3); }
+
 .rc-pair > * { min-width: 0; }
+
+/* A quiet "+ …" line inside a card: a tap opens the longer words. */
+.rc-more { margin: var(--space-2) 0 0; }
+.rc-more .source-body { margin-bottom: 0; }
+.rc-more .source-body p { margin: 0 0 var(--space-2); }
 
 .rc-label {
   display: flex;
@@ -195,14 +208,6 @@
   overflow-wrap: anywhere;
 }
 
-.rc-amount small {
-  margin-left: var(--space-1);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--ink-3);
-}
-
 .rc-note {
   margin: var(--space-2) 0 0;
   font-size: var(--text-sm);
@@ -218,16 +223,8 @@
 
 .rc-total .rc-amount { font-size: clamp(2.25rem, 12vw, 3.4rem); }
 
-/* The share of the yearly salary, in a small round box. */
-.rc-share {
-  display: inline-block;
-  margin: var(--space-3) 0 0;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--mist);
-  font-weight: 700;
-}
+/* The share of the yearly salary, right under the total. */
+.rc-share { margin: var(--space-1) 0 0; font-weight: 700; }
 
 /* The bar that splits the total into "you pay" and "you receive". */
 .rc-split {
@@ -242,33 +239,17 @@
 .rc-split-pay { background: var(--danger); }
 .rc-split-get { background: var(--amber); }
 
-.rc-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-}
+/* EMI pressure: the number on the left, and on the right a man who carries
+   his EMIs. One of three sacks shows, by the light. */
+.rc-pressure-top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+.rc-pressure .rc-amount { margin-bottom: var(--space-2); font-size: var(--text-3xl); }
 
-.rc-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-/* The head of a card: a name on the left, a pill on the right. */
-.rc-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-}
-
-.rc-row .rc-label { margin: 0; }
+.rc-load { flex: none; width: 8.5rem; height: auto; margin-top: calc(var(--space-2) * -1); }
+.rc-load > g { display: none; }
+.rc-load[data-light=''] { display: none; }
+.rc-load[data-light='green'] .rc-load-green,
+.rc-load[data-light='amber'] .rc-load-amber,
+.rc-load[data-light='red'] .rc-load-red { display: inline; }
 
 /* EMI pressure: the bar is green, then amber, then red. A round marker sits
    at your percent. */
@@ -276,7 +257,7 @@
   position: relative;
   display: flex;
   height: 0.875rem;
-  margin: var(--space-5) 0 var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
   border-radius: 999px;
 }
 
@@ -301,7 +282,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -359,29 +340,16 @@
 /* 5. THE 5 AREAS, THE NOTES AND "WHERE SCHOLARS DIFFER" ===================
    Shows on: /result/ — the blue band under the top. */
 
+/* The five areas: one line each (site.css, section 49, part 5). */
 .rc-areas {
   display: grid;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 0;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.rc-area {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-}
-
-.rc-area-body { flex: 1; min-width: 0; }
-
-/* On a phone each area shows its name, and its light under the name, the same
-   way for all five. (Side by side only fits for the short names, and a mix of
-   both looks untidy.) Side by side comes back on a bigger screen, below. */
-.rc-area .rc-row { flex-direction: column; align-items: flex-start; }
-
-.rc-area h3 { margin: 0; }
-.rc-area p { margin: var(--space-2) 0 0; color: var(--ink-2); }
+.rc-areas .fold .rc-pill { margin-top: var(--space-1); }
 
 .rc-sub { margin: calc(var(--space-2) * -1) 0 0; color: var(--ink-2); }
 
@@ -396,23 +364,14 @@
 
 .rc-notes li + li { margin-top: var(--space-2); }
 
-/* "Where scholars differ": an amber line round it, and one row per item. */
-.rc-differ {
-  margin-top: var(--space-4);
-  border-color: var(--amber);
-}
-
-.rc-differ h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2);
-}
+/* "Where scholars differ": one more line you tap, a little apart from the
+   five because it is not in the total. */
+.rc-page .rc-differ { margin-top: var(--space-5); }
 
 .rc-differ-list {
   display: grid;
   gap: var(--space-3);
-  margin: var(--space-4) 0 0;
+  margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -432,10 +391,21 @@
 /* The one big saving. Green when it is a saving, gold when it is interest
    to give away (gold is for purification on this site), plain when there
    is nothing to show. */
-.rc-save {
-  border-width: 2px;
-  box-shadow: var(--shadow);
-}
+.rc-save { border-width: 2px; }
+
+/* The amount on the left, three plants on a shelf on the right. The plants
+   show only for a saving. */
+.rc-save-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.rc-save-words { flex: 1; min-width: 0; }
+.rc-save .rc-more > .source-body { background: var(--white); color: var(--ink); }
+
+.rc-save-top .rc-amount { font-size: clamp(1.6rem, 7.6vw, 2.6rem); }
+.rc-plants { flex: none; display: none; width: 5rem; height: auto; }
+.rc-save[data-state='saving'] .rc-plants { display: block; }
+
+/* With no saving the words are the answer: open, and nothing to tap. */
+.rc-save:not([data-state='saving']) .rc-more > summary { display: none; }
+.rc-save:not([data-state='saving']) .rc-more > .source-body { padding: 0; background: none; font-size: var(--text-body); }
 
 .rc-save[data-state='saving'] { border-color: var(--green); background: var(--green-tint); }
 .rc-save[data-state='saving'] .rc-amount { color: var(--green-ink); }
@@ -444,7 +414,6 @@
 .rc-save[data-state='none'] .rc-amount { display: none; }
 
 .rc-save .rc-label { color: var(--ink); }
-.rc-save p { margin: var(--space-3) 0 0; }
 .rc-save .rc-small { font-size: var(--text-sm); color: var(--ink-2); }
 
 /* A link inside a card that is easy to tap. */
@@ -460,7 +429,7 @@
 
 .rc-steps {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -488,8 +457,8 @@
 }
 
 .rc-step > div { flex: 1; min-width: 0; }
-.rc-step h3 { margin: 0 0 var(--space-2); }
-.rc-step p { margin: 0; color: var(--ink-2); }
+.rc-step h3 { margin: var(--space-1) 0; }
+.rc-step p { margin: 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-2); }
 
 .rc-pdf {
   margin-top: var(--space-6);
@@ -497,7 +466,7 @@
 }
 
 .rc-pdf .button { width: 100%; max-width: 24rem; }
-.rc-pdf .meta { min-height: 1.5rem; margin: var(--space-3) auto 0; }
+.rc-pdf .meta { margin: var(--space-3) auto 0; }
 
 /* "Not there? Open it here": a link that is as tall as a finger needs. */
 .rc-pdf-open {
@@ -571,6 +540,9 @@
 
 .rc-plan-card { max-width: 52rem; margin: 0 auto; }
 
+/* The PDF button and the Sources belong together: less room between. */
+.section.rc-plan + .section { padding-bottom: var(--space-5); }
+
 /* The site drops the top padding of a section that follows another section
    (site.css: ".section + .section"). The gold plan needs its own room above
    its words, and the steps below it need room under the gold. */
@@ -584,18 +556,15 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
   color: var(--gold-ink);
   font-size: var(--text-sm);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .rc-plan-eyebrow svg { width: 1.1rem; height: 1.1rem; }
 
-.rc-plan h2 { margin: 0 0 var(--space-3); }
-.rc-plan-sub { margin: 0 0 var(--space-5); color: var(--sun-text-2); }
+.rc-plan h2 { margin: 0 0 var(--space-4); }
 
 .rc-plan-body {
   display: grid;
@@ -603,6 +572,12 @@
   gap: var(--space-5);
   margin-bottom: var(--space-6);
 }
+
+/* The wall calendar with its covered dates. First on a phone. */
+.rc-calendar { order: -1; display: block; width: 9rem; height: auto; margin: calc(var(--space-4) * -1) auto 0; }
+.rc-calendar .line-dots-white { stroke: var(--white); stroke-width: 12; stroke-dasharray: 0.1 17.6; }
+.rc-calendar .line-lock-small { stroke: var(--white); stroke-width: 3; }
+.rc-calendar .fill-sky-tint { fill: var(--sky-tint); }
 
 .rc-plan-body h3 { margin: 0 0 var(--space-3); font-size: var(--text-base); }
 
@@ -633,25 +608,17 @@
   stroke-linejoin: round;
 }
 
-/* The peek: the real loan names, the numbers blurred away. */
-.rc-peek {
+/* The peek: the real loan names, the numbers blurred away. Folded. */
+.rc-plan .rc-peek > summary { color: var(--gold-ink); }
+.rc-plan .rc-peek > summary::before { background-color: var(--white); }
+.rc-plan .rc-peek > .source-body {
+  display: grid;
+  gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--sun-text-2);
-  border-radius: var(--radius-sm);
+  list-style: none;
+  color: var(--ink);
   background: var(--white);
 }
-
-.rc-peek-title {
-  max-width: none;
-  margin: 0 0 var(--space-3);
-  color: var(--gold-ink);
-  font-size: var(--text-xs);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.rc-peek ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 
 .rc-peek li {
   display: flex;
@@ -684,7 +651,7 @@
 .rc-offer-main { border: 2px solid var(--gold-ink); }
 
 .rc-offer p { max-width: none; margin: 0; }
-.rc-offer-tag { color: var(--gold-ink); font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.rc-offer-tag { color: var(--gold-ink); font-size: var(--text-sm); font-weight: 700; }
 .rc-offer-name { margin-top: var(--space-2) !important; font-family: var(--font-display); font-size: var(--text-md); font-weight: 800; }
 .rc-offer-price { margin: var(--space-2) 0 var(--space-4) !important; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; line-height: 1.1; color: var(--gold-ink); }
 
@@ -748,7 +715,7 @@
 .rc-keep,
 .rc-code {
   max-width: 32rem;
-  margin: var(--space-6) auto 0;
+  margin: var(--space-5) auto 0;
   padding-top: var(--space-5);
   border-top: 1px solid var(--sun-text-2);
   text-align: center;
@@ -766,7 +733,7 @@
 .rc-plan .rc-keep-button:hover { border-color: var(--gold-ink); color: var(--gold-ink); background: transparent; }
 
 .rc-keep-status,
-.rc-code-status { min-height: 1.5em; margin: var(--space-2) 0 0 !important; color: var(--gold-ink); font-weight: 600; }
+.rc-code-status { margin: var(--space-2) 0 0 !important; color: var(--gold-ink); font-weight: 600; }
 
 .rc-code h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
 .rc-code label { display: block; margin-bottom: var(--space-2); color: var(--sun-text-2); font-weight: 600; }
@@ -849,28 +816,31 @@
   text-align: center;
 }
 
-.rc-empty-card .icon { margin-bottom: var(--space-4); }
+/* The empty letterbox. */
+.rc-letterbox { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 auto var(--space-4); border-radius: var(--radius-sm); }
+
 .rc-empty-card h1 { font-size: var(--text-xl); }
 .rc-empty-card p { margin-left: auto; margin-right: auto; }
 .rc-empty-card .button { margin: var(--space-2) 0 var(--space-4); }
 
 
 /* 9. BIGGER SCREENS =======================================================
-   Shows on: /result/ on a big phone held sideways, a tablet or a computer
-   (30rem, about 480px, and up; then 46rem, about 736px, and up).
+   Shows on: /result/ on a tablet or a computer (46rem, about 736px, and up).
    Everything above is the phone design; this only adds. */
-
-@media (min-width: 30rem) {
-  .rc-area .rc-row { flex-direction: row; align-items: center; }
-}
 
 @media (min-width: 46rem) {
   .rc-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .rc-step { flex-direction: column; }
+  .rc-pair { align-items: start; }
+  .rc-load { width: 11rem; }
+  .rc-plants { width: 12rem; margin-right: var(--space-5); }
+  .rc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .rc-step { flex-direction: column; gap: var(--space-2); }
+  .rc-step p { font-size: var(--text-base); }
   .rc-differ-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-  .rc-plan-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .rc-plan-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
+  .rc-calendar { order: 0; width: 100%; max-width: 18rem; margin: 0 auto; }
   .rc-offers:not(.rc-offers-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rc-bar { display: none !important; }
-  .rc-areas { max-width: 48rem; }
+  .rc-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-3); }
+  .rc-page .rc-differ { margin-top: var(--space-5); }
 }

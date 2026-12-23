@@ -181,6 +181,19 @@
 
 <main class="rp-page" id="main">
 
+  <!-- THE LOGO'S THREE LEAVES, once: the plants on this page are copies.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+      <symbol id="logo-leaves" viewBox="336 121 592 984">
+      <g transform="translate(0,1254) scale(0.1,-0.1)">
+      <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+      <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+      <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+      </g>
+      </symbol>
+  </svg>
+
+
   <!-- ====================================================================
        1. THE CODE BOX
        Shows on: /plan/ when the link has the answers but no plan code, or
@@ -191,9 +204,21 @@
   <section class="section" id="rp-gate" hidden>
     <div class="wrap">
       <div class="card rp-gate-card">
-        <p class="eyebrow">Loan &amp; Riba Free Plan</p>
+        <!-- A front door with a lock, and the key beside it. -->
+        <svg class="art rp-gate-art" viewBox="0 0 240 180" aria-hidden="true">
+          <path class="fill-sky-soft" d="M0 0h240v170H0z"/>
+          <path class="fill-green" d="M0 170h240v10H0z"/>
+          <path class="fill-white" d="M54 22h84v148H54z"/>
+          <path class="fill-sky-deep" d="M62 30h68v140H62z"/>
+          <path class="fill-sky-ink" d="M72 42h48v36H72zM72 112h48v44H72z"/>
+          <path class="line-lock-gold" d="M105 92v-6a8 8 0 0 1 16 0v6"/>
+          <rect class="fill-sun" x="100" y="90" width="26" height="20" rx="4"/>
+          <circle class="fill-ink" cx="113" cy="100" r="3"/>
+          <circle class="line-key" cx="172" cy="82" r="15"/>
+          <path class="line-key" d="M172 97v44M172 126h14M172 140h11"/>
+        </svg>
         <h1>Type your plan code</h1>
-        <p>You get the code on Topmate right after you pay. Type it here and your full plan opens, worked out from your own answers.</p>
+        <p>Topmate shows the code right after you pay. Your full plan opens with it.</p>
         <form class="rp-gate-form" id="rp-gate-form" novalidate>
           <label for="rp-code-input">Your plan code</label>
           <div class="rp-gate-row">
@@ -218,13 +243,67 @@
        ==================================================================== -->
   <div id="rp-plan" hidden>
 
-    <!-- THE TOP: deep green, the answer first, and up to four key figures. -->
+    <!-- THE TOP: gold, the answer first. The loan-free month is a page of a
+         wall calendar; the other figures are short lines under it. The
+         drawing (data-scene, set by riba-plan-page.js): the sack of EMIs is
+         on the ground and the child flies a kite. When the loans do not
+         close yet, the sack is still carried. -->
     <section class="section rp-hero">
       <div class="wrap">
-        <p class="rp-eyebrow" data-text="hero.eyebrow"></p>
         <h1 id="rp-heading" tabindex="-1" data-text="hero.title"></h1>
         <p class="rp-lead" data-text="hero.lead"></p>
-        <ul class="rp-tiles" id="rp-tiles"></ul>
+
+        <div class="rp-hero-grid" id="rp-hero-grid">
+          <ul class="rp-tiles" id="rp-tiles" role="list"></ul>
+
+          <svg class="art rp-scene" id="rp-scene" data-scene="free" viewBox="0 0 260 200" aria-hidden="true">
+            <path class="fill-green" d="M0 190h260v10H0z"/>
+            <!-- the sack: down on the ground -->
+            <g class="rp-scene-sack">
+              <path class="fill-clay" d="M10 190q-12-38 14-52h34q26 14 14 52z"/>
+              <path class="fill-clay" d="M27 122h28l-7 18H34z"/>
+              <path class="line-clay" d="M31 139h20"/>
+              <path class="line-white" d="M31 156h20M31 166h14M31 176h20"/>
+            </g>
+            <!-- the man, his arms up and free -->
+            <g class="rp-scene-free">
+              <path class="line-arm-sky" d="M94 116L80 90M130 116l14-26"/>
+              <path class="line-forearm" d="M79 88l-3-16M145 88l3-16"/>
+              <path class="line-seat-leg" d="M104 150L98 184M120 150l6 34"/>
+              <path class="fill-sky-deep" d="M90 158v-36q0-16 16-16h12q16 0 16 16v36z"/>
+              <path class="fill-skin" d="M106 98h12v11q-6 5-12 0z"/>
+              <circle class="fill-skin" cx="112" cy="88" r="15"/>
+              <path class="fill-hair" d="M97 88q-2-18 15-18t15 18q-4-7-11-8-7 5-19 8z"/>
+            </g>
+            <!-- the man, still carrying his sack -->
+            <g class="rp-scene-load">
+              <path class="fill-clay" d="M64 70q-14-42 20-50h56q34 8 20 50z"/>
+              <path class="fill-clay" d="M96 8h32l-7 13h-18z"/>
+              <path class="line-clay" d="M99 20h26"/>
+              <path class="line-white" d="M101 36h22M101 46h15M101 56h22"/>
+              <path class="line-seat-leg" d="M104 150L98 184M120 150l6 34"/>
+              <path class="fill-sky-deep" d="M90 158v-36q0-16 16-16h12q16 0 16 16v36z"/>
+              <path class="fill-skin" d="M106 98h12v11q-6 5-12 0z"/>
+              <circle class="fill-skin" cx="112" cy="86" r="15"/>
+              <path class="fill-hair" d="M97 86q-2-16 15-16t15 16q-4-7-11-8-7 5-19 8z"/>
+              <path class="line-arm-sky" d="M96 116L82 98M128 116l14-18"/>
+              <path class="line-forearm" d="M81 96l5-18M143 96l-5-18"/>
+            </g>
+            <!-- the child with a kite -->
+            <g class="rp-scene-child">
+              <path class="line-string" d="M202 130Q226 96 226 50"/>
+              <path class="fill-sky-deep" d="M226 8l22 24-22 28-22-28z"/>
+              <path class="fill-white" d="M226 8l22 24h-44z"/>
+              <path class="line-leg-child" d="M178 170v16M190 170v16"/>
+              <path class="fill-green" d="M170 174v-22q0-12 12-12h4q12 0 12 12v22z"/>
+              <path class="line-arm-child" d="M192 148l10-16"/>
+              <circle class="fill-skin" cx="184" cy="128" r="13"/>
+              <path class="fill-hair" d="M171 129q-3-16 13-16t13 15q-7 0-14-4-4 5-12 5z"/>
+              <circle class="fill-skin" cx="203" cy="130" r="4"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="rp-hero-actions">
           <button type="button" class="button rp-gold-button" id="rp-pdf-top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -238,25 +317,35 @@
     </section>
 
 
-    <!-- YOUR MONEY EACH MONTH: one bar, salary split into its parts. -->
+    <!-- YOUR MONEY EACH MONTH: the salary as one note, cut into
+         its parts. The sentence about it is folded, except when nothing is
+         left over: then it stays open, because it says what to do. -->
     <section class="section" id="rp-money-section">
       <div class="wrap">
         <h2 data-text="money.title"></h2>
         <p class="rp-sub" data-text="money.salary"></p>
         <div class="rp-split" id="rp-split" aria-hidden="true"></div>
         <ul class="rp-legend" id="rp-legend"></ul>
-        <p class="rp-note" data-text="money.line"></p>
+        <details class="source rp-fold" id="rp-money-more">
+          <summary>Why it is split this way</summary>
+          <div class="source-body"><p data-text="money.line"></p></div>
+        </details>
       </div>
     </section>
 
 
-    <!-- THE ORDER TO CLOSE YOUR LOANS: costliest first, each with the month
-         it closes with the plan, and paying only EMIs. -->
+    <!-- THE ORDER TO CLOSE YOUR LOANS: one line for each, costliest
+         first, with the month it closes. A tap shows what is left on it and
+         what happens with EMIs only. -->
     <section class="section band" id="rp-order-section">
       <div class="wrap">
         <h2 data-text="order.title"></h2>
-        <p class="rp-sub" data-text="order.intro"></p>
+        <p class="rp-sub" id="rp-order-sub">Costliest first.</p>
         <ol class="rp-order" id="rp-order"></ol>
+        <details class="source rp-fold" id="rp-order-more">
+          <summary>How the order works</summary>
+          <div class="source-body"><p data-text="order.intro"></p></div>
+        </details>
         <p class="rp-note" data-text="order.missing"></p>
         <p class="rp-note" data-text="order.family"></p>
       </div>
@@ -264,11 +353,11 @@
 
 
     <!-- THE TIMELINE: a simple chart of what is still owed, the plan against
-         paying only EMIs. The same figures, year by year, under Read more. -->
+         paying only EMIs. The words, and the same figures year by
+         year, are under Read more. -->
     <section class="section" id="rp-timeline-section">
       <div class="wrap">
         <h2 data-text="timeline.title"></h2>
-        <p class="rp-sub" data-text="timeline.intro"></p>
         <figure class="card rp-chart-card">
           <ul class="rp-chart-key">
             <li><span class="rp-key rp-key-plan" aria-hidden="true"></span><span data-text="timeline.planLabel"></span></li>
@@ -279,6 +368,7 @@
         </figure>
         <details class="rp-more">
           <summary>Read more: <span data-text="timeline.tableTitle"></span></summary>
+          <p data-text="timeline.intro"></p>
           <div class="rp-table-wrap">
             <table class="rp-table">
               <thead><tr><th scope="col">When</th><th scope="col" data-text="timeline.planLabel"></th><th scope="col" data-text="timeline.ownLabel"></th></tr></thead>
@@ -289,11 +379,16 @@
 
         <!-- Interest saved, and what a little more a month would do. -->
         <div class="rp-pair">
-          <div class="card rp-saved" id="rp-saved">
-            <p class="rp-label" data-text="saved.title"></p>
-            <p class="big-number rp-amount" data-text="saved.amount"></p>
-            <p data-text="saved.text"></p>
-          </div>
+          <details class="source fold rp-saved" id="rp-saved">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M48 52V40"/><use href="#logo-leaves" x="34" y="0" width="28" height="46"/><path class="fill-sky-deep" d="M28 48h40l-6 22H34z"/></svg>
+              <span class="fold-words">
+                <span class="fold-question" data-text="saved.title"></span>
+                <span class="big-number rp-amount" data-text="saved.amount"></span>
+              </span>
+            </summary>
+            <div class="source-body"><p data-text="saved.text"></p></div>
+          </details>
           <div class="card rp-boost" id="rp-boost">
             <p class="rp-label" data-text="boost.title"></p>
             <p data-text="boost.text"></p>
@@ -309,22 +404,60 @@
         <div class="rp-pair">
 
           <div class="card rp-give" id="rp-purify">
-            <p class="rp-label" data-text="purification.title"></p>
-            <p class="big-number rp-amount rp-amber" data-text="purification.amount"></p>
-            <p data-text="purification.text"></p>
-            <ul class="rp-rows" id="rp-purify-rows"></ul>
-            <p class="rp-small" data-text="purification.epf"></p>
+            <div class="rp-give-top">
+              <div>
+                <h2 class="rp-label" data-text="purification.title"></h2>
+                <p class="big-number rp-amount rp-amber" data-text="purification.amount"></p>
+              </div>
+              <!-- Coins put into someone else's hand. -->
+              <svg class="art rp-give-art" viewBox="0 0 120 100" aria-hidden="true">
+                <path class="line-sleeve" d="M116 18H98"/>
+                <path class="line-forearm" d="M96 18H72"/>
+                <circle class="fill-gold" cx="60" cy="44" r="12"/><circle class="fill-sun" cx="60" cy="42" r="11"/>
+                <circle class="fill-gold" cx="44" cy="62" r="12"/><circle class="fill-sun" cx="44" cy="60" r="11"/>
+                <path class="line-arm-sky rp-wide" d="M4 88h20"/>
+                <path class="fill-skin-2" d="M24 80h12q6 6 16 6h20q8-4 10 2 0 10-14 10H24z"/>
+              </svg>
+            </div>
+            <details class="source rp-fold" id="rp-purify-more">
+              <summary>What it is, and where it comes from</summary>
+              <div class="source-body">
+                <p data-text="purification.text"></p>
+                <ul class="rp-rows" id="rp-purify-rows"></ul>
+                <p class="rp-small" data-text="purification.epf"></p>
+              </div>
+            </details>
             <a class="rp-link" id="rp-purify-link" href="/interest-to-give-away/"></a>
           </div>
 
           <div class="card rp-give" id="rp-zakat">
-            <p class="rp-label" data-text="zakat.title"></p>
-            <p class="big-number rp-amount rp-sky" data-text="zakat.amount"></p>
-            <p data-text="zakat.text"></p>
-            <ul class="rp-rows" id="rp-zakat-rows"></ul>
-            <details class="rp-more">
-              <summary>Read more: what this estimate counts</summary>
-              <ul class="rp-notes" id="rp-zakat-notes"></ul>
+            <div class="rp-give-top">
+              <div>
+                <h2 class="rp-label" data-text="zakat.title"></h2>
+                <p class="big-number rp-amount rp-sky" data-text="zakat.amount"></p>
+              </div>
+              <!-- Savings on a scale, against the nisab weight. -->
+              <svg class="art rp-give-art" viewBox="0 0 120 100" aria-hidden="true">
+                <path class="line-pole" d="M60 14v76M18 24L102 14"/>
+                <path class="fill-sky-ink" d="M38 88h44v8H38z"/>
+                <path class="line-string" d="M18 24L4 58M18 24l14 34M102 14L88 44M102 14l14 30"/>
+                <path class="fill-sky" d="M0 58h36q-4 14-18 14T0 58zM84 44h36q-4 14-18 14T84 44z"/>
+                <circle class="fill-gold" cx="11" cy="51" r="7"/><circle class="fill-sun" cx="24" cy="51" r="7"/><circle class="fill-gold" cx="18" cy="41" r="7"/>
+                <path class="fill-steel-light" d="M94 44l3-13h10l3 13z"/>
+              </svg>
+            </div>
+            <details class="source rp-fold" id="rp-zakat-more">
+              <summary>How it is worked out</summary>
+              <div class="source-body">
+                <p data-text="zakat.text"></p>
+                <ul class="rp-rows" id="rp-zakat-rows"></ul>
+              </div>
+            </details>
+            <details class="source rp-fold">
+              <summary>What this estimate counts</summary>
+              <div class="source-body">
+                <ul class="rp-notes" id="rp-zakat-notes"></ul>
+              </div>
             </details>
             <a class="rp-link" id="rp-zakat-link" href="/zakat-calculator/"></a>
           </div>
@@ -345,7 +478,7 @@
     </section>
 
 
-    <!-- YOUR NEXT 3 STEPS, each with its date. -->
+    <!-- YOUR NEXT 3 STEPS: the date and the step; a tap shows how. -->
     <section class="section rp-steps-section">
       <div class="wrap">
         <h2 data-text="steps.title"></h2>
@@ -392,9 +525,24 @@
   <section class="section" id="rp-empty" hidden>
     <div class="wrap">
       <div class="card rp-gate-card">
-        <p class="eyebrow">Loan &amp; Riba Free Plan</p>
+        <!-- From the result on a phone to the plan on the wall. -->
+        <svg class="art rp-gate-art" viewBox="0 0 240 180" aria-hidden="true">
+          <path class="fill-sky-soft" d="M0 0h240v180H0z"/>
+          <rect class="fill-ink" x="28" y="26" width="70" height="128" rx="12"/>
+          <rect class="fill-white" x="35" y="37" width="56" height="102" rx="4"/>
+          <path class="fill-ink" d="M43 48h28v10H43z"/>
+          <path class="fill-red" d="M43 68h30v8H43z"/>
+          <path class="fill-gold" d="M73 68h10v8H73z"/>
+          <path class="line-bill" d="M44 92h36M44 106h24M44 120h30"/>
+          <path class="line-go" d="M110 90h22M124 80l10 10-10 10"/>
+          <path class="line-ink" d="M184 40l-18 14M184 40l18 14"/>
+          <circle class="fill-ink" cx="184" cy="40" r="4"/>
+          <rect class="fill-white" x="146" y="52" width="76" height="82" rx="8"/>
+          <path class="fill-sky-deep" d="M154 52h60a8 8 0 0 1 8 8v14h-76V60a8 8 0 0 1 8-8z"/>
+          <path class="line-tick" d="M170 104l10 10 18-20"/>
+        </svg>
         <h1>Paste your result link</h1>
-        <p>Salaam! Your plan is made from your Riba Check answers, and we could not find them on this phone or browser. Paste the link of your result page here (the link from the form, or "Open my result again" in your PDF).</p>
+        <p>Salaam! Your plan is made from your Riba Check answers, and we could not find them on this phone or browser.</p>
         <form class="rp-gate-form" id="rp-paste-form" novalidate>
           <label for="rp-paste-input">Your result link</label>
           <div class="rp-gate-row">
@@ -403,7 +551,7 @@
           </div>
           <p class="rp-gate-status" id="rp-paste-status" role="alert"></p>
         </form>
-        <p class="meta">Can't find your link? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> or <a href="https://wa.me/919440013753">WhatsApp 9440013753</a>, and we will help.</p>
+        <p class="meta">It is the link from the form, or "Open my result again" in your PDF. Can't find it? Write to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> or <a href="https://wa.me/919440013753">WhatsApp 9440013753</a>, and we will help.</p>
       </div>
     </div>
   </section>

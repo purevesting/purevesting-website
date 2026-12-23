@@ -2325,6 +2325,12 @@ decision only he can make.
       23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish". They
       are live, and ticked in REDESIGN.md.
 
+- [ ] **55. The Riba Check and sign-up pages in the new look: say yes or no
+      (added 23 Dec).** Five pages: /riba-check/, /result/, /plan/, /join/
+      and /newsletter/. They wait on the branch `redesign-group-3`. Look at
+      the before and after pictures in the chat, then say "publish" or say
+      what to change.
+
 ---
 
 ## 0a. Show the map — how to switch it on

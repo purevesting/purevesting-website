@@ -207,7 +207,7 @@
 
 <main>
   <!-- ============================================================
-       THE RIBA CHECK, ₹49. Shows on: /riba-check/.
+       THE RIBA CHECK, ₹49. Shows on: /riba-check/ (redrawn 23 Dec 2026).
        The page shows the report itself: an example person's result, with
        the same words and figures the real tools give for the made-up
        person in README.md ("The test link"), worked out on 22 Dec 2026. If
@@ -219,106 +219,194 @@
        Works without JavaScript (only the phone bar needs it).
        ============================================================ -->
 
-  <!-- 1. THE TOP: the question, the button, and the example report. -->
+  <!-- THE LOGO'S THREE LEAVES, once: the plant below is a copy. Draws
+       nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+    <symbol id="logo-leaves" viewBox="336 121 592 984">
+      <g transform="translate(0,1254) scale(0.1,-0.1)">
+      <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+      <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+      <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+      </g>
+      </symbol>
+  </svg>
+
+  <!-- 1. THE TOP: the question, the button, and a family leaning over the
+       example report. -->
   <section class="rck-top">
     <div class="wrap">
 
       <div class="rck-words">
         <p class="eyebrow room-link"><a href="/riba/">Loans &amp; riba</a></p>
         <h1>How much riba is <span>in your money?</span></h1>
-        <p class="rck-lead">The Riba Check adds up the interest you pay and receive in a year, and shows you where it comes from.</p>
+        <p class="rck-lead">See the interest you pay and receive in a year, and where it comes from.</p>
         <a class="button rck-button" href="https://topmate.io/purevesting/2462333" target="_blank" rel="noopener">Get my Riba Check — ₹49</a>
         <p class="rck-under-button">One payment. Your report opens on your phone, with a PDF to keep.</p>
       </div>
 
-      <figure class="rck-report">
-        <div class="rck-report-head"><p>Riba Check report</p><span class="rck-example">Example</span></div>
-        <p class="rck-label">Your riba in a year</p>
-        <p class="rck-total">₹1,78,822</p>
-        <p class="rck-share">24.8% of your yearly salary</p>
-        <div class="rck-split" aria-hidden="true"><span></span><span></span></div>
-        <dl class="rck-money">
-          <div><dt><span class="rck-dot" aria-hidden="true"></span>You pay</dt><dd>₹1,52,177</dd></div>
-          <div class="is-amber"><dt><span class="rck-dot" aria-hidden="true"></span>You receive</dt><dd>₹26,645</dd></div>
-        </dl>
-        <ul class="rck-rows">
-          <li>Loans <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
-          <li>Savings <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
-          <li>Investments <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</span></li>
-          <li class="is-amber">Insurance <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Scholars differ</span></li>
-          <li class="is-amber">Salary <span class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Scholars differ</span></li>
-        </ul>
-        <figcaption>A made-up person with a ₹60,000 salary and 5 loans. Your report is made from your own answers.</figcaption>
-      </figure>
+      <div class="rck-show">
 
+        <!-- The family, leaning on the report's top edge: the mother points
+             at the number. -->
+        <svg class="art rck-family" viewBox="0 0 360 124" aria-hidden="true">
+          <!-- the mother -->
+          <path class="fill-green" d="M58 124V102q0-28 30-30h40q30 2 30 30v22z"/>
+          <path class="fill-white" d="M78 50q0-34 30-34t30 34q0 20 12 48-18 14-42 12T66 98q12-24 12-48z"/>
+          <path class="fill-skin-2" d="M92 50q0-20 17-20t17 20-17 23-17-23z"/>
+          <!-- the father -->
+          <path class="fill-sky-deep" d="M194 124V98q0-28 30-30h36q30 2 30 30v26z"/>
+          <path class="fill-skin" d="M231 56h22v16q-11 8-22 0z"/>
+          <circle class="fill-skin" cx="242" cy="40" r="24"/>
+          <path class="fill-hair" d="M218 40q-3-30 24-30t25 30q-6-13-17-15-14 6-32 15z"/>
+          <path class="fill-hair" d="M219 43q4 6 6 8 17 8 34 0 3-3 7-9 2 25-24 26-24-2-23-25z"/>
+          <!-- the child, only as tall as the edge -->
+          <circle class="fill-skin" cx="324" cy="103" r="19"/>
+          <path class="fill-hair" d="M305 105q-5-25 19-25t20 23q-11 0-23-6-4 7-16 8z"/>
+          <!-- arms and hands, over the edge -->
+          <path class="line-arm-green" d="M74 108L98 128"/>
+          <path class="line-arm-green" d="M146 106L160 134"/>
+          <circle class="fill-skin-2" cx="102" cy="129" r="8"/>
+          <path class="fill-skin-2" d="M154 130l12-3 6 13q3 13-3 14t-6-10l-7-7z"/>
+          <path class="line-arm-sky" d="M206 106L222 127M280 106L268 127"/>
+          <circle class="fill-skin" cx="225" cy="128" r="8"/>
+          <circle class="fill-skin" cx="265" cy="128" r="8"/>
+          <circle class="fill-skin" cx="307" cy="125" r="6"/>
+          <circle class="fill-skin" cx="341" cy="125" r="6"/>
+        </svg>
+
+        <figure class="rck-report">
+          <div class="rck-report-head"><p>Riba Check report</p><span class="rck-example">Example</span></div>
+          <p class="rck-label">Your riba in a year</p>
+          <p class="rck-total">₹1,78,822</p>
+          <p class="rck-share">24.8% of your yearly salary</p>
+          <div class="rck-split" aria-hidden="true"><span></span><span></span></div>
+          <dl class="rck-money">
+            <div><dt><span class="rck-dot" aria-hidden="true"></span>You pay</dt><dd>₹1,52,177</dd></div>
+            <div class="is-amber"><dt><span class="rck-dot" aria-hidden="true"></span>You receive</dt><dd>₹26,645</dd></div>
+          </dl>
+
+          <!-- The five areas, drawn, in two groups. -->
+          <div class="rck-five">
+            <div class="rck-area-group">
+              <p class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Riba found</p>
+              <ul>
+                <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 8h48v56l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 8h48v13H24z"/><path class="line-red" d="M57 30L40 50"/><circle class="line-red" cx="40" cy="33" r="4"/><circle class="line-red" cx="57" cy="47" r="4"/></svg>Loans</li>
+                <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>Savings</li>
+                <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M48 52V40"/><use href="#logo-leaves" x="34" y="0" width="28" height="46"/><path class="fill-sky-deep" d="M28 48h40l-6 22H34z"/></svg>Investments</li>
+              </ul>
+            </div>
+            <div class="rck-area-group is-amber">
+              <p class="rck-pill"><span class="rck-dot" aria-hidden="true"></span>Scholars differ</p>
+              <ul>
+                <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-handle" d="M48 36v22a7 7 0 0 0 14 0"/><path class="fill-sky" d="M10 38a38 34 0 0 1 76 0z"/><path class="fill-sky-ink" d="M35 38q0-28 13-34 13 6 13 34z"/></svg>Insurance</li>
+                <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="14" y="10" width="72" height="38" rx="5"/><rect class="fill-leaf" x="8" y="22" width="72" height="40" rx="5"/><circle class="fill-white" cx="44" cy="42" r="12"/><path class="line-rupee" d="M39 36h10M39 40h10M41 36q8 0 5 5t-5 3l6 6"/></svg>Salary</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>A made-up person with a ₹60,000 salary and 5 loans. Your report is made from your own answers.</figcaption>
+        </figure>
+
+      </div>
     </div>
   </section>
 
 
-  <!-- 2. FOUR PARTS OF THE REPORT, as they look in it. Same example person. -->
+  <!-- 2. FOUR MORE PARTS OF THE REPORT, one line each. A tap shows the part
+       as it looks in the report. Same example person. -->
   <section class="section rck-inside">
     <div class="wrap">
       <h2>What else your report shows you</h2>
-      <ul class="rck-parts">
+      <div class="fold-list">
 
-        <li class="rck-part">
-          <div>
-            <div class="rck-part-top"><p class="rck-label">EMI pressure</p><span class="rck-pill is-amber"><span class="rck-dot" aria-hidden="true"></span>Medium</span></div>
-            <p class="rck-figure">33%</p>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M22 66q-14-32 14-44h24q28 12 14 44z"/><path class="fill-clay" d="M34 6h28l-7 14H41z"/><path class="line-clay" d="M38 21h20"/><path class="line-white" d="M40 39h15M40 48h12M40 57h15"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">How heavy your EMIs are</span>
+              <span class="fold-answer">Here: 33%, medium</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>The share of your salary that goes to loans every month.</p>
             <div class="rck-meter" aria-hidden="true"><span></span></div>
             <p class="rck-small">₹19,500 of a ₹60,000 monthly salary goes to loan payments.</p>
           </div>
-          <h3>How heavy your EMIs are</h3>
-          <p>The share of your salary that goes to loans every month.</p>
-        </li>
+        </details>
 
-        <li class="rck-part">
-          <div class="rck-part-save">
-            <p class="rck-label">Interest you could save</p>
-            <p class="rck-figure">₹10,20,425</p>
-            <p class="rck-small">By putting ₹7,750 a month of free money on the costliest loan first, over the life of the loans.</p>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-gold" cx="48" cy="38" r="31"/><circle class="fill-sun" cx="48" cy="36" r="29"/><g transform="translate(47 34) scale(2.6)"><path class="line-coin" d="M-5-5h10M-5-1h10M-3-5q8 0 5 5t-5 3l6 6"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">Interest you could save</span>
+              <span class="fold-answer">Here: ₹10,20,425</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>One big number to act on: the interest you could stop paying, or the riba you have to give away.</p>
+            <p>Here: by putting ₹7,750 a month of free money on the costliest loan first, over the life of the loans.</p>
           </div>
-          <h3>One big number to act on</h3>
-          <p>The interest you could stop paying, or the riba you have to give away.</p>
-        </li>
+        </details>
 
-        <li class="rck-part">
-          <div class="rck-part-differ">
-            <ul>
-              <li><strong>EPF</strong> <span class="rck-small">₹4,50,000 balance, about ₹37,125 interest a year</span></li>
-              <li><strong>Term insurance</strong> <span class="rck-small">₹12,000 premium a year</span></li>
-              <li><strong>Chit fund</strong> <span class="rck-small">₹2,000 a month</span></li>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Where scholars differ</span>
+              <span class="fold-answer">Never mixed into your total</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Shown on its own, so you know what to ask.</p>
+            <ul class="rck-differ">
+              <li><strong>EPF</strong> ₹4,50,000 balance, about ₹37,125 interest a year</li>
+              <li><strong>Term insurance</strong> ₹12,000 premium a year</li>
+              <li><strong>Chit fund</strong> ₹2,000 a month</li>
             </ul>
           </div>
-          <h3>Where scholars differ</h3>
-          <p>Shown on its own and never mixed into your total, so you know what to ask.</p>
-        </li>
+        </details>
 
-        <li class="rck-part">
-          <div class="rck-part-steps">
-            <ol>
-              <li><span class="rck-num" aria-hidden="true">1</span><div>Stop adding to your credit card <span class="rck-small">Every new spend adds interest at about 42% a year.</span></div></li>
-              <li><span class="rck-num" aria-hidden="true">2</span><div>Close your costliest loan first <span class="rck-small">Put ₹7,750 a month on your credit card.</span></div></li>
-              <li><span class="rck-num" aria-hidden="true">3</span><div>Give away the interest you receive <span class="rck-small">About ₹26,645 a year.</span></div></li>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-leaf" d="M8 50h26v18H8z"/><path class="fill-green" d="M34 34h26v34H34z"/><path class="fill-sky-deep" d="M60 18h26v50H60z"/><path class="line-ink" d="M73 18V3"/><path class="fill-sun" d="M73 2l17 5-17 6z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">3 steps you can take today</span>
+              <span class="fold-answer">Picked from your own answers</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>With your own amounts. Here:</p>
+            <ol class="rck-today">
+              <li><span class="rck-num" aria-hidden="true">1</span><div><strong>Stop adding to your credit card</strong> Every new spend adds interest at about 42% a year.</div></li>
+              <li><span class="rck-num" aria-hidden="true">2</span><div><strong>Close your costliest loan first</strong> Put ₹7,750 a month on your credit card.</div></li>
+              <li><span class="rck-num" aria-hidden="true">3</span><div><strong>Give away the interest you receive</strong> About ₹26,645 a year.</div></li>
             </ol>
           </div>
-          <h3>3 steps you can take today</h3>
-          <p>Picked from your own answers, with your own amounts.</p>
-        </li>
+        </details>
 
-      </ul>
+      </div>
     </div>
   </section>
 
 
-  <!-- 3. THE PDF: a picture of its first page (the same example person). -->
+  <!-- 3. HOW IT WORKS: three steps, then the PDF (a picture of its first
+       page, the same example person). -->
   <section class="section band">
-    <div class="wrap rck-pdf">
+    <div class="wrap rck-how">
       <div>
-        <h2>A report you can keep</h2>
-        <p>Download it as a 2-page PDF. The first page is your result. The second shows how your numbers were worked out, line by line. This picture is the same example.</p>
+        <h2>How it works</h2>
+        <ol class="rck-steps">
+          <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="2" width="40" height="68" rx="8"/><rect class="fill-white" x="33" y="9" width="30" height="52" rx="3"/><circle class="fill-sun" cx="48" cy="30" r="12"/><g transform="translate(47.5 29.5) scale(1)"><path class="line-coin" d="M-5-5h10M-5-1h10M-3-5q8 0 5 5t-5 3l6 6"/></g><rect class="fill-green" x="37" y="48" width="22" height="8" rx="4"/></svg><div><strong>1. Pay ₹49</strong><p>On Topmate, our payment page.</p></div></li>
+          <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="22" y="6" width="52" height="62" rx="6"/><rect class="fill-white" x="28" y="14" width="40" height="48" rx="3"/><rect class="fill-sun" x="38" y="2" width="20" height="12" rx="4"/><path class="line-tick-small" d="M33 28l4 4 6-7M33 46l4 4 6-7"/><path class="line-bill" d="M49 30h12M49 48h12"/></svg><div><strong>2. Fill in the form</strong><p>Your salary, loans, savings, investments and insurance.</p></div></li>
+          <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="2" width="40" height="68" rx="8"/><rect class="fill-white" x="33" y="9" width="30" height="52" rx="3"/><path class="fill-ink" d="M38 16h16v6H38z"/><path class="fill-red" d="M38 28h15v5H38z"/><path class="fill-gold" d="M53 28h5v5h-5z"/><path class="line-bill" d="M39 42h18M39 51h12"/></svg><div><strong>3. See your report</strong><p>It opens on your phone right after the form.</p></div></li>
+        </ol>
       </div>
-      <img src="/assets/img/riba-check-report.webp" width="1000" height="1415" loading="lazy" decoding="async" alt="The first page of an example Riba Check PDF: riba paid and received in a year, EMI pressure, the five areas, where scholars differ, and three steps.">
+      <div class="rck-pdf">
+        <img src="/assets/img/riba-check-report.webp" width="1000" height="1415" loading="lazy" decoding="async" alt="The first page of an example Riba Check PDF: riba paid and received in a year, EMI pressure, the five areas, where scholars differ, and three steps.">
+        <div>
+          <h3>A 2-page PDF you can keep</h3>
+          <p>Page 1 is your result. Page 2 shows how your numbers were worked out, line by line.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -326,26 +414,42 @@
   <section class="section">
     <div class="wrap">
 
-      <!-- 4. HOW IT WORKS: three steps. -->
-      <h2>How it works</h2>
-      <ol class="rck-steps">
-        <li><span class="rck-num" aria-hidden="true">1</span><div><strong>Pay ₹49</strong><p>On Topmate, our payment page.</p></div></li>
-        <li><span class="rck-num" aria-hidden="true">2</span><div><strong>Fill in the form</strong><p>Your salary, loans, savings, investments and insurance.</p></div></li>
-        <li><span class="rck-num" aria-hidden="true">3</span><div><strong>See your report</strong><p>It opens on your phone right after the form.</p></div></li>
-      </ol>
-
-      <!-- 5. SHORT ANSWERS to what people ask before paying. How answers are
+      <!-- 4. SHORT ANSWERS to what people ask before paying. How answers are
            kept is said only on /privacy/ (MAS, 22 Dec 2026): link, don't
            repeat it. -->
       <h2>Before you start</h2>
-      <dl class="rck-questions">
-        <div><dt>Will you ask for my bank details?</dt><dd>No. We never ask for PAN, Aadhaar, account or card numbers, or statements. <a href="/privacy/#riba-check">How we treat your answers</a></dd></div>
-        <div><dt>What if I don't know an exact number?</dt><dd>Your best estimate is fine. If you don't know an interest rate, the report uses a typical one and tells you.</dd></div>
-        <div><dt>What if I have no loans?</dt><dd>It still checks your savings, investments, insurance and salary. Interest a bank pays you counts too.</dd></div>
-        <div><dt>Does it tell me what is halal?</dt><dd>It works out the interest from your numbers. Where scholars differ, it says so and leaves that question for a scholar you trust.</dd></div>
-      </dl>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-lock" d="M33 32V22a15 15 0 0 1 30 0v10"/><rect class="fill-sun" x="22" y="30" width="52" height="38" rx="8"/><circle class="fill-ink" cx="48" cy="46" r="5"/><path class="line-ink" d="M48 48v8"/></svg>
+            <span class="fold-words"><span class="fold-question">Will you ask for my bank details?</span><span class="fold-answer">No</span></span>
+          </summary>
+          <div class="source-body"><p>We never ask for PAN, Aadhaar, account or card numbers, or statements. <a href="/privacy/#riba-check">How we treat your answers</a></p></div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="8" width="50" height="58" rx="5"/><path class="line-bill" d="M24 22h28M24 34h18"/><path class="line-go" d="M24 52q6-8 12 0t12 0"/><path class="fill-sun" d="M56 44l22-30 10 8-22 30-12 5z"/><path class="fill-ink" d="M56 44l10 8-12 5z"/></svg>
+            <span class="fold-words"><span class="fold-question">What if I don't know an exact number?</span><span class="fold-answer">Your best estimate is fine</span></span>
+          </summary>
+          <div class="source-body"><p>If you don't know an interest rate, the report uses a typical one and tells you.</p></div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="fold-words"><span class="fold-question">What if I have no loans?</span><span class="fold-answer">It still checks the rest</span></span>
+          </summary>
+          <div class="source-body"><p>Your savings, investments, insurance and salary. Interest a bank pays you counts too.</p></div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+            <span class="fold-words"><span class="fold-question">Does it tell me what is halal?</span><span class="fold-answer">It works out the interest</span></span>
+          </summary>
+          <div class="source-body"><p>From your numbers. Where scholars differ, it says so and leaves that question for a scholar you trust.</p></div>
+        </details>
+      </div>
 
-      <!-- 6. THE LAST BOX: the same button, and what comes next (no price:
+      <!-- 5. THE LAST BOX: the same button, and what comes next (no price:
            the result page shows it). -->
       <div class="rck-last">
         <h2>See your own number</h2>
