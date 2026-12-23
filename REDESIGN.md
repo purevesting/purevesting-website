@@ -21,8 +21,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
 - [x] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
 - [x] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
-- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages have theirs. Still to draw: the other pages' own.
-- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat pages use fewer of them. The other pages still have to.
+- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages and the sign-up pages have theirs. Still to draw: the other pages' own.
+- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check and sign-up pages use fewer of them. The other pages still have to.
 - [x] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
 - [x] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
 - [x] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)* **Decided:** both fonts stay (MAS, 23 Dec 2026).
@@ -65,11 +65,11 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 3. Riba Check and sign-up pages (5)
 
-- [ ] **Riba Check** `/riba-check/` — The top is all dark green, and the page is long for one simple offer.
-- [ ] **Riba Check result** `/result/` — 9 phone screens of boxes that look alike, with a dark green box in the middle.
-- [ ] **Loan & Riba Free Plan** `/plan/` — Without a link it is only a plain box asking to paste one. *(The filled-in plan was not checked.)*
-- [ ] **Join** `/join/` — Almost empty: no face, no picture of the guide, no reason to trust. *(The sign-up box did not load in this check.)*
-- [ ] **Newsletter** `/newsletter/` — Tells you about the email but never shows one. *(The sign-up box did not load in this check.)*
+- [x] **Riba Check** `/riba-check/` — The top is all dark green, and the page is long for one simple offer. **Done: a family looks at the example report, and the rest opens with a tap. Live since 23 Dec 2026.**
+- [x] **Riba Check result** `/result/` — 9 phone screens of boxes that look alike, with a dark green box in the middle. **Done: the total first, the EMIs as a sack someone carries, and one line for each area. Live since 23 Dec 2026.**
+- [x] **Loan & Riba Free Plan** `/plan/` — Without a link it is only a plain box asking to paste one. *(The filled-in plan was not checked.)* **Done: a wall calendar with the loan-free month, and the loans as lines you tap. The filled-in plan was checked and redrawn too. Live since 23 Dec 2026.**
+- [x] **Join** `/join/` — Almost empty: no face, no picture of the guide, no reason to trust. *(The sign-up box did not load in this check.)* **Done: an envelope with the free guide coming out and MAS's photo as its stamp. Live since 23 Dec 2026.**
+- [x] **Newsletter** `/newsletter/` — Tells you about the email but never shows one. *(The sign-up box did not load in this check.)* **Done: an example email, marked as an example, coming out of its envelope. Live since 23 Dec 2026.**
 
 ### 4. Calculators (6)
 
