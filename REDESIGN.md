@@ -21,8 +21,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
 - [x] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
 - [x] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
-- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages and the sign-up pages have theirs. Still to draw: the other pages' own.
-- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check and sign-up pages use fewer of them. The other pages still have to.
+- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages, the sign-up pages and the calculators have theirs. Still to draw: the other pages' own.
+- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check, sign-up and calculator pages use fewer of them. The other pages still have to.
 - [x] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
 - [x] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
 - [x] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)* **Decided:** both fonts stay (MAS, 23 Dec 2026).
@@ -73,12 +73,12 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 4. Calculators (6)
 
-- [ ] **Tools (list)** `/tools/` — Nine small boxes that look the same, so it is hard to pick one.
-- [ ] **Loan calculator** `/loan-calculator/` — Good drawing, but about a third of the text is very small, and many numbers fight for attention.
-- [ ] **Debt planner** `/debt-planner/` — Shows an empty form first; you see no example of the plan you will get.
-- [ ] **Interest to give away** `/interest-to-give-away/` — The sum is simple, but a long page of reading follows it.
-- [ ] **SIP calculator** `/sip-calculator/` — Controls are crowded at the top, and some buttons are too small.
-- [ ] **Purification calculator** `/purification-calculator/` — Asks a beginner for six hard numbers (in crores) before giving any help.
+- [x] **Tools (list)** `/tools/` — Nine small boxes that look the same, so it is hard to pick one. **Done: a street stall, and the tools in three groups, each with its own drawing. Live since 23 Dec 2026.**
+- [x] **Loan calculator** `/loan-calculator/` — Good drawing, but about a third of the text is very small, and many numbers fight for attention. **Done: one blue house for the loan, red ones for the interest; five numbers, the rest folded. Live since 23 Dec 2026.**
+- [x] **Debt planner** `/debt-planner/` — Shows an empty form first; you see no example of the plan you will get. **Done: an example plan, drawn, before anything is typed. Live since 23 Dec 2026.**
+- [x] **Interest to give away** `/interest-to-give-away/` — The sum is simple, but a long page of reading follows it. **Done: "All of it" as a drawing, and the reading folded. Live since 23 Dec 2026.**
+- [x] **SIP calculator** `/sip-calculator/` — Controls are crowded at the top, and some buttons are too small. **Done: three returns to tap, and a row of plants, one per year. Live since 23 Dec 2026.**
+- [x] **Purification calculator** `/purification-calculator/` — Asks a beginner for six hard numbers (in crores) before giving any help. **Done: three small pictures say why, the two easy boxes come first, and a link shows where to find the other four. Live since 23 Dec 2026.**
 
 ### 5. Stocks and funds (5)
 

@@ -2329,12 +2329,9 @@ decision only he can make.
       (added 23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "publish". The
       five pages are live, and ticked in REDESIGN.md.
 
-- [ ] **56. The six calculator pages in the new look: say yes or no (added
-      23 Dec).** /tools/, /loan-calculator/, /debt-planner/,
-      /interest-to-give-away/, /sip-calculator/ and
-      /purification-calculator/. They wait on the branch
-      `redesign-group-4`. Look at the before and after pictures in the
-      chat, then say "publish" or say what to change.
+- [x] ~~**56. The six calculator pages in the new look: say yes or no (added
+      23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish". The
+      six pages are live, and ticked in REDESIGN.md.
 
 ---
 
