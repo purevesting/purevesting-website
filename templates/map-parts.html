@@ -9,6 +9,10 @@
 {# THE TOP OF THE PAGE: what Google and a shared link show, the fonts and
    the stylesheet. "crumbs" is the path to the page: [[name, address], …]. #}
 {% macro head(title, description, url, first_day, last_day, crumbs, pv_answer) %}
+{% if not show_the_map %}
+<!-- Hidden for now: not for Google. See SHOW_THE_MAP in scripts/build_site.py. -->
+<meta name="robots" content="noindex">
+{% endif %}
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="https://purevesting.com{{ url }}">

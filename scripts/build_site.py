@@ -193,13 +193,20 @@ ASKED_YOUTUBE = re.compile(
     r"^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/)|youtu\.be/)"
     r"([A-Za-z0-9_-]{11})(?:[&?#/].*)?$")
 
+# SHOW THE MAP? False: the map's pages (everything under /map/) are published,
+# but marked noindex, and left out of sitemap.xml and of the search box. Only
+# somebody who types the address finds them. True: all of that is switched on.
+# The menu, two tiles and the app's saved pages are not here: TODO.md, "Show
+# the map", has every step. (MAS, 23 Dec 2026)
+SHOW_THE_MAP = False
+
 # THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
 PLACES_FILE = "data/places.csv"
 PLACES_BY_CITY = "data/places.csv, by city"     # the same file, one item for each city
 PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "state", "city", "area", "address",
                   "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
                   "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge", "checked_on",
-                  "checked_how", "found_on", "sources", "private_notes", "hidden"]
+                  "checked_how", "found_on", "sources", "hidden"]
 # THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
 # False: the map pages show a plain link to /ask/ instead. Turn it to True
 # only when the helper is set up (TODO.md, section 0, item 46, part F).
@@ -382,6 +389,7 @@ def jinja_environment():
         keep_trailing_newline=True,
     )
     environment.globals["map_forms_key"] = map_forms_key()     # every template may ask "are the forms on?"
+    environment.globals["show_the_map"] = SHOW_THE_MAP      # the map's templates ask for it
     return environment, jinja2
 
 
@@ -654,7 +662,6 @@ def asked_rooms(rows):
 #
 # What each column means is in README.md, "How to add a place". A "|" in a
 # cell starts a new paragraph. The badge is set by scripts/check_places.py.
-# The column private_notes is never given to a template.
 # ==========================================================================
 
 def map_forms_key():
@@ -774,7 +781,7 @@ def read_places():
             wrong.append('sources must be like: The branches https://… | News report, 18 July 2017 https://…')
 
         # The house rules, for every word a visitor will read.
-        shown = " ".join([row[c] for c in PLACES_COLUMNS if c not in ("private_notes", "sources", "website", "slug", "email")]
+        shown = " ".join([row[c] for c in PLACES_COLUMNS if c not in ("sources", "website", "slug", "email")]
                          + [source["label"] for source in sources or []])
         for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES):
             wrong.append(f'it names "{match.group(0)}". Say "scholars" instead.')
@@ -1268,6 +1275,8 @@ def work_out_answers(new_pages):
     for rel_path in sorted(new_pages):
         if rel_path == "_template.html":
             continue                       # the template is not a page
+        if rel_path.startswith("map/") and not SHOW_THE_MAP:
+            continue                       # the map is hidden for now
         found = read_answer_block(rel_path, new_pages[rel_path])
         if not found or PLACE_IS_HIDDEN in new_pages[rel_path]:
             continue                       # a hidden place is in no answer (step 3.2)
@@ -1281,7 +1290,8 @@ def work_out_answers(new_pages):
                       "room": found["room"], "words": found["words"]})
 
     #    Then one answer for each thing on the missing list (step 3.3).
-    pages.extend(missing_answers())
+    if SHOW_THE_MAP:
+        pages.extend(missing_answers())
 
     # 2. The old names of companies (data/stock-names.csv): {symbol: [[old name, note]]}.
     symbols = {symbol for _, symbol, _ in companies}

@@ -35,6 +35,7 @@
       with its line number.
   10. (Step 3.3) The missing list: data/missing.csv makes /map/missing/ and
       one search answer for each line; a wrong line stops everything.
+  11. SHOW_THE_MAP: off hides the map's pages, on shows them.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
    never touched. The page maker ends a normal run by running the checker on
    that small copy, whose pages are bare on purpose, so these tests read the
@@ -139,6 +140,15 @@ const ASKED_HEADER = 'slug,question,short_answer,sign,room,full_answer,links,dat
 // The header line of data/places.csv (step 3.1). A small site starts with no place.
 const PLACES_HEADER = fs.readFileSync(path.join(SITE, 'data', 'places.csv'), 'utf8').split(/\r?\n/)[0] + '\n';
 
+// SHOW_THE_MAP in scripts/build_site.py hides or shows the map. A small site
+// always starts with it on, so these tests pass whichever way MAS has it.
+function setTheMap(folder, on) {
+  const script = path.join(folder, 'scripts', 'build_site.py');
+  const text = fs.readFileSync(script, 'utf8');
+  assert.match(text, /^SHOW_THE_MAP = (True|False)$/m);
+  fs.writeFileSync(script, text.replace(/^SHOW_THE_MAP = (True|False)$/m, 'SHOW_THE_MAP = ' + (on ? 'True' : 'False')));
+}
+
 // Step 3.3: the header line of data/missing.csv, and one good line. A small
 // site starts with an empty list, which still makes /map/missing/.
 const MISSING_HEADER = 'slug,name,means,question,short_answer,room,search_words,true_today,meanwhile,meanwhile_link,checked_on,source_1,source_1_link,source_2,source_2_link\n';
@@ -153,6 +163,7 @@ function makeSite(pages, askedCsv = ASKED_HEADER, placesCsv = PLACES_HEADER, mis
     fs.mkdirSync(path.dirname(path.join(folder, rel)), { recursive: true });
     fs.copyFileSync(path.join(SITE, rel), path.join(folder, rel));
   });
+  setTheMap(folder, true);
   fs.mkdirSync(path.join(folder, 'data'), { recursive: true });
   fs.writeFileSync(path.join(folder, 'data', 'shariah-history.csv'), HISTORY);
   fs.writeFileSync(path.join(folder, 'data', 'stock-names.csv'), STOCK_NAMES);
@@ -633,7 +644,7 @@ function placeLine(change = {}) {
     slug: 'noor-society', name: 'Noor Credit Society', official_name: 'Noor Credit Society Ltd', type: 'cooperative',
     can_do: 'save; borrow', about: 'Members save here.', state: 'Telangana', city: 'Hyderabad', area: 'Malakpet',
     registration_number: 'TS/1', badge: 'Listed · not checked yet', found_on: '2026-12-20',
-    sources: 'Its own page https://example.org/noor', private_notes: 'SECRET-NOTE', ...change,
+    sources: 'Its own page https://example.org/noor', ...change,
   };
   return PLACES_HEADER.trim().split(',').map((column) => '"' + (place[column] || '').replace(/"/g, '""') + '"').join(',') + '\n';
 }
@@ -670,11 +681,8 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
 });
 
-test('the halal map: private notes reach no page and no search answer', () => {
-  const folder = mapSite(placeLine());
-  run(folder);
-  ['map/index.html', 'map/telangana/hyderabad/index.html', 'map/place/noor-society/index.html', ANSWERS]
-    .forEach((file) => assert.ok(!read(folder, file).includes('SECRET-NOTE'), file));
+test('the halal map: the real sheet has no private_notes column (this repo is public)', () => {
+  assert.ok(!PLACES_HEADER.includes('private_notes'));
 });
 
 test('the halal map: places and cities are in the search box answers, never with a "yes" sign', () => {
@@ -740,4 +748,40 @@ test('missing list: a wrong line stops everything, and is named with its line nu
     assert.match(result.out, message);
     assert.equal(fs.existsSync(path.join(folder, 'map')), false, 'nothing is written');
   });
+});
+
+
+/* 11. THE MAP, HIDDEN OR SHOWN (23 Dec 2026): SHOW_THE_MAP ================ */
+
+const MAP_PAGES = ['map/index.html', 'map/missing/index.html', 'map/telangana/hyderabad/index.html', 'map/place/noor-society/index.html'];
+const NOINDEX = '<meta name="robots" content="noindex">';
+
+test('the map switched off: its pages are made, but not for Google, the sitemap or the search box', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER + placeLine(), MISSING_HEADER + MISSING_LINE);
+  setTheMap(folder, false);
+  run(folder);
+  MAP_PAGES.forEach((page) => assert.equal(count(read(folder, page), NOINDEX), 1, page));
+  assert.ok(!read(folder, 'sitemap.xml').includes('/map/'));
+  assert.ok(!read(folder, ANSWERS).includes('/map/'));
+});
+
+test('the map switched on: all of that is there', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER + placeLine(), MISSING_HEADER + MISSING_LINE);
+  run(folder);
+  MAP_PAGES.forEach((page) => {
+    assert.equal(count(read(folder, page), NOINDEX), 0, page);
+    const address = '/' + page.replace('index.html', '');
+    assert.ok(read(folder, 'sitemap.xml').includes('https://purevesting.com' + address + '<'), address);
+    assert.ok(read(folder, ANSWERS).includes('"' + address + '"'), address);
+  });
+});
+
+test('the real site: while the map is off, no page outside map/ links to it, and the app does not save it', () => {
+  if (/^SHOW_THE_MAP = True$/m.test(fs.readFileSync(SCRIPT, 'utf8'))) return;     // shown: nothing to hide
+  const pages = fs.readdirSync(SITE, { recursive: true }).map(String).map((file) => file.split(path.sep).join('/'))
+    .filter((file) => file.endsWith('.html') && !/^(map|templates|node_modules|\.git)\//.test(file));
+  assert.ok(pages.length > 50, 'the pages were found');
+  // (sw.js too: /offline/ lists every page the app has saved.)
+  pages.concat('sw.js', 'sitemap.xml', 'assets/data/answers.json', 'assets/site.js', 'assets/app-prompts.js', 'manifest.json')
+    .forEach((file) => assert.ok(!/["'.]\/map\/|purevesting\.com\/map\//.test(read(SITE, file)), file + ' leads to the map'));
 });

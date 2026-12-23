@@ -12,7 +12,7 @@
 #}
 {% import "templates/map-parts.html" as parts %}
 {{ parts.head(title, description, url, found_iso, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, city_url], [name, url]], pv_answer) }}
-{% if hidden %}<meta name="robots" content="noindex">
+{% if hidden and show_the_map %}<meta name="robots" content="noindex">
 {% endif %}</head>
 
 <body>
