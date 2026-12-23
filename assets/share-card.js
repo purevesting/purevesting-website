@@ -808,8 +808,10 @@ if (typeof module !== 'undefined' && module.exports) {
   // An answer drawn as a picture (the instrument pages' two side-by-side
   // parts) carries its answer as plain sentences in data-share-text, so
   // the shared picture reads as sentences, not as a jumble of labels.
+  // An answer box with data-no-share gets no button (/interest-to-give-away/,
+  // where the box is not the page's main answer).
   function start() {
-    var box = document.querySelector('.answer');
+    var box = document.querySelector('.answer:not([data-no-share])');
     if (!box) return;
     addButton(box, function () {
       share({

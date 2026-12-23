@@ -325,7 +325,39 @@
              ends. -->
         <div class="answer-card debt-answer" id="answer">
           <p class="answer-label" id="debt-label">Your plan</p>
-          <p class="answer-line" id="debt-empty">Type your first loan above. Your plan shows here.</p>
+
+          <!-- BEFORE ANYTHING IS TYPED: an example plan, drawn. Three loans are
+               put down one by one, and the man walks on with nothing on his
+               head. The numbers are the example's under "Read more". It goes
+               away with the first loan typed (debt-page.js). -->
+          <div class="debt-start" id="debt-empty">
+            <p class="debt-start-tag">Example: 3 loans, ₹5,000 extra a month</p>
+            <p class="debt-start-big">Debt-free in <span class="big-number" data-src="src-debt-sum">22 months</span></p>
+            <svg class="art debt-road" viewBox="0 0 400 132" aria-hidden="true">
+              <path class="fill-green" d="M0 118h400v14H0z"/>
+              <path class="line-road" d="M8 125h384"/>
+              <!-- the three loans, put down: a small sack, a big one, a middle one -->
+              <path class="fill-clay" d="M32 118q-9-29 11-39h18q20 10 11 39z"/><path class="fill-clay" d="M40 66h24l-5 14H45z"/><path class="line-clay" d="M43 80h18"/>
+              <path class="fill-clay" d="M118 118q-14-44 16-56h34q30 12 16 56z"/><path class="fill-clay" d="M134 46h34l-8 17h-18z"/><path class="line-clay" d="M139 63h24"/>
+              <path class="fill-clay" d="M226 118q-10-33 12-44h24q22 11 12 44z"/><path class="fill-clay" d="M236 60h28l-6 15h-16z"/><path class="line-clay" d="M240 75h20"/>
+              <path class="line-tick-white" d="M43 100l6 7 11-13M140 92l8 9 15-18M242 98l6 7 12-14"/>
+              <!-- the man, his arms free, on his way home -->
+              <path class="line-seat-leg" d="M326 88l-8 30M340 88l9 30"/>
+              <path class="fill-sky-deep" d="M313 94V62q0-15 15-15h10q15 0 15 15v32z"/>
+              <path class="line-arm-sky" d="M317 57L303 34M349 57l14-23"/>
+              <path class="line-forearm" d="M302 32l-3-14M364 32l3-14"/>
+              <path class="fill-skin" d="M327 38h12v11q-6 5-12 0z"/>
+              <circle class="fill-skin" cx="333" cy="28" r="14"/>
+              <path class="fill-hair" d="M319 28q-2-17 14-17t14 17q-4-7-10-8-7 5-18 8z"/>
+            </svg>
+            <ol class="debt-start-steps">
+              <li><strong>Credit card</strong> month 9</li>
+              <li><strong>Personal loan</strong> month 21</li>
+              <li><strong>Bike loan</strong> month 22</li>
+              <li><strong>Free</strong></li>
+            </ol>
+            <p class="answer-line">15 months sooner, and <span class="debt-red" data-src="src-debt-sum">₹52,781</span> less interest than paying only each loan's own payment.</p>
+          </div>
 
           <div class="debt-result" id="debt-result" hidden>
 
@@ -340,12 +372,15 @@
 
             <h2 class="debt-order-title" id="debt-order-title">Close them in this order</h2>
             <ol class="debt-order" id="debt-order"></ol>
-            <p class="answer-line">On the loan with the highest rate, each rupee you owe costs you the most every month.</p>
             <p class="answer-line debt-calm">Keep paying every loan on time. This page only shows the arithmetic.</p>
 
             <div class="debt-squares" id="debt-squares" role="img" aria-label=""></div>
             <p class="answer-line debt-squares-note" id="debt-squares-note"></p>
             <p class="answer-line" id="debt-interest-line"></p>
+            <details class="source debt-why">
+              <summary>Why this order?</summary>
+              <p class="source-body">On the loan with the highest rate, each rupee you owe costs you the most every month.</p>
+            </details>
           </div>
 
           <!-- SAVE · SHARE · WHAT NEXT, always in this order. Save keeps
@@ -421,10 +456,17 @@
   <section class="section reveal">
     <div class="wrap">
 
-      <details class="source zakat-method" id="more">
-        <summary>Read more: how the sum is done</summary>
-        <div class="source-body">
-
+      <!-- HOW THE SUM IS DONE, as a fold list (site.css, section 49, part 5). -->
+      <div class="fold-list">
+        <details class="source fold" id="more">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v64H24z"/><path class="fill-sky-deep" d="M24 4h48v12H24z"/><path class="line-bill" d="M32 26h20M32 36h32M32 46h14M32 56h22"/><path class="fill-sun" d="M50 41h16v10H50z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">How the sum is done</span>
+              <span class="fold-answer">And what is not in it</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <h3>Every month, for every loan you still owe</h3>
           <ol>
             <li>The month's interest is added: what you owe × the yearly rate ÷ 12.</li>
@@ -432,24 +474,28 @@
             <li>The extra you typed, the payments of loans that are already closed, and any part of a payment that a loan did not need go to the open loan with the highest rate. If that loan closes, what is left goes to the loan with the next highest rate.</li>
           </ol>
           <p>This repeats until nothing is owed. Nothing is rounded on the way; only the figures on the screen are. If money is still owed after 600 months (50 years), the page says this does not end.</p>
-
+          <p><strong>Month 1.</strong> Month 1 is next month, and the dates count on from there. If your next payment is still due this month, every date will come a month sooner.</p>
           <h3>Where the extra goes</h3>
           <p>All of it goes to the loan with the highest rate, because on that loan each rupee you owe adds the most interest every month. Two loans with the same rate: the smaller one first.</p>
-
           <h3>Own payments only</h3>
           <p>The page also works out the same loans with no extra, and with nothing passed on when a loan closes. The difference between the two is the "sooner" and the "less interest" you see. If the own payments alone never close a loan, the page says so and shows no "less interest" figure, because there is nothing to compare with.</p>
-
-          <h3>Month 1</h3>
-          <p>Month 1 is next month, and the dates count on from there. If your next payment is still due this month, every date will come a month sooner.</p>
-
           <h3>What is not in the sum</h3>
           <p>Fees, penalty charges, a rate that changes (a floating rate) and any charge for closing a loan early are not in the sum. Your lender's statement is the figure to trust for what you owe today.</p>
-
-          <h3>An example</h3>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M6 14q22-6 42 4 20-10 42-4v46q-22-6-42 4-20-10-42-4z"/><path class="fill-white" d="M12 16q18-4 34 5v36q-16-8-34-4zM84 16q-18-4-34 5v36q16-8 34-4z"/><path class="line-bill" d="M20 27h17M20 36h17M20 45h12M59 27h17M59 36h17M59 45h12"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The example, in full</span>
+              <span class="fold-answer">With and without the extra</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p data-src="src-debt-sum">A credit card with ₹60,000 owed at 42% a year, paying ₹3,000 a month. A personal loan with ₹2,00,000 at 16%, paying ₹7,000. A bike loan with ₹80,000 at 11%, paying ₹3,500. With ₹5,000 extra each month the card closes in month 9, the personal loan in month 21 and the bike loan in month 22: debt-free in 22 months, with ₹55,857 of interest still to pay. With only their own payments: 37 months and ₹1,08,638 of interest. That is 15 months sooner and ₹52,781 less interest. These are example numbers, not anyone's own.</p>
-
-        </div>
-      </details>
+          </div>
+        </details>
+      </div>
 
       <!-- THE RIBA CHECK BOX (22 Dec 2026): one calm line to /riba-check/.
            ?from=debt-planner tells the counter this page sent the visitor. Shows on: this page. -->

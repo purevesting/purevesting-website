@@ -211,7 +211,7 @@
 
 <main>
 
-  <section class="section calculator-page">
+  <section class="section calculator-page sip-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -242,16 +242,10 @@
           </div>
 
           <div class="calculator-fields calculator-rows">
-            <div class="calculator-row">
-              <label for="amount-box" id="amount-label">Monthly amount (₹)</label>
-              <input id="amount-box" type="number" value="5000" min="1" step="500" inputmode="numeric">
-            </div>
             <div class="calculator-pair">
               <div>
-                <label for="return-box">Return a year (%)</label>
-                <span class="calculator-tag" id="rate-tag">A past return</span>
-                <input id="return-box" type="number" value="5.52" min="0" max="50" step="0.01" inputmode="decimal" aria-describedby="rate-tag">
-                <input id="return-slider" type="range" value="5.5" min="1" max="30" step="0.5" aria-label="Return a year (%)">
+                <label for="amount-box" id="amount-label">Monthly amount (₹)</label>
+                <input id="amount-box" type="number" value="5000" min="1" step="500" inputmode="numeric">
               </div>
               <div>
                 <label for="years-box">Years</label>
@@ -266,28 +260,43 @@
                  buttons, the starting value of the "Return a year" box and
                  its slider, the answer, its chart and the table written out
                  below, and the index line in Sources at the bottom of the
-                 page (TODO.md, 0b). -->
+                 page (TODO.md, 0b).
+                 The box and its slider show only after a tap on "Your own
+                 guess" (23 Dec 2026): until then the button says the number. -->
             <div class="rate-picks">
+              <p class="rate-picks-title" id="rate-picks-label">Return a year <span>(last 5 years)</span></p>
               <div class="grid-switch" role="group" aria-labelledby="rate-picks-label">
-                <span class="rate-picks-label" id="rate-picks-label">Last 5 years, a year:</span>
-                <button type="button" class="switch-button" data-rate="5.52" aria-pressed="true">Nifty500 Shariah <span class="num">5.52%</span></button>
-                <button type="button" class="switch-button" data-rate="9.04" aria-pressed="false">Nifty 500 <span class="num">9.04%</span></button>
-                <button type="button" class="switch-button" data-rate="own" aria-pressed="false">Your own guess</button>
+                <button type="button" class="switch-button" data-rate="5.52" aria-pressed="true"><span class="num">5.52%</span> Nifty500 Shariah</button>
+                <button type="button" class="switch-button" data-rate="9.04" aria-pressed="false"><span class="num">9.04%</span> Nifty 500</button>
+                <button type="button" class="switch-button" data-rate="own" aria-pressed="false" aria-expanded="false" aria-controls="own-return"><span class="num">?</span> Your own guess</button>
               </div>
+              <div class="own-return" id="own-return" hidden>
+                <label for="return-box">Return a year (%)</label>
+                <input id="return-box" type="number" value="5.52" min="0" max="50" step="0.01" inputmode="decimal" aria-describedby="rate-tag">
+                <input id="return-slider" type="range" value="5.5" min="1" max="30" step="0.5" aria-label="Return a year (%)">
+              </div>
+              <p class="calculator-tag" id="rate-tag">A past return</p>
             </div>
             <p class="calculator-hint" id="hint-line" aria-live="polite"></p>
           </div>
 
         </div>
 
-        <!-- THE ANSWER, drawn: the value at the end, big, and one column
-             per year — what you put in, and what it grew by. -->
+        <!-- THE ANSWER, drawn: the value at the end, big, and one plant per
+             year. The clay pot is what you put in, the green is what it
+             grew by, both as tall as their share of the last year's value.
+             The leaves on top go away past 20 years: too narrow. -->
         <div class="calculator-answer" aria-live="polite">
           <div class="calculator-stat calculator-main">
             <span class="calculator-label" id="total-label">Estimated value after 10 years</span>
             <span class="calculator-value num" id="answer-total" data-src="none">₹8,02,071</span>
             <span class="calculator-words" id="answer-words">about ₹8.0 lakh</span>
           </div>
+          <div class="garden" id="garden" data-mode="sip">
+          <svg class="art garden-can" viewBox="0 0 84 64" aria-hidden="true">
+            <path class="line-can" d="M18 26Q4 28 6 42t18 12M22 24q14-18 28 0"/>
+            <path class="fill-green" d="M18 24h36l4 38H14z"/><path class="line-can" d="M55 48L72 22"/><path class="fill-green" d="M64 14l16 11-5 6-16-11z"/>
+          </svg>
           <div class="growth-chart" id="sip-chart" aria-hidden="true">
             <span class="growth-year"><span class="growth-gain" style="--h: 0.2"></span><span class="growth-put" style="--h: 7.5"></span></span>
             <span class="growth-year"><span class="growth-gain" style="--h: 0.9"></span><span class="growth-put" style="--h: 15"></span></span>
@@ -300,6 +309,7 @@
             <span class="growth-year"><span class="growth-gain" style="--h: 20"></span><span class="growth-put" style="--h: 67.3"></span></span>
             <span class="growth-year"><span class="growth-gain" style="--h: 25.2"></span><span class="growth-put" style="--h: 74.8"></span></span>
           </div>
+          </div>
           <p class="growth-axis" aria-hidden="true"><span>Year 1</span><span id="sip-chart-last-year">Year 10</span></p>
           <div class="calculator-split">
             <p><span class="calculator-label"><span class="key key-in"></span><span id="put-in-label">You put in</span></span>
@@ -311,9 +321,16 @@
 
       </div>
 
-      <details class="source" id="year-by-year">
-        <summary>Read more: year by year</summary>
-        <div class="source-body">
+      <div class="fold-list">
+        <details class="source fold" id="year-by-year">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Year by year</span>
+              <span class="fold-answer">Put in, and estimated value</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <div class="table-scroll table-compact">
             <table data-src="none">
               <caption class="visually-hidden">What the investment could be worth at the end of each year</caption>
@@ -338,21 +355,37 @@
               </tbody>
             </table>
           </div>
-        </div>
-      </details>
-
-      <details class="source">
-        <summary>Read more: how it is worked out</summary>
-        <div class="source-body">
-          <p>A SIP is treated as one payment at the start of every month,
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v64H24z"/><path class="fill-sky-deep" d="M24 4h48v12H24z"/><path class="line-bill" d="M32 26h20M32 36h32M32 46h14M32 56h22"/><path class="fill-sun" d="M50 41h16v10H50z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">How it is worked out</span>
+              <span class="fold-answer">And what is left out</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A SIP is treated as one payment at the start of every month,
              growing at the yearly return divided by twelve each month — the
              method most Indian SIP calculators use. A lump sum grows at the
              yearly return once a year.</p>
-          <p>Costs such as the fund's expense ratio, taken from your money
+            <p>Costs such as the fund's expense ratio, taken from your money
              every year, and any tax on gains are not taken off, so the real
              result is smaller. Real returns go up and down from year to
              year, and some years are negative.</p>
-          <p>A SIP is a way of buying, not a product: a standing instruction
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M8 52h22l-3 14H11zM37 52h22l-3 14H40zM66 52h22l-3 14H69z"/><path class="line-stem" d="M19 52v-8M48 52V36M77 52V24"/><path class="fill-leaf" d="M19 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM77 30Q62 29 63 12q14 1 14 18 0-17 14-18 1 17-14 18z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Is a SIP halal?</span>
+              <span class="fold-answer">It depends on the fund it buys</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>A SIP is a way of buying, not a product: a standing instruction
              to buy units of a fund every month. The Shariah question is about
              the fund it buys — India's six Shariah funds are
              <a href="/compare/shariah-mutual-funds/">compared side by side</a>.
@@ -360,8 +393,9 @@
              many investors give away: the
              <a href="/purification-calculator/">purification calculator</a>
              works it out.</p>
-        </div>
-      </details>
+          </div>
+        </details>
+      </div>
 
     </div>
   </section>
@@ -504,6 +538,7 @@
   var TAG_PAST = 'A past return';
   var TAG_OWN = 'Your own guess';
   var ownGuessButton = document.querySelector('[data-rate="own"]');
+  var ownReturn = document.getElementById('own-return');          // the box and its slider, for "Your own guess"
 
   // The line under the boxes: empty while every box is fine.
   var HINT_OK = '';
@@ -518,7 +553,10 @@
     for (var i = 0; i < returnButtons.length; i++) {
       returnButtons[i].setAttribute('aria-pressed', returnButtons[i] === chosen ? 'true' : 'false');
     }
-    if (returnTag) returnTag.textContent = chosen === ownGuessButton ? TAG_OWN : TAG_PAST;
+    var own = chosen === ownGuessButton;
+    if (returnTag) returnTag.textContent = own ? TAG_OWN : TAG_PAST;
+    if (ownReturn) ownReturn.hidden = !own;
+    ownGuessButton.setAttribute('aria-expanded', own ? 'true' : 'false');
   }
 
   // ₹ with Indian commas: 802071 → "₹8,02,071".
@@ -574,7 +612,10 @@
       columns += '<span class="growth-year"><span class="growth-gain" style="--h: ' + heightOf(value - putInSoFar) + '"></span>' +
                  '<span class="growth-put" style="--h: ' + heightOf(putInSoFar) + '"></span></span>';
     }
-    if (chart) chart.innerHTML = columns;
+    if (chart) {
+      chart.innerHTML = columns;
+      chart.classList.toggle('is-many', years > 20);   // no leaves on narrow columns
+    }
     var table = document.getElementById('year-rows');
     table.innerHTML = tableRows;
     if (window.makeFiguresTappable) window.makeFiguresTappable(table);   // site.js, part 3
@@ -614,6 +655,7 @@
       mode = nextMode;
       amountBox.value = amountForMode[mode];
       amountBox.step = mode === 'lump' ? 10000 : 500;
+      document.getElementById('garden').setAttribute('data-mode', mode);   // the watering can is for a monthly SIP
       show('amount-label', mode === 'lump' ? 'One-time amount (₹)' : 'Monthly amount (₹)');
       for (var k = 0; k < modeButtons.length; k++) {
         modeButtons[k].setAttribute('aria-pressed', modeButtons[k] === this ? 'true' : 'false');

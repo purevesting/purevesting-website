@@ -284,12 +284,58 @@
           </div>
           <button type="button" class="add-row" id="add-line">Add another line</button>
           <p class="step-help">Your numbers stay on this phone.</p>
+
+          <!-- HOW TO FIND THESE LINES, beside the boxes that need them: a small
+               bank statement in plain HTML, its interest lines marked in
+               gold. The four amounts are an example (the same four as the
+               test in tests/interest.test.js), not anyone's real figures. -->
+          <details class="source find-lines" id="find">
+            <summary>How do I find these lines?</summary>
+            <div class="source-body">
+              <p>Look for "Interest credited", "Int.Pd" or "Credit interest".
+                 Banks word it differently. Fixed and recurring deposits show
+                 their interest too.</p>
+      <div class="statement" role="img" aria-label="An example bank statement. Four lines say Interest credited: 412, 398, 455 and 431 rupees. Together they make 1,696 rupees.">
+        <p class="statement-head"><span>Date</span><span>Details</span><span>Credit</span></p>
+        <p class="statement-line"><span>05 Apr</span><span>UPI / grocery</span><span></span></p>
+        <p class="statement-line is-interest"><span>30 Jun</span><span>Interest credited</span><span>412.00</span></p>
+        <p class="statement-line"><span>01 Jul</span><span>Salary</span><span>…</span></p>
+        <p class="statement-line is-interest"><span>30 Sep</span><span>Int.Pd</span><span>398.00</span></p>
+        <p class="statement-line is-interest"><span>31 Dec</span><span>Credit interest</span><span>455.00</span></p>
+        <p class="statement-line is-interest"><span>31 Mar</span><span>Interest credited</span><span>431.00</span></p>
+        <p class="statement-sum"><span>Example total</span><span class="num" data-src="none">₹1,696</span></p>
+      </div>
+            </div>
+          </details>
         </form>
 
-        <!-- THE TOTAL: the answer card of section 34 (white, gold edge),
-             with Save · Share · What next, always in that order. -->
-        <div class="answer-card interest-answer" id="answer" tabindex="-1">
+        <!-- THE TOTAL: the answer card of section 34 (pale gold, gold edge),
+             with Save · Share · What next, always in that order. Before
+             anything is typed ("is-empty", taken away by interest-page.js) it
+             shows the answer in words, drawn: the interest leaves the bank
+             passbook and goes to a neighbour. -->
+        <div class="answer-card interest-answer is-empty" id="answer" tabindex="-1">
           <p class="answer-label">Interest to give away</p>
+          <div class="answer-start">
+            <p class="answer-start-words"><span class="big-number">All of it</span></p>
+            <svg class="art passbook" viewBox="0 0 400 150" aria-hidden="true">
+              <path class="fill-floor" d="M0 140h400v10H0z"/>
+              <!-- the bank passbook, open: the interest lines are gold -->
+              <path class="fill-sky-deep" d="M10 20h176v120H10z"/>
+              <path class="fill-white" d="M18 14q42-6 78 6v112q-36-12-78-6zM178 14q-42-6-78 6v112q36-12 78-6z"/>
+              <path class="line-bill" d="M30 34h50M30 50h40M30 82h50M30 98h34M114 34h50M114 66h40M114 82h50"/>
+              <path class="line-gold-thick" d="M32 66h46M32 114h46M116 50h46M116 98h46"/>
+              <!-- the way out -->
+              <path class="line-go" d="M204 84h46M238 70l14 14-14 14"/>
+              <!-- the bag, and the neighbour who takes it -->
+              <path class="fill-gold" d="M272 90q-12 32 4 38h28q16-6 4-38z"/><path class="fill-gold" d="M279 74h24l-7 13h-10z"/><path class="line-white" d="M277 89h28"/>
+              <path class="line-leg-ink" d="M338 112v30M358 112v30"/>
+              <path class="fill-green" d="M322 118V72q0-20 20-20h12q20 0 20 20v46z"/>
+              <path class="line-arm-green" d="M330 74l-20 22"/><circle class="fill-skin-2" cx="307" cy="98" r="7"/>
+              <path class="fill-skin-2" d="M341 42h14v13q-7 6-14 0z"/><circle class="fill-skin-2" cx="348" cy="28" r="17"/>
+              <path class="fill-white" d="M331 24q2-15 17-15t17 15z"/><path class="fill-hair" d="M332 32q16 10 32 0 0 14-16 14t-16-14z"/>
+            </svg>
+          </div>
           <p class="answer-amount" aria-live="polite" aria-atomic="true"><span class="big-number" id="interest-total">₹0</span></p>
           <p class="answer-line" id="interest-count">Type the amounts above.</p>
           <p class="answer-line not-zakat">This is not zakat and not sadaqah: you give it away to be rid of it, with no reward intended.</p>
@@ -324,40 +370,9 @@
 
 
   <!-- ============================================================
-       HOW TO FIND THESE LINES, AS A DRAWING: a small bank statement in
-       plain HTML, its interest lines marked in gold. The four amounts
-       are an example (the same four as the test in
-       tests/interest.test.js), not anyone's real figures.
-       ============================================================ -->
-
-  <section class="section reveal">
-    <div class="wrap">
-
-      <h2 id="find">How to find these lines</h2>
-
-      <div class="statement" role="img" aria-label="An example bank statement. Four lines say Interest credited: 412, 398, 455 and 431 rupees. Together they make 1,696 rupees.">
-        <p class="statement-head"><span>Date</span><span>Details</span><span>Credit</span></p>
-        <p class="statement-line"><span>05 Apr</span><span>UPI / grocery</span><span></span></p>
-        <p class="statement-line is-interest"><span>30 Jun</span><span>Interest credited</span><span>412.00</span></p>
-        <p class="statement-line"><span>01 Jul</span><span>Salary</span><span>…</span></p>
-        <p class="statement-line is-interest"><span>30 Sep</span><span>Int.Pd</span><span>398.00</span></p>
-        <p class="statement-line is-interest"><span>31 Dec</span><span>Credit interest</span><span>455.00</span></p>
-        <p class="statement-line is-interest"><span>31 Mar</span><span>Interest credited</span><span>431.00</span></p>
-        <p class="statement-sum"><span>Example total</span><span class="num" data-src="none">₹1,696</span></p>
-      </div>
-
-      <p class="after-cards">Banks word it differently: "Interest
-         credited", "Int.Pd", "Credit interest". Fixed and recurring
-         deposits show their interest too. Type each one as a line.</p>
-
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       WHERE THIS MONEY GOES: what scholars agree on, then the two views
-       in two cards of the same size (site.css, section 36: "views"),
-       then "Ask a scholar you trust".
+       WHERE THIS MONEY GOES: what scholars agree on, as two drawn parts
+       (site.css, section 49, part 4), then the two views in two cards of
+       the same size (section 36: "views"), then "Ask a scholar you trust".
        ============================================================ -->
 
   <section class="section band reveal">
@@ -365,95 +380,168 @@
 
       <h2 id="where">Where this money goes</h2>
 
-      <div class="card fatwa narrow-card">
-        <ul class="fatwa-answers">
-          <li><span class="sign sign-no" aria-hidden="true"></span><span>Not for your own use, not even bank charges</span></li>
-          <li><span class="sign sign-note" aria-hidden="true"></span><span>Given away, without hoping for reward</span></li>
-        </ul>
-        <details class="source">
-          <summary>What the fatwa says</summary>
-          <span class="source-body" data-src="src-interest-poor">
-            "The ruling pertaining to interest money is that it should be
+      <div class="answer answer-parts answer-rooms interest-where" data-no-share>
+        <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- your own steel cupboard, shut: the interest stays outside it -->
+              <rect class="fill-sky-ink" x="38" y="18" width="116" height="144" rx="8"/><path class="fill-sky-deep" d="M47 28h45v124H47zM100 28h45v124h-45z"/><path class="line-white" d="M85 82v18M107 82v18"/>
+              <path class="fill-gold" d="M214 104q-20 48 6 56h48q26-8 6-56z"/><path class="fill-gold" d="M224 80h40l-11 20h-18z"/><path class="line-white" d="M221 103h46"/>
+              <path class="line-cross" d="M172 98l24 24M196 98l-24 24"/>
+            </svg>
+          </div>
+          <p class="part-what">For your own use</p>
+          <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>No</p>
+          <p class="part-why">Not even bank charges.</p>
+        </div>
+        <div class="part">
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- one gives, one takes -->
+              <path class="line-leg-ink" d="M72 132v32M96 132v32M226 132v32M250 132v32"/>
+              <path class="fill-white" d="M52 140V88q0-24 24-24h16q24 0 24 24v52z"/>
+              <path class="fill-sky-deep" d="M206 140V88q0-24 24-24h16q24 0 24 24v52z"/>
+              <path class="fill-skin" d="M76 52h16v14q-8 7-16 0z"/><circle class="fill-skin" cx="84" cy="38" r="20"/><path class="fill-hair" d="M64 38q-2-25 20-25t21 26q-7-12-17-13-10 6-24 12z"/>
+              <path class="fill-skin-2" d="M230 52h16v14q-8 7-16 0z"/><circle class="fill-skin-2" cx="238" cy="38" r="20"/><path class="fill-white" d="M218 34q2-19 20-19t20 19z"/><path class="fill-hair" d="M219 42q19 12 38 0 0 17-19 17t-19-17z"/>
+              <path class="line-arm-white" d="M108 90l30 16"/><path class="line-arm-sky" d="M214 90l-30 16"/>
+              <circle class="fill-skin" cx="140" cy="108" r="8"/><circle class="fill-skin-2" cx="182" cy="108" r="8"/>
+              <path class="fill-gold" d="M146 104q-12 32 4 38h22q16-6 4-38z"/><path class="fill-gold" d="M150 88h22l-6 13h-10z"/><path class="line-white" d="M150 104h22"/>
+            </svg>
+          </div>
+          <p class="part-what">Given away</p>
+          <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>Yes</p>
+          <p class="part-why">Without hoping for reward.</p>
+        </div>
+      </div>
+
+      <details class="source where-said">
+        <summary>What the fatwa says</summary>
+        <span class="source-body" data-src="src-interest-poor">
+          "The ruling pertaining to interest money is that it should be
             given in charity to the poor and needy ones without the intention
             of reward. It is not lawful to derive personal benefit from it."
-          </span>
-        </details>
-      </div>
+        </span>
+      </details>
 
       <h3 class="views-title">To whom? Two views</h3>
 
-      <div class="views">
-        <div class="card fatwa view">
-          <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Only to poor people</p>
-          <p>Some scholars say it goes only to poor people who may receive
-             zakat, and they must be made its owners. Not to public works or
-             hospitals.</p>
-          <details class="source">
-            <summary>What the answer says</summary>
-            <span class="source-body" data-src="src-interest-views">
-              "Such interest money can only be given to those poor people who
+      <!-- The two views: two lines of the same size, side by side on a
+           computer. A tap opens what each answer says. -->
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M4 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin" cx="19" cy="24" r="11"/><path class="fill-hair" d="M8 24q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><path class="fill-sky-deep" d="M34 66q0-12 3-19-3-26 13-26t13 26q3 7 3 19z"/><ellipse class="fill-skin-2" cx="50" cy="33" rx="8" ry="10"/><path class="fill-sun" d="M68 66v-7q0-11 11-11h3q11 0 11 11v7z"/><circle class="fill-skin" cx="80" cy="38" r="9"/><path class="fill-hair" d="M71 38q-1-11 9-11t9 11q-4-5-7-6-5 3-11 6z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Only to poor people</span>
+              <span class="fold-answer">Not public works or hospitals</span>
+            </span>
+          </summary>
+          <div class="source-body">
+              <p>Some scholars say it goes only to poor people who may receive
+                 zakat, and they must be made its owners. Not to public works or
+                 hospitals.</p>
+              <p class="fold-quote" data-src="src-interest-views">"Such interest money can only be given to those poor people who
               are eligible to receive Zakaat. It is necessary that the
-              recipients are granted ownership and possession of the wealth."
+              recipients are granted ownership and possession of the wealth."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M2 66V42h50v24h-9q0-15-16-15t-16 15z"/><path class="fill-sky-ink" d="M0 37h54v7H0z"/><path class="fill-sky" d="M60 66V18h32v48z"/><path class="fill-sky-deep" d="M57 13h38v7H57z"/><path class="fill-white" d="M73 25h6v5h5v6h-5v5h-6v-5h-5v-6h5zM71 50h10v16H71z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Also public needs</span>
+              <span class="fold-answer">Roads, bridges, toilets, a hospital</span>
             </span>
-          </details>
-        </div>
-        <div class="card fatwa view">
-          <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Also public needs</p>
-          <p>Other scholars say it may also go to things everyone uses: roads,
-             bridges, public toilets, or a hospital for people who cannot
-             pay.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-interest-public">
-              "It is more appropriate to spend this money in other public
-              interests such as: constructing bridges, roads, public toilets."
-            </span>
-          </details>
-        </div>
+          </summary>
+          <div class="source-body">
+              <p>Other scholars say it may also go to things everyone uses: roads,
+                 bridges, public toilets, or a hospital for people who cannot
+                 pay.</p>
+              <p class="fold-quote" data-src="src-interest-public">"It is more appropriate to spend this money in other public
+              interests such as: constructing bridges, roads, public toilets."</p>
+          </div>
+        </details>
       </div>
 
       <p class="ask-scholar">Ask a scholar you trust.</p>
-
-      <p class="after-cards" data-src="src-interest-zakat-date">Give it away
-         before your zakat date. A fatwa counts zakat on the money you put
-         in, not the interest; scholars in India also said that haram money
-         mixed with your own is given away and zakat is paid on it too.
-         Given away before the date, both views give the same zakat.</p>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       READ MORE, then the friendly line and the join line.
+       MORE QUESTIONS, as a fold list (site.css, section 49, part 5), then
+       the friendly line and the join line.
        ============================================================ -->
 
   <section class="section reveal">
     <div class="wrap">
 
-      <details class="source zakat-method" id="more">
-        <summary>Read more: taxes, and why it is not sadaqah</summary>
-        <div class="source-body">
-
-          <h3>Why it is not zakat or sadaqah</h3>
-          <p data-src="src-interest-poor">Zakat and sadaqah are your own money,
+      <h2 class="visually-hidden">More questions</h2>
+      <div class="fold-list" id="more">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">When do I give it?</span>
+              <span class="fold-answer">Before your zakat date</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-interest-zakat-date">Give it away
+         before your zakat date. A fatwa counts zakat on the money you put
+         in, not the interest; scholars in India also said that haram money
+         mixed with your own is given away and zakat is paid on it too.
+         Given away before the date, both views give the same zakat.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Is it zakat or sadaqah?</span>
+              <span class="fold-answer">No: no reward is intended</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-interest-poor">Zakat and sadaqah are your own money,
              given for reward. Interest is not counted as yours: you give it
              away only to be rid of it, so no reward is intended.</p>
-
-          <h3>Paying taxes with it</h3>
-          <p data-src="src-interest-tax">Scholars differ here too. One answer
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v64H24z"/><path class="fill-sky-deep" d="M24 4h48v12H24z"/><path class="line-bill" d="M32 26h20M32 36h32M32 46h14M32 56h22"/><path class="fill-sun" d="M50 41h16v10H50z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Can it pay my taxes?</span>
+              <span class="fold-answer">Scholars differ</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-interest-tax">Scholars differ here too. One answer
              says interest money cannot pay a tax or a fine. Another says
              interest from a government body, like the post office, may pay
              government taxes, but interest from a private bank may not.
              Ask a scholar you trust.</p>
-
-          <h3>Giving it to a non-Muslim</h3>
-          <p data-src="src-interest-views">The answer with the two views says it
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M10 66V52q0-14 14-14h6q14 0 14 14v14z"/><circle class="fill-skin" cx="27" cy="25" r="11"/><path class="fill-hair" d="M16 25q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><path class="fill-green" d="M52 66V52q0-14 14-14h6q14 0 14 14v14z"/><circle class="fill-skin-2" cx="69" cy="25" r="11"/><path class="fill-white" d="M58 24q0-13 11-13t11 13q-11-5-22 0z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Can a non-Muslim receive it?</span>
+              <span class="fold-answer">One answer: yes, if poor</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-interest-views">The answer with the two views says it
              may go to a poor non-Muslim, though there are many poor Muslims
              to give to.</p>
-
-        </div>
-      </details>
+          </div>
+        </details>
+      </div>
 
       <!-- THE RIBA CHECK BOX (22 Dec 2026): one calm line to /riba-check/.
            ?from=interest-to-give-away tells the counter this page sent the visitor. Shows on: this page. -->

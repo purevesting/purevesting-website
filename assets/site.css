@@ -79,6 +79,9 @@
          rings, the nisab shelves, the checklist (23 Dec 2026)
      50. The two sign-up pages, drawn — the envelope with MAS's photo as
          its stamp, the example email (23 Dec 2026)
+     51. The calculators, drawn — the tool stall, the thing you borrow for,
+         an example plan, the passbook, a plant for each year, what
+         purification is in three drawings
    ========================================================================== */
 
 
@@ -2837,19 +2840,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   color: var(--ink-3);
 }
 
-/* The bar under the results: what you put in, and what it grew by. */
-.split-bar {
-  display: flex;
-  gap: 2px;
-  height: 14px;
-  overflow: hidden;
-  border-radius: 7px;
-  background: var(--line);
-}
-
-.split-bar > span { transition: width 300ms var(--ease); }
-
-/* The one line under the loan's bar: "Interest — 52% of everything you
+/* The one line under the loan's drawing: "Interest — 52% of everything you
    repay". */
 .split-key {
   margin: 0;
@@ -2893,63 +2884,8 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .calculator-red .calculator-label { color: var(--danger-ink); font-weight: 700; }
 .calculator-red .calculator-value { color: var(--danger); font-size: var(--text-lg); }
 
-.split-loan     { background: var(--line); }
-.split-interest { background: var(--danger); }
 .key-loan       { background: var(--line); }
 .key-interest   { background: var(--danger); }
-
-/* The interest meter: a half-circle that fills with red as the interest
-   grows, full at twice the loan. */
-.meter {
-  padding-bottom: var(--space-4);
-  text-align: center;
-  border-bottom: 1px solid var(--line);
-}
-
-.meter svg {
-  display: block;
-  width: 100%;
-  max-width: 240px;
-  height: auto;
-  margin: 0 auto;
-  overflow: visible;
-}
-
-.meter-track,
-.meter-fill {
-  fill: none;
-  stroke-width: 18;
-  stroke-linecap: round;
-}
-
-.meter-track { stroke: var(--danger-tint); }
-
-.meter-fill {
-  stroke: var(--danger);
-  stroke-dasharray: 100 100;
-  transition: stroke-dashoffset 400ms var(--ease);
-}
-
-.meter-figure {
-  margin: -3.1rem 0 0;
-  font-family: var(--font-body);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--danger);
-  max-width: none;
-}
-
-.meter-figure .num { font-variant-numeric: proportional-nums; }
-
-.meter-label {
-  max-width: 22rem;
-  margin: var(--space-2) auto 0;
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-}
-
 
 /* 24. SCREENER ==============================================================
    Shows on: the search box on the home page and the 404 page, and the
@@ -3836,11 +3772,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .calculator-split .calculator-value { display: block; font-size: var(--text-md); }
 .calculator-split .calculator-words { display: block; text-align: left; font-size: var(--text-xs); }
 
-/* The loan's answer: the meter a little smaller, so it all fits. */
-.calculator-layout .meter { padding-bottom: var(--space-3); }
-.calculator-layout .meter svg { max-width: 180px; }
-.calculator-layout .meter-figure { margin-top: -2.7rem; font-size: var(--text-2xl); }
-
 /* THE PURIFICATION CALCULATOR'S ANSWER: one bar per method, one colour,
    each as long as its amount against the biggest. */
 .purify-result .bars-title { margin: 0; }
@@ -3854,11 +3785,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 
 /* Words only for readers without JavaScript, who don't see the boxes. */
 .js .no-js-only { display: none; }
-
-/* The loan's five typical-loan buttons: small, so they take two rows. */
-.calculator-boxes > .presets { gap: var(--space-2); }
-.calculator-boxes > .presets .switch-button { min-height: var(--tap); padding: 0 var(--space-3); font-size: var(--text-xs); }
-.calculator-layout .meter-label { margin-top: var(--space-2); }
 
 /* THE SIP'S CHART: one column per year, as tall as that year's value —
    what you put in at the bottom, what it grew by on top. Two greens,
@@ -3923,18 +3849,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   .calculator-layout .calculator-main { column-gap: 0.6rem; }
   .growth-chart { height: 3.6rem; }
 
-  /* The loan: the dial on the left, its sentence beside it. */
-  .loan-result .meter {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding-bottom: var(--space-2);
-    text-align: left;
-  }
-  .meter-dial { flex: none; width: 8.25rem; text-align: center; }
-  .calculator-layout .meter-dial svg { max-width: none; }
-  .calculator-layout .meter-dial .meter-figure { margin-top: -2.2rem; font-size: var(--text-xl); }
-  .calculator-layout .meter-label { margin: 0; font-size: var(--text-sm); line-height: 1.45; }
   .calculator-split .calculator-value { line-height: 1.3; }
   .loan-result .calculator-split {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -9014,4 +8928,256 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .mail-grid { grid-template-rows: 1fr 1.4fr; row-gap: var(--space-4); }
   .mail-grid > h2 { align-self: end; margin: 0; }
   .mail { grid-area: 1 / 2 / 3 / 3; justify-self: center; width: 100%; }
+}
+
+/* 51. THE CALCULATORS, DRAWN ==============================================
+   Shows on: /tools/, /loan-calculator/, /debt-planner/,
+   /interest-to-give-away/, /sip-calculator/ and /purification-calculator/
+   (redrawn 23 Dec 2026). Their drawings use the colour names of sections 41
+   and 49; their folded lines are the fold list of section 49, part 5.
+
+   1. MORE LINES FOR DRAWINGS.
+   2. THE TOOL STALL (/tools/): the groups of tools under it.
+   3. THE ANSWER is flat and pale blue; for purification, pale gold.
+   4. THE LOAN: the five things you borrow for as buttons, and the drawing:
+      one blue thing for the loan, red ones for its interest.
+   5. THE DEBT PLANNER: an example plan, until the first loan is typed.
+   6. THE INTEREST TOOL: "All of it", a passbook, where the money goes.
+   7. THE SIP: a plant for each year. The clay pot is what you put in.
+   8. PURIFICATION: what it is, in three drawings.
+   ========================================================================== */
+
+/* 1. MORE LINES FOR DRAWINGS. */
+.art .line-lens       { stroke: var(--sky-ink); stroke-width: 6; }
+.art .line-lens-hand  { stroke: var(--sky-ink); stroke-width: 8; }
+.art .line-arm-stall  { stroke: var(--green-deep); stroke-width: 17; }
+.art .line-counter    { stroke: var(--sky-ink); stroke-width: 3; opacity: 0.35; }
+.art .line-tick-white { stroke: var(--white); stroke-width: 6; }
+.art .line-road       { stroke: var(--sun); stroke-width: 3; stroke-dasharray: 14 12; }
+.art .line-gold-thick { stroke: var(--gold); stroke-width: 9; }
+.art .line-cross      { stroke: var(--ink); stroke-width: 7; }
+
+/* 2. THE TOOL STALL. */
+.tool-shelf h2 { margin-bottom: var(--space-3); font-size: var(--text-lg); }
+.tool-shelf .room-asks + h2 { margin-top: var(--space-6); }
+.tool-shelf { padding: var(--space-6) 0; }
+.tool-shelf .tile { min-height: 4.75rem; }
+.tool-more { padding: var(--space-6) 0; }
+.tool-more .room-chips { margin: var(--space-4) 0 0; }
+.tool-more .room-chip { background: var(--white); }
+
+/* 3. THE ANSWER: flat (nothing under it to float over), pale blue. */
+.calculator-page .calculator-answer {
+  background: var(--sky-tint);
+  border: 2px solid var(--sky);
+  box-shadow: none;
+}
+
+.calculator-page .purify-result { background: var(--gold-tint); border-color: var(--gold); }
+.calculator-page { padding-bottom: var(--space-5); }
+.calculator-page ~ .section:not(.band) { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+.calculator-page + .section:not(.band) { padding-top: 0; }
+.calculator-page .fold-list,
+.calculator-page ~ .section .fold-list { margin: var(--space-4) 0 var(--space-5); }
+.fold .source-body h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-base); }
+.fold td:first-child { white-space: nowrap; }
+.rate-list { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.rate-list li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--sky-soft); }
+.rate-list li span:last-child { text-align: right; font-weight: 700; }
+
+/* 4. THE LOAN. The five things: one row, even on a 360px phone. */
+.things { display: none; }
+.js .things { display: grid; grid-template-columns: repeat(5, auto); gap: var(--space-1); margin-bottom: var(--space-3); }
+
+.thing-button {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-height: 4.25rem;
+  padding: var(--space-2) var(--space-1);
+  font: 700 var(--text-xs) var(--font-body);
+  color: var(--sky-deep);
+  background: var(--sky-tint);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 120ms var(--ease), background-color 150ms ease;
+}
+
+.thing-button .art { width: 2.25rem; height: 1.97rem; }
+.thing-button:active { transform: scale(0.97); }
+.thing-button[aria-pressed="true"] { color: var(--white); background: var(--sky-deep); }
+
+/* The windows, and the dark parts. A copy can't see the button it sits in, so
+   the chosen button changes these two colours by name. */
+.thing-hole { fill: var(--thing-hole, var(--white)); }
+.thing-dark { fill: var(--thing-dark, var(--ink)); }
+.thing-button[aria-pressed="true"] { --thing-hole: var(--sky-deep); --thing-dark: var(--sky-ink); }
+
+@media (hover: hover) {
+  .thing-button[aria-pressed="false"]:hover { color: var(--sky-ink); background: var(--sky-soft); }
+}
+
+.calculator-page .loan-lead { margin: 0; font-size: var(--text-md); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.loan-lead strong { color: var(--danger); }
+
+/* The three boxes in one row, so the EMI is on a phone's first screen. */
+.calculator-rows > .loan-boxes { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+.loan-boxes > div { justify-content: flex-start; }
+.loan-boxes label { display: flex; align-items: flex-end; min-height: 2.8em; }
+.loan-boxes input[type="number"] { padding: 0 var(--space-2); }
+
+/* The drawing. "--part" is how much of a red thing is filled. */
+.loan-things {
+  --thing: 4.25rem;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 8px solid var(--green);
+}
+
+.loan-things[data-size="middle"] { --thing: 3.4rem; }
+.loan-things[data-size="small"] { --thing: 2.1rem; }
+
+.thing { position: relative; display: block; flex: none; width: var(--thing); aspect-ratio: 64 / 56; }
+.thing .art { display: block; width: 100%; height: 100%; }
+.thing-loan { color: var(--sky-deep); }
+.thing-red { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.thing-interest { color: var(--danger); }
+.thing-pale { opacity: 0.22; }
+.thing .thing-full { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--part, 100%)) 0 0); }
+
+.loan-page .loan-result .calculator-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.loan-page .key-loan { background: var(--sky-deep); }
+.loan-page .calculator-value { font-size: var(--text-lg); font-variant-numeric: proportional-nums; letter-spacing: -0.02em; }
+.loan-page .loan-pay { padding-top: var(--space-3); border-top: 1px solid var(--sky-soft); }
+.loan-page .loan-pay .calculator-value { font-size: var(--text-md); }
+.loan-page .split-key { font-size: var(--text-sm); color: var(--ink-2); }
+
+/* 5. THE DEBT PLANNER, before anything is typed. */
+.debt-start p { margin: 0; }
+.debt-start { display: grid; gap: var(--space-2); }
+.debt-start[hidden] { display: none; }
+.debt-start-tag { font-size: var(--text-sm); color: var(--ink-2); }
+.debt-start-big { font-size: var(--text-md); font-weight: 700; line-height: 1.2; }
+.debt-start-big .big-number { display: block; font-size: var(--text-2xl); line-height: 1.1; }
+.debt-road { display: block; width: 100%; height: auto; }
+
+.debt-start-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.debt-start-steps strong { display: block; }
+.debt-why, .debt-why .source-body { margin: 0; }
+
+@media print {
+  .debt-start { display: none; }
+  .debt-why > summary { display: none; }
+  .debt-why::details-content { content-visibility: visible; height: auto; }
+}
+
+/* 6. THE INTEREST TOOL. */
+.interest-answer.is-empty .answer-start-words .big-number { font-size: var(--text-2xl); }
+.passbook { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: var(--space-2); }
+.find-lines { margin: 0; }
+.find-lines .source-body p { margin: 0; }
+.find-lines .source-body > p { margin-bottom: var(--space-3); font-size: var(--text-sm); }
+.find-lines .statement { background: var(--white); }
+.interest-where { max-width: 46rem; margin: 0; }
+.where-said { margin: var(--space-2) 0 0; }
+.interest-page ~ .section .views-title { margin: var(--space-5) 0 var(--space-3); }
+
+/* 7. THE SIP. */
+.rate-picks-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.rate-picks-title span { margin-left: var(--space-1); font-weight: 400; color: var(--ink-3); }
+.sip-page .rate-picks .grid-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.sip-page .rate-picks .switch-button {
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.sip-page .rate-picks .num { font-size: var(--text-md); font-weight: 800; }
+.own-return { display: grid; grid-template-columns: minmax(0, 1fr) 7.25rem; align-items: center; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
+.own-return[hidden] { display: none; }
+.sip-page .rate-picks .calculator-tag { margin-top: var(--space-2); }
+.sip-page .calculator-pair > div { justify-content: flex-start; }
+.sip-page .calculator-pair input[type="range"] { margin-top: var(--space-1); }
+
+/* The garden: the watering can (only for a monthly SIP), then the plants. */
+.garden { display: flex; align-items: flex-end; gap: var(--space-2); border-bottom: 8px solid var(--green); }
+.garden-can { flex: none; width: 3.25rem; height: auto; }
+.garden[data-mode="lump"] .garden-can { display: none; }
+
+.garden .growth-chart { flex: 1; height: 7.5rem; padding-top: 1.1rem; border: 0; }
+.garden .growth-year { max-width: 2.25rem; }
+.garden .growth-put { background: var(--clay); border-radius: 0 0 3px 3px; }
+.garden .growth-gain { flex: none; min-height: 2px; border-radius: 2px 2px 0 0; }
+.garden .growth-put { flex: none; }
+
+/* The leaves: two, on top of each plant. */
+.garden .growth-year::before {
+  content: "";
+  flex: none;
+  width: 100%;
+  height: 1rem;
+  background: var(--leaf);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M16 20Q3 19 2 5q13 1 14 15 1-14 14-15-1 14-14 15z'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M16 20Q3 19 2 5q13 1 14 15 1-14 14-15-1 14-14 15z'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+}
+
+.garden .is-many .growth-year::before { display: none; }
+.sip-page .growth-axis { margin: 0; }
+.sip-page .key-in { background: var(--clay); border: 0; }
+.sip-page .calculator-value { font-size: var(--text-lg); }
+
+/* 8. PURIFICATION. */
+.purify-story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 40rem;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.purify-story .art { display: block; width: 100%; height: auto; margin-bottom: var(--space-2); background: var(--sky-field); border-radius: var(--radius-sm); }
+
+.calculator-page .purify-step { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-3); margin: 0; font-size: var(--text-base); }
+.purify-step a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-body); font-size: var(--text-sm); }
+.purify-page .bars-title { font-size: var(--text-sm); letter-spacing: 0; text-transform: none; color: var(--gold-ink); }
+.purify-result .bar { background: var(--gold-deep); }
+.purify-result .bar-track { background: var(--white); }
+.purify-result .bar-value { font-size: var(--text-md); }
+.bar-why { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--ink-2); }
+
+@media (min-width: 46em) {
+  .tool-shelf h2 { font-size: var(--text-xl); }
+  .loan-things { --thing: 7rem; }
+  .loan-things[data-size="middle"] { --thing: 4rem; }
+  .loan-things[data-size="small"] { --thing: 2.6rem; }
+  .thing-button { min-height: 5.25rem; font-size: var(--text-sm); }
+  .thing-button .art { width: 3rem; height: 2.625rem; }
+  .garden .growth-chart { height: 11rem; }
+  .garden-can { width: 4.5rem; }
+  .debt-start-steps { font-size: var(--text-sm); }
+  .purify-story { max-width: none; gap: var(--space-5); font-size: var(--text-md); }
+  .purify-story li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); }
+  .purify-story .art { margin: 0; }
 }

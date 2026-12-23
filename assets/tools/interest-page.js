@@ -95,6 +95,8 @@
     var typed = inputs().map(function (input) { return input.value; });
     var total = Interest.addUp(typed);
     var counted = typed.filter(function (value) { return Interest.amountIn(value) > 0; }).length;
+    // Before anything is typed, the card shows "All of it" and a drawing.
+    byId('answer').classList.toggle('is-empty', counted === 0);
     byId('interest-total').textContent = Interest.formatRupees(total);
     byId('interest-count').textContent = counted === 0
       ? 'Type the amounts above.'
