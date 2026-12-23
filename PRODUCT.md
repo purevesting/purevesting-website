@@ -32,7 +32,7 @@ explains, calculates and compares facts. It does not give advice.
 
 **What success looks like.** The visitor gets the answer and trusts it. What
 they do next was left to the designer by MAS ("whatever is best"). Chosen:
-**they use another free tool and come back.** The Riba Check (₹49) and Join
+**they use another free tool and come back.** The Riba Check and Join
 stay easy to find, but never stand between a visitor and an answer.
 
 ## Positioning
@@ -49,8 +49,7 @@ Where scholars differ, both views are shown. Mistakes are fixed in public.
 - Free tools: stock screener, zakat calculator, nisab today, loan calculator,
   debt planner, interest to give away, purification calculator, SIP
   calculator, one search box for all of it.
-- One paid offer: the Riba Check, ₹49 (/riba-check/), with an optional plan
-  after the result.
+- The Riba Check (/riba-check/), and its result page.
 - Also: videos, HalalEdge (a free weekly email), and "Ask me".
 
 ## Capabilities and Constraints
@@ -69,11 +68,6 @@ inside a page. New drawings, fewer words, parts may move or go.
   beginner in code and must be able to read every file.
 - Colours, fonts and gaps by name, from assets/site.css, section 2.
 - A visitor's numbers stay on their own phone.
-
-**Still open:**
-
-- The real proof below: MAS still has to send it.
-- "How we earn" on /how-we-work/ waits for MAS's words (TODO.md, item 47).
 
 ## Brand Commitments
 
@@ -101,13 +95,13 @@ inside a page. New drawings, fewer words, parts may move or go.
 - Real videos (videos/list.js), sources on every page, and the public
   corrections log (/corrections/).
 
-**MAS says it exists; not sent yet. Leave it out until it arrives:**
+**Only when MAS has given it. If it is not in the repo, leave it out:**
 
 - YouTube and Instagram numbers, each with its date.
 - Words from real people, with their permission.
 
 **Never make up:** reviews, visitor or follower counts, press, partners, or a
-scholar's approval. No scholar has reviewed the site's method yet.
+scholar's approval. No scholar has reviewed the site's method.
 
 ## Product Principles
 

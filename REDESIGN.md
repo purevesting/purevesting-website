@@ -63,8 +63,8 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 3. Riba Check and sign-up pages (5)
 
-- [ ] **Riba Check, ₹49** `/riba-check/` — The top is all dark green, and the page is long for one simple offer.
-- [ ] **Riba Check result** `/result/` — 9 phone screens of boxes that look alike, with a dark green box for the paid plan in the middle.
+- [ ] **Riba Check** `/riba-check/` — The top is all dark green, and the page is long for one simple offer.
+- [ ] **Riba Check result** `/result/` — 9 phone screens of boxes that look alike, with a dark green box in the middle.
 - [ ] **Loan & Riba Free Plan** `/plan/` — Without a link it is only a plain box asking to paste one. *(The filled-in plan was not checked.)*
 - [ ] **Join** `/join/` — Almost empty: no face, no picture of the guide, no reason to trust. *(The sign-up box did not load in this check.)*
 - [ ] **Newsletter** `/newsletter/` — Tells you about the email but never shows one. *(The sign-up box did not load in this check.)*
@@ -128,7 +128,7 @@ The line after each page is its **main** problem. The problems in list 1 are the
 - [ ] **Links** `/links/` — Clean, but a plain button list with no character.
 - [ ] **Install the app** `/app/` — Explains the steps in words, with no picture of the phone screen.
 
-**The halal map** (hidden from Google for now)
+**The halal map**
 
 - [ ] **Map of India** `/map/` — A grey map, then a long list where almost every state says "0 places".
 - [ ] **What does not exist yet** `/map/missing/` — Six tall boxes with the same shape, one after another.

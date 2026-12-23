@@ -33,10 +33,13 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
     - **MAS did it, sent it or decided it:** remove that line. If the heading is then empty, remove the heading too. Tick it off in TODO.md as well.
     - Look at the page before you change it. Change only what this chat knows about; leave the other lines alone. Never write a key or a password there.
     - No Notion in this chat? List the changes at the end of your reply, so MAS can paste them into a chat that has it.
+12. At the start of every chat, get the latest version from GitHub (MAS, 23 Dec 2026; MAS works from a laptop and a phone). Fetch `main`, bring it into your branch, then read this file again. Never throw away work that is not saved on GitHub yet: save it first.
+13. When MAS says "publish", put the changes on the branch that updates purevesting.com. That branch is `main`: Cloudflare puts it on the live site by itself. "Go live" means the same. Then check the live site.
+14. PRODUCT.md, REDESIGN.md and this file stay on `main`, so every new chat can read them. Do the same with DESIGN.md once it is made. Keep all four off the live website (.assetsignore). Until the GitHub repo is private, never write MAS's future plans or money details in them: put those in Notion.
 
 ## How to hand over
 - Do only the step you were given. Do not stop to ask questions unless you are truly blocked; list what you assumed instead.
-- If you have the repo (Claude Code): work on a branch named after the step (for example step-0-2). One commit per step. Show screenshots at 360px, 390px and 1280px. Merge to main only when MAS says "go live".
+- If you have the repo (Claude Code): work on a branch named after the step (for example step-0-2). One commit per step. Show screenshots at 360px, 390px and 1280px. Merge to main only when MAS says "publish" or "go live".
 - If you are a normal chat: give every changed or new file WHOLE, each as its own download. Never a zip. Never "the rest is unchanged".
 - In both cases: show the folder tree of purevesting-website\ with "← replace" or "← NEW" beside each file. Then list what MAS must do himself, as exact clicks. Then end with:
   WHERE WE ARE — Done: … · Next: … · Still left in this phase: … · Rough progress of this phase: …%
