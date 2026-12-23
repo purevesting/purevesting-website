@@ -211,7 +211,7 @@
 
 <main>
 
-  <section class="section">
+  <section class="section calculator-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -240,12 +240,11 @@
            and the script fills it in. -->
       <div class="screener-search" role="search">
         <label for="screener-search-box">Company name or NSE symbol</label>
-        <input id="screener-search-box" type="search" autocomplete="off" spellcheck="false"
-               placeholder="e.g. Infosys, TCS, Zomato">
-        <p class="try"><span>Try</span>
-          <button type="button" data-try="Infosys">Infosys</button>
-          <button type="button" data-try="Zomato">Zomato</button>
-          <button type="button" data-try="Reliance">Reliance</button></p>
+        <div class="one-box-field">
+          <input class="one-box-input" id="screener-search-box" type="search" autocomplete="off" spellcheck="false"
+                 enterkeyhint="search" placeholder="e.g. Infosys, TCS, Zomato">
+          <button class="one-box-go" id="screener-go" type="button" aria-label="Check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+        </div>
       </div>
 
       <div class="search-answer" id="screener-answer" aria-live="polite" hidden></div>
@@ -277,6 +276,53 @@
               <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
             </a>
           </li>
+        </ul>
+      </div>
+
+      <!-- THE THREE SHOPS (23 Dec 2026). Each answer is a shop: open (halal),
+           shutter down (not halal), or curtain closed (don't know yet). The
+           sign over the door says it too, so it never depends on colour.
+           They stay hidden here; the script copies them into the street
+           and into the big answer. -->
+      <div id="shops" hidden>
+        <svg class="art shop" data-shop="in" viewBox="0 0 120 108" aria-hidden="true">
+          <path class="fill-white" d="M12 30h96v78H12z"/>
+          <path class="fill-sky-ink" d="M64 62h32v46H64z"/><path class="fill-sun" d="M64 62h22v46H64z"/>
+          <path class="fill-sky-field" d="M20 60h34v28H20z"/>
+          <path class="fill-clay" d="M29 78h16l-3 10H32z"/><path class="fill-leaf" d="M37 78q-10-1-9-12 9 1 9 12 0-11 9-12 1 11-9 12z"/>
+          <path class="fill-leaf" d="M6 34h18v10a9 7 0 0 1-18 0zM42 34h18v10a9 7 0 0 1-18 0zM78 34h18v10a9 7 0 0 1-18 0z"/><path class="fill-white" d="M24 34h18v10a9 7 0 0 1-18 0zM60 34h18v10a9 7 0 0 1-18 0zM96 34h18v10a9 7 0 0 1-18 0z"/>
+          <rect class="fill-green" x="6" y="4" width="108" height="31" rx="6"/>
+          <path class="line-tick-white" d="M49 20l8 8 15-17"/>
+        </svg>
+        <svg class="art shop" data-shop="out" viewBox="0 0 120 108" aria-hidden="true">
+          <path class="fill-white" d="M12 30h96v78H12z"/>
+          <path class="fill-steel-light" d="M20 44h80v64H20z"/>
+          <path class="line-shutter" d="M20 54h80M20 64h80M20 74h80M20 84h80M20 94h80"/>
+          <rect class="fill-sky-ink" x="53" y="99" width="14" height="6" rx="3"/>
+          <rect class="fill-red" x="6" y="4" width="108" height="31" rx="6"/>
+          <path class="line-tick-white" d="M52 11l16 17M68 11L52 28"/>
+        </svg>
+        <svg class="art shop" data-shop="unknown" viewBox="0 0 120 108" aria-hidden="true">
+          <path class="fill-white" d="M12 30h96v78H12z"/>
+          <path class="fill-sky-soft" d="M64 50h32v58H64zM20 50h34v38H20z"/>
+          <path class="fill-white" d="M36 50h2v38h-2zM79 50h2v58h-2z"/>
+          <rect class="fill-steel-light" x="6" y="4" width="108" height="31" rx="6"/>
+          <path class="line-ask" d="M54 14q2-5 7-5 7 0 7 5t-7 7v2M61 29h.01"/>
+        </svg>
+      </div>
+
+      <!-- THE STREET (23 Dec 2026): three companies people ask about, each
+           with its answer already showing, so a visitor sees what an answer
+           looks like before typing. A tap puts the name in the box (they
+           used to be the "Try" buttons). The script reads each answer from
+           the list below, so the monthly update keeps them right. data-sym
+           is the company's NSE symbol. Needs JavaScript, like the search. -->
+      <div class="stock-street">
+        <p class="stock-street-title">Tap a company, or type your own.</p>
+        <ul>
+          <li><button type="button" data-try="Infosys" data-sym="INFY"><span class="shop-place"></span>Infosys</button></li>
+          <li><button type="button" data-try="Zomato" data-sym="ETERNAL"><span class="shop-place"></span>Zomato</button></li>
+          <li><button type="button" data-try="Reliance" data-sym="RELIANCE"><span class="shop-place"></span>Reliance</button></li>
         </ul>
       </div>
 
@@ -823,6 +869,40 @@
         </div>
       </details>
 
+      <!-- TWO CLOSED LINES: what the answer means, and that it can change. -->
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 20h60v48H18z"/><path class="fill-green" d="M14 8h68v14H14z"/><path class="fill-leaf" d="M14 22h14v5a7 5 0 0 1-14 0zM41 22h14v5a7 5 0 0 1-14 0zM68 22h14v5a7 5 0 0 1-14 0z"/><path class="fill-sky-ink" d="M52 40h18v28H52z"/><path class="fill-sky-field" d="M25 40h20v16H25z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">What "Halal" means here</span>
+              <span class="fold-answer">It is in NSE's Shariah index</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>"Halal" means the company is in NSE's Shariah index: at the last
+             monthly review, its business, its debt, its interest income and
+             its cash were all within the Shariah limits.
+             <a href="/methodology/">How the screen works</a>.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Can the answer change?</span>
+              <span class="fold-answer">Yes, at each monthly review</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>Answers can change at each monthly review. A halal company can
+             still earn a little interest, which you give away: the
+             <a href="/purification-calculator/">purification calculator</a>
+             works it out.</p>
+          </div>
+        </details>
+      </div>
+
       <!-- A VIDEO ON THE SAME TOPIC, near the top (MAS, 6 Nov 2026, part 3).
            A plain link to YouTube with the video's picture: no player
            loads here (the privacy page says so). -->
@@ -833,20 +913,6 @@
           <span class="video-pick-title">One Number Can Make a Halal Stock Haram</span>
         </span>
       </a>
-
-      <details class="source">
-        <summary>Read more</summary>
-        <div class="source-body">
-          <p>"Halal" means the company is in NSE's Shariah index: at the last
-             monthly review, its business, its debt, its interest income and
-             its cash were all within the Shariah limits.
-             <a href="/methodology/">How the screen works</a>.</p>
-          <p>Answers can change at each monthly review. A halal company can
-             still earn a little interest, which you give away: the
-             <a href="/purification-calculator/">purification calculator</a>
-             works it out.</p>
-        </div>
-      </details>
 
     </div>
   </section>
@@ -1204,16 +1270,15 @@
     return '<p class="search-renamed">(' + safeText(was) + ' ' + now + ' ' + safeText(name) + ')</p>';
   }
 
-  // THE BIG ANSWER: a drawn mark and the words — never colour alone.
-  // Halal is green, Not halal red (MAS, 17 Nov 2026), Don't know yet grey.
-  var MARK = {
-    in: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    out: '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>',
-    unknown: '<path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .8-1 1.5v.7"/><path d="M12 18h.01"/>'
-  };
+  // THE BIG ANSWER: the company's shop and the words — never colour alone.
+  // The three shops are drawn in the page (id="shops"): open for Halal,
+  // shutter down for Not halal, curtain closed for Don't know yet.
+  function shop(kind) {
+    var drawing = document.querySelector('#shops [data-shop="' + kind + '"]');
+    return drawing ? drawing.outerHTML : '';
+  }
   function bigAnswer(kind, word) {
-    return '<p class="search-verdict is-' + kind + '"><span class="search-mark" aria-hidden="true">' +
-           '<svg viewBox="0 0 24 24">' + MARK[kind] + '</svg></span>' + word + '</p>';
+    return '<p class="search-verdict is-' + kind + '">' + shop(kind) + '<span>' + word + '</span></p>';
   }
   // One company's answer: the big words, the company, "(Zomato is now
   // Eternal)" when needed, then one small line (MAS, 17 Nov 2026):
@@ -1346,11 +1411,24 @@
 
   box.addEventListener('input', function () { update(); });
 
-  // "Try Infosys · Zomato · Reliance": fills the box and answers at once.
+  // The round green button, and Enter: the answer is already there while you
+  // type, so they only put the phone's keyboard away. An empty box gets the
+  // cursor instead.
+  function finish() { if (box.value.trim()) box.blur(); else box.focus(); }
+  var go = document.getElementById('screener-go');
+  if (go) go.addEventListener('click', finish);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter') finish(); });
+
+  // THE STREET: Infosys, Zomato and Reliance, each with its shop and its
+  // answer from the list. A tap fills the box and answers at once.
   document.querySelectorAll('[data-try]').forEach(function (t) {
+    var r = bySymbol[t.getAttribute('data-sym')] || { answer: 'unknown' };
+    t.querySelector('.shop-place').innerHTML = shop(r.answer);
+    t.insertAdjacentHTML('beforeend', chip(r));
     t.addEventListener('click', function () {
       box.value = t.getAttribute('data-try');
       update();
+      box.scrollIntoView({ block: 'nearest' });
     });
   });
 

@@ -259,98 +259,163 @@
 
 <main>
 
+  <!-- THE LOGO'S THREE LEAVES, once: every plant on this page is a copy.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+    <symbol id="logo-leaves" viewBox="336 121 592 984">
+              <g transform="translate(0,1254) scale(0.1,-0.1)">
+              <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+              <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+              <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+              </g>
+              </symbol>
+  </svg>
+
   <!-- ============================================================
-       THE INVEST ROOM'S FRONT PAGE. Shows on: /invest/.
+       THE INVEST ROOM'S FRONT PAGE. Shows on: /invest/ (redrawn 23 Dec 2026).
        A room page (README.md, "Building blocks"): three phone screens at
-       most. The room's name and one line; "Start with these 3", numbered
-       tiles; "Everything in this room", a tile for every page that
-       belongs to it; then the ask line and the join line. To add a page
-       to this room: add a tile under "Everything in this room", add the
-       page to the list in the structured data at the top, and add one
+       most, and every link once. First the room's name, one line and a
+       drawing: a father and daughter with their plants, and he looks at
+       one closely before it joins the rest. Then "Start with these 3" and
+       "Also in this room". To add a page to this room: add a tile, add
+       the page to the list in the structured data at the top, and add one
        line to this room's list in partials/header.html.
        ============================================================ -->
 
-  <section class="section room-page">
+  <section class="room-door">
     <div class="wrap">
 
-      <h1><span class="word-green">Invest</span></h1>
+      <div class="room-door-words">
+        <h1><span class="word-green">Invest</span></h1>
+        <p class="standfirst">Check if a stock is halal, see how halal mutual funds compare, and work out what an SIP could grow to.</p>
+      </div>
 
-      <p class="standfirst">Check if a stock is halal, see how halal mutual funds compare, and work out what an SIP could grow to.</p>
-
-      <h2>Start with these 3</h2>
-      <ol class="room-start">
-        <li>
-          <a class="tile" href="/screener/">
-            <span class="icon" aria-hidden="true">1</span>
-            <span class="tile-text">
-              <span class="tile-question">Is my stock halal?</span>
-              <span class="tile-name">Halal stock screener</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="tile" href="/compare/shariah-mutual-funds/">
-            <span class="icon" aria-hidden="true">2</span>
-            <span class="tile-text">
-              <span class="tile-question">Halal mutual funds, compared</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="tile" href="/sip-calculator/">
-            <span class="icon" aria-hidden="true">3</span>
-            <span class="tile-text">
-              <span class="tile-question">SIP calculator</span>
-              <span class="tile-name">What could my SIP grow to?</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-      </ol>
+        <svg class="art room-scene" viewBox="112 -6 526 336" aria-hidden="true">
+          <!-- the back wall of the house, its white roof edge and a window -->
+          <path class="fill-mint" d="M188 74h428v256H188z"/>
+          <rect class="fill-white" x="174" y="50" width="456" height="32" rx="6"/>
+          <path class="line-arches" d="M206 72v-6a9 9 0 0 1 18 0v6M250 72v-6a9 9 0 0 1 18 0v6M294 72v-6a9 9 0 0 1 18 0v6M338 72v-6a9 9 0 0 1 18 0v6M382 72v-6a9 9 0 0 1 18 0v6M426 72v-6a9 9 0 0 1 18 0v6M470 72v-6a9 9 0 0 1 18 0v6M514 72v-6a9 9 0 0 1 18 0v6M558 72v-6a9 9 0 0 1 18 0v6"/>
+          <!-- the water tank on the roof -->
+          <path class="line-ink" d="M212 38v14M252 38v14"/>
+          <rect class="fill-sky-ink" x="202" y="0" width="60" height="42" rx="8"/>
+          <path class="line-tank" d="M202 14h60M202 28h60"/>
+          <!-- the shelf of plants, each taller than the one before -->
+          <path class="line-table" d="M372 262v66M506 262v66"/>
+          <path class="line-stem" d="M392 220v-12M440 220V196M490 220V176"/>
+          <use href="#logo-leaves" x="378" y="168" width="28" height="46"/>
+          <use href="#logo-leaves" x="417" y="132" width="44" height="72"/>
+          <use href="#logo-leaves" x="458" y="92" width="62" height="100"/>
+          <path class="fill-white" d="M372 218h40l-6 34h-28z"/>
+          <path class="fill-sun" d="M418 218h44l-7 34h-30z"/>
+          <path class="fill-sky-deep" d="M467 218h46l-7 34h-32z"/>
+          <path class="line-white" d="M471 230h38"/>
+          <rect class="fill-sky-ink" x="358" y="250" width="164" height="13" rx="5"/>
+          <!-- the biggest plant, in its own pot on the ground -->
+          <path class="line-stem" d="M576 268V206"/>
+          <use href="#logo-leaves" x="532" y="84" width="88" height="142"/>
+          <path class="fill-clay" d="M536 264h80l-11 66h-58z"/>
+          <path class="line-clay" d="M541 282h70"/>
+          <!-- the man, looking closely at the first plant -->
+          <path class="line-leg-ink" d="M274 282v46M298 282v46"/>
+          <path class="fill-white" d="M254 292v-66q0-28 32-28t32 28v66z"/>
+          <path class="fill-skin" d="M277 164h18v16q-9 9-18 0z" transform="translate(0 20)"/>
+          <circle class="fill-skin" cx="288" cy="166" r="23"/>
+          <path class="fill-hair" d="M265 167q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/>
+          <path class="line-arm-white" d="M302 226L338 240"/>
+          <!-- his magnifying glass: the plant looks bigger in it -->
+          <path class="line-lens-hand" d="M343 236L358 218"/>
+          <circle class="fill-sky-field" cx="376" cy="196" r="29"/>
+          <use href="#logo-leaves" x="355" y="164" width="42" height="66"/>
+          <circle class="line-lens" cx="376" cy="196" r="29"/>
+          <circle class="fill-skin" cx="342" cy="241" r="8"/>
+          <!-- his daughter brings one more -->
+          <path class="line-leg" d="M192 292v36M210 292v36"/>
+          <path class="fill-sky-deep" d="M178 304l8-54q15-12 30 0l8 54z"/>
+          <path class="fill-skin-2" d="M194 226h13v14q-6 5-13 0z"/>
+          <circle class="fill-skin-2" cx="201" cy="214" r="18"/>
+          <path class="fill-hair" d="M183 215q-3-23 18-23t18 23q-6-9-14-10-9 5-14 10v22q-9-2-8-22z"/>
+          <path class="line-stem" d="M156 256v-12"/>
+          <path class="fill-leaf" d="M156 248q-15-1-14-18 14 1 14 18 0-17 14-18 1 17-14 18z"/>
+          <path class="fill-clay" d="M140 254h32l-5 24h-22z"/>
+          <path class="line-arm-sky" d="M192 258L170 270"/>
+          <circle class="fill-skin-2" cx="169" cy="271" r="7"/>
+        </svg>
 
     </div>
   </section>
 
 
+  <!-- ===== START WITH THESE 3: the three questions most people come with,
+       each with its small drawing (site.css, section 49, part 3). ===== -->
+
+  <section class="section room-page">
+    <div class="wrap">
+
+      <h2>Start with these 3</h2>
+      <ul class="room-start">
+        <li>
+        <a class="tile" href="/screener/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/><path class="line-tick-small" d="M53 38l5 5 9-10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is my stock halal?</span>
+            <span class="tile-name">Halal stock screener</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+        <li>
+        <a class="tile" href="/compare/shariah-mutual-funds/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M28 42V26M48 42V20M68 42V26"/><path class="fill-leaf" d="M28 30q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM68 30q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14z"/><path class="fill-green" d="M48 24Q33 23 34 4q14 1 14 20 0-19 14-20 1 19-14 20z"/><path class="fill-clay" d="M10 40h76l-9 28H19z"/><path class="line-clay" d="M18 50h60M22 59h52"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Halal mutual funds, compared</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+        <li>
+        <a class="tile" href="/sip-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M8 52h22l-3 14H11zM37 52h22l-3 14H40zM66 52h22l-3 14H69z"/><path class="line-stem" d="M19 52v-8M48 52V36M77 52V24"/><path class="fill-leaf" d="M19 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM77 30Q62 29 63 12q14 1 14 18 0-17 14-18 1 17-14 18z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">SIP calculator</span>
+            <span class="tile-name">What could my SIP grow to?</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+
+  <!-- ===== THE REST OF THE ROOM, then the ask line and the join line. ===== -->
+
   <section class="section band reveal room-all">
     <div class="wrap">
 
-      <h2>Everything in this room</h2>
+      <h2>Also in this room</h2>
 
-      <div class="tiles">
-        <a class="tile" href="/screener/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
-          <span class="tile-question">Is my stock halal?</span>
-          <span class="tile-name">Halal stock screener</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
+      <div class="room-asks">
         <a class="tile" href="/halal-stocks/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20.5h18"/></svg></span>
-          <span class="tile-question">How many Indian stocks are halal?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-green" d="M8 8h11v11h-11zM36 8h11v11h-11zM50 8h11v11h-11zM8 23h11v11h-11zM50 23h11v11h-11zM78 23h11v11h-11zM8 38h11v11h-11zM50 38h11v11h-11zM8 53h11v11h-11zM36 53h11v11h-11z"/><path class="fill-steel-light" d="M22 8h11v11h-11zM64 8h11v11h-11zM78 8h11v11h-11zM22 23h11v11h-11zM36 23h11v11h-11zM64 23h11v11h-11zM22 38h11v11h-11zM36 38h11v11h-11zM64 38h11v11h-11zM78 38h11v11h-11zM22 53h11v11h-11zM50 53h11v11h-11zM64 53h11v11h-11zM78 53h11v11h-11z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How many Indian stocks are halal?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/methodology/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
-          <span class="tile-question">How a stock is checked</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/compare/shariah-mutual-funds/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.9A8.5 8.5 0 0 1 20.1 9H15z"/></svg></span>
-          <span class="tile-question">Halal mutual funds, compared</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/sip-calculator/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20.5h18"/></svg></span>
-          <span class="tile-question">SIP calculator</span>
-          <span class="tile-name">What could my SIP grow to?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 66V22h34v44h-8V31H16v35z"/><path class="fill-sky-deep" d="M54 66V22h34v44h-8V31H62v35z"/><path class="fill-sun" d="M6 14h38v10H6zM52 14h38v10H52z"/><path class="line-go" d="M18 52h16M28 45l7 7-7 7"/><path class="line-tick-small" d="M64 51l5 6 9-11"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How a stock is checked</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/purification-calculator/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0c0-4.4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></span>
-          <span class="tile-question">How much should I purify?</span>
-          <span class="tile-name">Purification calculator</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How much should I purify?</span>
+            <span class="tile-name">Purification calculator</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
       </div>

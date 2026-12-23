@@ -226,7 +226,12 @@
 
 <main>
 
-  <section class="section">
+  <!-- ============================================================
+       THE ANSWER. Shows on: /methodology/ (redrawn 23 Dec 2026; the
+       drawings are in site.css, sections 49 and 52). The two questions,
+       side by side: what does it do, and how does it borrow.
+       ============================================================ -->
+  <section class="section calculator-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -236,18 +241,52 @@
 
       <h1>How do you check if a stock is <span class="word-green">halal</span>?</h1>
 
-      <!-- THE ANSWER BOX: the answer in 2 or 3 short lines, before
-           anything else on the page (README.md, writing rules). No
-           standard-setter or index company is named: "the international
-           Shariah standard", "a big US index company". -->
-      <div class="answer">
-        <p>A Shariah screen asks two questions: is the company's main business
-           halal, and does it borrow and keep its cash mostly without
-           interest? The international Shariah standard allows debt of up to
-           30% of the company's market value; NSE allows up to 25% of its
-           total assets. Because they measure against different things, a
-           company can pass one and fail the other — which is why halal stock
-           lists disagree.</p>
+      <!-- THE ANSWER, DRAWN. No standard-setter or index company is named:
+           "the international Shariah standard", "a big US index company".
+           data-share-text is the full answer, for "Download as image". -->
+      <div class="answer answer-parts answer-rooms answer-blue"
+           data-share-text="A Shariah screen asks two questions: is the company's main business halal, and does it borrow and keep its cash mostly without interest? The international Shariah standard allows debt of up to 30% of the company's market value; NSE allows up to 25% of its total assets. Because they measure against different things, a company can pass one and fail the other — which is why halal stock lists disagree.">
+        <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- a small shop, open, with its keeper at the counter -->
+              <path class="fill-white" d="M58 52h204v110H58z"/>
+              <path class="fill-green" d="M46 22h228v34H46z"/>
+              <path class="fill-leaf" d="M46 56h38v12a19 13 0 0 1-38 0zM122 56h38v12a19 13 0 0 1-38 0zM198 56h38v12a19 13 0 0 1-38 0z"/>
+              <path class="fill-white" d="M84 56h38v12a19 13 0 0 1-38 0zM160 56h38v12a19 13 0 0 1-38 0zM236 56h38v12a19 13 0 0 1-38 0z"/>
+              <path class="line-tick-white" d="M148 39l9 9 17-19"/>
+              <path class="fill-sky-field" d="M76 90h100v44H76z"/>
+              <path class="fill-sky-deep" d="M106 134v-8q0-14 14-14h12q14 0 14 14v8z"/>
+              <circle class="fill-skin" cx="126" cy="100" r="11"/><path class="fill-white" d="M115 97q1-10 11-10t11 10z"/>
+              <path class="fill-clay" d="M70 132h112v30H70z"/><path class="fill-sun" d="M80 122h12v12H80zM156 118h16v16h-16z"/>
+              <path class="fill-sky-ink" d="M200 88h42v74h-42z"/><path class="fill-sky" d="M207 95h28v26h-28z"/>
+            </svg>
+          </div>
+          <p class="part-what">1. What does it do?</p>
+          <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>Halal business</p>
+          <p class="part-why">Its main work must be halal.</p>
+        </div>
+        <div class="part">
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- all the money a company runs on: a little red (interest) at
+                   the bottom, under the dashed limit line -->
+              <path class="fill-white" d="M104 26h112v136H104z"/>
+              <path class="fill-red" d="M104 138h112v24H104z"/>
+              <path class="fill-sky-ink" d="M96 16h128v14H96z"/>
+              <path class="fill-sky" d="M118 42h20v18h-20zM150 42h20v18h-20zM182 42h20v18h-20zM118 72h20v18h-20zM150 72h20v18h-20zM182 72h20v18h-20z"/>
+              <path class="line-limit" d="M70 118h180"/>
+              <circle class="fill-sun" cx="272" cy="118" r="17"/><path class="line-tick-small" d="M264 118l6 6 11-12"/>
+              <path class="fill-clay" d="M36 134h36l-6 28H42z"/><path class="fill-green" d="M54 134Q34 132 36 102q18 2 18 32 0-30 18-32 2 30-18 32z"/>
+            </svg>
+          </div>
+          <p class="part-what">2. How does it borrow?</p>
+          <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>Mostly without interest</p>
+          <p class="part-why">Its debt at interest must stay under a limit.</p>
+        </div>
+        <p class="parts-foot">The limits are not the same everywhere, so a company can pass one list and fail another.</p>
       </div>
 
       <div class="byline">
@@ -275,90 +314,88 @@
 
 
   <!-- ============================================================
-       THE TWO STEPS, AS ONE DRAWING (MAS, 6 Nov 2026, part 3: "a simple
-       two-step drawing instead of long paragraphs"). Every company goes
-       in at the top; step 1 and step 2 each have a way out; what is left
-       is on NSE's list. It is plain HTML, so every word is real text.
-       The ids "step-1" and "step-2" are linked from the corrections log
-       — keep them. The detail that was in the paragraphs is under the
-       three closed "Read more" parts below the drawing.
+       THE TWO STEPS, AS ONE DRAWING. Every company goes in at the top;
+       step 1 and step 2 each have a way out; what is left is on NSE's
+       list. Step 1: eight small drawings of what is out. Step 2: three
+       tanks, each filled to the most a company may have ("--to" is the
+       limit in percent). Every word is real text. The ids "step-1" and
+       "step-2" are linked from the corrections log — keep them.
        ============================================================ -->
-
   <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="steps">The check, in two steps</h2>
 
       <ol class="flow">
-
         <li class="flow-node">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20.5V6.5L12 3l8 3.5v14"/><path d="M2.5 20.5h19"/><path d="M8.5 9.5h2M13.5 9.5h2M8.5 13h2M13.5 13h2M10.5 20.5v-3.5h3v3.5"/></svg></span>
           A company
         </li>
-
         <li class="step flow-step" id="step-1" data-src="src-step1">
           <div class="flow-head"><span class="step-number" aria-hidden="true">1</span>
             <h3>What the company does</h3></div>
-          <p>Its main business must be halal. NSE screens out a company that is
-             "primarily into":</p>
-          <ul class="flow-chips">
-            <li>Conventional finance</li>
-            <li>Alcohol</li>
-            <li>Pork</li>
-            <li>Tobacco</li>
-            <li>Gambling</li>
-            <li>Narcotic drugs</li>
-            <li>Vulgar films and entertainment</li>
-            <li>Non-halal hotels and restaurants</li>
+          <p>Out, if it is "primarily into":</p>
+          <ul class="out-list">
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-sky-ink" d="M4 18L24 6l20 12v4H4z"/><path class="fill-sky-deep" d="M8 24h6v14H8zM21 24h6v14h-6zM34 24h6v14h-6z"/><path class="fill-sky-ink" d="M4 39h40v5H4z"/></svg>Conventional finance</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-green" d="M12 4h8v11q6 3 6 10v19H6V25q0-7 6-10z"/><path class="fill-white" d="M6 27h20v10H6z"/><path class="fill-steel-light" d="M31 22h13l-2 12q-1 3-4 3t-5-3z"/><path class="fill-clay" d="M32 28h11l-1 6q-1 3-4 3t-5-3z"/><path class="fill-steel-light" d="M36 36h3v5h4v3H32v-3h4z"/></svg>Alcohol</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-blush" d="M6 12l12 3-8 10zM42 12l-12 3 8 10z"/><circle class="fill-blush" cx="24" cy="27" r="17"/><ellipse class="fill-clay" cx="24" cy="32" rx="8" ry="6"/><circle class="fill-ink" cx="21" cy="32" r="1.6"/><circle class="fill-ink" cx="27" cy="32" r="1.6"/><circle class="fill-ink" cx="17" cy="23" r="2"/><circle class="fill-ink" cx="31" cy="23" r="2"/></svg>Pork</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-white" d="M12 30h30v8H12z"/><path class="fill-clay" d="M29 30h15v8H29z"/><path class="fill-red" d="M6 30h6v8H6z"/><path class="line-smoke" d="M9 25q-5-5 0-10t0-10M18 25q-5-4 0-8t0-7"/></svg>Tobacco</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><rect class="fill-white" x="4" y="16" width="26" height="26" rx="5"/><rect class="fill-sky-deep" x="24" y="5" width="21" height="21" rx="4"/><circle class="fill-ink" cx="11" cy="23" r="2.4"/><circle class="fill-ink" cx="23" cy="23" r="2.4"/><circle class="fill-ink" cx="17" cy="29" r="2.4"/><circle class="fill-ink" cx="11" cy="35" r="2.4"/><circle class="fill-ink" cx="23" cy="35" r="2.4"/><circle class="fill-white" cx="30" cy="11" r="2"/><circle class="fill-white" cx="39" cy="20" r="2"/></svg>Gambling</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-38 24 18)"><path class="fill-red" d="M14 10h10v16H14a8 8 0 0 1 0-16z"/><path class="fill-white" d="M24 10h10a8 8 0 0 1 0 16H24z"/></g><circle class="fill-sky" cx="14" cy="37" r="7"/><path class="line-white" d="M9 37h10"/><circle class="fill-steel-light" cx="35" cy="38" r="6"/></svg>Narcotic drugs</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-sky-ink" d="M5 20h38v24H5z"/><path class="fill-white" d="M5 12l37-8 2 8-37 8z"/><path class="fill-sky-ink" d="M11 11l7-2 4 7-7 2zM25 8l7-2 4 7-7 2z"/><path class="fill-white" d="M20 26l11 6-11 6z"/></svg>Vulgar films and entertainment</li>
+            <li><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path class="fill-sky" d="M7 6h34v38H7z"/><path class="fill-sun" d="M13 12h6v6h-6zM21 12h6v6h-6zM29 12h6v6h-6zM13 22h6v6h-6zM29 22h6v6h-6zM21 22h6v6h-6z"/><path class="fill-sky-ink" d="M18 33h12v11H18z"/></svg>Non-halal hotels and restaurants</li>
           </ul>
           <p class="flow-out"><span class="chip chip-fail">&#10007; Out</span>
              whatever its numbers</p>
         </li>
-
         <li class="flow-pass-on">Halal business</li>
-
-        <li class="step flow-step" id="step-2">
+        <li class="step flow-step source-panel-here" id="step-2">
           <div class="flow-head"><span class="step-number" aria-hidden="true">2</span>
             <h3>How it borrows and keeps its cash</h3></div>
           <p>It must stay under NSE's three limits:</p>
-          <div class="bars" data-src="src-nse">
-            <div class="bar-row" style="--to: 25">
-              <span class="bar-label">Interest-based debt <small>of total assets</small></span>
-              <span class="bar-value">up to <span class="num">25%</span></span>
-              <span class="bar-track"><span class="bar"></span></span>
+          <div class="tanks source-panel-here" role="list" data-src="src-nse">
+            <div role="listitem">
+              <span class="tank" style="--to: 25" aria-hidden="true"></span>
+              <span class="tank-most">up to <span class="num">25%</span></span>
+              <strong>Interest-based debt</strong>
+              <small>of total assets</small>
             </div>
-            <div class="bar-row" style="--to: 2.5">
-              <span class="bar-label">Interest income, plus returns from
-                interest-based investments <small>of total income</small></span>
-              <span class="bar-value">up to <span class="num">2.5%</span></span>
-              <span class="bar-track"><span class="bar"></span></span>
+            <div role="listitem">
+              <span class="tank" style="--to: 2.5" aria-hidden="true"></span>
+              <span class="tank-most">up to <span class="num">2.5%</span></span>
+              <strong>Interest income, plus returns from interest-based investments</strong>
+              <small>of total income</small>
             </div>
-            <div class="bar-row" style="--to: 90">
-              <span class="bar-label">Receivables plus cash and bank balances
-                <small>of total assets</small></span>
-              <span class="bar-value">up to <span class="num">90%</span></span>
-              <span class="bar-track"><span class="bar"></span></span>
+            <div role="listitem">
+              <span class="tank" style="--to: 90" aria-hidden="true"></span>
+              <span class="tank-most">up to <span class="num">90%</span></span>
+              <strong>Receivables plus cash and bank balances</strong>
+              <small>of total assets</small>
             </div>
           </div>
-          <p class="flow-note" data-src="src-intl">The international standard
-             measures debt against market value instead: up to
-             <span class="num">30%</span>.</p>
           <p class="flow-out"><span class="chip chip-fail">&#10007; Out</span>
              if it is over any one</p>
         </li>
-
         <li class="flow-pass-on">Under every limit</li>
-
         <li class="flow-node flow-end">
           <span class="icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           On NSE's Shariah list
         </li>
-
       </ol>
 
-      <details class="source" data-src="src-step1">
-        <summary>Read more: step 1 in full</summary>
-        <div class="source-body">
+      <p data-src="src-intl">The international standard measures debt against
+         market value instead: up to <span class="num">30%</span>.</p>
+
+      <div class="fold-list">
+        <details class="source fold" data-src="src-step1">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v64H24z"/><path class="fill-sky-deep" d="M24 4h48v12H24z"/><path class="line-bill" d="M32 26h20M32 36h32M32 46h14M32 56h22"/><path class="fill-sun" d="M50 41h16v10H50z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Step 1 in full</span>
+              <span class="fold-answer">NSE's list, in its words</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>NSE's list, in its words: conventional financial services —
              banks, insurance companies, finance and investment companies,
              stock broking; pork, alcohol and tobacco; gambling and narcotic
@@ -376,12 +413,17 @@
              cannabis, and weapons used for purposes other than defence. But
              conventional finance, alcohol, pork, gambling and tobacco are on
              both lists.</p>
-        </div>
-      </details>
-
-      <details class="source">
-        <summary>Read more: step 2, the two sets of limits</summary>
-        <div class="source-body">
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-table" d="M48 12v48"/><path class="fill-sky-ink" d="M28 60h40v7H28z"/><path class="line-ink" d="M16 18h64"/><path class="fill-sun" d="M2 42h28q0 13-14 13T2 42z"/><path class="fill-sky" d="M66 42h28q0 13-14 13T66 42z"/><path class="line-string" d="M16 18L4 42M16 18l12 24M80 18L68 42M80 18l12 24"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The two sets of limits</span>
+              <span class="fold-answer">NSE and the international standard, side by side</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>Almost every company borrows at some point and keeps cash in a
              bank. A screen that removed every company touching interest
              would remove nearly all of them, so the screens set limits
@@ -436,12 +478,17 @@
              should be less than or equal to 90% of Total Assets." — NSE
              Indices, methodology document for equity indices, September
              2026, section 34.</p>
-        </div>
-      </details>
-
-      <details class="source" data-src="src-33">
-        <summary>Read more: where "33%" comes from</summary>
-        <div class="source-body">
+          </div>
+        </details>
+        <details class="source fold" data-src="src-33">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M18 6h52v60H18z"/><path class="line-bill" d="M27 18h34M27 28h34M27 38h20"/><path class="line-ask" d="M34 54h20"/><circle class="fill-white" cx="70" cy="48" r="16"/><circle class="line-lens" cx="70" cy="48" r="16"/><path class="line-tag" d="M70 39v10l7 4"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Where does "33%" come from?</span>
+              <span class="fold-answer">An old limit, changed in September 2026</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>If you have seen a 33% limit quoted elsewhere, it is not the
              international standard's number. It is most likely the old limit
              of a big US index company's Islamic indices, which capped debt
@@ -454,8 +501,9 @@
              a single day, which smooths out swings in the share price.
              Articles, apps and papers written before the change still quote
              <span class="num">33%</span>.</p>
-        </div>
-      </details>
+          </div>
+        </details>
+      </div>
 
     </div>
   </section>
@@ -470,16 +518,13 @@
        the figure × 2 and a limit's --at is the limit × 2. (The ids say
        "intl" for the international standard's row.)
        ============================================================ -->
-
-  <section class="section reveal">
+  <section class="section reveal screen-try">
     <div class="wrap">
 
       <h2 id="try-it">Try it: one company, two screens</h2>
-
-      <p>Take a made-up company. Its shares are worth ₹10,000 crore in total,
+      <p class="no-js-only">Take a made-up company. Its shares are worth ₹10,000 crore in total,
          it owns ₹8,000 crore of assets, and it has borrowed ₹2,200 crore at
          interest. Here is how its debt alone looks under each screen.</p>
-
       <div class="calculator-fields">
         <p class="calculator-hint" id="hint-line" aria-live="polite">Change any of the three numbers and the bars below update.</p>
         <div>
@@ -523,71 +568,195 @@
         </ul>
       </div>
 
-      <p>The same ₹2,200 crore of debt is within one limit and over the other.
-         Now change the market value: the international standard's bar
-         moves, NSE's doesn't. Under a market-value test,
-         <span class="mark">a falling share price alone</span> can push a
-         company over the limit, even if nothing about the business has
-         changed. NSE's test never looks at the share price.</p>
+      <p>Now change the market value: the international standard's bar moves,
+         NSE's doesn't. So <span class="mark">a falling share price alone</span>
+         can push a company over that limit, even if nothing about the business
+         has changed. NSE's test never looks at the share price.</p>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       PURIFICATION
+       WHY LISTS DISAGREE — five closed lines. The id "disagree" is
+       linked from the menu and other pages; keep it.
        ============================================================ -->
-
   <section class="section band reveal">
     <div class="wrap">
 
-      <h2 id="purification">What happens to the small leftover income</h2>
-
-      <p>A company that passes can still earn a little from something haram —
-         most often, interest on its bank balance. The limits in step 2 allow
-         that small share; they don't make it clean. If you own a tiny slice
-         of the company, you are responsible for the same tiny slice of its
-         interest income, and you give that amount to charity without
-         expecting reward. This is called purification.</p>
-
-      <details class="source">
-        <summary>What NSE's rules say</summary>
-        <span class="source-body">
-          "For full compliance with Shariah law, investors are required to purge
-          the pro rata portion of interest income accrued on their holding of
-          shares in a company."
-          — NSE Indices, methodology document for equity indices, September
-          2026, section 34.
-        </span>
-      </details>
-
-      <p>There is more than one way to work out your slice, and the answers
-         can be far apart. The <a href="/purification-calculator/">purification
-         calculator</a> shows the three common methods side by side for any
-         company.</p>
+      <h2 id="disagree">Why halal stock lists disagree</h2>
+      <p>Usually nobody made a mistake. The lists use different methods, each
+         correctly.</p>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-table" d="M48 12v48"/><path class="fill-sky-ink" d="M28 60h40v7H28z"/><path class="line-ink" d="M16 18h64"/><path class="fill-sun" d="M2 42h28q0 13-14 13T2 42z"/><path class="fill-sky" d="M66 42h28q0 13-14 13T66 42z"/><path class="line-string" d="M16 18L4 42M16 18l12 24M80 18L68 42M80 18l12 24"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">What debt is measured against</span>
+              <span class="fold-answer">Market value, or total assets</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>Market value moves with the share price every day; total assets
+             move only when the company reports.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M28 14h40v46H28z"/><path class="fill-sky" d="M28 44h40v16H28z"/><path class="fill-sky-ink" d="M22 6h52v9H22zM22 60h52v7H22z"/><path class="line-ink" d="M22 40h52"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The limit itself</span>
+              <span class="fold-answer">25%, or 30%</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>NSE allows 25%; the international standard and the big US index
+             company allow 30%. On the same yardstick, a company at 27% would
+             pass one and fail the other.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="line-bill" d="M27 54l8-14 8 10 9-16 8 14 9-8"/><path class="line-tag" d="M26 46h44"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Averaging</span>
+              <span class="fold-answer">Many months, or one day</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>Some index companies average market value over 24 months, some
+             over 36; a screen that uses a single day's figure moves with every
+             swing in the share price.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 4h44v62H18z"/><path class="line-tick-small" d="M25 18l4 4 6-7M25 34l4 4 6-7M25 50l4 4 6-7"/><path class="line-bill" d="M42 19h13M42 35h13M42 51h8"/><circle class="fill-green" cx="70" cy="50" r="15"/><path class="line-white" d="M70 42v16M62 50h16"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Extra tests</span>
+              <span class="fold-answer">Some lists check more</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>NSE adds a test on cash plus money owed to the company; the big
+             US index company adds one on cash plus interest-bearing
+             securities. A company can pass the debt test and fail one of
+             these.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">How often the list is updated</span>
+              <span class="fold-answer">NSE: every month</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>NSE reviews its Shariah indices every month and removes any
+             company its Shariah board finds non-compliant; others work to
+             their own schedules, so two lists checked on the same day can
+             reflect different months.</p>
+          </div>
+        </details>
+      </div>
+      <p class="after-cards">This site uses NSE's list because the exchange publishes it every
+         month, dated, where anyone can check it.</p>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT THE SCREEN DOES TO THE MARKET
+       PURIFICATION — the three drawings of /purification-calculator/
+       (the same ones: change them on both pages), two closed lines, and
+       the way to the calculator.
        ============================================================ -->
-
   <section class="section reveal">
+    <div class="wrap">
+
+      <h2 id="purification">What happens to the small leftover income</h2>
+      <ol class="purify-story">
+        <li>
+          <svg class="art" viewBox="0 0 120 84" aria-hidden="true"><path class="fill-floor" d="M0 78h120v6H0z"/><path class="fill-sky" d="M22 78V20h46v58z"/><path class="fill-sky-deep" d="M68 78V40h32v38z"/><path class="fill-sun" d="M30 29h11v10H30zM49 29h11v10H49zM30 46h11v10H30zM49 46h11v10H49zM77 49h11v10H77z"/><path class="fill-white" d="M38 62h14v16H38z"/></svg>
+          A halal company earns money
+        </li>
+        <li>
+          <svg class="art" viewBox="0 0 120 84" aria-hidden="true"><path class="fill-floor" d="M0 78h120v6H0z"/><path class="fill-white" d="M36 16h48v8q10 5 10 16v30q0 8-8 8H34q-8 0-8-8V40q0-11 10-16z"/><path class="fill-sky" d="M31 44h58v25q0 4-4 4H35q-4 0-4-4z"/><path class="fill-red" d="M31 40h58v7H31z"/><path class="fill-sky-ink" d="M32 10h56v8H32z"/></svg>
+          Some of it is interest
+        </li>
+        <li>
+          <svg class="art" viewBox="0 0 120 84" aria-hidden="true"><path class="fill-floor" d="M0 78h120v6H0z"/><path class="fill-red" d="M6 46h40v20q0 12-12 12H18Q6 78 6 66z"/><path class="fill-white" d="M6 40h40v8H6z"/><path class="line-go" d="M56 56h16M66 47l9 9-9 9"/><circle class="fill-skin-2" cx="98" cy="28" r="12"/><path class="fill-hair" d="M86 28q-1-15 12-15t13 15q-6-7-11-8-6 4-14 8z"/><path class="fill-green" d="M80 78V60q0-16 14-16h8q14 0 14 16v18z"/></svg>
+          You give your share to charity
+        </li>
+      </ol>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Why give it away, if the company passed?</span>
+              <span class="fold-answer">The limits allow it; they don't make it clean</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>A company that passes can still earn a little from something haram —
+             most often, interest on its bank balance. The limits in step 2 allow
+             that small share; they don't make it clean. If you own a tiny slice
+             of the company, you are responsible for the same tiny slice of its
+             interest income, and you give that amount to charity without
+             expecting reward. This is called purification.</p>
+          <p>There is more than one way to work out your slice, and the answers
+             can be far apart.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v64H24z"/><path class="fill-sky-deep" d="M24 4h48v12H24z"/><path class="line-bill" d="M32 26h20M32 36h32M32 46h14M32 56h22"/><path class="fill-sun" d="M50 41h16v10H50z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">What NSE's rules say</span>
+              <span class="fold-answer">In their own words</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>"For full compliance with Shariah law, investors are required to purge
+             the pro rata portion of interest income accrued on their holding of
+             shares in a company."
+             — NSE Indices, methodology document for equity indices, September
+             2026, section 34.</p>
+          </div>
+        </details>
+      </div>
+      <a class="tile tool-next" href="/purification-calculator/">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-gold" cx="48" cy="36" r="29"/><circle class="fill-sun" cx="48" cy="36" r="22"/><path class="line-coin" d="M39 25h18M39 32h18M42 25q13 0 9 7t-9 5l12 12"/></svg>
+        <span class="tile-text">
+          <span class="tile-question">How much is my share?</span>
+          <span class="tile-name">Three common methods, side by side</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHAT THE SCREEN DOES TO THE MARKET — the sectors that are left, as
+       short bars, then three closed lines. EVERY MONTH: the figures and
+       the bars. The id "market" is linked from /halal-stocks/.
+       ============================================================ -->
+  <section class="section band reveal">
     <div class="wrap" data-src="src-market">
 
       <h2 id="market">What the screen does to the real market</h2>
-
       <p>Of the 501 companies in the Nifty 500 at the end of October 2026,
-         204 pass NSE's Shariah screen — the squares on the
-         <a href="/">home page</a>. What is left is not a smaller copy of the
-         market. It is a differently shaped one.</p>
+         204 pass NSE's Shariah screen (<a href="/">see them as squares</a>).
+         What is left is a differently shaped market.</p>
 
       <!-- Sector weights in the Nifty500 Shariah index, as bars. Each bar's
            length is its share against the biggest row (32.04%), so the
            small sectors still show; the figure beside it is the share. -->
-      <div class="bars" data-src="src-market" role="group" aria-label="Sector weights in the Nifty500 Shariah index">
+      <div class="bars bars-short source-panel-here" data-src="src-market" role="group" aria-label="Sector weights in the Nifty500 Shariah index">
         <p class="bars-title">Share of the Shariah index</p>
         <div class="bar-row" style="--to: 65.1">
           <span class="bar-label">Information technology</span>
@@ -631,111 +800,62 @@
         </div>
       </div>
 
-      <!-- Three things stand out, as three small cards. -->
-      <div class="grid grid-3 stand-out">
-        <div class="card">
-          <p class="stand-out-number"><span class="big-number num">0.19%</span></p>
-          <h3>Financial services all but disappear</h3>
-          <p>Step 1 removes banks, insurers and lenders outright.</p>
-        </div>
-        <div class="card">
-          <p class="stand-out-number"><span class="big-number num">0.12%</span></p>
-          <h3>Power barely appears</h3>
-          <p>Power is not on step 1's list: its near-absence comes from the
-             money tests in step 2. Power plants are usually built with
-             borrowed money.</p>
-        </div>
-        <div class="card">
-          <p class="stand-out-number"><span class="big-number num">15.84%</span></p>
-          <h3>A few sectors carry a lot</h3>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M10 26L48 6l38 20v6H10z"/><path class="fill-steel-light" d="M16 32h64v28H16z"/><path class="line-shutter" d="M16 39h64M16 46h64M16 53h64"/><path class="fill-sky-ink" d="M8 60h80v7H8z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Financial services all but disappear</span>
+              <span class="fold-answer">0.19% of the index</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>Financial services are <span class="num">0.19%</span> of the
+             Shariah index. Step 1 removes banks, insurers and lenders outright.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-pole" d="M32 68L42 8h12l10 60"/><path class="line-ink" d="M20 22h56M26 36h44M37 40l24 24M59 40L35 64"/><path class="fill-sun" d="M84 34L70 54h9l-4 16 16-22h-9z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Power barely appears</span>
+              <span class="fold-answer">0.12% of the index</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>Power is <span class="num">0.12%</span> of the Shariah index. It is
+             not on step 1's list: its near-absence comes from the money tests in
+             step 2. Power plants are usually built with borrowed money.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-ink" x="18" y="8" width="60" height="42" rx="5"/><rect class="fill-sky-field" x="23" y="13" width="50" height="32" rx="2"/><path class="line-tag" d="M36 22l-7 7 7 7M60 22l7 7-7 7M52 20l-8 18"/><path class="fill-steel-light" d="M6 52h84l-5 12H11z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A few sectors carry a lot</span>
+              <span class="fold-answer">Four IT companies: 15.84% of the index</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>The four IT companies in the index's top ten — Infosys, TCS,
-             HCL Technologies and Tech Mahindra — make up this much of it
-             between them.</p>
-        </div>
+             HCL Technologies and Tech Mahindra — make up
+             <span class="num">15.84%</span> of it between them.</p>
+          </div>
+        </details>
       </div>
 
     </div>
   </section>
 
 
-  <!-- ============================================================
-       WHY LISTS DISAGREE — five small cards instead of a table. The id
-       "disagree" is linked from the menu and other pages; keep it.
-       ============================================================ -->
-
-  <section class="section band reveal">
+  <!-- ===== THE END: the ask line, the join line, and related pages. ===== -->
+  <section class="section reveal">
     <div class="wrap">
-
-      <h2 id="disagree">Why halal stock lists disagree</h2>
-
-      <p>If one app shows a stock as halal and another does not, the usual
-         reason is not that one of them made a mistake. They are using
-         different methods, each correctly.</p>
-
-      <div class="grid grid-2 grid-then-text">
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a2.6 2.6 0 0 0 5 0zM19 8l-2.5 6a2.6 2.6 0 0 0 5 0z"/></svg></span>
-          <h3>What debt is measured against</h3>
-          <p>Market value moves with the share price every day; total assets
-             move only when the company reports.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 13l3.5-4"/><path d="M12 13h.01"/></svg></span>
-          <h3>The limit itself</h3>
-          <p>NSE allows 25%; the international standard and the big US index
-             company allow 30%. On the same yardstick, a company at 27% would
-             pass one and fail the other.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 15.5l2.5-2 2.5 1.5 4-3"/></svg></span>
-          <h3>Averaging</h3>
-          <p>Some index companies average market value over 24 months, some
-             over 36; a screen that uses a single day's figure moves with every
-             swing in the share price.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h6"/><path d="M4 6.5h2M4 12h2M17.5 17.5h4M19.5 15.5v4"/></svg></span>
-          <h3>Extra tests</h3>
-          <p>NSE adds a test on cash plus money owed to the company; the big
-             US index company adds one on cash plus interest-bearing
-             securities. A company can pass the debt test and fail one of
-             these.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.1 5"/><path d="M4.5 12a7.5 7.5 0 0 1 13.1-5"/><path d="M17.6 3v4h-4M6.4 21v-4h4"/></svg></span>
-          <h3>How often the list is updated</h3>
-          <p>NSE reviews its Shariah indices every month and removes any
-             company its Shariah board finds non-compliant; others work to
-             their own schedules, so two lists checked on the same day can
-             reflect different months.</p>
-        </div>
-
-      </div>
-
-      <p>This site uses NSE's list because the exchange publishes it every
-         month, dated, where anyone can check it.</p>
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
 
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       RELATED
-       ============================================================ -->
-
-  <section class="section reveal">
-    <div class="wrap">
-
       <h2 id="related">Related</h2>
-
       <ul class="route-list">
         <li><a href="/">See every Nifty 500 company drawn as a grid</a></li>
         <li><a href="/halal-stocks/">How many Indian stocks are halal?</a></li>

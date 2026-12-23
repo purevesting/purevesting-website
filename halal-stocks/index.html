@@ -215,7 +215,12 @@
 
 <main>
 
-  <section class="section">
+  <!-- ============================================================
+       THE COUNT. Shows on: /halal-stocks/ (redrawn 23 Dec 2026; the
+       drawings are in site.css, section 52). First the big number, then
+       one square for each company, then the two ways of counting.
+       ============================================================ -->
+  <section class="section calculator-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -225,49 +230,31 @@
 
       <h1>How many Indian stocks are <span class="word-green">halal</span>?</h1>
 
-      <!-- THE ANSWER BOX, in two short lines, then straight away the
-           graphic (MAS, 6 Nov 2026, part 3: "lead with the graphic").
-           EVERY MONTH: the count, the date and the two shares change with
-           NSE's factsheets — see "Monthly to-do" in TODO.md. -->
-      <div class="answer">
-        <p>204 of the 501 companies in the Nifty 500 pass NSE's Shariah
-           screen, as of 30 October 2026: about 41% of the companies, and
-           about 31% of the Nifty 500's value.</p>
-      </div>
+      <!-- THE ANSWER: the count, the squares, and the two shares, in one
+           blue box. The two figures are written out in full, so they read
+           without JavaScript; the two buttons (hidden without it) redraw
+           the squares. "Market value" weighs each company by the value of
+           its freely traded shares (the Sources line says how).
+           data-share-text is the sentence "Download as image" writes.
+           EVERY MONTH (TODO.md, "Monthly to-do"): the date, the two
+           shares, data-share-text, and VALUE_SQUARES in the script at the
+           bottom of this page. scripts/update_screener.py redraws the
+           squares and the 204 / 501. -->
+      <div class="answer count-answer" data-src="src-hs-share"
+           data-share-text="204 of the 501 companies in the Nifty 500 pass NSE's Shariah screen, as of 30 October 2026: about 41% of the companies, and about 31% of the Nifty 500's value.">
 
-      <!-- THE SQUARES, with the two ways of counting. The two figures are
-           written out in full, so they read without JavaScript; the switch
-           (hidden without it) redraws the squares. "Market value" weighs
-           each company by the value of its freely traded shares (the
-           Sources line says how). EVERY MONTH: the two figures, and
-           VALUE_SQUARES in the script at the bottom of this page;
-           scripts/update_screener.py redraws the squares and the 204 / 501
-           in this card. -->
-      <div class="grid-card" data-src="src-hs-share">
-
-        <div class="stat-pair">
-          <p class="stat is-active" data-stat="count">
-            <span class="big-number num" data-count>40.7%</span>
-            <span class="stat-words">of the companies pass:
-              <span class="num" data-screener-in>204</span> of
-              <span class="num" data-screener-all>501</span></span>
-          </p>
-          <p class="stat" data-stat="value">
-            <span class="big-number num" data-count>31.1%</span>
-            <span class="stat-words">of the market value passes</span>
-          </p>
-        </div>
-
-        <div class="grid-switch" role="group" aria-label="Draw the squares by">
-          <button type="button" class="switch-button" data-view="count" aria-pressed="true">By companies</button>
-          <button type="button" class="switch-button" data-view="value" aria-pressed="false">By market value</button>
-        </div>
+        <p class="count-lead">
+          <span class="big-number num" data-screener-in>204</span>
+          <span>of the <span class="num" data-screener-all>501</span> companies in the Nifty 500
+            pass NSE's Shariah screen <small>As of 30 October 2026</small></span>
+        </p>
 
         <!-- One square per company, A to Z, filled if it passes ("by market
              value": each square is an equal slice of the market's value).
              Written by scripts/update_screener.py: do not hand-edit between
              the markers. -->
-        <div class="screen-grid" aria-hidden="true">
+        <div class="count-squares">
+          <div class="screen-grid" aria-hidden="true">
       <!-- GRID START -->
       <i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i>
       <i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i>
@@ -291,12 +278,30 @@
       <i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i>
       <i></i>
       <!-- GRID END -->
-        </div>
-
+          </div>
         <ul class="legend">
           <li><span class="swatch swatch-green"></span>Passes</li>
           <li><span class="swatch swatch-off"></span>Doesn't pass</li>
         </ul>
+        </div>
+
+        <!-- The two ways of counting, each with its own button. -->
+        <div class="stat-pair">
+          <div class="stat is-active" data-stat="count">
+            <p><span class="big-number num" data-count>40.7%</span>
+              <span class="stat-words">of the companies pass</span></p>
+            <div class="grid-switch">
+              <button type="button" class="switch-button" data-view="count" aria-pressed="true" aria-label="Draw the squares by companies">By companies</button>
+            </div>
+          </div>
+          <div class="stat" data-stat="value">
+            <p><span class="big-number num" data-count>31.1%</span>
+              <span class="stat-words">of the market value passes</span></p>
+            <div class="grid-switch">
+              <button type="button" class="switch-button" data-view="value" aria-pressed="false" aria-label="Draw the squares by market value">By value</button>
+            </div>
+          </div>
+        </div>
 
       </div>
 
@@ -325,65 +330,73 @@
 
 
   <!-- ============================================================
-       WHY LESS OF THE VALUE PASSES — financial services, as two bars.
+       WHY LESS OF THE VALUE PASSES — two streets. The bank's width is
+       the share of financial services: "--to" is that share in percent,
+       and the figure beside the name is the same number. EVERY MONTH:
+       both. Shows on: /halal-stocks/ (site.css, section 52, part 5).
        ============================================================ -->
-
   <section class="section band reveal">
     <div class="wrap" data-src="src-hs-share">
 
       <h2 id="number">Why less of the value passes</h2>
+      <p>Banks, insurers and lenders are the Nifty 500's biggest sector. The
+         screen removes them for what they do.</p>
 
-      <p>The companies the screen removes are, on average, the bigger ones.
-         Banks, insurers and lenders (financial services) are the Nifty 500's
-         biggest sector, and the screen removes them for what they do.</p>
-
-      <div class="bars">
-        <div class="bar-row" style="--to: 30.55">
-          <span class="bar-label">Financial services in the Nifty 500</span>
-          <span class="bar-value num">30.55%</span>
-          <span class="bar-track"><span class="bar"></span></span>
+      <div class="two-streets source-panel-here">
+        <div>
+          <p class="street-words"><span>In the Nifty 500</span> <span class="num">30.55%</span></p>
+          <div class="street-line" style="--to: 30.55" aria-hidden="true"><span class="street-bank"></span><span class="street-shops"></span></div>
         </div>
-        <div class="bar-row" style="--to: 0.19">
-          <span class="bar-label">Financial services in the Shariah index</span>
-          <span class="bar-value num">0.19%</span>
-          <span class="bar-track"><span class="bar"></span></span>
+        <div>
+          <p class="street-words"><span>In the Shariah index</span> <span class="num">0.19%</span></p>
+          <div class="street-line" style="--to: 0.19" aria-hidden="true"><span class="street-bank"></span><span class="street-shops"></span></div>
         </div>
+        <ul class="legend street-key">
+          <li><span class="swatch"></span>Financial services: banks, insurers and lenders</li>
+        </ul>
       </div>
 
-      <p>The <a href="/methodology/#market">methodology page</a> shows the
-         sectors that remain.</p>
+      <p>The companies the screen removes are, on average, the bigger ones.
+         <a href="/methodology/#market">See the sectors that remain</a>.</p>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT GETS A COMPANY THROUGH — the two questions as two steps,
-       and the three limits as bars (each bar is the most a company
-       may have). The id "screen" is linked from the corrections log.
+       WHAT GETS A COMPANY THROUGH — the two questions, one closed line
+       each. The id "screen" is linked from the corrections log.
        ============================================================ -->
-
   <section class="section reveal">
     <div class="wrap">
 
       <h2 id="screen">What gets a company through</h2>
-
       <p>NSE's screen asks two questions, in order.</p>
-
-      <div class="step-cards">
-
-        <div class="step">
-          <span class="step-number" aria-hidden="true">1</span>
-          <h3>The business</h3>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 20h60v48H18z"/><path class="fill-green" d="M14 8h68v14H14z"/><path class="fill-leaf" d="M14 22h14v5a7 5 0 0 1-14 0zM41 22h14v5a7 5 0 0 1-14 0zM68 22h14v5a7 5 0 0 1-14 0z"/><path class="fill-sky-ink" d="M52 40h18v28H52z"/><path class="fill-sky-field" d="M25 40h20v16H25z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">1. The business</span>
+              <span class="fold-answer">Is its main work halal?</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>A company that is "primarily into" conventional finance,
              alcohol, pork, tobacco, gambling, narcotic drugs, or the kinds
              of entertainment and hospitality its rules name is out, whatever
              its numbers.</p>
-        </div>
-
-        <div class="step">
-          <span class="step-number" aria-hidden="true">2</span>
-          <h3>The money</h3>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 14h32v46H10zM54 14h32v46H54z"/><path class="fill-sky" d="M10 44h32v16H10zM54 48h32v12H54z"/><path class="fill-sky-ink" d="M6 6h40v9H6zM50 6h40v9H50zM6 60h40v7H6zM50 60h40v7H50z"/><path class="line-ink" d="M6 40h40M50 45h40"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">2. The money</span>
+              <span class="fold-answer">Is it under three limits?</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>A company that passes the first test must also stay under these
              limits, checked every month.</p>
           <div class="bars" data-src="src-hs-method">
@@ -393,79 +406,35 @@
               <span class="bar-track"><span class="bar"></span></span>
             </div>
             <div class="bar-row" style="--to: 2.5">
-              <span class="bar-label">Interest income, plus returns from
-                interest-based investments <small>of total income</small></span>
+              <span class="bar-label">Interest income, plus returns from interest-based investments <small>of total income</small></span>
               <span class="bar-value">up to <span class="num">2.5%</span></span>
               <span class="bar-track"><span class="bar"></span></span>
             </div>
             <div class="bar-row" style="--to: 90">
-              <span class="bar-label">Money owed to the company plus cash and
-                bank balances <small>of total assets</small></span>
+              <span class="bar-label">Money owed to the company plus cash and bank balances <small>of total assets</small></span>
               <span class="bar-value">up to <span class="num">90%</span></span>
               <span class="bar-track"><span class="bar"></span></span>
             </div>
           </div>
-        </div>
-
-      </div>
-
-      <details class="source">
-        <summary>Read more: other screens</summary>
-        <div class="source-body">
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M6 8h38v56H6zM52 8h38v56H52z"/><path class="fill-sky-deep" d="M6 8h38v10H6z"/><path class="fill-clay" d="M52 8h38v10H52z"/><path class="line-tick-small" d="M12 29l4 4 6-7M12 47l4 4 6-7M58 29l4 4 6-7"/><path class="line-bill" d="M27 30h11M27 48h11M73 30h11M73 48h11M59 45l7 7M66 45l-7 7"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Do other screens do the same?</span>
+              <span class="fold-answer">No, some measure debt another way</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>Some other screens, including the international Shariah
              standard, measure debt against the company's market value
              instead of its assets, and one big index company averages that
              value over 24 months. The <a href="/methodology/">methodology
              page</a> puts them side by side, with an example you can
              change.</p>
-        </div>
-      </details>
-
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       GOOD TO KNOW
-       ============================================================ -->
-
-  <section class="section band reveal">
-    <div class="wrap">
-
-      <h2 id="meaning">Good to know</h2>
-
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M4 6.5l1.2 1.2L7.5 5.4M4 12l1.2 1.2 2.3-2.3M4 17.5l1.2 1.2 2.3-2.3"/></svg></span>
-          <h3>It is one screen's list</h3>
-          <p>The 204 are the companies NSE's screen lets through. Apps and
-             other index makers set different limits, so a stock can pass one
-             list and fail another — usually because the methods differ, not
-             because anyone made a mistake.
-             <a href="/methodology/#disagree">Why halal stock lists
-             disagree</a>.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
-          <h3>It changes every month</h3>
-          <p>NSE reviews its Shariah indices every month and removes any
-             company its Shariah board finds no longer compliant. A company
-             on the list today passed at the last review — not for all
-             time.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0c0-4.4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></span>
-          <h3>Some income still needs purifying</h3>
-          <p>The limits allow a small share of interest income; they don't
-             make it clean. NSE's rules expect investors to give away their
-             share of it (purification). The
-             <a href="/purification-calculator/">purification calculator</a>
-             works it out three ways.</p>
-        </div>
-
+          </div>
+        </details>
       </div>
 
     </div>
@@ -473,16 +442,84 @@
 
 
   <!-- ============================================================
-       WHERE TO SEE THE COMPANIES — as links, not paragraphs.
+       GOOD TO KNOW — three closed lines.
        ============================================================ -->
+  <section class="section band reveal">
+    <div class="wrap">
 
+      <h2 id="meaning">Good to know</h2>
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 4h44v62H18z"/><path class="line-tick-small" d="M25 18l4 4 6-7M25 34l4 4 6-7M25 50l4 4 6-7"/><path class="line-bill" d="M42 19h13M42 35h13M42 51h8"/><circle class="fill-green" cx="70" cy="50" r="15"/><path class="line-white" d="M70 42v16M62 50h16"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">It is one screen's list</span>
+              <span class="fold-answer">Another list can say something else</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>The 204 are the companies NSE's screen lets through. Apps and
+             other index makers set different limits, so a stock can pass one
+             list and fail another — usually because the methods differ, not
+             because anyone made a mistake.
+             <a href="/methodology/#disagree">Why halal stock lists
+             disagree</a>.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">It changes every month</span>
+              <span class="fold-answer">A company can drop out</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>NSE reviews its Shariah indices every month and removes any
+             company its Shariah board finds no longer compliant. A company
+             on the list today passed at the last review — not for all
+             time.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Some income still needs purifying</span>
+              <span class="fold-answer">You give your share away</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <p>The limits allow a small share of interest income; they don't
+             make it clean. NSE's rules expect investors to give away their
+             share of it (purification). The
+             <a href="/purification-calculator/">purification calculator</a>
+             works it out three ways.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHERE TO SEE THE COMPANIES — our own list as one wide tile, then
+       NSE's own papers as links.
+       ============================================================ -->
   <section class="section reveal">
     <div class="wrap">
 
       <h2 id="list">Where to see the companies</h2>
-
+      <a class="tile tool-next" href="/screener/">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/><path class="line-tick-small" d="M53 38l5 5 9-10"/></svg>
+        <span class="tile-text">
+          <span class="tile-question">Check one company</span>
+          <span class="tile-name">All 501, each halal or not halal</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
       <ul class="route-list">
-        <li><a href="/screener/">Check one company in the screener: all 501, each halal or not halal</a></li>
         <li><a href="https://www.niftyindices.com/">NSE's full list of the Shariah index's companies, on niftyindices.com</a></li>
         <li><a href="https://www.niftyindices.com/Factsheet/Factsheet_Nifty500_Shariah.pdf">NSE's monthly factsheet: the count, the sector weights and the ten largest holdings</a></li>
         <li><a href="/compare/shariah-mutual-funds/">The one Shariah mutual fund that tracks this index: the UTI Nifty500 Shariah Index Fund</a></li>
@@ -500,19 +537,8 @@
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
 
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       RELATED
-       ============================================================ -->
-
-  <section class="section reveal">
-    <div class="wrap">
-
+      <!-- RELATED -->
       <h2 id="related">Related</h2>
-
       <ul class="route-list">
         <li><a href="/methodology/">How do you check if a stock is halal?</a></li>
         <li><a href="/compare/shariah-mutual-funds/">Compare India's six Shariah mutual funds</a></li>

@@ -654,7 +654,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, the seven zakat pages in the new look
+Last updated: 23 December 2026, the five stock and fund pages in the new
+look (site.css section 52; waiting for MAS's yes: section 0, item 57).
+Before that, the same day, the seven zakat pages in the new look
 (site.css section 49; live).
 Before that, the same day, the new look: the shared fixes in
 site.css and the new home page (live; notes in section 0, item 53). Before that, the same day, step 3.2 of the plan above: the map's two
@@ -2333,6 +2335,12 @@ decision only he can make.
       23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish". The
       six pages are live, and ticked in REDESIGN.md.
 
+- [ ] **57. The five stock and fund pages in the new look: say yes or no
+      (added 23 Dec).** /screener/, /halal-stocks/, /methodology/,
+      /compare/shariah-mutual-funds/ and /invest/. The before and after
+      pictures are in the website chat. Say "publish", or say what to
+      change. Nothing is live until then.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2582,13 +2590,13 @@ Each one says what to send or change, and where.
         The big 204, the 501, the squares and the date in the search box
         are rewritten by the screener update (last item);
       - /halal-stocks/ (the "by market value" switch lives here since
-        6 Nov): the answer box, the two big figures above the squares
-        (since part 3 they sit straight under the answer; 40.7% = count ÷
-        companies; 31.1% = Infosys's weight in the Nifty 500 ÷ its weight in
+        6 Nov): the date in the blue answer box and the sentence in its
+        `data-share-text` ("Download as image" writes it), the two big
+        figures in the same box (40.7% = count ÷ companies; 31.1% = Infosys's weight in the Nifty 500 ÷ its weight in
         the Shariah index), VALUE_SQUARES in the script at the bottom of the
         page (31.1% × number of squares, rounded: 156 for 30 Oct 2026) and
         the comment above it, the financial services figures
-        (two bars: change each number and the `--to` in its style), every
+        (two streets: change each number and the `--to` in its style), every
         "as of" date (the Sources part at the bottom has them), the meta and
         og:title, and the page's "Last updated" date and dateModified;
       - methodology page: the "204" mentions and the month beside them
@@ -2596,7 +2604,7 @@ Each one says what to send or change, and where.
         bar: its figure, and `--to` = its share ÷ the biggest share × 100,
         as the comment above the chart says; the five biggest sectors stay
         biggest first, and "the other eleven sectors combined" is the other
-        eleven added up), the three cards under the chart (financial
+        eleven added up), the three folded lines under the chart (financial
         services, power, and the four IT companies in the index's top ten
         added up: 15.84% for 30 Oct 2026), and in the Sources part, the
         date and what the printed weights add up to (100.02% for 30 Oct
@@ -2666,17 +2674,18 @@ Each one says what to send or change, and where.
       `checked_on`. If one now exists, delete its line and tell people on
       the email list. Next: end of March 2027.
 
-- [ ] **The compare page's returns — six fund cards since part 3.** After
+- [ ] **The compare page's returns — one list of six funds since 23 Dec.** After
       each quarter-end, redo them the same way: one end date for every
       fund, the same date one, three and five years before, Direct plan
-      Growth. In each card change the figure and its bar: the bar's
+      Growth. In each line change the figure and its bar: the bar's
       `--from` and `--to` are 50 ± (return ÷ 15 × 50), so a loss goes left
-      of the middle (the comment above the cards says the same). If any
-      return goes beyond ±15%, widen the scale for every card, never one.
+      of the middle (the comment above the list says the same). If any
+      return goes beyond ±15%, widen the scale for every fund, never one.
       A fund with no 1-year return yet says "Too new". Update fund sizes
-      (in the cards) and expense ratios (under "Read more: what each fund
-      costs") at the same time, re-check the card order (largest fund
-      first), and change the "Returns to …" line above the cards and the
+      (in the list) and expense ratios (in the folded line "What does each
+      fund cost?", and its "0.50% to 0.90%") at the same time, re-check the
+      order (largest fund
+      first), and change the "Returns to …" line above the list and the
       dates in the page's Sources part. (The "nearly nine times" sentence
       went with "How to read this table" on 6 Nov.)
 - [ ] **When the compare page's index figures change, change the SIP
@@ -2745,7 +2754,7 @@ Each one says what to send or change, and where.
       word for word, so a moved ruling gets its new link, and a lost one
       is taken off the page.
 - [ ] **The four room pages (since step 2.2).** Open /riba/, /save/,
-      /invest/ and /zakat/. Does "Everything in this room" have a tile for
+      /invest/ and /zakat/. Do its tiles together show
       every page of the room? Are the "Start with" tiles still the
       questions people ask most? A page added or taken away is changed on
       its room page the same day (README.md, "How to add a page"); this is

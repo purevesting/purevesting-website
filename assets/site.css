@@ -39,7 +39,7 @@
      26. Hub pages
      27. A long list behind one button
      28. A video on the same topic
-     29. Mutual fund cards
+     29. Mutual funds: the return bars and the index chart
      30. The two-step drawing, and the worked example's limits
      31. Calculators on one screen
      32. Instrument pages — the answer drawn, how it works, fatwa cards
@@ -82,6 +82,8 @@
      51. The calculators, drawn — the tool stall, the thing you borrow for,
          an example plan, the passbook, a plant for each year, what
          purification is in three drawings
+     52. Stocks and funds, drawn — the street of shops, the count and its
+         squares, two streets, what is out, three tanks, the list of funds
    ========================================================================== */
 
 
@@ -1789,39 +1791,6 @@ td:first-child { font-weight: 600; }
 .hero-search label { font-size: var(--text-body); }
 .hero-search input::placeholder { color: var(--ink-3); }
 
-/* "Try Infosys · Zomato · Reliance": tap one to see an answer at once. */
-.try {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-sm);
-  color: var(--ink-3);
-  max-width: none;
-}
-
-.try a,
-.try button {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 var(--space-3);
-  font: 700 var(--text-sm) var(--font-body);
-  color: var(--sky-ink);
-  background: var(--sky-tint);
-  border: 0;
-  border-radius: 999px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 150ms ease, transform 120ms var(--ease);
-}
-
-.try a:hover,
-.try button:hover { background: var(--sky-soft); }
-.try a:active,
-.try button:active { transform: scale(0.96); }
-
 /* --- The "Stop the genocide" card under the tiles: gold. --- */
 .cause {
   display: flex;
@@ -2368,14 +2337,8 @@ td:first-child { font-weight: 600; }
   color: var(--ink-2);
 }
 
-/* STEP CARDS — a short process drawn as numbered cards (/halal-stocks/:
-   the business, then the money). Each card is a .step. */
-.step-cards {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-5) 0 var(--space-5);
-}
-
+/* A STEP — a white card with its number (/methodology/, "The check, in
+   two steps"). */
 .step {
   position: relative;
   padding: var(--space-5) var(--space-5) var(--space-5) var(--space-5);
@@ -2402,7 +2365,6 @@ td:first-child { font-weight: 600; }
 @media (min-width: 46em) {
   .stat .big-number { font-size: var(--text-3xl); }
   .stat { padding: var(--space-4) var(--space-5); }
-  .step-cards { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
 }
 
 @media (min-width: 46em) {
@@ -3402,72 +3364,14 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 }
 
 
-/* 29. MUTUAL FUND CARDS ===================================================
+/* 29. MUTUAL FUNDS: THE RETURN BARS AND THE INDEX CHART ===================
    Shows on: /compare/shariah-mutual-funds/.
-   /compare/shariah-mutual-funds/ (MAS, 6 Nov 2026, part 3): one card per
-   fund — its name; index or active, Shariah board yes or no, and its size
-   as three small facts; then its returns as small bars, all one colour,
-   on the same scale on every card (0 in the middle). A fund that is too
-   new for a return says so instead of a bar.
+   The small bar of a return, from the zero line in the middle; the list of
+   costs in the closed line; and the chart of the two indices. The list of
+   funds itself is in section 52, part 8 (since 23 Dec 2026; before that,
+   one card per fund stood here).
    ========================================================================== */
 
-.fund-cards {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-4) 0 var(--space-5);
-}
-
-.fund-card h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
-
-.fund-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: 0 0 var(--space-4);
-}
-
-.fund-facts > div {
-  padding: var(--space-2) var(--space-2) var(--space-2);
-  background: var(--sky-tint);
-  border-radius: var(--radius-sm);
-}
-
-.fund-fact-name {
-  display: block;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--sky-deep);
-}
-
-.fund-fact-value {
-  display: block;
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.fund-fact-value .chip { padding: 0.1em 0.55em; font-size: var(--text-xs); }
-.fund-fact-value .chip-fail { background: var(--white); }
-
-/* A tapped figure's source opens under the facts or the bars, full width. */
-.fund-facts > .source-panel { grid-column: 1 / -1; margin: 0; }
-.return-bars > .source-panel { margin: 0.35rem 0 0; }
-
-/* The returns: label, figure, and a small bar from the zero line. */
-.return-bars { gap: 0.35rem; margin: 0; max-width: none; }
-
-.return-row {
-  display: grid;
-  grid-template-columns: 3.9rem 4.1rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 1.75rem;
-}
-
-.return-label { font-size: var(--text-xs); color: var(--ink-2); }
 .return-value { font-size: var(--text-sm); font-weight: 700; text-align: right; white-space: nowrap; }
 
 .return-track {
@@ -3481,7 +3385,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .return-track .bar { border-radius: 6px; min-width: 3px; }
 
 .return-none { font-size: var(--text-xs); color: var(--ink-3); }
-.return-bars > p.return-none { margin: 0.25rem 0 0; font-size: var(--text-sm); }
 
 /* The expense ratios under "Read more": name, then figure. */
 .cost-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
@@ -3501,16 +3404,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .band .index-card .bar-track { background: var(--sky-tint); }
 .index-card .bars-title { margin-top: var(--space-2); }
 .index-card .bars-title:first-child { margin-top: 0; }
-
-@media (min-width: 46em) {
-  .fund-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fund-card { padding: var(--space-5); }
-}
-
-@media (min-width: 64em) {
-  .fund-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 
 /* 30. THE TWO-STEP DRAWING ================================================
    Shows on: /methodology/.
@@ -3594,28 +3487,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .flow-step p { margin-bottom: 0.6rem; }
 .flow-step .bars { margin: 0.75rem 0; }
 
-.flow-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.flow-chips li {
-  padding: 0.3em 0.8em;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink-2);
-  background: var(--mist);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.flow-note { font-size: var(--text-sm); color: var(--ink-2); }
-
 /* Each step's way out, at its foot. */
 .step .flow-out {
   display: flex;
@@ -3676,16 +3547,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .limit-value { min-width: 3.5rem; font-size: var(--text-md); font-weight: 800; text-align: right; }
 .limit-card .legend { margin: 0; }
 .swatch-limit { width: 3px; height: 0.95rem; border-radius: 2px; background: var(--ink); }
-
-/* "Three things stand out" (the market section): a big figure on each. */
-.stand-out { margin-top: var(--space-5); }
-.stand-out-number { margin: 0 0 var(--space-2); }
-.stand-out-number .big-number { font-size: var(--text-2xl); line-height: 1; color: var(--sky-deep); }
-.stand-out h3 { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-body); }
-.stand-out .card p:last-child { color: var(--ink-2); font-size: var(--text-sm); }
-
-/* A grid of cards with a line of text after it. */
-.grid-then-text { margin-bottom: var(--space-5); }
 
 
 /* 31. CALCULATORS ON ONE SCREEN ===========================================
@@ -9180,4 +9041,316 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .purify-story { max-width: none; gap: var(--space-5); font-size: var(--text-md); }
   .purify-story li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); }
   .purify-story .art { margin: 0; }
+}
+
+/* 52. STOCKS AND FUNDS, DRAWN =============================================
+   Shows on: /invest/, /screener/, /halal-stocks/, /methodology/ and
+   /compare/shariah-mutual-funds/ (redrawn 23 Dec 2026). Their drawings use
+   the colour names of sections 41, 49 and 51; their folded lines are the
+   fold list of section 49, part 5.
+
+   1. MORE COLOURS AND LINES FOR DRAWINGS.
+   2. THE ANSWER IN BLUE ("answer-blue"): the answer as rooms of section 49,
+      part 4, for pages that are not about zakat.
+   3. THE STREET OF SHOPS (/screener/): a company is a shop. Open: halal.
+      Shutter down: not halal. Curtain closed: don't know yet.
+   4. THE COUNT (/halal-stocks/): the big number, the squares, and the two
+      ways of counting.
+   5. TWO STREETS (/halal-stocks/): how much of each street is a bank.
+   6. WHAT IS OUT, AND THE THREE TANKS (/methodology/).
+   7. SHORT BARS (/methodology/): the name, the bar and the figure on one line.
+   8. THE SIX FUNDS IN ONE LIST (/compare/shariah-mutual-funds/).
+   ========================================================================== */
+
+/* 1. MORE COLOURS AND LINES FOR DRAWINGS. */
+.fill-mint { fill: var(--room-invest); }
+.fill-blush { fill: var(--room-riba); }
+.art .line-shutter   { stroke: var(--ink-3); stroke-width: 2; opacity: 0.45; }
+.art .line-ask       { stroke: var(--ink-2); stroke-width: 4.5; }
+.art .line-limit     { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 8; }
+.art .line-smoke     { stroke: var(--ink-3); stroke-width: 2.5; }
+
+/* 2. THE ANSWER IN BLUE. */
+.answer-blue { background: var(--sky-tint); border-color: var(--sky); }
+.answer-blue.answer-rooms .parts-foot { border-top-color: var(--sky); }
+.answer-blue .parts-lead { font-weight: 700; }
+.answer-blue .parts-foot { max-width: none; }
+
+/* The count in front of a part ("4 checked by a Shariah board"). */
+.part-count { font-size: var(--text-2xl); line-height: 1; }
+
+/* A page's sections keep closer together than an article's: they are short. */
+.stocks-page ~ .section { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.stocks-page ~ .section .fold-list { margin: var(--space-4) 0 0; }
+.stocks-page .fold-list { margin: var(--space-5) 0 0; }
+.stocks-page ~ .section > .wrap > h2 { margin-top: 0; }
+.stocks-page ~ .section > .wrap > h2 ~ h2 { margin-top: var(--space-6); }
+.stocks-page ~ .section .join-line ~ h2 { margin-top: var(--space-6); }
+.stocks-page ~ .section .purify-story { margin: var(--space-4) 0 0; }
+
+/* On a blue band a folded line is white, so the paper in its drawing
+   turns pale blue. */
+.stocks-page ~ .band .fold .spot .fill-white { fill: var(--sky-tint); }
+
+/* 3. THE STREET OF SHOPS. The search is the site's one box (section 40). */
+.stocks-page .screener-search { margin-top: var(--space-4); }
+.screener-search .one-box-input { min-height: 0; padding: 0 var(--space-2) 0 var(--space-5); background: transparent; border: 0; }
+
+.shop { display: block; width: 100%; height: auto; }
+
+.stock-street { display: none; max-width: 40rem; margin: var(--space-5) 0 0; }
+.js .stock-street { display: block; }
+.stock-street-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--ink-2); }
+
+.stock-street ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--sky-tint);
+  border-radius: var(--radius);
+}
+
+/* One shop: the sky, the shop on the green ground, then the words. */
+.stock-street button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--space-3);
+  font: 700 var(--text-base) var(--font-body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.stock-street .shop-place {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  padding: var(--space-4) var(--space-3) 0;
+  background: var(--sky-field);
+  border-bottom: 8px solid var(--green);
+}
+
+.stock-street .shop { max-width: 9rem; margin: 0 auto; transition: transform 150ms var(--ease); transform-origin: bottom; }
+.stock-street .chip { margin-top: var(--space-1); }
+.stock-street button:active .shop { transform: scale(0.97); }
+.stock-street button:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
+
+@media (hover: hover) {
+  .stock-street button:hover .shop { transform: scale(1.04); }
+}
+
+/* The big answer: flat and blue, with the company's shop beside the word. */
+.stocks-page .search-answer { padding: var(--space-4); background: var(--sky-tint); border: 2px solid var(--sky); box-shadow: none; }
+.stocks-page .search-verdict .shop { flex: none; width: 6.5rem; }
+.stocks-page .search-verdict { align-items: flex-end; font-size: var(--text-2xl); }
+.stocks-page .search-verdict > span { align-self: center; }
+.stocks-page .search-date { color: var(--ink-2); }
+.stocks-page .search-picks button:hover { background: var(--white); }
+.stocks-page .search-picks button { border-color: var(--sky-soft); }
+.stocks-page .search-symbol,
+.stocks-page .search-also { color: var(--ink-2); }
+
+/* 4. THE COUNT. */
+.count-lead { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--text-base); font-weight: 700; line-height: 1.3; }
+.count-lead .big-number { flex: none; font-size: var(--text-4xl); line-height: 0.95; color: var(--green-deep); }
+.count-lead small { display: block; margin-top: var(--space-1); font-size: var(--text-xs); font-weight: 400; color: var(--ink-2); }
+.count-answer .screen-grid { max-width: none; margin: var(--space-3) 0 var(--space-2); }
+.count-answer .screen-grid i:not(.on),
+.count-answer .screen-grid.by-value i.dim { background: var(--sky-soft); }
+.count-answer .legend { margin: 0; }
+.count-answer .stat-pair { margin-top: var(--space-4); }
+.count-answer .stat { display: grid; align-content: space-between; gap: var(--space-2); padding: var(--space-3); background: transparent; border-color: var(--sky-soft); }
+.count-answer .stat.is-active { background: var(--white); border-color: var(--sky); }
+.count-answer .stat p { margin: 0; line-height: 1.35; }
+.count-answer .switch-button { width: 100%; padding: 0 var(--space-1); }
+
+/* 5. TWO STREETS. "--to" is the bank's share of the street, in percent. */
+.two-streets { display: grid; gap: var(--space-5); max-width: 46rem; margin: var(--space-4) 0 var(--space-5); }
+.street-words { max-width: none; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-2); font-weight: 700; }
+.street-words .num { font-size: var(--text-lg); }
+
+.street-line { display: flex; align-items: flex-end; height: 5rem; overflow: hidden; border-bottom: 8px solid var(--green); }
+
+/* The bank: a roof over a row of pillars. */
+.street-bank {
+  flex: none;
+  align-self: stretch;
+  width: calc(var(--to) * 1%);
+  min-width: 3px;
+  background:
+    linear-gradient(var(--sky-ink), var(--sky-ink)) top / 100% 1.25rem no-repeat,
+    linear-gradient(var(--sky-ink), var(--sky-ink)) bottom / 100% 0.5rem no-repeat,
+    repeating-linear-gradient(90deg, var(--sky-deep) 0 0.75rem, var(--sky-soft) 0.75rem 1.25rem);
+}
+
+/* Everyone else: a row of shops, one small drawing repeated. The five
+   colours inside url(…) are --leaf, --sun, --clay, --white and --sky. */
+.street-shops {
+  flex: 1;
+  align-self: stretch;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath fill='%232CC172' d='M2 38h44v62H2z'/%3E%3Cpath fill='%23FFD358' d='M50 24h40v76H50z'/%3E%3Cpath fill='%23fff' d='M94 46h52v54H94z'/%3E%3Cpath fill='%23D9803F' d='M150 32h48v68h-48z'/%3E%3Cpath fill='%23fff' d='M8 58h32v8H8zM16 74h16v26H16zM58 34h10v12H58zM72 34h10v12H72zM58 54h10v12H58zM72 54h10v12H72zM62 78h16v22H62zM158 44h32v14h-32zM166 70h16v30h-16z'/%3E%3Cpath fill='%231C96E3' d='M94 46h52v12H94zM102 68h18v14h-18zM126 68h14v32h-14z'/%3E%3C/svg%3E") left bottom / auto 100% repeat-x;
+}
+
+.street-key .swatch { background: var(--sky-ink); }
+
+/* 6. WHAT IS OUT. Eight small drawings, two in a row on a phone. */
+.out-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.out-list li { display: flex; align-items: center; gap: var(--space-2); }
+.out-list .art { flex: none; width: 2.5rem; height: 2.5rem; padding: 0.3rem; background: var(--sky-tint); border-radius: var(--radius-sm); }
+.stocks-page ~ .section .flow { max-width: 46rem; margin-top: var(--space-4); }
+.stocks-page ~ .section .flow-step { padding: var(--space-4); border: 0; }
+
+/* The three tanks: how full each may be, drawn to scale. */
+.tanks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.tank {
+  position: relative;
+  display: block;
+  height: 6.5rem;
+  margin: 0.6rem 0 var(--space-2);
+  overflow: hidden;
+  background: var(--sky-tint);
+  border: 3px solid var(--sky-ink);
+  border-top-width: 8px;
+  border-radius: var(--space-2) var(--space-2) var(--space-3) var(--space-3);
+}
+
+.tank::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--to) * 1%);
+  background: var(--sky);
+  border-top: 2px solid var(--ink);
+}
+
+.tanks > .source-panel { grid-column: 1 / -1; margin: 0; }
+.tanks strong { display: block; font-size: var(--text-sm); line-height: 1.3; }
+.tanks .tank-most { display: block; white-space: nowrap; margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: 700; }
+.tanks .num { font-size: var(--text-md); font-weight: 800; }
+.tanks small { display: block; font-size: var(--text-xs); color: var(--ink-2); }
+
+/* The worked example: two boxes in a row and one under them on a phone. */
+.screen-try .calculator-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 46rem; margin: var(--space-3) 0 var(--space-4); }
+.screen-try .calculator-fields > div:last-child { grid-column: 1 / -1; }
+.screen-try .limit-card { max-width: 46rem; margin-top: 0; background: var(--sky-tint); border: 2px solid var(--sky); }
+.screen-try .limit-track { background: var(--white); }
+.screen-try .limit-name small,
+.screen-try .legend { color: var(--ink-2); }
+.screen-try .limit-card .chip-fail { background: var(--white); }
+
+/* The way to a tool, one wide tile with its drawing. */
+.tool-next { flex-direction: row; align-items: center; max-width: 40rem; min-height: 5.5rem; margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3); }
+.tool-next .tile-arrow { top: calc(50% - 0.625rem); }
+.tool-next .tile-name { margin-top: 0; }
+
+/* 7. SHORT BARS. */
+.bars-short { gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); max-width: 46rem; }
+.bars-short .bar-row { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 3.6rem; align-items: center; gap: var(--space-3); min-height: 2rem; }
+.bars-short .bar-track { grid-column: 2; grid-row: 1; }
+.bars-short .bar-value { grid-column: 3; text-align: right; }
+.bars-short .bar-label { font-size: var(--text-xs); }
+
+/* 8. THE SIX FUNDS IN ONE LIST. On a phone the three round buttons pick
+   which return shows; a computer has room for all three. The buttons are
+   plain radio buttons and the picking is done here, so it works without
+   JavaScript. */
+.fund-period { margin: 0 0 var(--space-3); padding: 0; border: 0; }
+.fund-period legend { margin-bottom: var(--space-2); padding: 0; font-size: var(--text-sm); color: var(--ink-2); }
+.fund-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.fund-head { display: none; max-width: none; }
+
+.fund-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fund-line h3 { margin: 0 0 var(--space-1); font-size: var(--text-base); line-height: 1.25; }
+.fund-about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; font-size: var(--text-xs); line-height: 1.4; color: var(--ink-2); }
+.fund-about .chip { padding: 0.1em 0.55em; font-size: var(--text-xs); }
+.fund-line > .source-panel { grid-column: 1 / -1; margin: var(--space-1) 0 0; }
+
+.fund-return { display: grid; gap: var(--space-1); margin: 0; text-align: right; }
+.fund-return .return-track { background: var(--white); }
+.fund-return .return-value { font-size: var(--text-md); font-weight: 800; }
+.fund-return .return-none { font-size: var(--text-sm); color: var(--ink-3); }
+
+@media (max-width: 45.99em) {
+  .fund-compare:has(#period-1:checked) .fund-return:not(.years-1),
+  .fund-compare:has(#period-3:checked) .fund-return:not(.years-3),
+  .fund-compare:has(#period-5:checked) .fund-return:not(.years-5) { display: none; }
+  .fund-return { grid-column: 2; }
+  .fund-about .fund-board { flex-basis: 100%; }
+}
+
+@media (min-width: 46em) {
+  .stocks-page ~ .section { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+  .stock-street .shop { max-width: 10rem; }
+  .stocks-page .search-verdict .shop { width: 9rem; }
+  .stocks-page .search-verdict { font-size: var(--text-3xl); }
+
+  /* The squares on the left, the count and the two ways on the right. */
+  .count-answer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr; align-items: start; gap: var(--space-4) var(--space-6); max-width: none; padding: var(--space-5); }
+  .count-lead { flex-direction: column; align-items: flex-start; font-size: var(--text-lg); }
+  .count-squares { grid-column: 2; grid-row: 1 / 3; }
+  .count-answer .screen-grid { grid-template-columns: repeat(25, 1fr); margin-top: 0; }
+  .count-answer .stat-pair { margin: 0; align-self: end; }
+
+  .street-line { height: 8rem; }
+  .street-bank { background-size: 100% 2rem, 100% 0.75rem, auto; }
+
+  .out-list .art { width: 3.25rem; height: 3.25rem; padding: var(--space-2); }
+  .out-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); font-size: var(--text-sm); }
+  .stocks-page ~ .section .fold[open]:has(table) { grid-column: 1 / -1; }
+  .stocks-page ~ .section .flow { max-width: none; }
+  .stocks-page ~ .section .flow-step { padding: var(--space-5); }
+  .tanks { gap: var(--space-6); font-size: var(--text-sm); }
+  .tank { height: 8rem; }
+  .tanks strong { font-size: var(--text-base); }
+
+  .screen-try .calculator-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .screen-try .calculator-fields > div:last-child { grid-column: auto; }
+  .bars-short .bar-row { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) 4.5rem; }
+  .bars-short .bar-label { font-size: var(--text-sm); }
+
+  .fund-period { display: none; }
+  .fund-list { border-top: 0; }
+  .fund-line,
+  .fund-head { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--space-2) var(--space-5); }
+  .fund-head { padding: var(--space-2) 0; font-size: var(--text-sm); font-weight: 700; color: var(--sky-deep); text-align: right; border-bottom: 1px solid var(--line); }
+  .fund-head span:first-child { text-align: left; }
+  .fund-line { padding: var(--space-4) 0; }
+  .fund-line h3 { font-size: var(--text-md); }
+  .fund-about { font-size: var(--text-sm); }
 }
