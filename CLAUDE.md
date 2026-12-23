@@ -18,6 +18,7 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 9. Never add things nobody asked for.
 10. **Bare minimum caution (MAS, 23 Dec 2026).** Never add a tick, question, note or promise that is there only to be careful. No consent ticks, no data notes, no "your numbers stay on your phone", "never sold", "we never hold your money" or "ask a scholar you trust", no "not checked yet", no lists of what we did not find.
     - **What stays, and nothing more:** /privacy/ and /disclaimer/ (short and true), the one footer line, the one small line under the Ask form, and one short line where someone could really lose money (like "Not a bank. Savings here are not insured.").
+    - **Three lines MAS brought back himself (23 Dec 2026); keep them:** "I never ask for money by email" in the automatic reply, the question "Will you ask for my bank details?" on /riba-check/, and the word "estimates", once, on /result/.
     - This rule wins over any older prompt that asks for ticks, consent boxes or careful notes. If the law really needs a new one, ask MAS first.
     - It is about words, not about what the site does: rules 4, 5 and 6 still hold. The checker stops these words (`CAREFUL_WORDS` in scripts/check_site.py), also in hidden parts.
 

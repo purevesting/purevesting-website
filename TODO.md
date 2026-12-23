@@ -583,8 +583,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       it.) What is left for MAS: section 0, item 47.
 
 - [x] **2.9 Bare minimum caution** — done 23 Dec 2026, on branch
-      claude/adoring-brown-ql8cy1 (the branch this session was given). **Not
-      live yet:** it waits for MAS's "go live". Every tick, question, note
+      claude/adoring-brown-ql8cy1 (the branch this session was given). Live
+      since 23 Dec 2026. Every tick, question, note
       and promise that was there only to be careful is deleted, on every
       page, in the tools' words, in the hidden parts and in the automatic
       reply. The Ask form has no ticks: one line under the button, "I may
@@ -670,7 +670,7 @@ Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
 Last updated: 23 December 2026, step 2.9 of the plan above: bare minimum
-caution (not live yet; section 0, item 54). Before that, the same day, the
+caution (live; section 0, item 54). Before that, the same day, the
 five loans and banking pages in the new look (site.css section 54; live).
 Before that, the same day, the seven savings pages in the new look
 (site.css section 53; live).
@@ -2370,19 +2370,11 @@ decision only he can make.
 
 ---
 
-- [ ] **54. Step 2.9: bare minimum caution. Say what should come back (added 23 Dec 2026).**
-      1. These were not only careful words, so say if you want one back:
-         (a) /ask/: the hint not to type a PAN, Aadhaar or account number;
-         (b) the automatic reply's last line, "I never ask for money by
-         email"; (c) the cooperative page: the fold "Who takes the risk? At
-         your own risk"; (d) /riba-check/: the two folds about bank details
-         and "Does it tell me what is halal?"; (e) the Riba Check's step "Ask
-         a scholar you trust"; (f) EPF, PPF and Sukanya: one "ask before…"
-         line each; (g) the zakat calculator: "Not sure of your date?";
-         (h) /your-rights/: the line about a lawyer or a free legal aid
-         centre; (i) /how-we-work/: the card "We never hold your money";
-         (j) the map: "How we check a place" (it comes back by itself when a
-         place gets a badge).
+- [ ] **54. Step 2.9: bare minimum caution (added 23 Dec 2026).**
+      1. ~~Say what should come back.~~ DONE 23 Dec 2026. MAS brought back
+         three lines: "I never ask for money by email" in the automatic
+         reply, "Will you ask for my bank details?" on /riba-check/, and
+         "estimates", once, on /result/. Everything else stays out.
       2. **Old questions.** People who asked before this step could say no to
          being shown on the site. If the email or the export of an old
          question does not say yes to that, answer it only by email.
