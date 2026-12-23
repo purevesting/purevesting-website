@@ -100,7 +100,7 @@ the site (.assetsignore keeps it off).
       small points (for example: cash and bank share one box; a loan
       with no EMI counts as due within 12 months; the plot counts only
       once "To sell" is picked). Say "fine", or change any of them.
-- [ ] **Item 35. Two things waiting:** the "check it with me on a call"
+- [x] **Item 35. REMOVED 23 Dec 2026 (the check-up was dropped; the call blocks are gone).** ~~the "check it with me on a call"
       block stays inside comment marks until the check-up is live and the
       lawyer says yes; "Interest to give away" goes to /tools/ until
       step 1.3.

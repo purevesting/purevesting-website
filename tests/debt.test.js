@@ -498,14 +498,9 @@ test('the page has the words the brief asks for', () => {
   ].forEach((words) => assert.ok(planner.includes(words), words));
 });
 
-test('the call block waits inside comment marks, with MAS\'s note and the family line', () => {
-  const start = planner.indexOf('<!-- MAS: remove the comment marks only when the check-up page is live.');
-  assert.ok(start > 0, 'MAS\'s note is there');
-  const end = planner.indexOf('-->', start);
-  const block = planner.slice(start, end);
-  assert.ok(block.toLowerCase().includes('go through it with me on a call'));
-  assert.ok(block.includes('A family that has already missed payments never pays for a check-up.'));
-  assert.ok(!block.includes('<!--', 5), 'no comment inside the comment');
+test('the check-up call block stays gone (MAS dropped the check-up, 23 Dec 2026)', () => {
+  assert.ok(!/check-up/i.test(planner), 'no check-up on the page, not even in a comment');
+  assert.ok(!/go through it with me on a call/i.test(planner));
 });
 
 test('Share offers sizes but no "Show my amount" switch', () => {
