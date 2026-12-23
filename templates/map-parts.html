@@ -132,7 +132,6 @@
     <div class="human-check" hidden></div>
     <button class="button" type="submit">Suggest this place</button>
     <p class="form-status" role="status" data-sent="Sent. I check every place before it goes on the map." hidden></p>
-    <p class="meta">I don't ask for your name or email. <a href="/privacy/#map-forms">Privacy, in plain words</a></p>
   </form>
   {%- endif %}
 </div>
@@ -161,7 +160,6 @@
     <div class="human-check" hidden></div>
     <button class="button" type="submit">Send report</button>
     <p class="form-status" role="status" data-sent="Sent. Thank you. I will check this place." hidden></p>
-    <p class="meta">I don't ask for your name or email. <a href="/privacy/#map-forms">Privacy, in plain words</a></p>
   </form>
   {%- endif %}
 </div>
@@ -184,9 +182,11 @@
 {% endmacro %}
 
 
-{# THE BADGE: one of the three, with its date. #}
+{# THE BADGE: Registered or Visited, with its date. A place with neither shows
+   only where and when we found it: one short line, no warning (CLAUDE.md,
+   "Never", rule 10). #}
 {% macro badge(place) %}
-<p class="place-badge"><span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span>{% if place.badge_date %} <span class="meta">{{ place.badge_date }}</span>{% endif %}</p>
+<p class="place-badge">{% if place.badge %}<span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span>{% endif %}{% if place.badge_date %} <span class="meta">{{ place.badge_date }}</span>{% endif %}</p>
 {% endmacro %}
 
 

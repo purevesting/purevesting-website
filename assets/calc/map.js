@@ -14,7 +14,7 @@
           places sheet says)
    badge  visited      Moin has been there
           registered   its registration was checked online
-          listed       listed, not checked yet
+          listed       on the map, with neither of the two badges
 
    The page's screen code (/assets/tools/map-page.js) uses these as
    IndiaMap.lookOf(...) and so on; the tests load this file with require().
@@ -80,9 +80,9 @@ var IndiaMap = (function () {
   }
 
   // What a square's colour means, for a screen reader.
-  var LOOK_WORDS = { visited: 'visited by Moin', registered: 'registered', listed: 'not checked yet' };
+  var LOOK_WORDS = { visited: 'visited by Moin', registered: 'registered' };
 
-  // "Telangana: 5 places, not checked yet" or "Kerala: Nothing yet".
+  // "Telangana: 5 places, registered" or "Kerala: Nothing yet".
   function squareInWords(stateName, places) {
     var look = LOOK_WORDS[lookOf(places)];
     return stateName + ': ' + placesInWords(places.length) + (look ? ', ' + look : '');

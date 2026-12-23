@@ -2571,7 +2571,6 @@ td:first-child { font-weight: 600; }
 .form-stack .tick { display: flex; margin: 0; font-size: var(--text-sm); }
 
 /* The small grey line under a box ("Please don't type account numbers"). */
-.form-stack .field-hint { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
 
 /* The human check (Cloudflare Turnstile): it keeps its place only once the
    page's script has switched it on. */
@@ -4837,8 +4836,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   cursor: pointer;
 }
 
-.answer-never { font-size: var(--text-sm); color: var(--ink-3); }
-
 /* 6. THE RANGE ANSWER. The figures shrink on a small phone, so the two
    always fit side by side. */
 .range-answer {
@@ -4866,13 +4863,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   font-size: min(1.85rem, 6.4vw);
   line-height: 1.05;
   overflow-wrap: anywhere;
-}
-
-.range-ask {
-  grid-column: 1 / -1;
-  font-weight: 700;
-  text-align: center;
-  color: var(--gold-ink);
 }
 
 /* 7. THE PARTS BAR. */
@@ -5075,8 +5065,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   .tool-clear,
   .what-next,
   .answer-card .choice-block,
-  .answer-more,
-  .answer-never { display: none !important; }
+  .answer-more { display: none !important; }
   .js .zakat-layout { display: block; }
   .answer-card { position: static; border: 1px solid var(--line); box-shadow: none; }
   .answer-card::before,
@@ -5294,7 +5283,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
             sign-differ"></span>Count it</p><p>…</p>…</div>
           <div class="card fatwa view">…</div>
         </div>
-        <p class="ask-scholar">Ask a scholar you trust.</p>
    3. ONE CARD ON ITS OWN ("narrow-card"): not wider than a line of text.
    4. THE FRONT PAGE: its tiles, and "Where should I give?" with its three
       numbered steps.
@@ -5342,12 +5330,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 }
 
 .view .view-word .sign { width: 2rem; height: 2rem; background-size: 1.1rem; }
-
-.ask-scholar {
-  margin: var(--space-4) 0 0;
-  font-weight: 700;
-  color: var(--sky-ink);
-}
 
 .views-title { margin: var(--space-6) 0 var(--space-3); font-size: var(--text-md); }
 
@@ -5416,7 +5398,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   background: var(--gold-tint);
 }
 
-.give-details .give-never { margin: 0; font-weight: 700; color: var(--gold-ink); }
 
 /* 5. THE INTEREST TOOL. */
 .interest-page h1 { margin-bottom: var(--space-2); }
@@ -7367,7 +7348,6 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .rule-instead-wide { max-width: 44rem; margin: var(--space-4) 0 0; }
 
 /* The one line about lawyers. */
-.legal-line { margin: var(--space-5) 0 0; font-weight: 700; color: var(--sky-ink); }
 
 /* One wide tile in a row that leads on to the next page: "Is it
    really us?" at the end of /how-we-work/, and "How does Purevesting
@@ -7822,8 +7802,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   border-radius: var(--radius-sm);
 }
 
-/* The note on every place. On a cooperative it is dark blue, so "Not a bank"
-   is the first thing you see. */
+/* The one line on a cooperative's page, on dark blue: "Not a bank". */
 .place-note {
   display: flex;
   align-items: center;
@@ -7833,9 +7812,9 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   background: var(--sky-tint);
   border-radius: var(--radius);
 }
-.place-note p { margin: 0; font-size: var(--text-base); }
-.place-note-strong { align-items: flex-start; color: var(--white); background: var(--sky-ink); }
-.place-note-strong .place-note-first { margin-bottom: var(--space-2); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.place-note p { margin: 0; }
+.place-note-strong { color: var(--white); background: var(--sky-ink); }
+.place-note-strong .place-note-first { font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
 .place-note-strong .fill-sky-ink { fill: var(--sky-field); }
 .place-note-strong .art :is(.line-dash-big, .line-ask) { stroke: var(--white); }
 
@@ -8641,7 +8620,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .join-page { padding-top: var(--space-6); }
   .join-grid,
   .mail-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
-  .do-steps.mail-points:not(.mail-points-tall) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .do-steps.mail-points:not(.mail-points-tall) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; }
   .do-steps.mail-points-tall { grid-template-columns: minmax(0, 1fr); align-self: start; margin: 0; }
   .mail-grid { grid-template-rows: 1fr 1.4fr; row-gap: var(--space-4); }
   .mail-grid > h2 { align-self: end; margin: 0; }
@@ -9665,7 +9644,7 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
 .ask-sheet { max-width: 46rem; padding: var(--space-4); background: var(--sky-tint); border-radius: var(--radius); }
 .ask-sheet .form-stack { margin: 0; }
 .ask-sheet .form-note { margin: var(--space-4) 0 0; }
-.ask-sheet .field-hint, .ask-sheet .form-note, .ask-sheet .optional { color: var(--ink-2); }
+.ask-sheet .form-note, .ask-sheet .optional { color: var(--ink-2); }
 .ask-more { margin: 0; background: var(--white); border-radius: var(--radius-sm); }
 .ask-more .source-body { display: grid; gap: var(--space-4); margin: 0; background: none; color: var(--ink); }
 .ask-other { max-width: 46rem; margin-top: var(--space-4); }
@@ -9723,7 +9702,9 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
   .walk-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; }
   .do-steps.about-how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  .story-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  /* Three cards in a row; two and two once a fourth card is switched on. */
+  .story-four { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .story-four:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .asked-answer { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-5); }
   .asked-answer .part-word { font-size: var(--text-2xl); }
 }
@@ -9826,8 +9807,8 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
 .boycott-more .tile { min-height: 4.75rem; padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4); background: var(--white); }
 
 @media (min-width: 46em) {
-  .do-steps.mail-points-tall.logged-pair,
-  .do-steps.mail-points-tall.app-get { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .do-steps.mail-points-tall.logged-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .do-steps.mail-points-tall.app-get { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .phone-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .phone-list .fold[open] { grid-column: 1 / -1; }
   .saved-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -530,8 +530,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       address: no person, no cookie). **/api/export?key=…** gives the
       questions as CSV (`&table=counts` for the counts). A monthly Cron
       Trigger deletes questions older than 11 months (so none is kept
-      longer than the 12 months the visitor ticks). `/ask/` posts to the
-      helper (eight topic chips, the two ticks, "Sent. Look for my reply in
+      longer than the 12 months /privacy/ says). `/ask/` posts to the
+      helper (eight topic chips; the two ticks went in step 2.9; "Sent. Look for my reply in
       your inbox.") and keeps the Web3Forms form for when JavaScript is off;
       `assets/site.js` part 10 sends the five counts it may send;
       `sw.js` v9 never saves an `/api/` address. **People asked:**
@@ -582,6 +582,21 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       (MAS dropped step 2.6, the check-up page: the Riba Check replaced
       it.) What is left for MAS: section 0, item 47.
 
+- [x] **2.9 Bare minimum caution** — done 23 Dec 2026, on branch
+      claude/adoring-brown-ql8cy1 (the branch this session was given). **Not
+      live yet:** it waits for MAS's "go live". Every tick, question, note
+      and promise that was there only to be careful is deleted, on every
+      page, in the tools' words, in the hidden parts and in the automatic
+      reply. The Ask form has no ticks: one line under the button, "I may
+      answer it on the site, without your name." /privacy/ is one short card
+      for each thing; /disclaimer/ is five lines. A place page shows only
+      what we found, and a "Listed" place has one small line, "From public
+      pages, as of" and the date. The rule is CLAUDE.md, "Never" rule 10, and
+      README.md's writing rules; the checker stops the words
+      (`CAREFUL_WORDS`), with tests in `tests/careful-words.test.js`.
+      Nothing to do in Cloudflare: a database made before this step still
+      works. What is left for MAS: section 0, item 54.
+
 - [x] **3.2 Visitors help keep the map right** — done 23 Dec 2026, on
       branch claude/exciting-hamilton-kl4f46, live since 23 Dec 2026, with the two
       forms HIDDEN until the setup is done (section 0, item 46, job 7).
@@ -616,7 +631,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       `data/places.csv` (five places in Hyderabad),
       `scripts/check_places.py` (sets the badges), and /map/, a page for
       each city and one for each place, made by the page maker. README.md, "The halal map". All five places are
-      "Listed · not checked yet": the lists of trusts and cooperatives do
+      "Listed": the lists of trusts and cooperatives do
       not open for a program. Open points: section 0, item 49.
 - [x] **3.3 India as squares, and the missing list** — built 22 Dec 2026,
       on branch claude/great-lamport-t7apn4, live since 23 Dec 2026, but HIDDEN
@@ -625,7 +640,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       without JavaScript). /map/missing/ is made from `data/missing.csv`,
       with six answers for the search box, off for now. README.md, "India
       as squares, and the missing list". No square is blue or green yet:
-      all five places are "Listed · not checked yet", so Telangana has a
+      all five places are "Listed", so Telangana has a
       dashed edge. Open points: section 0, item 50.
 
 - [x] **3.4 Three answer pages that make the map safe to use** — done 22
@@ -654,8 +669,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, the five loans and banking pages in the new
-look (site.css section 54; live).
+Last updated: 23 December 2026, step 2.9 of the plan above: bare minimum
+caution (not live yet; section 0, item 54). Before that, the same day, the
+five loans and banking pages in the new look (site.css section 54; live).
 Before that, the same day, the seven savings pages in the new look
 (site.css section 53; live).
 Before that, the same day, the five stock and fund pages in the new look
@@ -1946,7 +1962,7 @@ decision only he can make.
       1. On your phone open purevesting.com/ask/. Tap in the question box
          (the human check appears below the form). Write a test question,
          your first name, **your own email address**, tap a topic chip
-         (for example **zakat**), tick both ticks, wait a moment for the
+         (for example **zakat**), wait a moment for the
          human check to finish, and tap **Send**.
       2. *You see "Sent. Look for my reply in your inbox."* Within a minute,
          *an email arrives at the address you typed: "Wa alaikum salam
@@ -1966,8 +1982,8 @@ decision only he can make.
          from job 4, in place of YOUR-EXPORT-KEY).
       2. *You see the test question as rows of text (or the browser offers
          to download `purevesting-questions.csv`): the columns id,
-         asked_at_utc, topic, question, name, email, who, city, may_show,
-         agreed, notified, replied.* Save it and open it in Google Sheets
+         asked_at_utc, topic, question, name, email, who, city, notified,
+         replied.* Save it and open it in Google Sheets
          or Excel. Add `&table=counts` to the end to see the counts. *With
          a wrong key you see only "Not found".*
       **7. Switch on the map's two forms (step 3.2, added 23 Dec).** Do this
@@ -2017,10 +2033,10 @@ decision only he can make.
       reached me" added, and `[name]` for the first name. If a person gave
       no name, it says "Wa alaikum salam." with no name.
       **C. Things to decide / words I chose — say if you want any the
-      other way.** (a) **The 12 months.** You asked for "delete after 12 months" and the
-      tick says "up to 12 months". The clean-up runs only once a month, so
+      other way.** (a) **The 12 months.** You asked for "delete after 12 months" and
+      /privacy/ says "up to 12 months". The clean-up runs only once a month, so
       with a 12-month cut-off a question could stay up to 13 months, and
-      the tick would be untrue. So I set the cut-off to **11 months**
+      that would be untrue. So I set the cut-off to **11 months**
       (`KEEP_MONTHS` in `worker/index.js`): nothing is ever kept longer than
       12. Say if you want it the other way. (b) The counts export is `&table=counts` on the same address.
       (c) "Tell me when it exists" (on the NPS page) is counted as
@@ -2033,10 +2049,8 @@ decision only he can make.
       on /ask/** and is not on that list. I used your brief as the OK and did
       not edit CLAUDE.md; say if you want the list changed. (g) `assets/
       site.css` was edited (section 20: the topic chips, ticks and human
-      check), which was not on your file list. (h) On /ask/: "I am…" starts on "Rather not say" (so the
-      question can be sent without answering it); the question
-      box has a short hint not to type account numbers (CLAUDE.md, "Never"
-      rule 5); the email is now needed in the Web3Forms fallback too; the
+      check), which was not on your file list. (h) On /ask/: "I am…" may stay empty (so the
+      question can be sent without answering it); the email is now needed in the Web3Forms fallback too; the
       sentence that said how a question may be used moved to /privacy/; the
       Web3Forms fallback has no automatic reply. (i) People asked is a tile
       on /learn/ only (as you asked). It is **not** in the Learn menu; that
@@ -2069,7 +2083,7 @@ decision only he can make.
 - [ ] **47. Step 2.8: the trust pages. Look, check three words, fill three blanks (added 8 Dec, step 2.8).**
       (Items 45 and 46 belong to the Riba Check page and to step 2.7.)
       **A. Look.** After you say "go live":
-      1. Open purevesting.com/how-we-work/. Four cards. Tap "Try it on
+      1. Open purevesting.com/how-we-work/. Three cards. Tap "Try it on
          Nisab today", then tap a figure with a dotted line under it: its
          source opens right there.
       2. Open /official/. The last thing on it is a tile, "How does
@@ -2089,10 +2103,8 @@ decision only he can make.
          looked: no link on the site carries a referral code. If you earn
          from YouTube, or anything else you would count, tell me and I
          change the words. To switch it on, see C3.
-      2. **"We give no buy or sell advice"** and **"We give no ruling of
-         our own."** These are your words. They use two words the house
-         rules avoid (buy and sell), but only to say we never do it. The
-         checker stays quiet about them.
+      2. ~~"We give no buy or sell advice" and "We give no ruling of our
+         own."~~ Both went in step 2.9 (23 Dec 2026).
       3. **"Every number has a source and a date."** A tool's own answer
          (the zakat calculator's amount, for one) is a sum of your numbers
          and has no source. The card says to tap a number "with a dotted
@@ -2114,7 +2126,7 @@ decision only he can make.
          today's date. → **Commit changes**. Then open **sitemap.xml**, find
          the /about/ line and change its date the same way. No rupee
          amount, unless you decide to add one.
-      2. **Card 5, "Who checks us".** Only when a scholar has really
+      2. **Card 4, "Who checks us".** Only when a scholar has really
          reviewed the zakat method. Open **how-we-work/index.html** →
          pencil → Ctrl+F **WHO CHECKS US**. Under it: replace `[DATE]` with
          the date (like 12 January 2027), delete the line that starts
@@ -2122,7 +2134,7 @@ decision only he can make.
          line `-->` just under the card. Never name the scholar. Change
          `"dateModified"` and the sitemap date. Until then it stays off,
          and that is right.
-      3. **Card 4, "How we earn".** When you have checked its words are
+      3. **Card 3, "How we earn".** When you have checked its words are
          true. Open **how-we-work/index.html** → Ctrl+F **HOW WE EARN**.
          Delete the line that starts `<!-- MAS: remove the comment marks
          when you have checked` and the line `-->` under the card. Change
@@ -2357,6 +2369,26 @@ decision only he can make.
       new look.
 
 ---
+
+- [ ] **54. Step 2.9: bare minimum caution. Say what should come back (added 23 Dec 2026).**
+      1. These were not only careful words, so say if you want one back:
+         (a) /ask/: the hint not to type a PAN, Aadhaar or account number;
+         (b) the automatic reply's last line, "I never ask for money by
+         email"; (c) the cooperative page: the fold "Who takes the risk? At
+         your own risk"; (d) /riba-check/: the two folds about bank details
+         and "Does it tell me what is halal?"; (e) the Riba Check's step "Ask
+         a scholar you trust"; (f) EPF, PPF and Sukanya: one "ask before…"
+         line each; (g) the zakat calculator: "Not sure of your date?";
+         (h) /your-rights/: the line about a lawyer or a free legal aid
+         centre; (i) /how-we-work/: the card "We never hold your money";
+         (j) the map: "How we check a place" (it comes back by itself when a
+         place gets a badge).
+      2. **Old questions.** People who asked before this step could say no to
+         being shown on the site. If the email or the export of an old
+         question does not say yes to that, answer it only by email.
+      3. **The law on personal data.** India's DPDP Act has its main duties
+         from about May 2027, as far as I know. Ask the chat to check in
+         March 2027 whether the Ask form needs one line for it.
 
 ## 0a. Show the map — how to switch it on
 

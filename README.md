@@ -42,6 +42,17 @@ in TODO.md, or in a comment in the code, that says something different.
 - **One disclaimer line, in one place.** "Not investment advice", "we never
   recommend", "not a recommendation", "not a ruling" appear only in the one
   short line in the footer and on the /disclaimer/ page. Nowhere else.
+- **Bare minimum caution (MAS, 23 Dec 2026).** Caution irritates people, and
+  they leave. No tick, question, note or promise that is there only to be
+  careful: no consent ticks, no data notes, no "your numbers stay on your
+  phone", "never sold", "we never hold your money", "ask a scholar you
+  trust", "not checked yet", and no lists of what we did not find. Delete
+  such a line; don't hide it under "Read more". What stays: /privacy/ and
+  /disclaimer/ (short and true), the one footer line, the one small line
+  under the Ask form, and one short line where someone could really lose
+  money. This wins over any older prompt that asks for ticks, consent boxes
+  or careful notes. The checker stops these words, also in hidden parts and
+  in the tools' scripts (`CAREFUL_WORDS` in `scripts/check_site.py`).
 - **No long notes in the middle of a page.** If a note has a fact the
   visitor needs, say it in one short sentence in the text.
 - **Bylines.** On article pages: MAS's photo, name and the date, nothing
@@ -225,8 +236,7 @@ Added by MAS for step 1.3 (30 November 2026):
 - **Every Shariah point is quoted from the ruling itself**, and the
   ruling is in Sources. A ruling we could not open is not used.
 - **Where scholars differ, both views sit in two cards of the same size**
-  (`views`, below), then the line "Ask a scholar you trust." We give no
-  ruling of our own.
+  (`views`, below), and nothing after them. We give no ruling of our own.
 
 Since the new look of the zakat pages (23 December 2026):
 
@@ -277,11 +287,11 @@ Since the new look of the last 27 pages (23 December 2026):
 
 - **A short top with one drawing** (`door-short`), so the first useful thing
   is on the first screen of a phone.
-- **The legal pages changed only in look.** The words of /privacy/ and
-  /disclaimer/ are the same, word for word. Change them only if MAS says so.
-- **What we did not find sits together.** A place page shows the phone, email
-  and website first. The empty cells of its line are one fold at the end,
-  "What we did not find".
+- **The legal pages are short** (step 2.9, 23 December 2026). /privacy/ is
+  one short card for each thing, /disclaimer/ is five lines. Change their
+  words only if MAS says so, or when what the site does changes.
+- **A place page shows only what we found.** The phone, email and website
+  come first. An empty cell of its line shows nothing.
 - **"Not a bank" is dark blue**, on the society's page and on its card. No
   other box on the map looks like it.
 - **No cheerful drawing on /stop-the-genocide/.** The search comes first.
@@ -362,7 +372,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The home page (new look 23 Dec 2026), in this order: the headline, its line and **the one box** · **the house**: an Indian home cut open, whose four rooms are the four rooms of Purevesting, each one a link (under the box on a phone, beside it on a computer) · "New here? Start with 3 steps", three milestones on a road · the Riba Check card, in gold · the 500 squares · "Ask me", with three short promises · my videos · the newsletter · Sources. In Ramadan, the season banner and (above the 3 steps) the season tile (see "The Ramadan switch", below). On a phone the headline, the box and all four rooms fill the first screen. The house is drawn in the page itself, one small SVG for each room; its colours are the `fill-…` and `line-…` classes in site.css, section 41. |
+| `index.html` | The home page (new look 23 Dec 2026), in this order: the headline, its line and **the one box** · **the house**: an Indian home cut open, whose four rooms are the four rooms of Purevesting, each one a link (under the box on a phone, beside it on a computer) · "New here? Start with 3 steps", three milestones on a road · the Riba Check card, in gold · the 500 squares · "Ask me", with two short promises · my videos · the newsletter · Sources. In Ramadan, the season banner and (above the 3 steps) the season tile (see "The Ramadan switch", below). On a phone the headline, the box and all four rooms fill the first screen. The house is drawn in the page itself, one small SVG for each room; its colours are the `fill-…` and `line-…` classes in site.css, section 41. |
 | `search/` | The Search page (step 2.3): the one box, and every answer for the words in the address (`/search/?q=zakat`), grouped by room. Without JavaScript the box is a plain form and the four rooms are links. Marked noindex, so Google does not list it. The bottom bar's Search tab opens it. |
 | `start/` | The page for MAS's Instagram bio (step 2.3): the logo, one line, big buttons (the three first steps, Ask me, Join), then his newest video. Nothing else. It looks like `/links/`. |
 | `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. Since 6 Dec 2026 (step 2.4) a "What people do instead" block shows under the answer, only when the answer is "✗ Not halal" (the page's own script shows and hides it). It sits outside the `SCREENER ROWS` marks, so the monthly script never touches it. New look since 23 Dec 2026: each answer is a shop (open: halal; shutter down: not halal; curtain closed: don't know yet). Three shops show under the box before anyone types; the page's script reads their answers from the list, so the monthly update keeps them right. |
@@ -373,19 +383,19 @@ purevesting.com/ask/.
 | `sip-calculator/`, `loan-calculator/` | The two calculators. The loan: five drawn buttons with typical rates, three boxes, and the interest as red houses beside the blue one you borrow. The SIP: the amount and the years, three returns to tap, and a row of plants, one per year. Tables and rates are folded. New look since 23 Dec 2026. |
 | `instruments/` | EPF & more: a drawn cupboard with one shelf per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. Since 23 Dec 2026 `tools/` opens with a street stall drawing and lists the tools in three groups (Loans and interest, Shares and SIPs, Zakat); the app tile and the chips are under them. |
-| `join/` | "Join": the one place to join the email list. The heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. Under them (since 23 Dec 2026): an envelope with the free guide coming out and MAS's photo as its stamp, three short points, and a link to the example email on /newsletter/. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
+| `join/` | "Join": the one place to join the email list. The heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. Under them (since 23 Dec 2026): an envelope with the free guide coming out and MAS's photo as its stamp, two short points, and a link to the example email on /newsletter/. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
 | `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with an example email coming out of its envelope (made from the answer on /instruments/epf/: if that answer changes, change it here too; since 23 Dec 2026); the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `map/` | **The halal map** (step 3.1): `/map/`, one page for each city (`map/<state>/<city>/`) and one for each place (`map/place/<name>/`). **Made by the page maker from `data/places.csv`; never edit these pages by hand.** Since step 3.3 /map/ shows India as squares, with a "Type your city" box and every state A to Z. **Hidden for now:** see "The halal map". |
 | `asked/` | **People asked** (step 2.7): the questions I answered, grouped by room, newest first (`/asked/`), and one answer page for each (`asked/<slug>/`), in the answer-page pattern: the answer, then the words around it, "Where to look next" (after a "no", "What people do instead"), ask and join, and the closed Sources. **Made by the page maker from `data/asked.csv`; never edit these pages by hand.** A tile on /learn/. See "People asked". |
-| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Since step 2.7 `privacy/` also says what the Ask form keeps, where, who sends the emails, the 12 months, and the counting. |
+| `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Both are short since step 2.9 (23 Dec 2026): `privacy/` has one card for each thing the site keeps or counts, and who handles it; `disclaimer/` has five lines. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
-| `official/` | "Is it really Purevesting?" — our only official places, what we never do, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). Since step 2.8 it ends with one wide tile, "How does Purevesting work?", to /how-we-work/. |
-| `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · we never hold your money · how we earn (left out for now: see below) · mistakes are fixed in public (with a link to /corrections/). A sixth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so four cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
+| `official/` | "Is it really Purevesting?" — our only official places, and what to do about a fake. Linked from the footer of every page ("Official channels"). Since 17 Nov 2026 (step 0.2). Since step 2.8 it ends with one wide tile, "How does Purevesting work?", to /how-we-work/. |
+| `how-we-work/` | "How Purevesting works" (step 2.8, 8 Dec 2026): the answer in three short lines, then cards on a blue band, each an icon, a line of five to eight words and two short lines: every number has a source and a date (with "Try it on Nisab today", where a dotted figure sits on the first screen) · where scholars differ, we show both views · how we earn (left out for now: see below) · mistakes are fixed in public (with a link to /corrections/). A fifth card, "Who checks us", and a second version of "How we earn" wait inside comment marks until they are true, so three cards show today. Then a wide tile, "Is it really us?", to /official/, and the Ask line (no Join line: it is not an article). No byline. In the footer of every page (after About) and linked from /official/; not in the menu. About two phone screens: 2.3 of a 360 × 800 phone without the footer, as step 2.2 counted. Its link picture is `assets/og/how-we-work.png`. How it is kept true: "How /how-we-work/ and \"My own road\" are kept true", below. |
 | `links/` | "Purevesting links": every link in one place, for the Instagram bio, YouTube, WhatsApp and the QR code on the visiting card. The logo, the name, one line, then one big button each: Website (solid green, first), YouTube, Instagram, Newsletter (to /join/), Email. All on the first screen of a phone; no JavaScript. To add a link, copy one `<li>` block and change its address, name and short line (the page's comments say how). Three more wait inside comment marks: the zakat calculator (live, ready to switch on), the riba audit and the course (each needs its link). Not in the menu: it is for people coming from outside. Its look: a soft sky-blue glow at the top, the logo in a white circle, the buttons rising in one after another; site.css, section 35. Since 26 Nov 2026. |
 | `zakat/nisab-today/` | "What is the nisab today?" — the nisab in rupees by silver (big) and by gold, with the date of the rates; each on a shelf with its bars (7 silver bars, 1 gold bar: 612.36 g is 7 times 87.48 g); how it is worked out, as two one-line sums; "Silver or gold?"; a box for your own jeweller's rate. Its figures sit between `<!-- NISAB START -->` and `<!-- NISAB END -->` and are rewritten by itself after every working day (`scripts/update_prices.py`, run by GitHub). Linked from /tools/, /zakat/ and from the zakat calculator (not from the menu yet); its last tile leads to the calculator. `sw.js` keeps it for flight mode after one visit to any page (since step 1.5). Since 21 Nov 2026 (step 1.1). |
 | `zakat-calculator/` | "How much zakat do I owe?" — the zakat calculator, for one person at a time. The first screen of a phone holds the quick calculator (cash and bank, gold, what you must pay now) and the answer; "Add more" opens six groups, one at a time on a phone. Where scholars differ it asks, and "Not sure" shows the lowest and the highest number. Its nisab figures sit between NISAB markers, rewritten by themselves with the rates. How it works: "How the zakat calculator works", below. In the Tools menu. Since 21 Nov 2026 (step 1.2). |
 | `riba/`, `save/`, `invest/` | The three new room pages (since step 2.2): "Loans & riba", "Save & bank", "Invest". Each has the room's name, one simple line and a drawing; "Start with these 3"; "Also in this room" (the room's other pages, no link twice); the Ask line and the Join line. The drawing on /riba/: a family holds a long loan paper, blue for what they borrowed, red for the interest, and the daughter cuts between the two (since 23 Dec 2026). Under three phone screens. In the menu, the footer, /tools/ and /learn/. How to build one: "A room page", under Building blocks. |
-| `zakat/` | "Zakat & giving": the fourth room, its top is a drawing: a neighbour at the door is handed a pouch (since 23 Dec 2026). "Start with these 3" (the zakat calculator, Nisab today, Interest to give away), then "Is there zakat on…" (the three answer pages) and "Also in this room" (the checklist, the purification calculator); no link comes twice. Then, closed, "Where should I give?": three steps to check that a trust is registered, and "Purevesting never collects zakat". It names no place. Under three phone screens. First made on 30 Nov 2026 (step 1.3). |
+| `zakat/` | "Zakat & giving": the fourth room, its top is a drawing: a neighbour at the door is handed a pouch (since 23 Dec 2026). "Start with these 3" (the zakat calculator, Nisab today, Interest to give away), then "Is there zakat on…" (the three answer pages) and "Also in this room" (the checklist, the purification calculator); no link comes twice. Then, closed, "Where should I give?": three steps to check that a trust is registered. It names no place. Under three phone screens. First made on 30 Nov 2026 (step 1.3). |
 | `zakat/gold/`, `zakat/shares-mutual-funds/`, `zakat/pf-ppf-nps/` | The three zakat answer pages: "Is there zakat on my gold and jewellery?", "… on my shares and SIP?", "… on PF, PPF and NPS?". Each follows the answer-page pattern (above), with its own drawings: the gold you keep and the gold you wear, 24K to 9K as rings; PF in a locked cage, and the years as squares; plants for shares. Linked from /zakat/, /learn/ and the zakat calculator's "Read more". Since 30 Nov 2026 (step 1.3). |
 | `zakat/checklist/` | "Zakat checklist": one printable sheet for one person — what to gather (bank balances, gold in grams, fund values, PF and VPF, LIC premiums, loans), the nine questions where scholars differ (the calculator's own choices) and the three steps (list, take off, 2.5%). On screen each thing to gather is a line you tap (it turns green), and the nine questions are closed until you tap them; on paper everything is open, on one A4 page with lines to write on (site.css, sections 37 and 49). Nothing you tick is saved. A tile on /zakat/. Since 30 Nov 2026 (step 1.4). |
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked (folded, "How do I find these lines?"); where this money goes (drawn, with the two views as folds); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
@@ -885,7 +895,7 @@ ten lines:
    `EXPORT_KEY`; a wrong key answers "Not found".
 8. Once a month (a Cron Trigger, on the 1st at 03:17 UTC) it deletes
    questions older than 11 months, so a question is never kept longer than
-   the 12 months the visitor ticks ("up to 12 months"): the monthly rhythm
+   the 12 months /privacy/ says ("up to 12 months"): the monthly rhythm
    can add up to a month. (`KEEP_MONTHS` at the top of `worker/index.js`.)
    The same clean-up wipes the scrambled address codes of the one-a-minute
    limit, and does nothing, without a crash, until the database is switched
@@ -1225,8 +1235,9 @@ switch for most of it. To show the map, follow TODO.md, "Show the map".
 1. Open `data/places.csv` in Google Sheets, on github.com, or in Excel (in
    Excel save with **Save as → CSV UTF-8**).
 2. Add a line and fill in the columns below. Not sure of a fact? Leave it
-   empty: the page then says "We did not find this".
-3. In `badge` write `Listed · not checked yet` (copy it from another line).
+   empty: the page then shows nothing for it.
+3. In `badge` write `Listed`. The page then shows only one small line,
+   "From public pages, as of" and the date.
 4. Run `python3 scripts/check_places.py`. It looks in the official lists
    and sets the badge and its date.
 5. Run `python3 scripts/build_site.py`. A mistake stops it, changes
@@ -1279,7 +1290,7 @@ and never changes a line that has it.
 | Income Tax 12A and 80G; mca.gov.in | No: they refuse programs. |
 | FCRA; the Central Registrar; Telangana's own registration websites | No: they did not answer, or did not open safely. |
 
-So a trust or a cooperative stays "Listed · not checked yet" for now. The
+So a trust or a cooperative stays "Listed" for now. The
 script gives "Registered · checked online" only when the name **and** the
 number match (with no number in the sheet: the name and the city). When a
 list does not open, a badge that is already there stays. When the first
@@ -1302,7 +1313,7 @@ on one spot or a state is missing.
 | Square | What it means |
 |---|---|
 | palest blue | Nothing yet |
-| light blue | Only places that are listed but not checked yet. The key shows this one only when it is needed. Today Telangana is like this. |
+| light blue | Only places that are "Listed": no badge yet. The key shows this one only when it is needed. Today Telangana is like this. |
 | strong blue | At least one place whose registration was checked |
 | green | At least one place MAS has visited |
 
@@ -1387,7 +1398,7 @@ head ("Your debt-free month"); its words are debt words only, so "loan" and
 
 **The words.** The planner is arithmetic, not advice. It never tells
 anyone to stop paying a loan; the page says "Keep paying every loan on
-time. This page only shows the arithmetic."
+time."
 
 **Saved, and offline.** Save keeps the rows on the phone only
 (`purevesting-debt-v1`); "Clear my numbers" deletes them. Nothing typed
@@ -1517,7 +1528,7 @@ shows ₹0 and "Riba found in 0 of 5 areas". Put either after
 **The sums, in plain words.** Every figure is an estimate. People type only
 what they remember, and the page works out the rest. Where a number is missing
 or does not fit the others, a usual rate from the settings file is used, and
-the page says it is an estimate.
+the page says "typical rate".
 
 - *Riba you pay in a year* is the interest of the next 12 months.
   **Home, personal, car or bike, education, loan app and business loans** are
@@ -1564,7 +1575,7 @@ the page says it is an estimate.
 - *Where scholars differ* (never in the total, shown on its own): the EPF
   (its balance and its interest, 8.25% a year), NPS, insurance premiums
   (LIC or endowment, ULIP, term, health, child plan, a policy they are not
-  sure about) and a chit fund. The page says "ask a scholar you trust".
+  sure about) and a chit fund.
 - *EMI pressure* is all the monthly loan payments ÷ the monthly salary.
   Under 20% is light (green), 20% to 40% medium (amber), over 40% heavy
   (red). The light follows the whole number the page shows: 40.4% is shown
@@ -1585,7 +1596,7 @@ the page says it is an estimate.
   loans but no free money, it says so and gives a way forward.
 - *The three steps* are picked from the answers, most useful first: stop adding
   to the card, put the money on the costliest loan, give away the interest
-  received, check the funds, ask a scholar about the differing things, find
+  received, check the funds, find
   real rates, ask me. Never a product, never buy or sell advice.
 
 The sums are in `assets/calc/riba-check.js`; the loans are run month by
@@ -1881,13 +1892,7 @@ promise, today, on every page?
    to a page where one sits on the first screen of a phone.
 2. *Both views where scholars differ.* The answer-page pattern (above): two
    cards the same size, each quoted from a fatwa, and no ruling of our own.
-3. *We never hold your money; no buy or sell advice.* Nothing on the site
-   takes a payment, and /official/ says the same. These two sentences are
-   MAS's own words for this page (step 2.8). They state how we work. They
-   are not a second disclaimer: the footer line and /disclaimer/ stay the
-   only disclaimer lines, and the checker's "not advice" list does not
-   match them.
-4. *How we earn.* **Left out for now (MAS, 9 Dec 2026).** "Nothing yet"
+3. *How we earn.* **Left out for now (MAS, 9 Dec 2026).** "Nothing yet"
    stopped being true when the Riba Check (₹49) was built. The card is on
    the page inside comment marks, worded "How we earn: only the Riba
    Check. The person who buys it pays for it. No ads. No paid listings. No
@@ -1899,10 +1904,10 @@ promise, today, on every page?
    only `utm_` tags are two LinkedIn share links on /stop-the-genocide/).
    **If a sponsor or commission link is ever added (TODO.md, section 6),
    change this card first, in the same step.**
-5. *Who checks us.* Left out until a scholar has really reviewed the zakat
+4. *Who checks us.* Left out until a scholar has really reviewed the zakat
    method. When one has: write the date, switch the card on. Never name the
    scholar or the body (Never rule 1), and never write "recently".
-6. *Mistakes are fixed in public.* Every fix to a fact goes in
+5. *Mistakes are fixed in public.* Every fix to a fact goes in
    /corrections/ (CLAUDE.md, Always rule 8). The card says "a fact", not
    "everything", because a fixed typo or a changed colour is not logged.
 
@@ -2153,8 +2158,7 @@ Copy from the page named in brackets.
   class="views">` holding two `<div class="card fatwa view">`, each
   starting with `<p class="view-word">` (a `sign sign-differ` and the
   view in two or three words), one line, and its quote under "What the
-  fatwa says". Then `<p class="ask-scholar">Ask a scholar you
-  trust.</p>`. Side by side on a computer, one above the other on a
+  fatwa says". Side by side on a computer, one above the other on a
   phone, always the same size.
 - **A line under the answer's parts** (`zakat/gold/`): `<p
   class="parts-foot">` inside `answer-parts`, after the parts.

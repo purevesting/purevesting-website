@@ -644,7 +644,7 @@ function placeLine(change = {}) {
   const place = {
     slug: 'noor-society', name: 'Noor Credit Society', official_name: 'Noor Credit Society Ltd', type: 'cooperative',
     can_do: 'save; borrow', about: 'Members save here.', state: 'Telangana', city: 'Hyderabad', area: 'Malakpet',
-    registration_number: 'TS/1', badge: 'Listed · not checked yet', found_on: '2026-12-20',
+    registration_number: 'TS/1', badge: 'Listed', checked_on: '2026-12-22', found_on: '2026-12-20',
     sources: 'Its own page https://example.org/noor', ...change,
   };
   return PLACES_HEADER.trim().split(',').map((column) => '"' + (place[column] || '').replace(/"/g, '""') + '"').join(',') + '\n';
@@ -654,7 +654,8 @@ function mapSite(...lines) {
   return makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER + lines.join(''));
 }
 
-const PLACE_NOTE = 'Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.';
+// Step 2.9 (MAS, 23 Dec 2026): one short line, no list of what was not found.
+const CAREFUL_WORDS = /not checked yet|yourself|vouch|does not hold|did not find|found no/i;
 
 test('the halal map: a line makes a place page, a city page and the map', () => {
   const folder = mapSite(placeLine(), placeLine({ slug: 'amal-trust', name: 'Amal Trust', type: 'trust', can_do: 'give', area: 'Begumpet' }));
@@ -662,23 +663,27 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.equal(count(result.out, 'Stopped'), 0, result.out);
 
   const society = read(folder, 'map/place/noor-society/index.html');
-  assert.ok(society.includes(PLACE_NOTE));
+  assert.doesNotMatch(society, CAREFUL_WORDS);
+  assert.match(society, /<p class="place-badge">\s*<span class="meta">From public pages, as of 22 December 2026<\/span>/);
   assert.ok(society.includes('Not a bank. Savings here are not insured.'));
   assert.ok(society.includes('https://www.google.com/maps/search/?api=1&amp;query=Noor+Credit+Society'));
-  assert.match(society, /We did not find a cost/, 'an empty cell is said, never guessed');
+  assert.ok(!society.includes('The cost, in their words'), 'an empty cell shows nothing');
 
   const trust = read(folder, 'map/place/amal-trust/index.html');
-  assert.ok(trust.includes(PLACE_NOTE));
+  assert.doesNotMatch(trust, CAREFUL_WORDS);
   assert.ok(!trust.includes('Not a bank'), 'only a cooperative gets this line');
 
   const city = read(folder, 'map/telangana/hyderabad/index.html');
   assert.equal(count(city, '<article'), 2);
   assert.ok(city.indexOf('Amal Trust') < city.indexOf('Noor Credit Society'), 'A to Z');
-  assert.equal(count(city, 'place-listed'), 2, 'not checked yet: the badge says so');
+  assert.equal(count(city, 'place-listed'), 2);
+  assert.doesNotMatch(city, CAREFUL_WORDS);
 
   const map = read(folder, 'map/index.html');
   assert.match(map, /2 places<\/span> in <span data-city-count>1 city/);
   assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
+  assert.doesNotMatch(map, CAREFUL_WORDS);
+  assert.ok(!map.includes('How we check a place'), 'no place has a badge, so no badge is explained');
   assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
 });
 
@@ -697,12 +702,13 @@ test('the halal map: places and cities are in the search box answers, never with
 test('the halal map: a date Excel turned round (22-12-2026) is still read', () => {
   const folder = mapSite(placeLine({ badge: 'Visited by Moin', checked_on: '21-12-2026' }));
   run(folder);
+  assert.ok(read(folder, 'map/index.html').includes('id="how-we-check"'), 'a badge on the map is explained');
   assert.match(read(folder, 'map/place/noor-society/index.html'), /Visited 21 December 2026/);
 });
 
 [
   ['a badge with other words', { badge: 'Trusted' }, /badge must be one of/],
-  ['a visited badge with no date', { badge: 'Visited by Moin' }, /needs its date in checked_on/],
+  ['a visited badge with no date', { badge: 'Visited by Moin', checked_on: '' }, /needs its date in checked_on/],
   ['a cooperative called a bank', { about: 'A bank for all.' }, /Never call a cooperative a bank/],
   ['a word of praise', { about: 'The best place.' }, /no praise and no promise/],
   ['a source with no link', { sources: 'I heard it' }, /sources must be like/],

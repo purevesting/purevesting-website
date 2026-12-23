@@ -11,7 +11,7 @@
   Shows on: /map/<state>/<city>/, like /map/telangana/hyderabad/.
 #}
 {% import "templates/map-parts.html" as parts %}
-{{ parts.head("Halal money places in " ~ city, "Interest-free societies, zakat trusts and scholarships in " ~ city ~ ": what you can do at each, and what the public registers show.", url, first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, url]], pv_answer) }}
+{{ parts.head("Halal money places in " ~ city, "Interest-free societies, zakat trusts and scholarships in " ~ city ~ ": what you can do at each, and how to reach them.", url, first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, url]], pv_answer) }}
 </head>
 
 <body>
@@ -66,8 +66,6 @@
         <p data-place-is-hidden>No place to show here right now.</p>
         {% endfor %}
       </div>
-
-      <p><a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a></p>
 
       {{ parts.suggest() }}
 

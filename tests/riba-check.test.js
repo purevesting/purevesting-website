@@ -754,10 +754,10 @@ test('steps: always the three most useful, never more', () => {
   const ids = (link) => reportFor(link).steps.map((step) => step.id).join(',');
   // card, saving, purify: the brief's three
   assert.equal(ids(ASHA_LINK), 'stopCard,closeCostliest,purify');
-  // fund check and scholars come after purify
+  // the fund check comes after purify
   assert.equal(
     ids('sal=60000&exp=20000&fd=100000&mf=50000&mf_sh=No&lic=10000'),
-    'purify,checkFunds,askScholar'
+    'purify,checkFunds,realRates'
   );
   // nothing at all: two small steps
   assert.equal(ids('sal=60000&exp=20000'), 'staysClean,askMe');

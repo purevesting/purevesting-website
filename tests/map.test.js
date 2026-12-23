@@ -44,7 +44,7 @@ test('Counts in words', () => {
   assert.equal(IndiaMap.placesInWords(0), 'Nothing yet');
   assert.equal(IndiaMap.placesInWords(1), '1 place');
   assert.equal(IndiaMap.placesInWords(11), '11 places');
-  assert.equal(IndiaMap.squareInWords('Goa', [places[1]]), 'Goa: 1 place, not checked yet');
+  assert.equal(IndiaMap.squareInWords('Goa', [places[1]]), 'Goa: 1 place');
   assert.equal(IndiaMap.squareInWords('Goa', []), 'Goa: Nothing yet');
 });
 

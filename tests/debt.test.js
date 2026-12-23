@@ -492,8 +492,7 @@ test('the page has the words the brief asks for', () => {
     'Close them in this order',
     'less interest',
     'Print my plan',
-    'Keep paying every loan on time. This page only shows the arithmetic.',
-    'Your numbers stay on this phone.',
+    'Keep paying every loan on time.',
     'Debt-free in'
   ].forEach((words) => assert.ok(planner.includes(words), words));
 });

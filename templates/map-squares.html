@@ -34,7 +34,7 @@
       {# 3. THE SQUARES. Each is a link to its state in the list below. #}
       <div class="india-squares" role="group" aria-label="The states of India as squares">
         {% for state in india %}
-        <a class="india-square is-{{ state.look }}" href="#state-{{ state.slug }}" data-state="{{ state.slug }}" style="grid-area: {{ state.row }} / {{ state.column }}" aria-label="{{ state.name }}: {{ state.count_words }}{{ {"visited": ", visited by Moin", "registered": ", registered", "listed": ", not checked yet"}.get(state.look, "") }}"><span aria-hidden="true">{{ state.short }}</span><span class="india-square-count" aria-hidden="true">{{ state.count or "" }}</span></a>
+        <a class="india-square is-{{ state.look }}" href="#state-{{ state.slug }}" data-state="{{ state.slug }}" style="grid-area: {{ state.row }} / {{ state.column }}" aria-label="{{ state.name }}: {{ state.count_words }}{{ {"visited": ", visited by Moin", "registered": ", registered"}.get(state.look, "") }}"><span aria-hidden="true">{{ state.short }}</span><span class="india-square-count" aria-hidden="true">{{ state.count or "" }}</span></a>
         {% endfor %}
       </div>
 
@@ -44,7 +44,7 @@
         <li><span class="india-key-square is-registered" aria-hidden="true"></span>Registered</li>
         <li><span class="india-key-square is-visited" aria-hidden="true"></span>Visited by Moin</li>
         {% if india | selectattr("look", "equalto", "listed") | list %}
-        <li><span class="india-key-square is-listed" aria-hidden="true"></span>Listed, not checked yet</li>
+        <li><span class="india-key-square is-listed" aria-hidden="true"></span>Listed</li>
         {% endif %}
       </ul>
 
@@ -66,7 +66,7 @@
                 <h3><a class="map-city" href="{{ city.url }}">{{ city.city }}</a></h3>
                 <ul>
                   {% for place in city.places %}
-                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}" data-place="{{ place.slug }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }} · {{ place.badge | replace(" ·", ",") }}</span></li>
+                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}" data-place="{{ place.slug }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }}{% if place.badge %} · {{ place.badge | replace(" ·", ",") }}{% endif %}</span></li>
                   {% endfor %}
                 </ul>
               </div>

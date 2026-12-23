@@ -309,7 +309,7 @@ var RibaPlanWords = (function (Check, Words) {
       text: text,
       rows: rows,
       notes: [
-        'An estimate from your answers. Gold and silver jewellery, cash at home and money owed to you were not asked, so they are not counted.',
+        'Gold and silver jewellery, cash at home and money owed to you were not asked, so they are not counted.',
         'EPF is left out: no zakat on it until you receive it. NPS is left out too: no fatwa on it is found yet. PPF is counted at its balance; strictly only the money you put in counts, not its interest.',
         'The interest inside your savings is for purification, not yours, so give it away as well as paying zakat.'
       ],
@@ -432,7 +432,7 @@ var RibaPlanWords = (function (Check, Words) {
 
   function sourcesBlock(plan, settings) {
     var method = [
-      'Every figure is an estimate worked out on your phone from your answers in the Riba Check, with the same sums as your result page.',
+      'Worked out from your answers in the Riba Check, with the same sums as your result page.',
       'Loans: each loan keeps its own payment. The extra (half of your free money) goes to the loan with the highest rate; when a loan closes, its payment moves on to the next. This is compared month by month with paying only your EMIs.',
       'A loan that only ever pays its interest (a card paid with the minimum, a gold loan paid with interest only) never closes by itself, and the plan says so.',
       'Dates count from this month: month 1 is next month. The real day depends on when each lender takes the payment.',
@@ -503,7 +503,7 @@ var RibaPlanWords = (function (Check, Words) {
       steps: { title: 'Your next 3 steps', items: plan.steps.map(stepWords) },
       sources: sourcesBlock(plan, settings),
       madeOn: 'Made on ' + plan.today.text,
-      footer: 'Estimates worked out on your phone from your own answers. Rates as of ' + dateWords(settings.ratesAsOf) + '.',
+      footer: 'Worked out from your own answers. Rates as of ' + dateWords(settings.ratesAsOf) + '.',
       fileName: 'loan-and-riba-free-plan' + (fileSafe(plan.name) ? '-' + fileSafe(plan.name) : '') + '.pdf'
     };
   }

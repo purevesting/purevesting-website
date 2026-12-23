@@ -219,7 +219,7 @@ PLACE_ACTIONS = {"save": "Save", "borrow": "Borrow", "give": "Give", "get help":
 PLACE_FILTERS = ["save", "borrow", "give"]      # the chips that filter the map
 # Each badge: the short key site.css uses, and the words before its date.
 PLACE_BADGES = {check_places.REGISTERED: ("registered", "Checked"),
-                check_places.LISTED: ("listed", "Last looked up"),
+                check_places.LISTED: ("listed", "From public pages, as of"),
                 check_places.VISITED: ("visited", "Visited")}
 # Words that would turn a listing into praise or a promise (CLAUDE.md, "Never" 2 and 4).
 PLACE_WORDS_NOT_ALLOWED = ["best", "recommend", "assured", "top rated", "trusted", "insured", "fixed profit"]
@@ -818,21 +818,23 @@ def read_places():
             "join_words": "How to join" if cooperative else "How to reach them",
             "how_to_join": split_cell(row["how_to_join"]), "cost": split_cell(row["cost_in_their_words"]),
             "shariah_check": split_cell(row["shariah_check_as_they_say"]),
-            "badge": row["badge"], "badge_key": badge_key,
+            # "Listed" is no badge on the page: only the line with its date shows.
+            "badge": "" if badge_key == "listed" else row["badge"], "badge_key": badge_key,
             "badge_date": f"{date_words} {day_in_words(days['checked_on'])}" if days["checked_on"] else "",
-            "checked_how": row["checked_how"],
+            # What the public lists show: only what was found, never what was not.
+            "checked_how": "" if badge_key == "listed" else row["checked_how"],
             "checked_iso": days["checked_on"].isoformat() if days["checked_on"] else "",
             "found_iso": days["found_on"].isoformat(), "found_text": day_in_words(days["found_on"]),
             "changed_iso": max(day for day in days.values() if day).isoformat(),
             "sources": sources,
             # The search box: never the sign of a "yes", because a badge is not a ruling.
             "pv_answer": {"q": shorten_words(in_words, ANSWER_QUESTION_MAX),
-                          "a": row["badge"].replace(" ·", ","), "sign": "none",
+                          "a": row["badge"].replace(" ·", ",") if badge_key != "listed" else "See what they do", "sign": "none",
                           "room": "save" if cooperative else "zakat",
                           "words": ["halal map"] + ([other_name.lower()] if other_name else [])},
             "title": shorten_words(in_words, check_site.TITLE_MAX),
-            "description": shorten_words(f"{row['name']} in {row['city']}: what you can do there, the cost in their "
-                                         f"words, and what the public registers show.", check_site.DESCRIPTION_MAX),
+            "description": shorten_words(f"{row['name']} in {row['city']}: what you can do there, "
+                                         f"and how to reach them.", check_site.DESCRIPTION_MAX),
         })
     return sorted(places, key=lambda place: place["name"].lower())
 

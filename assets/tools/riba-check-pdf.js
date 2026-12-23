@@ -524,7 +524,7 @@ var RibaPdf = (function () {
     ctx.fillStyle = colours['ink-3'];
     ctx.font = '600 7.5px ' + fonts.body;
     ctx.textAlign = 'left';
-    ctx.fillText('Estimates, worked out on your phone with typical rates as of ' + view.sources.asOf + '.', MARGIN, y);
+    ctx.fillText('Worked out with typical rates as of ' + view.sources.asOf + '.', MARGIN, y);
     ctx.textAlign = 'right';
     ctx.fillStyle = colours['green-deep'];
     ctx.font = '800 8px ' + fonts.display;

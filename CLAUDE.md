@@ -16,6 +16,10 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 7. Never repeat "not advice" lines. One footer line and /disclaimer/ are enough.
 8. Never change a fact, a number or the words of a fatwa unless the task says so. If you find a wrong fact, stop and tell MAS. Fact fixes are logged in /corrections/.
 9. Never add things nobody asked for.
+10. **Bare minimum caution (MAS, 23 Dec 2026).** Never add a tick, question, note or promise that is there only to be careful. No consent ticks, no data notes, no "your numbers stay on your phone", "never sold", "we never hold your money" or "ask a scholar you trust", no "not checked yet", no lists of what we did not find.
+    - **What stays, and nothing more:** /privacy/ and /disclaimer/ (short and true), the one footer line, the one small line under the Ask form, and one short line where someone could really lose money (like "Not a bank. Savings here are not insured.").
+    - This rule wins over any older prompt that asks for ticks, consent boxes or careful notes. If the law really needs a new one, ask MAS first.
+    - It is about words, not about what the site does: rules 4, 5 and 6 still hold. The checker stops these words (`CAREFUL_WORDS` in scripts/check_site.py), also in hidden parts.
 
 ## Always
 1. Phone first. Check at 360px, 390px and 1280px. Nothing slides sideways. Tap areas are 44px or more.
@@ -47,4 +51,4 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 
 ## Decisions already made — do not undo them
 - **No check-up page (MAS, 23 Dec 2026).** MAS dropped step 2.6, the "Riba Check-up" at /check-up/ (a paid 30-minute call). The **Riba Check** (/riba-check/, ₹49, a self-service report; live) took its place and is the only paid offer. Never build /check-up/, never write "check-up" or "go through it with me on a call" on the site, and never merge the old branch claude/tender-archimedes-t2yoc9. If a task needs it, stop and tell MAS.
-- **"How we earn" is MAS's to word** (/how-we-work/, card 4). "Nothing yet" is false now that the Riba Check is paid. The card is switched off inside comment marks until MAS checks its words (TODO.md, item 47).
+- **"How we earn" is MAS's to word** (/how-we-work/, card 3). "Nothing yet" is false now that the Riba Check is paid. The card is switched off inside comment marks until MAS checks its words (TODO.md, item 47).

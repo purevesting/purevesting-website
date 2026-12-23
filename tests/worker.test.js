@@ -15,8 +15,8 @@
         the asker gets the automatic reply in the words of
         worker/auto-reply.txt, and "ask_sent" is counted.
      2. The reply with no first name has no "[name]" and no stray space.
-     3. Nothing is saved for a robot, a missing tick, a wrong topic, a bad
-        email, an empty or a too-long question, or a post from another
+     3. Nothing is saved for a robot, a wrong topic, a bad email,
+        an empty or a too-long question, or a post from another
         website; one question a minute for one address, and a failed
         question gives the turn back.
      4. If Resend fails the visitor gets the plain message with your email
@@ -28,7 +28,7 @@
         shorter than 16 letters), the CSV with the right one, formulas
         defused, quotes doubled, nothing kept in any cache.
      7. The monthly clean-up deletes questions older than 11 months (so none
-        is kept longer than the 12 months the visitor agreed to, even though
+        is kept longer than the 12 months the privacy page says, even though
         it runs only once a month), keeps younger ones, and does nothing
         (without a crash) when the database is not switched on yet.
      8. Any other /api/ address says "not found".
@@ -133,7 +133,7 @@ function goodQuestion(changes) {
   return Object.assign({
     question: 'I am salaried and my employer cuts PF. Is that halal?',
     email: 'aisha@example.com', topic: 'PF or NPS', name: 'Aisha', who: 'salaried', city: 'Pune',
-    mayShow: true, agree: true, token: 'good-token',
+    token: 'good-token',
   }, changes || {});
 }
 
@@ -181,8 +181,6 @@ check('a good question is saved, you are emailed, and the asker gets the automat
     assert.equal(rows[0].email, 'aisha@example.com');
     assert.equal(rows[0].who, 'salaried');
     assert.equal(rows[0].city, 'Pune');
-    assert.equal(rows[0].may_show, 1);
-    assert.equal(rows[0].agreed, 1);
     assert.match(rows[0].asked_at, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
     assert.equal(rows[0].notified, 1);
     assert.equal(rows[0].replied, 1);
@@ -206,7 +204,6 @@ check('a good question is saved, you are emailed, and the asker gets the automat
     assert.match(toYou.from, /@purevesting\.com>$/);
     assert.match(toYou.text, /Topic: PF or NPS/);
     assert.match(toYou.text, /I am salaried and my employer cuts PF/);
-    assert.match(toYou.text, /May be shown on the site without a name: YES/);
 
     // The automatic reply: Moin's words, with the name in.
     assert.equal(toAsker.reply_to, 'salam@purevesting.com');
@@ -215,7 +212,6 @@ check('a good question is saved, you are emailed, and the asker gets the automat
     assert.match(toAsker.text, /^Wa alaikum salam Aisha\./);
     assert.ok(toAsker.text.includes('Your question has reached me. I read every question myself and I reply within 48 hours.'));
     assert.ok(toAsker.text.includes('— Moin, Purevesting.'));
-    assert.ok(toAsker.text.includes("PS: I never ask for money by email, and I never hold anyone's money."));
     assert.ok(!toAsker.text.includes('[name]'));
     assert.ok(!toAsker.text.startsWith('Subject:'));
 
@@ -225,10 +221,32 @@ check('a good question is saved, you are emailed, and the asker gets the automat
   } finally { services.stop(); }
 });
 
+// Step 2.9 (MAS, 23 Dec 2026): the form has no ticks. This one would fail if
+// the helper asked for one again, or if the page grew a tick box.
+check('no tick is needed: the page has none, and an older database or page still works', async () => {
+  const page = fs.readFileSync(path.join(SITE, 'ask', 'index.html'), 'utf8');
+  const form = page.slice(page.indexOf('id="ask-form"'), page.indexOf('</form>'));
+  const boxes = (form.match(/type="checkbox"[^>]*>/g) || []).filter((box) => !box.includes('botcheck'));
+  assert.deepEqual(boxes, []);
+
+  // A database made before the ticks went has two more columns, and a page
+  // saved on a phone may still send the two old fields.
+  const env = newEnv();
+  await env.DB.prepare('ALTER TABLE questions ADD COLUMN may_show INTEGER NOT NULL DEFAULT 0').run();
+  await env.DB.prepare('ALTER TABLE questions ADD COLUMN agreed INTEGER NOT NULL DEFAULT 1').run();
+  const services = pretendServices();
+  try {
+    const answer = await post(env, '/api/ask', goodQuestion({ mayShow: false, agree: false }));
+    assert.equal(answer.status, 200);
+    assert.equal(env.DB.rows('SELECT * FROM questions').length, 1);
+  } finally { services.stop(); }
+});
+
 check('the words of the reply come from worker/auto-reply.txt, unchanged', () => {
-  // MAS's first version, word for word (the file may lay it out in lines).
+  // MAS's words (the file may lay them out in lines). The careful PS went on
+  // 23 Dec 2026 (step 2.9).
   const flat = AUTO_REPLY.replace(/\s+/g, ' ');
-  assert.ok(flat.includes('Wa alaikum salam [name]. Your question has reached me. I read every question myself and I reply within 48 hours. — Moin, Purevesting. PS: I never ask for money by email, and I never hold anyone\'s money.'));
+  assert.ok(flat.includes('Wa alaikum salam [name]. Your question has reached me. I read every question myself and I reply within 48 hours. — Moin, Purevesting.'));
 });
 
 check('with no first name the reply has no "[name]" and no stray space', async () => {
@@ -250,9 +268,9 @@ check('each of the eight topics is accepted, and "I am…" and the city are opti
   try {
     for (const topic of topics) {
       const env = newEnv();
-      const answer = await post(env, '/api/ask', goodQuestion({ topic, who: '', city: '', name: '', mayShow: false }));
+      const answer = await post(env, '/api/ask', goodQuestion({ topic, who: '', city: '', name: '' }));
       assert.equal(answer.status, 200, topic);
-      assert.equal(env.DB.rows('SELECT topic, who, city, may_show FROM questions')[0].topic, topic);
+      assert.equal(env.DB.rows('SELECT topic, who, city FROM questions')[0].topic, topic);
     }
   } finally { services.stop(); }
 });
@@ -263,8 +281,6 @@ check('each of the eight topics is accepted, and "I am…" and the city are opti
 // ==========================================================================
 
 const refused = [
-  ['a missing tick for keeping the question', { agree: false }, /tick the box/],
-  ['a missing agree field', { agree: undefined }, /tick the box/],
   ['an unknown topic', { topic: 'Cars' }, /pick a topic/],
   ['no topic', { topic: '' }, /pick a topic/],
   ['an email that is not an email', { email: 'not-an-email' }, /email address/],
@@ -542,13 +558,13 @@ check('/api/export gives the questions as CSV, safe for a spreadsheet', async ()
   assert.deepEqual(answer.firstBytes, [0xEF, 0xBB, 0xBF], 'starts with the mark Excel needs');
   assert.equal(answer.text.charCodeAt(0), 0xFEFF);
   const lines = answer.text.slice(1).split('\r\n');
-  assert.equal(lines[0], '"id","asked_at_utc","topic","question","name","email","who","city","may_show","agreed","notified","replied"');
+  assert.equal(lines[0], '"id","asked_at_utc","topic","question","name","email","who","city","notified","replied"');
   // Newest first. A formula is defused with a '. A quote is doubled; a line break stays inside its cell.
   assert.ok(answer.text.includes('"He said ""yes"", and then\nwent home"'));
   assert.ok(answer.text.includes('"\'=HYPERLINK(""http://evil.example"",""click"")"'));
   assert.ok(answer.text.includes('"\'+Aisha"'));
   assert.ok(answer.text.includes('"PF or NPS"'));
-  assert.ok(answer.text.includes('"yes","yes","yes","yes"'), 'may_show, agreed, notified, replied');
+  assert.ok(answer.text.includes('"Pune","yes","yes"'), 'city, notified, replied');
   assert.equal(answer.text.indexOf('b@example.com') < answer.text.indexOf('aisha@example.com'), true, 'newest first');
 });
 

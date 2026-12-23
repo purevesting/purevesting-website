@@ -11,9 +11,10 @@
 
 -- THE QUESTIONS people send through the Ask form. The monthly clean-up deletes
 -- those older than 11 months, so none is kept longer than the 12 months the
--- visitor agreed to. "may_show" is the tick "my question may be shown on
--- the site without my name". "notified" and "replied" say whether the
--- email to salam@ and the automatic reply were sent (1) or not (0).
+-- privacy page says. "notified" and "replied" say whether the email to salam@
+-- and the automatic reply were sent (1) or not (0).
+-- (A database made before 23 Dec 2026 has two more columns, may_show and
+-- agreed, from the two old ticks. They do no harm: leave them there.)
 CREATE TABLE IF NOT EXISTS questions (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   asked_at   TEXT    NOT NULL DEFAULT (datetime('now')),
@@ -23,8 +24,6 @@ CREATE TABLE IF NOT EXISTS questions (
   email      TEXT    NOT NULL,
   who        TEXT    NOT NULL DEFAULT '',
   city       TEXT    NOT NULL DEFAULT '',
-  may_show   INTEGER NOT NULL DEFAULT 0,
-  agreed     INTEGER NOT NULL DEFAULT 1,
   notified   INTEGER NOT NULL DEFAULT 0,
   replied    INTEGER NOT NULL DEFAULT 0
 );

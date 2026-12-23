@@ -97,7 +97,7 @@ Open:  /loan-calculator/
 
 When:  2026-12-19 21:30
 Title: Bank paid you interest?
-Text:  See how much to give away. It stays on your phone.
+Text:  See how much to give away.
 Open:  /interest-to-give-away/
 
 When:  2026-12-21 21:30

@@ -520,9 +520,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
     note.className = 'offline-note';
     note.setAttribute('role', 'status');
     note.innerHTML =
-      '<p><strong>You\'re offline.</strong> This is the copy of this page saved ' +
-      'on your phone, so figures may have changed since — each one shows ' +
-      'its “as of” date.</p>' +
+      '<p><strong>You\'re offline.</strong> This is the copy saved on your phone.</p>' +
       '<button type="button" class="offline-close">Close</button>';
     note.querySelector('button').addEventListener('click', hideNote);
     document.body.appendChild(note);

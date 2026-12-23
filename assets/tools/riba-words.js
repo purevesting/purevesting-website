@@ -365,7 +365,7 @@ var RibaWords = (function () {
     if (report.differ.length === 0) return null;
     return {
       title: 'Where scholars differ',
-      intro: 'These are not in your total. Scholars give different answers on them, so ask a scholar you trust.',
+      intro: 'These are not in your total. Scholars give different answers on them.',
       items: report.differ.map(function (item) {
         return { name: DIFFER_NAMES[item.id], text: differText(item) };
       })
@@ -479,13 +479,6 @@ var RibaWords = (function () {
         title: 'Check your funds and shares',
         text: 'Find out which of your ' + rupees(report.areas[2].funds) + ' in funds and shares are halal-screened.',
         href: '/screener/', linkText: 'Check a stock'
-      };
-    }
-    if (step.id === 'askScholar') {
-      return {
-        title: 'Ask a scholar you trust',
-        text: 'Take the “Where scholars differ” box to a scholar. On these, their answer for you is the one that matters.',
-        href: '', linkText: ''
       };
     }
     if (step.id === 'realRates') {
@@ -851,9 +844,9 @@ var RibaWords = (function () {
     return {
       asOf: dateText(settings.ratesAsOf),
       asOfIso: settings.ratesAsOf,
-      intro: 'These are typical rates, set by Purevesting. Your own lender’s or bank’s rate may be different. ' +
+      intro: 'These are typical rates, set by Purevesting. ' +
         'For loans told in an amount, an EMI, years and a start year, we worked the rate out from your own numbers. ' +
-        'Where you gave your own interest (savings, gold loan, private lender), we used yours. Every figure here is an estimate.',
+        'Where you gave your own interest (savings, gold loan, private lender), we used yours.',
       rates: rateLines,
       yourLoans: report.loans.map(loanDetail).concat(report.cardPaidInFull
         ? ['Credit card: paid in full every month, so no interest.'] : []),

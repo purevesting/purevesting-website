@@ -388,7 +388,7 @@ test('page: the teaser is right after the total, and the green plan comes right 
     return index;
   };
   assert.ok(at('id="rc-teaser"') > at('class="card rc-total"'), 'teaser after the total');
-  assert.ok(at('id="rc-teaser"') < at('class="meta rc-asof"'), 'teaser before the "estimates" line');
+  assert.ok(at('id="rc-teaser"') < at('class="meta rc-asof"'), 'teaser before the "typical rates" line');
   assert.ok(at('id="rc-plan"') > at('id="rc-save"'), 'plan after the big number');
   assert.ok(at('id="rc-plan"') < at('id="rc-steps"'), 'plan before the 3 steps');
   assert.ok(at('id="rc-plan"') < at('id="sources"'), 'plan before Sources');
@@ -566,11 +566,11 @@ test('rules: no price or return of a fund is shown (no NAV, CAGR or XIRR)', () =
   });
 });
 
-test('rules: the brief\'s voice — "riba", "scholars differ" and "estimate" are used, and the Hinglish is light', () => {
+test('rules: the brief\'s voice — "riba" and "scholars differ" are used, and the Hinglish is light', () => {
   const text = allStrings(viewFor(ASHA_LINK)).join(' ');
   assert.match(text, /riba/i);
   assert.match(text, /scholars differ/i);
-  assert.match(text, /estimate/i);
+  assert.doesNotMatch(text, /ask a scholar|estimate/i, 'step 2.9 (MAS, 23 Dec 2026): no careful lines in the report');
 });
 
 

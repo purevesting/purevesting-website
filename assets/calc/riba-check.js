@@ -803,7 +803,6 @@ var RibaCheck = (function () {
     }
     if (facts.ribaReceive > 0) steps.push({ id: 'purify' });
     if (facts.fundsNeedCheck) steps.push({ id: 'checkFunds' });
-    if (facts.differCount > 0) steps.push({ id: 'askScholar' });
     if (facts.anyEstimated) steps.push({ id: 'realRates' });
     steps.push({ id: 'staysClean' });
     steps.push({ id: 'askMe' });
@@ -946,7 +945,6 @@ var RibaCheck = (function () {
       loanCount: loans.length,
       ribaReceive: ribaReceive,
       fundsNeedCheck: fundsNeedCheck,
-      differCount: differ.length,
       anyEstimated: loans.some(function (loan) { return loan.estimated; }) ||
         received.some(function (item) { return item.estimated; })
     });

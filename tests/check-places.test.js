@@ -28,7 +28,7 @@ function python(lines) {
 // A place, a made-up list, and the answer of check_one_place.
 const PLACE = {
   name: 'Noor Society', official_name: 'Noor Co-operative Credit Society Ltd.', type: 'cooperative', state: 'Telangana',
-  city: 'Hyderabad', registration_number: 'TS/HYD/12-A', badge: 'Listed · not checked yet', checked_on: '', checked_how: '', slug: 'noor-society', hidden: '',
+  city: 'Hyderabad', registration_number: 'TS/HYD/12-A', badge: 'Listed', checked_on: '', checked_how: '', slug: 'noor-society', hidden: '',
 };
 const RECORD = { name: 'NOOR COOPERATIVE CREDIT SOCIETY LIMITED', number: 'TS HYD 12 A', status: 'Active', address: 'Malakpet, Hyderabad' };
 
@@ -48,12 +48,12 @@ test('the same name and number, written a little differently: Registered, with t
 
 test('nothing found, another number, another name or a closed society: Listed', () => {
   const cases = [[], [{ ...RECORD, number: 'TS/HYD/99' }], [{ ...RECORD, name: 'NOOR SOCIETY OF PUNE' }], [{ ...RECORD, status: 'Strike Off' }]];
-  cases.forEach((records) => assert.equal(check({}, records).badge, 'Listed · not checked yet'));
+  cases.forEach((records) => assert.equal(check({}, records).badge, 'Listed'));
 });
 
 test('no number in the sheet: the city must match too', () => {
   assert.equal(check({ registration_number: '' }, [RECORD]).badge, 'Registered · checked online');
-  assert.equal(check({ registration_number: '' }, [{ ...RECORD, address: 'Pune' }]).badge, 'Listed · not checked yet');
+  assert.equal(check({ registration_number: '' }, [{ ...RECORD, address: 'Pune' }]).badge, 'Listed');
 });
 
 test('"Visited by Moin" is never touched, whatever the list says', () => {
@@ -67,7 +67,7 @@ test('a list that does not open: a badge already there stays; a listed place say
 });
 
 test('a list that opens but no longer shows the place takes the badge back', () => {
-  assert.equal(check({ badge: 'Registered · checked online' }, []).badge, 'Listed · not checked yet');
+  assert.equal(check({ badge: 'Registered · checked online' }, []).badge, 'Listed');
 });
 
 test('the company register: read from an answer like data.gov.in gives; an odd answer counts as shut', () => {
@@ -101,7 +101,7 @@ place = ${JSON.stringify(PLACE)}
 def badge(number):
     return c.check_one_place(dict(place, registration_number=number), [c.CooperativeDatabase()], "2026-12-22")["badge"]
 out = [badge("TS/HYD/12-A"), badge("TS/HYD/7")]`);
-  assert.deepEqual(out, ['Registered · checked online', 'Listed · not checked yet']);
+  assert.deepEqual(out, ['Registered · checked online', 'Listed']);
 });
 
 test('the sheet is written back with every column, comma and quote kept', () => {

@@ -24,8 +24,9 @@ WHAT IT DOES
                                        AND the same registration number. (If
                                        the sheet has no number: the same name
                                        and the place's own city.)
-       "Listed · not checked yet"      no such record was found, or the
-                                       list would not open.
+       "Listed"                        no such record was found, or the
+                                       list would not open. (The page shows
+                                       only where and when we found it.)
        "Visited by Moin"               it never sets this one and never
                                        changes it. Only MAS types it.
   4. It writes the day it looked (checked_on) and what it found
@@ -70,7 +71,7 @@ SITE = Path(__file__).resolve().parent.parent
 PLACES_FILE = SITE / "data" / "places.csv"
 
 REGISTERED = "Registered · checked online"
-LISTED = "Listed · not checked yet"
+LISTED = "Listed"
 VISITED = "Visited by Moin"          # only MAS types this one
 
 # The company register: a table on data.gov.in, from the Ministry of

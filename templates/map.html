@@ -11,7 +11,7 @@
   Shows on: /map/. It is a hub page: no byline (README.md).
 #}
 {% import "templates/map-parts.html" as parts %}
-{{ parts.head("The halal map of India", "Interest-free societies, zakat trusts and scholarships in India, city by city, with what the public registers show about each place.", "/map/", first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"]], pv_answer) }}
+{{ parts.head("The halal map of India", "Interest-free societies, zakat trusts and scholarships in India, city by city: what you can do at each place, and how to reach it.", "/map/", first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"]], pv_answer) }}
 </head>
 
 <body>
@@ -62,18 +62,19 @@
     </div>
   </section>
 
-  <!-- HOW WE CHECK A PLACE: the three badges, in plain words. -->
-  <section class="section band plain-page" id="how-we-check">
+  <section class="section band plain-page">
     <div class="wrap">
 
-      <h2>How we check a place</h2>
+      {# THE TWO BADGES, in plain words: only while a place has one of them. #}
+      {% if badge_counts.registered or badge_counts.visited %}
+      <h2 id="how-we-check">How we check a place</h2>
 
       <ul class="do-steps mail-points mail-points-tall map-badges">
         <li>
           <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 8h76v50H10z"/><path class="line-gold-ring" d="M15 13h66v40H15z"/><path class="line-bill" d="M30 24h36M36 33h24"/><circle class="fill-sun" cx="66" cy="50" r="10"/><path class="fill-gold" d="M60 58l-3 12 9-4 9 4-3-12z"/></svg>
           <div>
             <h3><span class="chip chip-registered">Registered · checked online</span> <span class="meta"><span data-badge-count="registered">{{ badge_counts.registered }}</span> now</span></h3>
-            <p>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</p>
+            <p>Its name and registration match an official public list.</p>
           </div>
         </li>
         <li>
@@ -83,14 +84,8 @@
             <p>I went there myself.</p>
           </div>
         </li>
-        <li>
-          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
-          <div>
-            <h3><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta"><span data-badge-count="listed">{{ badge_counts.listed }}</span> now</span></h3>
-            <p>We found it on the web, but no official list we can open shows it yet.</p>
-          </div>
-        </li>
       </ul>
+      {% endif %}
 
       {{ parts.suggest() }}
 

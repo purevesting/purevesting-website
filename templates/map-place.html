@@ -7,7 +7,7 @@
 {#
   ONE PLACE ON THE HALAL MAP (step 3.1). Made by scripts/build_site.py from
   one line of data/places.csv. Never edit the page by hand. An empty cell
-  shows as "We did not find this", never as a guess.
+  shows nothing: no guess, and no list of what is missing.
   Shows on: /map/place/<name>/.
 #}
 {% import "templates/map-parts.html" as parts %}
@@ -67,20 +67,11 @@
   <section class="section plain-page">
     <div class="wrap place-page">
 
-      <!-- THE NOTE every place page has. A cooperative's says first, on dark
-           blue, that it is not a bank. -->
       {% if cooperative %}
+      <!-- THE ONE LINE where someone could lose money, on dark blue. -->
       <div class="place-note place-note-strong">
         <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
-        <div>
-          <p class="place-note-first">Not a bank. Savings here are not insured.</p>
-          <p>Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.</p>
-        </div>
-      </div>
-      {% else %}
-      <div class="place-note">
-        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
-        <p>Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.</p>
+        <p class="place-note-first">Not a bank. Savings here are not insured.</p>
       </div>
       {% endif %}
 
@@ -95,11 +86,8 @@
         {% if website %}<li><a class="tile" href="{{ website }}" rel="noopener nofollow"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="16" y="6" width="64" height="46" rx="6"/><rect class="fill-white" x="22" y="12" width="52" height="34" rx="2"/><path class="line-bill" d="M29 21h24M29 30h36"/><path class="fill-green" d="M29 36h18v6H29z"/><path class="fill-sky-ink" d="M6 54h84l-5 11H11z"/></svg><span class="tile-text"><span class="tile-question">{{ website_name }}</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>{% endif %}
         <li><a class="tile" href="{{ maps_url }}" rel="noopener"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 18l25-8 26 8 25-8v46l-25 8-26-8-25 8z"/><path class="fill-sky-soft" d="M35 10l26 8v46l-26-8z"/><g transform="translate(50 54) scale(0.8)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g></svg><span class="tile-text"><span class="tile-question">Open in Google Maps</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       </ul>
-      {% if not phones %}<p class="meta">We did not find a phone number we are sure of.</p>{% endif %}
       {% for paragraph in how_to_join %}
       <p>{{ paragraph }}</p>
-      {% else %}
-      <p>We did not find this. Ask them.</p>
       {% endfor %}
 
       <h2>What you can do there</h2>
@@ -114,11 +102,10 @@
   <section class="section band plain-page">
     <div class="wrap place-page">
 
-      <!-- WHAT WE KNOW ABOUT IT: one folded line for each thing we found, and
-           one last line for everything we did not find. An empty cell of the
-           CSV moves its line there by itself; it is never a guess. -->
+      <!-- WHAT WE KNOW ABOUT IT: one folded line for each thing we found. An
+           empty cell of the CSV shows nothing. -->
       <h2>What we know about it</h2>
-      <p><a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a></p>
+      {% if badge %}<p><a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a></p>{% endif %}
 
       <div class="fold-list">
         {% if cost %}
@@ -163,29 +150,10 @@
             </dl>
           </div>
         </details>
-        {% if not (cost and shariah_check and registration_law and registration_number) %}
-        <details class="source fold">
-          <summary>
-            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 6h72v60H12z"/><path class="line-bill" d="M22 18h34M22 28h24"/><path class="line-dash-big" d="M22 40h52v16H22z"/></svg>
-            {% set not_found = [] %}
-            {% if not cost %}{% set _ = not_found.append("cost") %}{% endif %}
-            {% if not shariah_check %}{% set _ = not_found.append("Shariah check") %}{% endif %}
-            {% if not registration_law %}{% set _ = not_found.append("law") %}{% endif %}
-            {% if not registration_number %}{% set _ = not_found.append("registration number") %}{% endif %}
-            <span class="fold-words"><span class="fold-question">What we did not find</span><span class="fold-answer">{{ (not_found | join(", ")) | replace("cost", "Cost", 1) if not cost else (not_found | join(", ")) }}</span></span>
-          </summary>
-          <div class="source-body">
-            {% if not cost %}<p><strong>The cost:</strong> We did not find a cost on their pages.</p>{% endif %}
-            {% if not shariah_check %}<p><strong>Their Shariah check:</strong> We did not find one on their pages. Ask them who checks their work.</p>{% endif %}
-            {% if not registration_law %}<p><strong>Registration, the law:</strong> We did not find this.</p>{% endif %}
-            {% if not registration_number %}<p><strong>Registration, the number:</strong> We did not find this.</p>{% endif %}
-          </div>
-        </details>
-        {% endif %}
       </div>
 
-      <!-- BEFORE YOU JOIN (step 3.4): two tiles on every place page, so nobody
-           pays before they know how it works and how to check it. -->
+      <!-- BEFORE YOU JOIN (step 3.4): two tiles on every place page: how it
+           works, and how to check a place. -->
       <h2 id="before-you-join">Before you join</h2>
       <div class="room-asks room-asks-two">
         <a class="tile" href="/save/how-a-cooperative-works/">

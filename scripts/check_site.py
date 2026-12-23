@@ -71,6 +71,63 @@ NOT_ADVICE_LINES = [
     "not a ruling",
 ]
 
+# Words that are there only to be careful (CLAUDE.md, "Never" rule 10; MAS,
+# 23 Dec 2026, step 2.9). Any of them on a page, in a hidden part, in a tool's
+# words, in a data file, in a template or in an email is an ERROR. Only the
+# pages in CAREFUL_PAGES may say them.
+CAREFUL_WORDS = [
+    "stay on your phone",
+    "stays on your phone",
+    "stay on this phone",
+    "stays on this phone",
+    "on your own phone",
+    "never sold",
+    "never sell your",
+    "we never hold",
+    "does not hold money",
+    "never collects zakat",
+    "ask a scholar",
+    "ask your scholar",
+    "scholar you trust",
+    "consult a scholar",
+    "not checked yet",
+    "check this place yourself",
+    "vouch for",
+    "we did not find",
+    "we found no page that says",
+    "I agree",
+    "I accept",
+    "I understand that",
+    "may be shown on the site",
+    "leave any time",
+    "off any time",
+    "no spam",
+    "never a sales pitch",
+    "may be out of date",
+    "we respect your privacy",
+    "privacy, in plain words",
+    "check with your lender",
+    "at your own risk",
+]
+CAREFUL_PAGES = ("privacy/index.html", "disclaimer/index.html")
+
+# The other files whose words reach a visitor. A page's own file is read
+# whole, so its hidden parts (inside comment marks) are looked at too.
+CAREFUL_FILES = [
+    "_template.html",
+    "partials/*.html",
+    "templates/*.html",
+    "assets/*.js",
+    "assets/calc/*.js",
+    "assets/tools/*.js",
+    "sw.js",
+    "data/asked.csv",
+    "data/places.csv",
+    "data/missing.csv",
+    "worker/*.js",
+    "worker/*.txt",
+]
+
 # Advice words (CLAUDE.md, "Never" rule 2). These are WARNs: a person
 # decides, because some uses are fine ("nothing here is guaranteed").
 ADVICE_WORDS = [
@@ -665,6 +722,47 @@ def check_not_advice_lines(page):
 
 
 # --------------------------------------------------------------------------
+# ERROR — A LINE OR A TICK THAT IS THERE ONLY TO BE CAREFUL.
+# CLAUDE.md, "Never" rule 10 (MAS, 23 Dec 2026): no consent ticks, no data
+# notes, no "ask a scholar you trust", no lists of what we did not find. It
+# reads whole files, so a part that is switched off inside comment marks
+# counts too, and so do the words inside a tool's script. A consent tick is
+# a tick box that must be ticked before the form sends ("required").
+# The words are in CAREFUL_WORDS, at the top of this file.
+# --------------------------------------------------------------------------
+REQUIRED_TICK = re.compile(r"<input\b(?=[^>]*\btype=[\"']?checkbox)(?=[^>]*\brequired\b)[^>]*>", re.IGNORECASE)
+
+
+def careful_places(text):
+    """Every careful line or consent tick in a file: [(line, words, is it a tick?)]."""
+    text = text.replace("\u2019", "'")
+    found = [(text.count("\n", 0, match.start()) + 1, " ".join(match.group(0).split()), False)
+             for phrase, match in find_phrases(text, CAREFUL_WORDS)]
+    found += [(text.count("\n", 0, match.start()) + 1, "required", True)
+              for match in REQUIRED_TICK.finditer(text)]
+    return sorted(found)
+
+
+def check_careful_words(pages):
+    files = {page.file: page.source for page in pages}
+    for pattern in CAREFUL_FILES:
+        for path in SITE.glob(pattern):
+            files[path.relative_to(SITE).as_posix()] = path.read_text(encoding="utf-8")
+    for file, text in files.items():
+        if file in CAREFUL_PAGES:
+            continue
+        for line, words, is_tick in careful_places(text):
+            if is_tick:
+                report("ERROR", file, line,
+                       "A tick that people must tick before the form sends. Take it out: "
+                       'no consent ticks (CLAUDE.md, "Never" rule 10).')
+            else:
+                report("ERROR", file, line,
+                       f'A line that is there only to be careful: "{words}". Delete it, '
+                       'do not hide it (CLAUDE.md, "Never" rule 10).')
+
+
+# --------------------------------------------------------------------------
 # ERROR — A LINK TO ONE OF OUR OWN PAGES THAT DOES NOT EXIST, OR AN IMAGE
 # FILE THAT DOES NOT EXIST.
 # Every address on the page that points at purevesting.com (like
@@ -1152,6 +1250,7 @@ def main():
         check_google_basics(page)
         check_colour_codes(page)
         check_images(page)
+    check_careful_words(pages)
     check_sitemap(pages)
     check_page_maker()
     notes = check_notifications()

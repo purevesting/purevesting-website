@@ -202,14 +202,13 @@ test('zakat: without today\'s rates, the plan still opens and says the nisab was
   const plan = planFor(ASHA_LINK, null);
   assert.equal(plan.zakat.status, 'noRates');
   assert.match(view.zakat.text, /could not be loaded/);
-  assert.match(view.zakat.notes.join(' '), /estimate/i);
 });
 
-test('zakat: always called an estimate, with what it leaves out', () => {
+test('zakat: called an estimate once, in its title, with what it leaves out', () => {
   Object.keys(PEOPLE).forEach((name) => {
     const view = viewFor(PEOPLE[name]);
     assert.match(view.zakat.title, /estimate/, name);
-    assert.match(view.zakat.notes[0], /estimate/, name);
+    assert.match(view.zakat.notes[0], /^Gold and silver jewellery/, name);
     assert.match(view.zakat.notes[1], /EPF is left out/, name);
   });
 });

@@ -18,7 +18,7 @@
                           sheet. Needs the secret key.
      4. The monthly clean-up (a Cron Trigger): deletes questions older than
                           11 months, so none is ever kept longer than the
-                          12 months the visitor agreed to.
+                          12 months the privacy page says.
      5. Notifications (9 Dec 2026): /api/push/key, /api/push/subscribe and
                           /api/push/unsubscribe, and the sender that wakes
                           every minute and sends the messages you wrote in
@@ -73,11 +73,10 @@ const REPLY_FROM = "Moin from Purevesting <salam@purevesting.com>"; // the autom
 const DEFAULT_REPLY_SUBJECT = "Your question has reached me";
 
 // How long a question is kept before the monthly clean-up deletes it. The
-// visitor ticks "keeps this question for up to 12 months", and the clean-up
-// runs only once a month, so it deletes anything older than 11 months: a
-// question is then never kept longer than 12. (Change this to 12 only if
-// you accept that a question can then stay for up to 13 months, and say so
-// on /ask/ and /privacy/.)
+// privacy page says "up to 12 months", and the clean-up runs only once a
+// month, so it deletes anything older than 11 months: a question is then
+// never kept longer than 12. (Change this to 12 only if you accept that a
+// question can then stay for up to 13 months, and say so on /privacy/.)
 const KEEP_MONTHS = 11;
 
 // The longest things a visitor may send.
@@ -119,7 +118,6 @@ const SAY = {
   tooLong: "Your question is longer than 3,000 letters. Please make it shorter, or email me at " + OUR_EMAIL + ".",
   noEmail: "Please give an email address that works, so I can reply. Or email me at " + OUR_EMAIL + ".",
   noTopic: "Please pick a topic. Or email me at " + OUR_EMAIL + ".",
-  noAgree: "Please tick the box that lets Purevesting keep your question, so I can answer it. Or email me at " + OUR_EMAIL + ".",
 };
 
 
@@ -223,8 +221,6 @@ function checkTheQuestion(body) {
   const topic = TOPICS.find(function (t) { return t === cleanText(body.topic, 40, false); });
   if (!topic) return { message: SAY.noTopic };
 
-  if (body.agree !== true) return { message: SAY.noAgree };
-
   const who = cleanText(body.who, 20, false).toLowerCase();
   return {
     question: question,
@@ -233,7 +229,6 @@ function checkTheQuestion(body) {
     name: cleanText(body.name, MAX_NAME, false),
     who: WHO_IS_ASKING.indexOf(who) >= 0 ? who : "",
     city: cleanText(body.city, MAX_CITY, false),
-    mayShow: body.mayShow === true,
   };
 }
 
@@ -288,9 +283,9 @@ async function giveTheTurnBack(who, env) {
 async function saveTheQuestion(q, env) {
   try {
     const result = await env.DB.prepare(
-      "INSERT INTO questions (topic, question, name, email, who, city, may_show, agreed) " +
-      "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 1)"
-    ).bind(q.topic, q.question, q.name, q.email, q.who, q.city, q.mayShow ? 1 : 0).run();
+      "INSERT INTO questions (topic, question, name, email, who, city) " +
+      "VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
+    ).bind(q.topic, q.question, q.name, q.email, q.who, q.city).run();
     return result.meta.last_row_id;
   } catch (problem) {
     console.error("The question could not be saved");
@@ -325,7 +320,6 @@ function theEmailToYou(q, id) {
     "From: " + (q.name ? q.name + " " : "") + "<" + q.email + ">",
     "I am: " + (q.who || "(not said)"),
     "City: " + (q.city || "(not said)"),
-    "May be shown on the site without a name: " + (q.mayShow ? "YES" : "no"),
     "Saved in the database: " + (id ? "yes, number " + id : "NO (the database failed; this email is the only copy)"),
     "",
     "Question:",
@@ -519,11 +513,9 @@ async function handleExport(request, env) {
     rows = (await env.DB.prepare("SELECT day, name, page, n FROM counts ORDER BY day DESC, name, page").all()).results;
     file = "purevesting-counts.csv";
   } else {
-    columns = ["id", "asked_at_utc", "topic", "question", "name", "email", "who", "city", "may_show", "agreed", "notified", "replied"];
+    columns = ["id", "asked_at_utc", "topic", "question", "name", "email", "who", "city", "notified", "replied"];
     rows = (await env.DB.prepare(
       "SELECT id, asked_at AS asked_at_utc, topic, question, name, email, who, city, " +
-      "CASE may_show WHEN 1 THEN 'yes' ELSE 'no' END AS may_show, " +
-      "CASE agreed WHEN 1 THEN 'yes' ELSE 'no' END AS agreed, " +
       "CASE notified WHEN 1 THEN 'yes' ELSE 'NO' END AS notified, " +
       "CASE replied WHEN 1 THEN 'yes' ELSE 'NO' END AS replied " +
       "FROM questions ORDER BY id DESC").all()).results;
@@ -548,7 +540,7 @@ async function handleExport(request, env) {
    1st of every month (wrangler.jsonc, "triggers"). It deletes questions
    older than KEEP_MONTHS (11) months, and the one-a-minute list. Because it
    runs once a month, a question can stay up to a month longer than that, so
-   none is ever kept longer than the 12 months the visitor agreed to.
+   none is ever kept longer than the 12 months the privacy page says.
    ========================================================================== */
 
 async function cleanUp(env) {

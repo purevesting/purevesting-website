@@ -285,7 +285,6 @@
         <div>
           <label for="q-question">Your question</label>
           <textarea id="q-question" name="question" required maxlength="3000"></textarea>
-          <p class="field-hint">Please don't type bank account, card, PAN or Aadhaar numbers.</p>
         </div>
 
         <!-- THE TOPIC: eight chips, one to pick. The words are the ones the
@@ -317,12 +316,11 @@
               <label for="q-name">Your first name <span class="optional">(optional)</span></label>
               <input id="q-name" type="text" name="name" autocomplete="given-name" maxlength="60">
             </div>
-            <!-- "I am…" (optional). "Rather not say" is picked at first, so
-                 nothing is sent unless the visitor chooses. -->
+            <!-- "I am…" (optional). Nothing is picked at first, so nothing
+                 is sent unless the visitor chooses. -->
             <fieldset class="choice-block choice-plain">
               <legend class="choice-legend">I am… <span class="optional">(optional)</span></legend>
               <div class="choice-options">
-                <label class="pick"><input type="radio" name="i_am" value="" checked><span>Rather not say</span></label>
                 <label class="pick"><input type="radio" name="i_am" value="salaried"><span>Salaried</span></label>
                 <label class="pick"><input type="radio" name="i_am" value="business"><span>Business</span></label>
                 <label class="pick"><input type="radio" name="i_am" value="student"><span>Student</span></label>
@@ -337,11 +335,6 @@
           </div>
         </details>
 
-        <!-- THE TWO TICKS. The second must be ticked: it is the visitor's yes
-             to keeping the question (privacy page, "Questions and feedback"). -->
-        <label class="tick" for="q-may-show"><input id="q-may-show" type="checkbox" name="may_show" value="yes"><span>My question may be shown on the site without my name</span></label>
-        <label class="tick" for="q-agree"><input id="q-agree" type="checkbox" name="agree" value="yes" required><span>I agree that Purevesting keeps this question for up to 12 months to answer it</span></label>
-
         <!-- THE HUMAN CHECK (Cloudflare Turnstile). Empty and hidden until
              the script below switches it on. -->
         <div class="human-check" id="human-check" hidden></div>
@@ -355,10 +348,9 @@
         <p class="form-status" role="status" hidden></p>
       </form>
 
-      <p class="meta form-note">It comes to my inbox, salam@purevesting.com.
-         I keep your question and your email for up to 12 months, only to
-         answer it — never sold.
-         <a href="/privacy/#forms">Privacy, in plain words</a></p>
+      <!-- THE ONE SMALL LINE (MAS, 23 Dec 2026, step 2.9). No ticks and no
+           data note on this form (CLAUDE.md, "Never", rule 10). -->
+      <p class="meta form-note">I may answer it on the site, without your name.</p>
 
       </div>
 
@@ -631,8 +623,6 @@
       name: data.get('name'),
       who: data.get('i_am'),
       city: data.get('city'),
-      mayShow: data.get('may_show') === 'yes',
-      agree: data.get('agree') === 'yes',
       token: humanToken
     });
     var stopper = window.AbortController ? new AbortController() : null;

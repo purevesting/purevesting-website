@@ -329,7 +329,7 @@ var AppPrompts = (function () {
     'notify': {
       icon: 'bell',
       title: 'Short notes. Only when it matters.',
-      text: 'One a day at most. Off any time.',
+      text: 'One a day at most.',
       yes: 'Turn on',
       no: 'Not now'
     }
@@ -445,7 +445,7 @@ var AppPrompts = (function () {
         turnOn().then(function (answer) {
           if (answer === 'on') {
             count('notify_on');
-            finish('Done. A first note is on its way. To turn notifications off, open Install the app, then Notifications.', 'OK');
+            finish('Done. A first note is on its way.', 'OK');
           } else if (answer === 'denied') {
             memory.notifyNo = 3; memory.notifyUntil = NEVER; saveMemory(memory);
             finish('Your phone says notifications are blocked for Purevesting. To change that, open your phone’s settings and allow notifications for Purevesting.');
