@@ -151,11 +151,11 @@ if (typeof module !== 'undefined' && module.exports) {
   var TABLE_SCALES  = [1, 0.92, 0.85];
 
   var C = {                   // the colours from site.css, section 2
-    bone: '#FAF7F0', white: '#FFFFFF', ink: '#1A1814', ink2: '#5B5951',
-    ink3: '#6E6B60', line: '#E7E1D4', green: '#0E9E6E',
-    greenDeep: '#0A7F58', greenTint: '#D7F2E6', greenInk: '#0A5B41',
-    goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF4D9',
-    skyDeep: '#0B6FAA', skyInk: '#0C4766', skyTint: '#E4F2FB'
+    mist: '#EFF6FA', white: '#FFFFFF', ink: '#12222D', ink2: '#465763',
+    ink3: '#566773', line: '#D5E4ED', green: '#0BA36F',
+    greenDeep: '#08805A', greenTint: '#D3F6E6', greenInk: '#076A4B',
+    goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF3CF',
+    skyDeep: '#0A6CA8', skyInk: '#0B4A6F', sky: '#1C96E3', skyTint: '#DFF2FE'
   };
 
   var FONT = {                // the fonts from site.css
@@ -481,7 +481,7 @@ if (typeof module !== 'undefined' && module.exports) {
     ctx.textBaseline = 'top';
 
     // Background
-    ctx.fillStyle = C.bone;
+    ctx.fillStyle = C.mist;
     ctx.fillRect(0, 0, W, H);
 
     // Logo and name
@@ -528,29 +528,27 @@ if (typeof module !== 'undefined' && module.exports) {
     return canvas;
   }
 
-  // The content of an answer box: its text on a white panel with the
-  // green edge the site uses for answers.
+  // The content of an answer box: its text on the pale blue
+  // panel with the sky-blue line the site uses for answers.
   function answerBody(text) {
     return function (ctx, s) {
-      var size = 36 * s, lh = size * 1.5, padIn = 44 * s, edge = 10;
+      var size = 36 * s, lh = size * 1.5, padIn = 44 * s;
       ctx.font = font(400, size, FONT.body);
-      var lines = wrap(ctx, text, INNER - edge - padIn * 2);
+      var lines = wrap(ctx, text, INNER - padIn * 2);
       var height = lines.length * lh + padIn * 2;
       return {
         height: height,
         draw: function (ctx, x, y) {
-          ctx.fillStyle = C.white;
-          roundRect(ctx, x, y, INNER, height, 16);
+          ctx.fillStyle = C.skyTint;
+          roundRect(ctx, x, y, INNER, height, 24);
           ctx.fill();
-          ctx.strokeStyle = C.line;
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = C.sky;
+          ctx.lineWidth = 3;
           ctx.stroke();
-          ctx.fillStyle = C.green;
-          ctx.fillRect(x, y + 8, edge, height - 16);
           ctx.font = font(400, size, FONT.body);
           ctx.fillStyle = C.ink;
           lines.forEach(function (line, i) {
-            ctx.fillText(line, x + edge + padIn, y + padIn + i * lh + (lh - size) / 2);
+            ctx.fillText(line, x + padIn, y + padIn + i * lh + (lh - size) / 2);
           });
         }
       };
@@ -683,7 +681,7 @@ if (typeof module !== 'undefined' && module.exports) {
                 var tw = ctx.measureText(cell.text).width;
                 var ph = cellSize * 1.35, pw = tw + 24 * s;
                 roundRect(ctx, cx + padX, ty, pw, ph, ph / 2);
-                ctx.fillStyle = cell.chip === 'pass' ? C.greenTint : C.bone;
+                ctx.fillStyle = cell.chip === 'pass' ? C.greenTint : C.mist;
                 ctx.fill();
                 if (cell.chip !== 'pass') { ctx.strokeStyle = C.line; ctx.stroke(); }
                 ctx.fillStyle = cell.chip === 'pass' ? C.greenInk : C.ink2;
@@ -844,7 +842,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   /* 7. THE ZAKAT PICTURE =================================================
      Shows on: the zakat calculator, when Share is tapped.
-     One picture: the cream page, a pale gold circle, the logo and name,
+     One picture: the white page, a pale gold circle, the logo and name,
      "I worked out my zakat." and, in green, "Have you?", a few squares
      (gold, green and grey, like the home page's squares), the amount only
      if asked for, and purevesting.com/zakat at the bottom. The same parts
@@ -919,10 +917,10 @@ if (typeof module !== 'undefined' && module.exports) {
         ctx.fillRect(x, y + 10, edge, height - 20);
         ctx.font = font(700, labelSize, FONT.body);
         ctx.fillStyle = C.goldInk;
-        ctx.fillText(words.amountLabel, x + edge + padIn, y + padIn);
+        ctx.fillText(words.amountLabel, x + padIn, y + padIn);
         ctx.font = font(800, size, FONT.body);
         ctx.fillStyle = C.ink;
-        ctx.fillText(words.amount, x + edge + padIn, y + padIn + labelSize * 1.3);
+        ctx.fillText(words.amount, x + padIn, y + padIn + labelSize * 1.3);
       }
     };
   }
@@ -946,8 +944,8 @@ if (typeof module !== 'undefined' && module.exports) {
     var ctx = canvas.getContext('2d');
     ctx.textBaseline = 'top';
 
-    // The cream page, and a pale gold circle in the top right corner.
-    ctx.fillStyle = C.bone;
+    // The white page, and a pale gold circle in the top right corner.
+    ctx.fillStyle = C.mist;
     ctx.fillRect(0, 0, W2, H2);
     ctx.fillStyle = C.goldTint;
     ctx.beginPath();
@@ -1031,7 +1029,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   /* 8. THE DEBT PICTURE ==================================================
      Shows on: the debt planner, when Share is tapped.
-     One picture, never with an amount: the cream page, a pale blue circle,
+     One picture, never with an amount: the white page, a pale blue circle,
      the logo and name, "I made my plan" and, in green, "to be
      debt-free.", a few squares that fill with green as loans close (grey,
      then pale green, then green), and purevesting.com/debt-planner at the
@@ -1066,8 +1064,8 @@ if (typeof module !== 'undefined' && module.exports) {
     var ctx = canvas.getContext('2d');
     ctx.textBaseline = 'top';
 
-    // The cream page, and a pale blue circle in the top right corner.
-    ctx.fillStyle = C.bone;
+    // The white page, and a pale blue circle in the top right corner.
+    ctx.fillStyle = C.mist;
     ctx.fillRect(0, 0, W2, H2);
     ctx.fillStyle = C.skyTint;
     ctx.beginPath();

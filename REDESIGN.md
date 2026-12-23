@@ -8,6 +8,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 
 **Must stay the same:** facts, numbers, words of fatwas, page addresses, the four rooms, the menu and the bottom bar.
 
+**Update, 23 Dec 2026.** The shared fixes and the new home page are built, on the branch `claude/eager-hamilton-k1hgpl`. They go live when MAS says "publish". In list 1, `[x]` means fixed for every page; `[ ]` means still to do, page by page. In list 2, a page is ticked when its own new look is live.
+
 ---
 
 ## List 1. Problems that repeat: fix once
@@ -16,28 +18,28 @@ Made on 23 Dec 2026. No page was changed to make this list.
 
 ### The look
 
-- [ ] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
-- [ ] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
-- [ ] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
-- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)*
-- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)*
-- [ ] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
-- [ ] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
-- [ ] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)*
+- [x] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
+- [x] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
+- [x] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
+- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). Still to draw: each page's own.
+- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. Each page still has to use fewer of them.
+- [x] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
+- [x] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
+- [x] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)* **Decided:** both fonts stay (MAS, 23 Dec 2026).
 
 ### Easy to use
 
-- [ ] **9. Numbers you can tap are too small.** Pages: 19. The dotted numbers that open a source are mostly 18 to 29px tall. Our rule is 44px. *Fix once:* `button.figure-button` in `assets/site.css`, section 21. *(eye)*
-- [ ] **10. Some calculator boxes and buttons are a little short.** Pages: 4 (loan, SIP, purification, stock check). They are 38 to 42px. Our rule is 44px. *(eye)*
-- [ ] **11. The footer is very long on a phone.** Pages: 63. It is about one and a quarter phone screens. On 8 short pages it is longer than the page itself. *Fix once:* `partials/footer.html`. *(eye)*
+- [x] **9. Numbers you can tap are too small.** Pages: 19. The dotted numbers that open a source are mostly 18 to 29px tall. Our rule is 44px. *Fix once:* `button.figure-button` in `assets/site.css`, section 21. *(eye)*
+- [x] **10. Some calculator boxes and buttons are a little short.** Pages: 4 (loan, SIP, purification, stock check). They are 38 to 42px. Our rule is 44px. *(eye)*
+- [x] **11. The footer is very long on a phone.** Pages: 63. It is about one and a quarter phone screens. On 8 short pages it is longer than the page itself. *Fix once:* `partials/footer.html`. *(eye)*
 - [ ] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)*
 - [ ] **13. The same links twice on one page.** Pages: 4, the room pages. "Start with these 3" shows links that come again just below, in "Everything in this room". *Fix once:* one room layout. *(eye)*
 
 ### Small finishing
 
-- [ ] **14. One word alone on the last line.** Pages: 63, from two lines in the footer. Big titles break badly on 16 pages. *Fix once:* the footer text, and one line-break rule for text and titles. *(checker)*
-- [ ] **15. Text that is too small.** Pages: 7. The five place pages (11.5px), the fund labels (10.9px) and the "Short" label on videos (10.4px). *Fix once:* no text under 12px. *(checker)*
-- [ ] **16. Green or grey text that is slightly too pale.** Pages: 4 (home, cooperative, your rights, page not found). It misses the reading rule by a hair. *Fix once:* check each new colour pair before using it. *(checker)*
+- [x] **14. One word alone on the last line.** Pages: 63, from two lines in the footer. Big titles break badly on 16 pages. *Fix once:* the footer text, and one line-break rule for text and titles. *(checker)*
+- [x] **15. Text that is too small.** Pages: 7. The five place pages (11.5px), the fund labels (10.9px) and the "Short" label on videos (10.4px). *Fix once:* no text under 12px. *(checker)*
+- [x] **16. Green or grey text that is slightly too pale.** Pages: 4 (home, cooperative, your rights, page not found). It misses the reading rule by a hair. *Fix once:* check each new colour pair before using it. *(checker)*
 
 **False alarm, nothing to fix:** the checker says the title on the Riba Check page cannot be read. It guessed the wrong background. The title is light on dark, and is easy to read.
 
@@ -49,7 +51,7 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 1. Homepage (1)
 
-- [ ] **Home** `/` — Too many things shout at once, and the big dark green Riba Check box comes before the three free first steps.
+- [ ] **Home** `/` — Too many things shout at once, and the big dark green Riba Check box comes before the three free first steps. **Built, waiting for MAS's yes.**
 
 ### 2. Zakat (7)
 

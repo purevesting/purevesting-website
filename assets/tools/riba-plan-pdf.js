@@ -157,30 +157,30 @@ var RibaPlanPdf = (function () {
     // THE TOP: a deep green band with the title and the key figures.
     blocks.push(function (pen, top) {
       var c = pen.colours;
-      return pen.card(left, top, WIDTH, c.forest, null, function (boxTop) {
+      return pen.card(left, top, WIDTH, c.sun, null, function (boxTop) {
         var pad = 20;
         var inner = WIDTH - 2 * pad;
         var h = pad;
-        pen.line(view.hero.eyebrow.toUpperCase(), left + pad, boxTop + h, '800', 8.5, c.amber);
+        pen.line(view.hero.eyebrow.toUpperCase(), left + pad, boxTop + h, '800', 8.5, c['gold-ink']);
         h += 18;
-        h += pen.paragraph(view.hero.title, left + pad, boxTop + h, inner, '800', 21, c['forest-text'], pen.fonts.display) + 6;
-        h += pen.paragraph(view.hero.lead, left + pad, boxTop + h, inner, '500', 10.5, c['forest-text']) + 14;
+        h += pen.paragraph(view.hero.title, left + pad, boxTop + h, inner, '800', 21, c['sun-text'], pen.fonts.display) + 6;
+        h += pen.paragraph(view.hero.lead, left + pad, boxTop + h, inner, '500', 10.5, c['sun-text']) + 14;
 
         // The figures, side by side.
         var tiles = view.hero.tiles;
         var gap = 8;
         var tileW = (inner - gap * (tiles.length - 1)) / tiles.length;
         var tileH = 50;
-        var tone = { gold: c.amber, green: c['forest-text'], plain: c['forest-text'], amber: c['amber-soft'], sky: c['sky-soft'] };
+        var tone = { gold: c['gold-ink'], green: c['sun-text'], plain: c['sun-text'], amber: c['gold-ink'], sky: c['sky-ink'] };
         tiles.forEach(function (tile, i) {
           var x = left + pad + i * (tileW + gap);
-          pen.box(x, boxTop + h, tileW, tileH, 8, null, i === 0 ? c.amber : c['forest-text-2']);
-          pen.line(tile.label, x + 9, boxTop + h + 9, '600', 7.5, c['forest-text-2']);
+          pen.box(x, boxTop + h, tileW, tileH, 8, c.white, i === 0 ? c['green-deep'] : null);
+          pen.line(tile.label, x + 9, boxTop + h + 9, '600', 7.5, c['sun-text-2']);
           var size = tileW < 120 ? 13 : 15;
-          pen.line(tile.value, x + 9, boxTop + h + 24, '800', size, tone[tile.tone] || c['forest-text'], 'left', pen.fonts.display);
+          pen.line(tile.value, x + 9, boxTop + h + 24, '800', size, tone[tile.tone] || c['sun-text'], 'left', pen.fonts.display);
         });
         h += tileH + 12;
-        pen.line(view.madeOn, left + pad, boxTop + h, '600', 7.5, c['forest-text-2']);
+        pen.line(view.madeOn, left + pad, boxTop + h, '600', 7.5, c['sun-text-2']);
         h += 10;
         return h + pad - 6;
       });
@@ -243,8 +243,8 @@ var RibaPlanPdf = (function () {
 
         view.order.rows.forEach(function (row) {
           var y = top + h;
-          pen.dot(left + 10, y + 6, 9, c.forest);
-          pen.line(String(row.place), left + 10, y + 1.5, '800', 9, c.amber, 'center', pen.fonts.display);
+          pen.dot(left + 10, y + 6, 9, c.sun);
+          pen.line(String(row.place), left + 10, y + 1.5, '800', 9, c['sun-text'], 'center', pen.fonts.display);
           pen.line(row.name, col.name, y + 1, '700', 9.5, c.ink);
           pen.line(row.rate.replace(' a year', ''), col.rate, y + 1, '700', 9, c['danger-ink']);
           pen.line(row.owed.replace(' left', ''), col.owed, y + 1, '600', 9, c.ink);
@@ -484,10 +484,10 @@ var RibaPlanPdf = (function () {
     ctx.stroke();
 
     if (t.endMonth && t.endMonth <= lastMonth) {
-      pen.dot(x(t.endMonth), y(0), 5, c.forest);
+      pen.dot(x(t.endMonth), y(0), 5, c.ink);
       pen.dot(x(t.endMonth), y(0), 3.5, c.amber);
       var near = x(t.endMonth) > right - 90;
-      pen.line(t.endLabel, x(t.endMonth) + (near ? -8 : 8), y(0) - 16, '800', 9, c.forest, near ? 'right' : 'left', pen.fonts.display);
+      pen.line(t.endLabel, x(t.endMonth) + (near ? -8 : 8), y(0) - 16, '800', 9, c.ink, near ? 'right' : 'left', pen.fonts.display);
     }
     return height + 22;
   }

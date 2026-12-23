@@ -57,27 +57,44 @@ in TODO.md, or in a comment in the code, that says something different.
 - **Purevesting covers all of finance — investing, saving and borrowing —**
   not only investing. Use those words when the site talks about itself.
 
-## The look — set by MAS on 6 November 2026
+## The look — set by MAS on 6 November 2026, made new on 23 December 2026
 
-The site should look youthful, interesting and professional. Not flat,
-not the same cream and green everywhere, not like a research paper.
+The site should look light, youthful and interesting. Never boring, never
+like other finance sites.
 
-1. **Three colours: cream, green and sky blue.** Green stays the brand:
-   the logo, buttons, links and "Halal". Sky blue is for section
-   backgrounds, icons and info parts (Read more, Sources, notes), so the
-   page has rhythm and important things stand out. The cream page stays.
+1. **A white page, with strong colour in big blocks.** Emerald green is the
+   brand: buttons, links and "Halal". Sky blue is for the top of a page,
+   bands, tiles, answers and icons. The logo's gold is for zakat, giving and
+   the Riba Check. **No dark green** and no cream (MAS, 23 Dec 2026).
 2. **Fewer words, more drawings.** Simple icons, small illustrations,
    charts and diagrams instead of paragraphs and tables. Draw them as
    simple SVG, or plain HTML and CSS, so pages stay fast: no pictures of
    text, no chart libraries.
-3. **Some simple animation.** Numbers count up, squares and bars fill in,
-   cards rise gently into view, buttons react to a tap. Light and quick
-   (half a second or less), and all of it switches off when a phone asks
-   for less motion.
-4. **Two fonts.** Bricolage Grotesque for headings, Plus Jakarta Sans for
+3. **One family of drawings.** Flat shapes, no outlines, no shadows, the
+   site's own colours. People have no faces. The world is an Indian
+   home and its street: rooms, a gullak, an almirah, a kite, rooftops,
+   milestones. The growing plants are the three leaves of the logo.
+4. **Some simple animation.** Numbers count up, squares and bars fill in,
+   cards rise gently into view, buttons react to a tap. Light and quick,
+   and all of it switches off when a phone asks for less motion.
+5. **Two fonts.** Bricolage Grotesque for headings, Plus Jakarta Sans for
    text and numbers. Nothing else.
-5. **Phone first.** Check every change on a small phone (360px wide), a
+6. **Phone first.** Check every change on a small phone (360px wide), a
    normal phone (390px) and a computer. Nothing on a page slides sideways.
+
+### A block's colour says what it is
+
+| Block | How it looks | It means |
+|---|---|---|
+| `card` | white, a thin line | read this |
+| `tile` | pale blue (white on a blue band), an arrow | tap this |
+| `answer` | pale blue, a sky-blue line | the answer |
+| `answer-card` | pale gold, a gold line | an answer about zakat or giving (blue on the debt planner) |
+| `do-card` | pale green, an arrow | what people do instead |
+| gold block (`--sun`) | strong gold, dark words | the Riba Check and the full plan |
+
+No shadow, except under things that float (a menu, a slide-in, a report).
+No coloured stripe down one side of a box.
 
 ### The colours
 
@@ -86,22 +103,36 @@ codes.
 
 | Name | Colour | For |
 |---|---|---|
-| `--bone` | #FAF7F0 | the cream page |
-| `--white` | #FFFFFF | cards, tables, the search box |
-| `--green` | #0E9E6E | "Halal", passing squares, green drawings |
-| `--green-deep` | #0A7F58 | buttons and links |
-| `--sky` | #2A9AE0 | drawings and chart bars |
-| `--sky-deep` | #0B6FAA | blue icons and small blue words |
-| `--sky-ink` | #0C4766 | headings and text on a blue band |
-| `--sky-tint` | #E4F2FB | blue bands and info boxes |
-| `--sky-soft` | #C8E6F8 | lines on a blue band, empty chart tracks |
+| `--white` | #FFFFFF | the page, cards, tables, the search box |
+| `--mist` | #EFF6FA | a quiet box inside a white card |
+| `--ink`, `--ink-2`, `--ink-3` | #12222D, #465763, #566773 | text: main, second, small notes |
+| `--line` | #D5E4ED | thin lines |
+| `--green` | #0BA36F | "Halal", passing squares, green drawings |
+| `--green-deep` | #08805A | buttons, and links on white |
+| `--green-ink` | #076A4B | links and words on a blue, green or gold tint |
+| `--green-tint` | #D3F6E6 | "What people do instead", the steps on the home page |
+| `--sky` | #1C96E3 | drawings, chart bars, the line round an answer |
+| `--sky-deep` | #0A6CA8 | blue icons and small blue words |
+| `--sky-ink` | #0B4A6F | headings and text on blue |
+| `--sky-field` | #A6DDFC | the strong blue: the home page's sky, the videos band, the footer |
+| `--sky-soft` | #BDE4FB | empty chart tracks, squares that do not pass |
+| `--sky-tint` | #DFF2FE | blue bands, tiles and answers |
+| `--gold` | #EEBC35 | the logo's gold: lines and drawings |
 | `--gold-deep` | #946200 | gold icons and small gold words |
 | `--gold-ink` | #6B4700 | headings and text on a gold tint |
-| `--gold-tint` | #FFF4D9 | the pale gold circle behind a gold icon |
-| `--forest` | #123B30 | the footer and the videos band only |
+| `--gold-tint` | #FFF3CF | zakat answers, the pale circle behind a gold icon |
+| `--sun` | #FFD358 | the full gold block, always with dark words on it |
 
-Gold is for zakat, sadaqah and purification, and later for members'
-things (MAS, step 1.1, 21 Nov 2026). Gold icons are the same line
+On the strong blue (`--sky-field`) use only `--ink`, `--ink-2`, `--sky-ink`
+or `--green-ink` for words. `--green-deep` is too pale there, except in a
+very big heading.
+
+**Text sizes have names too** (section 2): `--text-xs` (13px) up to
+`--text-4xl`, `--title` for the H1 and `--heading` for the H2. Never type a
+size in a rule. Nothing is smaller than 13px.
+
+Gold is for zakat, sadaqah and purification (MAS, step 1.1, 21 Nov
+2026), and since 23 Dec 2026 for the Riba Check. Gold icons are the same line
 drawings as the blue ones, in `--gold-deep` on a `--gold-tint` circle
 (`class="icon icon-gold"`). Gold on its pale tint passes the contrast
 test for small text (4.8 to 1).
@@ -126,7 +157,7 @@ pass" is grey. Never colour a real fund's returns.
 
 ### What that means in practice
 
-- **Rhythm.** Sections alternate: cream, then a blue band, then cream.
+- **Rhythm.** Sections alternate: white, then a blue band, then white.
   Never two blue bands in a row.
 - **Icons** are 24-pixel line drawings: 2px lines, round ends, no fill,
   drawn in `--sky-deep` on a `--sky-tint` circle. Green only when the icon
@@ -187,7 +218,7 @@ Added by MAS for step 1.3 (30 November 2026):
   /zakat/shares-mutual-funds/, /zakat/pf-ppf-nps/), top to bottom: the
   answer card first (the answer drawn, with its signs) · where the
   answer is "no" or "scholars differ", "What people do instead", as
-  green-edged cards (step 2.4, below) · what scholars say, as short
+  pale green cards (step 2.4, below) · what scholars say, as short
   cards · what people do in practice, as icon cards · one link to the
   tool · "Still have a doubt? Ask me" and the join line · Read more ·
   Sources, closed.
@@ -240,8 +271,8 @@ Added by MAS for step 2.4 (6 December 2026):
 - **After every "no", a way forward.** An answer page whose answer is
   "no" or "scholars differ" has, right under the answer card, a block
   titled "What people do instead" (`do-instead`, below): one to three
-  small cards, each an icon, three to five words and one link, with a
-  green edge. It goes in the answer-page pattern straight after the
+  small cards, each an icon, three to five words and one link, on pale
+  green. It goes in the answer-page pattern straight after the
   answer card, before what scholars say.
 - **A card says what exists and where to look.** It never says "you
   should", never names one fund, one company or one product as the
@@ -273,7 +304,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The home page (new in step 2.3), in this order: the headline and its line · **the one box** · the four room tiles (two by two on a phone) · "New here? Start with 3 steps" · the honest strip (three short promises) and the 500 squares · my videos · "Ask me" · the newsletter. In Ramadan, the season banner and (under the four room tiles) the season tile (see "The Ramadan switch", below). On a 360px phone the headline, the box and all four tiles fill the first screen. |
+| `index.html` | The home page (new look 23 Dec 2026), in this order: the headline, its line and **the one box** · **the house**: an Indian home cut open, whose four rooms are the four rooms of Purevesting, each one a link (under the box on a phone, beside it on a computer) · "New here? Start with 3 steps", three milestones on a road · the Riba Check card, in gold · the 500 squares · "Ask me", with three short promises · my videos · the newsletter · Sources. In Ramadan, the season banner and (above the 3 steps) the season tile (see "The Ramadan switch", below). On a phone the headline, the box and all four rooms fill the first screen. The house is drawn in the page itself, one small SVG for each room; its colours are the `fill-…` and `line-…` classes in site.css, section 41. |
 | `search/` | The Search page (step 2.3): the one box, and every answer for the words in the address (`/search/?q=zakat`), grouped by room. Without JavaScript the box is a plain form and the four rooms are links. Marked noindex, so Google does not list it. The bottom bar's Search tab opens it. |
 | `start/` | The page for MAS's Instagram bio (step 2.3): the logo, one line, big buttons (the three first steps, Ask me, Join), then his newest video. Nothing else. It looks like `/links/`. |
 | `screener/` | "Is my stock halal?" — the search and all 501 Nifty 500 companies. Rewritten every month by `scripts/update_screener.py`. Inside it, `outside-nifty500.js`: every other company on NSE (2,135), also written by the script. The search loads it only when a search has no exact Nifty 500 match, and then names the company with "? Don't know yet". Since 19 Nov 2026. Since 6 Dec 2026 (step 2.4) a "What people do instead" block shows under the answer, only when the answer is "✗ Not halal" (the page's own script shows and hides it). It sits outside the `SCREENER ROWS` marks, so the monthly script never touches it. |
@@ -306,7 +337,7 @@ purevesting.com/ask/.
 | `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the drawing (members pay in, one shared pool, a member borrows); five questions to ask before joining; the two views on the service charge, each with the ruling's own words. A tile to /map/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
 | `is-it-registered/` | "Is this "halal" scheme real?" — seven warning signs, three steps to check, four cards with the official search pages (SEBI, RBI, the registrars of cooperatives), and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
 | `map/missing/` | "What does not exist in India yet" (step 3.3, 22 Dec 2026): one card each for an Islamic bank, a halal home loan, takaful, a Shariah pension, a Shariah debt fund and a halal credit card. Each says what is true today, with its source and the day it was checked, what people do meanwhile, and has a "Tell me when it exists" button to /join/. Made by the page maker from `data/missing.csv`. See "India as squares, and the missing list". |
-| `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A deep green top with the question, the gold button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
+| `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A gold top with the question, the green button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
 | `offline/` | What the app shows for a page never opened before, with no internet. |
@@ -315,7 +346,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 48 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the new home page (the four room tiles, "Start with 3 steps", the honest strip). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small green-edged cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the answer with a blue edge, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 48 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
@@ -327,7 +358,7 @@ purevesting.com/ask/.
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
 | `assets/fonts/` | The two fonts, plus two tiny files with just the ₹ sign. |
-| `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. |
+| `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. `rooftops.svg` (23 Dec 2026) is the street of rooftops on top of every footer, and, in a paler blue, behind the house on the home page. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
 | `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v9`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
@@ -539,7 +570,7 @@ a page's own words changed.)
 
 Every colour has a name, set once in `assets/site.css`, section 2
 ("TOKENS"), and used everywhere else by that name. Change the code next
-to the name — for example `--sky: #2A9AE0;` — and every place that uses
+to the name — for example `--sky: #1C96E3;` — and every place that uses
 it changes. Never type a colour code anywhere else (the table under "The
 colours" above says what each name is for).
 
@@ -1532,11 +1563,11 @@ loan-free date itself is never written on the page**: only dots are shown
 where the month goes, so nothing is hidden behind a blur that could be peeled
 off. The peek shows the person's real loan names with the numbers as dots.
 The price is written as "Founding price"; the page does not invent an older,
-higher price. Deep green is `--forest` and the gold is `--amber`, both from
-site.css section 2 (their comments say where they are now used).
+higher price. The gold block is `--sun` with dark words, from site.css
+section 2 (gold since 23 Dec 2026, dark green before).
 
-**The PDF's full-plan box.** The PDF ends with a deep green box: the same
-personal line, the plan's price, the RIBA49 line and a gold button with the
+**The PDF's full-plan box.** The PDF ends with a gold box: the same
+personal line, the plan's price, the RIBA49 line and a green button with the
 plan's full web address that can be tapped (the PDF has a real link over it).
 If the report and the box both fit on page 1 at a good size they share it;
 otherwise page 1 stays as it was and the box has page 2 to itself.
@@ -1852,8 +1883,8 @@ morning's run puts it back to what the dates say.
 **The parts.** The season banner — "Ramadan: work out your zakat →", a
 thin gold strip under the header — on the home page, /tools/ and /learn/,
 between `<!-- SEASON BANNER START -->` and `<!-- SEASON BANNER END -->`.
-The season tile — "How much zakat do I owe?", shown under the four room
-tiles on the home page (since step 2.3) — between `<!-- SEASON TILE START -->` and
+The season tile — "How much zakat do I owe?", shown above the 3 steps
+on the home page (since 23 Dec 2026, under the house) — between `<!-- SEASON TILE START -->` and
 `<!-- SEASON TILE END -->`. The line "Join and get the zakat checklist."
 on /join/, between `<!-- SEASON JOIN LINE START -->` and
 `<!-- SEASON JOIN LINE END -->`. All three are **off** until about two
@@ -1875,18 +1906,17 @@ under the START line and a line `-->` just above the END line:
 the banner. Then run the checker. (The script does exactly this, and
 nothing else.)
 
-**After Eid, putting the home page's tiles back** by hand, only if the
+**After Eid, taking the season tile off the home page** by hand, only if the
 automatic switch is broken (three lines):
 1. In `index.html`, find `<!-- SEASON TILE START -->`.
 2. Under it, add a line `<!--`; above `<!-- SEASON TILE END -->`, add a line `-->`.
-3. Run `python3 scripts/check_site.py`, then push: the season tile is gone, and the four room tiles are alone again.
+3. Run `python3 scripts/check_site.py`, then push: the season tile is gone.
 
 The ✕ on the banner: a visitor who closes it doesn't see it again on
 that phone for 180 days (the phone remembers; nothing is sent anywhere),
 so next Ramadan it shows again by itself. While the banner shows, the
 gaps at the top of the home page are a little smaller on a phone, so the
-banner and the four room tiles both fit on the first screen of a 360px
-phone. Without JavaScript the banner shows, without its ✕.
+banner and the house both start on the first screen of a 360px phone. Without JavaScript the banner shows, without its ✕.
 
 What stays all year: the app's four shortcuts, the zakat share picture
 and /zakat/checklist/.
@@ -1934,8 +1964,9 @@ Copy from the page named in brackets.
   id="one-box" action="/search/" method="get" role="search" data-one-box>` with
   a `one-box-field` (the input and the button) and an empty `<ul
   class="one-box-list" hidden>`. `assets/tools/answer-box.js` does the rest.
-  The four room tiles: `<a class="tile room-tile">` in a `<div class="tiles
-  room-tiles">`. The honest strip: `<ul class="honest-strip">`. The start
+  The four room tiles, on /search/: `<a class="tile room-tile">` in a `<div
+  class="tiles room-tiles">`. The home page has the house instead. The three
+  promises: `<ul class="honest-strip">`. The start
   page's buttons are the links page's (`links/`).
 - **Signs**: `<span class="sign sign-yes">` ✓ green, "you may";
   `sign-no` ✗ grey, riba; `sign-differ` scales, scholars differ;

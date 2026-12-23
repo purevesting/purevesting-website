@@ -65,11 +65,11 @@ var RibaPdf = (function () {
 
   function readColours() {
     var names = [
-      'white', 'bone', 'line', 'ink', 'ink-2', 'ink-3',
+      'white', 'mist', 'line', 'ink', 'ink-2', 'ink-3',
       'green', 'green-deep', 'green-ink', 'green-tint',
       'danger', 'danger-tint', 'danger-ink',
       'amber', 'amber-soft', 'gold-deep', 'gold-ink', 'gold-tint',
-      'forest', 'forest-text', 'forest-text-2',
+      'sun', 'sun-text', 'sun-text-2',
       'sky-tint', 'sky-soft', 'sky-ink'
     ];
     var colours = {};
@@ -251,35 +251,35 @@ var RibaPdf = (function () {
     function planBox(top) {
       var pitch = view.pitch;
       var inner = width - 2 * pad;
-      return box(left, top, width, colours.forest, colours.amber, function (boxTop) {
+      return box(left, top, width, colours.sun, null, function (boxTop) {
         var h = pad;
-        line('YOUR FULL PLAN', left + pad, boxTop + h, '800', 8, colours.amber);
+        line('YOUR FULL PLAN', left + pad, boxTop + h, '800', 8, colours['gold-ink']);
         h += u(16);
-        h += paragraph(pitch.pdf.hook, left + pad, boxTop + h, inner, '700', 11, colours['forest-text']) + u(6);
-        h += paragraph(pitch.items.join('  ·  '), left + pad, boxTop + h, inner, '400', 8.5, colours['forest-text-2']) + u(8);
+        h += paragraph(pitch.pdf.hook, left + pad, boxTop + h, inner, '700', 11, colours['sun-text']) + u(6);
+        h += paragraph(pitch.items.join('  ·  '), left + pad, boxTop + h, inner, '400', 8.5, colours['sun-text-2']) + u(8);
 
-        line(pitch.plan.name, left + pad, boxTop + h + u(5), '700', 9.5, colours['forest-text']);
+        line(pitch.plan.name, left + pad, boxTop + h + u(5), '700', 9.5, colours['sun-text']);
         // On the right: the full price struck through, then what they pay.
-        var priceWidth = line(pitch.plan.price, left + width - pad, boxTop + h, '800', 20, colours.amber, 'right', fonts.display);
+        var priceWidth = line(pitch.plan.price, left + width - pad, boxTop + h, '800', 20, colours['gold-ink'], 'right', fonts.display);
         var struckRight = left + width - pad - priceWidth - u(8);
-        var struckWidth = line(pitch.plan.fullPrice, struckRight, boxTop + h + u(6), '700', 11, colours['forest-text-2'], 'right');
+        var struckWidth = line(pitch.plan.fullPrice, struckRight, boxTop + h + u(6), '700', 11, colours['sun-text-2'], 'right');
         if (painting) {
-          ctx.fillStyle = colours['forest-text-2'];
+          ctx.fillStyle = colours['sun-text-2'];
           ctx.fillRect(struckRight - struckWidth, boxTop + h + u(12), struckWidth, u(1.2));
         }
-        line(pitch.plan.tag, struckRight - struckWidth - u(8), boxTop + h + u(8), '600', 8, colours['forest-text-2'], 'right');
+        line(pitch.plan.tag, struckRight - struckWidth - u(8), boxTop + h + u(8), '600', 8, colours['sun-text-2'], 'right');
         h += u(28);
 
-        h += paragraph(pitch.coupon, left + pad, boxTop + h, inner, '700', 9, colours['amber-soft']) + u(8);
+        h += paragraph(pitch.coupon, left + pad, boxTop + h, inner, '700', 9, colours['gold-ink']) + u(8);
 
         // The link, drawn as a gold button. The PDF makes this spot tappable.
         var buttonHeight = u(26);
-        roundedBox(left + pad, boxTop + h, inner, buttonHeight, u(8), colours.amber, null);
-        line(pitch.pdf.linkText, left + pad + inner / 2, boxTop + h + u(8), '800', 9, colours.forest, 'center');
+        roundedBox(left + pad, boxTop + h, inner, buttonHeight, u(8), colours['green-deep'], null);
+        line(pitch.pdf.linkText, left + pad + inner / 2, boxTop + h + u(8), '800', 9, colours.white, 'center');
         if (out) out.link = { x: left + pad, top: boxTop + h, width: inner, height: buttonHeight };
         h += buttonHeight + u(8);
         // Where to get help: the email and WhatsApp (riba-settings.js).
-        line(pitch.pdf.help, left + pad + inner / 2, boxTop + h, '600', 8.5, colours['forest-text'], 'center');
+        line(pitch.pdf.help, left + pad + inner / 2, boxTop + h, '600', 8.5, colours['sun-text'], 'center');
         h += u(12);
         return h + pad;
       });
@@ -371,8 +371,8 @@ var RibaPdf = (function () {
       };
     }
     y += pair(y,
-      moneyCard(left, view.pay, colours.danger), colours.bone,
-      moneyCard(left + half + gap, view.get, colours.amber), colours.bone) + u(12);
+      moneyCard(left, view.pay, colours.danger), colours.mist,
+      moneyCard(left + half + gap, view.get, colours.amber), colours.mist) + u(12);
 
 
     /* The total (left) and EMI pressure (right). */
@@ -474,7 +474,7 @@ var RibaPdf = (function () {
     /* The one big number. */
     var saveState = view.save.state;
     var saveFill = saveState === 'saving' ? colours['green-tint']
-      : (saveState === 'purify' ? colours['gold-tint'] : colours.bone);
+      : (saveState === 'purify' ? colours['gold-tint'] : colours.mist);
     var saveInk = saveState === 'saving' ? colours['green-ink']
       : (saveState === 'purify' ? colours['gold-ink'] : colours.ink);
     y += box(left, y, width, saveFill, null, function (top) {

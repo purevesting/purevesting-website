@@ -461,7 +461,7 @@ class PageReader(HTMLParser):
 
         # Places where a colour can be set. (Not <meta name="theme-color">:
         # the browser reads that colour before any stylesheet, so it can't
-        # use a colour name. It stays the cream code of --bone.)
+        # use a colour name. It stays the code of --white.)
         if a.get("style"):
             self.colour_places.append((line, a["style"]))
         for name in COLOUR_ATTRIBUTES:

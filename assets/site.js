@@ -892,7 +892,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
    /riba-check/ (the counting). Nothing here pops up when a page opens.
 
    (a) THE SLIDE-IN. On a page with a box marked data-rck-slide (the end of
-       an article), once the reader is halfway down, a small dark green bar
+       an article), once the reader is halfway down, a small gold bar
        slides up: "How much riba is in your money? Find out for ₹49 →",
        with × to close it. It shows ONCE per visitor: one note in the
        phone's own storage ("pv-riba-check") says it was shown, and also

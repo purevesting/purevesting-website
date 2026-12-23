@@ -325,7 +325,7 @@ test('the bottom bar has five plain links: Home, Search, Tools, Learn, Ask', () 
 test('the footer has the four rooms first, then the other links', () => {
   const footer = read(SITE, 'partials/footer.html');
   const nav = footer.slice(footer.indexOf('<nav class="footer-nav"'), footer.indexOf('</nav>', footer.indexOf('<nav class="footer-nav"')));
-  const links = [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => match[1]);
+  const links = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
   assert.deepEqual(links.slice(0, 4), ['/riba/', '/save/', '/invest/', '/zakat/']);
   assert.deepEqual(links.slice(4, 8), ['/tools/', '/learn/', '/videos/', '/ask/']);
   assert.ok(links.includes('/privacy/'));

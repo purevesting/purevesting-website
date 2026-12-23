@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 120">
+  <!-- THE ROOFTOPS. Shows on: the top edge of every page's footer, and pale
+       behind the house on the home page. One piece of street, repeated from
+       side to side, so its left and right ends meet at the same height.
+       #A6DDFC is the footer's own colour (site.css, section 2, sky-field). A
+       picture file cannot read those names, so if you change the colour
+       there, change it here too. -->
+  <!-- the houses -->
+  <path fill="#A6DDFC" d="M0 120V84h92V62h118v30h70V48h132v36h64V68h108v28h74V40h120v40h60V60h72v24h50v36z"/>
+  <!-- water tanks, a stairs room and a small dome of leaves -->
+  <path fill="#A6DDFC" d="M112 30h36v24h-36zM300 22h44v26h-44zM712 12h38v20h-38zM494 44h40v24h-40zM851 44h30v16h-30z"/>
+  <path fill="none" stroke="#A6DDFC" stroke-width="4" d="M118 52v12M142 52v12M718 30v12M744 30v12"/>
+  <!-- the washing line -->
+  <path fill="none" stroke="#0A6CA8" stroke-width="1.5" d="M362 48V26M408 48V26M362 28q23 7 46 0"/>
+  <path fill="#FFFFFF" d="M368 31h12v15h-12z"/><path fill="#0BA36F" d="M384 32h9v12h-9z"/><path fill="#FFD358" d="M396 31h8v14h-8z"/>
+  <!-- plants on the roofs -->
+  <path fill="#0BA36F" d="M182 62q-9-8-6-20 10 6 9 20 2-14 11-18 0 13-11 18zM576 68q-8-7-5-17 8 5 8 17 2-12 9-15 0 11-9 15zM806 80q-9-8-6-20 10 6 9 20 2-14 11-18 0 13-11 18z"/>
+  <!-- windows with the light on -->
+  <path fill="#FFFFFF" d="M330 66h14v18h-14z"/>
+  <path fill="#FFD358" d="M124 78h14v18h-14zM160 78h14v18h-14zM302 66h14v18h-14zM366 66h14v18h-14zM506 84h14v18h-14zM698 58h14v18h-14zM762 58h14v18h-14zM848 76h14v16h-14z"/>
+  <path fill="#FFFFFF" d="M548 84h14v18h-14zM730 58h14v18h-14z"/>
+  <!-- a kite, far away -->
+  <path fill="#FFD358" d="M616 18l9 11-9 11-9-11z"/><path fill="none" stroke="#0A6CA8" stroke-width="1" d="M616 40q-6 16-22 26"/>
+</svg>

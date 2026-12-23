@@ -3,7 +3,7 @@
    Linked after site.css. Class names start with "rck-". Every colour, font
    and gap comes from site.css, section 2, by its name.
    The page sells one thing, so it looks different from the articles on
-   purpose: a deep green top with gold (like the full-plan box on /result/),
+   purpose: a full gold top (like the full-plan box on /result/),
    and the report itself shown as people really get it.
 
      1. The top          4. The PDF
@@ -13,54 +13,47 @@
 
 
 /* 1. THE TOP ==============================================================
-   Shows on: /riba-check/, the deep green part. The report hangs over its
+   Shows on: /riba-check/, the gold part. The report hangs over its
    lower edge, so the eye is led down into the page. */
 
 .rck-top {
   padding: var(--space-6) 0 0;
-  color: var(--forest-text);
-  /* green down to 5rem above the end; the rest is the cream page */
-  background: linear-gradient(var(--forest) calc(100% - 5rem), var(--bone) 0);
+  color: var(--sun-text);
+  /* gold down to 5rem above the end; the rest is the white page */
+  background: linear-gradient(var(--sun) calc(100% - 5rem), var(--white) 0);
 }
 
-.rck-top .room-link { color: var(--forest-text-2); }
+.rck-top .room-link { color: var(--sun-text-2); }
 
 .rck-top h1 {
   margin-bottom: var(--space-4);
   font-size: min(2.5rem, 10vw);      /* two lines, even on a 360px phone */
-  color: var(--forest-text);
+  color: var(--sun-text);
 }
-.rck-top h1 span { display: block; color: var(--amber); }
+.rck-top h1 span { display: block; }
 
 .rck-lead {
   max-width: 30em;
   margin-bottom: var(--space-5);
-  font-size: 1.1rem;
-  color: var(--forest-text);
+  font-size: var(--text-md);
+  color: var(--sun-text);
 }
 
-/* The gold button. Same shape as every button (.button in site.css). */
+/* The button: the site's own green one (.button in site.css), a little stronger. */
 .rck-top .rck-button,
 .rck-last .rck-button,
 .rck-bar .rck-button {
   min-height: var(--tap-main);
   font-weight: 800;
-  color: var(--forest);
-  background: var(--amber);
-  border-color: var(--amber);
-  box-shadow: none;
 }
-.rck-top .rck-button:hover,
-.rck-last .rck-button:hover,
-.rck-bar .rck-button:hover { background: var(--amber-soft); border-color: var(--amber-soft); }
 
 .rck-top .rck-button,
-.rck-last .rck-button { width: 100%; font-size: 1.1rem; }
+.rck-last .rck-button { width: 100%; font-size: var(--text-md); }
 
 .rck-under-button {
   margin: var(--space-3) 0 0;
-  font-size: 0.93rem;
-  color: var(--forest-text-2);
+  font-size: var(--text-sm);
+  color: var(--sun-text-2);
 }
 
 
@@ -86,23 +79,23 @@
   gap: var(--space-3);
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
 .rck-example {
   padding: var(--space-1) var(--space-3);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: var(--gold-ink);
   background: var(--gold-tint);
   border-radius: 999px;
 }
 
-.rck-label { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+.rck-label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .rck-report .rck-label { margin-top: var(--space-4); }
 
 .rck-total {
-  font-size: 3rem;
+  font-size: var(--text-3xl);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -123,8 +116,8 @@
 .rck-split span:last-child { width: 15%; background: var(--amber); }
 
 .rck-money { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: 0; }
-.rck-money dt { display: flex; align-items: center; gap: var(--space-2); font-size: 0.9rem; color: var(--ink-2); }
-.rck-money dd { margin: 0; font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rck-money dt { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-2); }
+.rck-money dd { margin: 0; font-size: var(--text-md); font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* The coloured dot, and the word in a pill: the result page's lights. */
 .rck-dot { flex: none; width: 0.7rem; height: 0.7rem; background: var(--danger); border-radius: 50%; }
@@ -135,7 +128,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   white-space: nowrap;
   color: var(--danger-ink);
@@ -158,7 +151,7 @@
 
 .rck-report figcaption {
   padding-top: var(--space-3);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-3);
   border-top: 1px solid var(--line);
@@ -189,8 +182,8 @@
 .rck-part > p { margin: 0 var(--space-4) var(--space-4); color: var(--ink-2); }
 
 .rck-part-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
-.rck-figure { font-size: 2.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
-.rck-small { font-size: 0.9rem; color: var(--ink-2); }
+.rck-figure { font-size: var(--text-2xl); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.rck-small { font-size: var(--text-sm); color: var(--ink-2); }
 
 /* The EMI pressure bar: 0–20% light, 20–40% medium, over 40% heavy. It ends
    at 60%, as on the result page, so 33% sits 55% of the way along. */
@@ -284,19 +277,19 @@
 
 /* 6. THE LAST BOX, AND THE PHONE'S BAR =====================================
    Shows on: /riba-check/. The last box repeats the one button. The bar is
-   for phones only: it sits on top of the bottom bar while no other gold
+   for phones only: it sits on top of the bottom bar while no other green
    button is on the screen (site.js, part 12). */
 
 .rck-last {
   margin: var(--space-7) 0 var(--space-6);
   padding: var(--space-6) var(--space-5);
-  color: var(--forest-text);
-  background: var(--forest);
+  color: var(--sun-text);
+  background: var(--sun);
   border-radius: var(--radius);
 }
-.rck-last h2 { margin: 0 0 var(--space-2); color: var(--forest-text); }
-.rck-last p { margin: 0 0 var(--space-5); color: var(--forest-text-2); }
-.rck-last .rck-next { margin: var(--space-4) 0 0; font-size: 0.93rem; }
+.rck-last h2 { margin: 0 0 var(--space-2); color: var(--sun-text); }
+.rck-last p { margin: 0 0 var(--space-5); color: var(--sun-text-2); }
+.rck-last .rck-next { margin: var(--space-4) 0 0; font-size: var(--text-sm); }
 
 .rck-bar {
   position: fixed;
@@ -309,12 +302,12 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4);
-  color: var(--forest-text);
-  background: var(--forest);
+  color: var(--sun-text);
+  background: var(--sun);
 }
 .rck-bar[hidden] { display: none; }
 .rck-bar p { margin: 0; font-weight: 600; }
-.rck-bar strong { color: var(--amber); }
+.rck-bar strong { color: var(--gold-ink); }
 .keyboard-open .rck-bar { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -331,9 +324,9 @@
 
   .rck-top { padding-top: var(--space-7); }
   .rck-top .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--space-7); }
-  .rck-top h1 { font-size: 3.25rem; }
-  .rck-lead { font-size: 1.2rem; }
-  .rck-words { padding-bottom: 5rem; }          /* centres the words on the green */
+  .rck-top h1 { font-size: var(--text-4xl); }
+  .rck-lead { font-size: var(--text-md); }
+  .rck-words { padding-bottom: 5rem; }          /* centres the words on the gold */
   .rck-report { margin: 0; padding: var(--space-5); }
   .rck-top .rck-button,
   .rck-last .rck-button { width: auto; padding-inline: var(--space-6); }
