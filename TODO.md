@@ -506,7 +506,12 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       `scripts/build_site.py`, `assets/site.css` (comments), README.md
       ("How the full plan works"), this file. What is left for MAS: section
       0, item 45, part G.
-- [ ] **2.6 Check-up page**
+- [x] **2.6 Check-up page — DROPPED by MAS on 23 Dec 2026.** The Riba Check
+      (/riba-check/, ₹49, live) took its place. Never build /check-up/ or
+      mention a "check-up" on the site. The old branch
+      claude/tender-archimedes-t2yoc9 is abandoned: do not merge it. The two
+      "call" blocks it waited for (debt planner, zakat calculator) were
+      removed from the pages.
 - [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
       claude/quirky-wozniak-qyghc6 (the branch this session was given).
       **Not live yet:** it goes live when MAS says "go live", and it
@@ -573,13 +578,9 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       sideways scrolling at 360, 390 and 1280 px, on /how-we-work/ and on
       /about/ with the new part switched on (tried on a scratch copy);
       /how-we-work/ is 2.3 screens of a 360 × 800 phone without the footer
-      (3.5 with it); every tap area is 44 px or more. **Phase 2 is NOT
-      finished.** The brief for this step said to write "Phase 2 finished
-      on …", but step 2.6 (the check-up page, built on branch
-      claude/tender-archimedes-t2yoc9, not on main) is still open. Step 2.7
-      has since gone live on main. When 2.6 is done, write "Phase 2
-      finished on [that date]" here. What is left for MAS: section 0,
-      item 47.
+      (3.5 with it); every tap area is 44 px or more. **Phase 2 finished on 23 December 2026.**
+      (MAS dropped step 2.6, the check-up page: the Riba Check replaced
+      it.) What is left for MAS: section 0, item 47.
 
 - [x] **3.2 Visitors help keep the map right** — done 23 Dec 2026, on
       branch claude/exciting-hamilton-kl4f46, live since 23 Dec 2026, with the two
@@ -1144,10 +1145,10 @@ decision only he can make.
       (l) The words of the six questions and answers, of "Read more" and
       of the helper lines without visitor words in the rules are mine,
       made from the rules (no rulings in them).
-- [ ] **35. Two things waiting (added 21 Nov, step 1.2).** (a) The
+- [ ] **35. Two things waiting (added 21 Nov, step 1.2).** (a) **REMOVED 23 Dec 2026: the check-up was dropped and the block is gone.** ~~The
       "check it with me on a call" block is in the page, inside comment
       marks: remove them only when the zakat check-up is live and the
-      lawyer has said yes. (b) ~~Step 1.3: "Interest to give away", under
+      lawyer has said yes.~~ (b) ~~Step 1.3: "Interest to give away", under
       "What next", goes to /tools/ until the interest page exists.~~ DONE
       in step 1.3: it goes to /interest-to-give-away/.
 - [ ] **36. The links page: put it to work (added 26 Nov, links page).**
@@ -1659,7 +1660,7 @@ decision only he can make.
       (sachet.rbi.org.in and cms.rbi.org.in). Both addresses are written
       exactly as RBI's own pages give them.
       **C. Two things to decide.**
-      1. **The "go through it with me on a call" block** on the planner is
+      1. **REMOVED 23 Dec 2026 (the check-up was dropped; the block is gone from the page).** ~~**The "go through it with me on a call" block** on the planner is
          switched off, inside comment marks, until the check-up page is
          live. Easiest: ask the website chat "switch on the call block".
          By hand: on github.com open **debt-planner/index.html** → the
@@ -1667,7 +1668,7 @@ decision only he can make.
          line and, a few lines below, the line that says only `-->` → in
          the block, change the button's address `/ask/` to the check-up
          page's address → **Commit changes**. "A family that has already
-         missed payments never pays for a check-up." stays in the block.
+         missed payments never pays for a check-up." stays in the block.~~
       2. **/your-rights/ is not on /learn/.** It is in the "Loans & riba"
          list of the menu, on /riba/ and linked from the planner's "What
          next". Say if you want a card on /learn/ too.
@@ -2117,10 +2118,9 @@ decision only he can make.
          Delete the line that starts `<!-- MAS: remove the comment marks
          when you have checked` and the line `-->` under the card. Change
          `"dateModified"` and the sitemap date.
-      **D. What I decided. Say if you want any the other way.** (a) **I did
-      not write "Phase 2 finished".** Step 2.6 (the check-up page) is built
-      on another branch and is not live. Step 2.7 is not built. When both
-      are done, say so, and I write it. (b) The page ends with the
+      **D. What I decided. Say if you want any the other way.** (a) **Phase 2 is
+      finished (23 Dec 2026):** step 2.6 (the check-up page) was dropped by you, and step 2.7
+      is live. (b) The page ends with the
       "Is it really us?" tile and the Ask line, and no Join line, because it
       is not an article. (c) "My own road" is a blue band under the first
       part, so the page keeps its rhythm (cream, blue, cream, blue, cream).

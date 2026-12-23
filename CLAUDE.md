@@ -35,3 +35,7 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 - If you are a normal chat: give every changed or new file WHOLE, each as its own download. Never a zip. Never "the rest is unchanged".
 - In both cases: show the folder tree of purevesting-website\ with "← replace" or "← NEW" beside each file. Then list what MAS must do himself, as exact clicks. Then end with:
   WHERE WE ARE — Done: … · Next: … · Still left in this phase: … · Rough progress of this phase: …%
+
+## Decisions already made — do not undo them
+- **No check-up page (MAS, 23 Dec 2026).** MAS dropped step 2.6, the "Riba Check-up" at /check-up/ (a paid 30-minute call). The **Riba Check** (/riba-check/, ₹49, a self-service report; live) took its place and is the only paid offer. Never build /check-up/, never write "check-up" or "go through it with me on a call" on the site, and never merge the old branch claude/tender-archimedes-t2yoc9. If a task needs it, stop and tell MAS.
+- **"How we earn" is MAS's to word** (/how-we-work/, card 4). "Nothing yet" is false now that the Riba Check is paid. The card is switched off inside comment marks until MAS checks its words (TODO.md, item 47).
