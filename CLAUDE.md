@@ -36,6 +36,7 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 12. At the start of every chat, get the latest version from GitHub (MAS, 23 Dec 2026; MAS works from a laptop and a phone). Fetch `main`, bring it into your branch, then read this file again. Never throw away work that is not saved on GitHub yet: save it first.
 13. When MAS says "publish", put the changes on the branch that updates purevesting.com. That branch is `main`: Cloudflare puts it on the live site by itself. "Go live" means the same. Then check the live site.
 14. PRODUCT.md, REDESIGN.md and this file stay on `main`, so every new chat can read them. Do the same with DESIGN.md once it is made. Keep all four off the live website (.assetsignore). Until the GitHub repo is private, never write MAS's future plans or money details in them: put those in Notion.
+15. For any work on how a page looks, use the Impeccable skill and follow DESIGN.md. If an older prompt describes a different look, DESIGN.md wins. (MAS, 23 Dec 2026)
 
 ## How to hand over
 - Do only the step you were given. Do not stop to ask questions unless you are truly blocked; list what you assumed instead.

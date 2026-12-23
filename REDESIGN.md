@@ -8,7 +8,7 @@ Made on 23 Dec 2026. No page was changed to make this list.
 
 **Must stay the same:** facts, numbers, words of fatwas, page addresses, the four rooms, the menu and the bottom bar.
 
-**Update, 23 Dec 2026.** The shared fixes and the new home page are built, on the branch `claude/eager-hamilton-k1hgpl`. They go live when MAS says "publish". In list 1, `[x]` means fixed for every page; `[ ]` means still to do, page by page. In list 2, a page is ticked when its own new look is live.
+**Update, 23 Dec 2026.** The shared fixes and the new home page are live (MAS said "publish"). In list 1, `[x]` means fixed for every page; `[ ]` means still to do, page by page. In list 2, a page is ticked when its own new look is live.
 
 ---
 
@@ -51,7 +51,7 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 1. Homepage (1)
 
-- [ ] **Home** `/` — Too many things shout at once, and the big dark green Riba Check box comes before the three free first steps. **Built, waiting for MAS's yes.**
+- [x] **Home** `/` — Too many things shout at once, and the big dark green Riba Check box comes before the three free first steps. **Done: the house with four rooms, and the free steps first. Live since 23 Dec 2026.**
 
 ### 2. Zakat (7)
 

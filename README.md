@@ -371,6 +371,8 @@ purevesting.com/ask/.
 | `README.md` | This file. |
 | `CLAUDE.md` | The house rules for anyone, human or AI, who changes the site: who it is for, what never to do, what always to do, and how to hand over a step. Read it after this file. |
 | `PRODUCT.md` | What Purevesting is, for whoever designs it: who comes, what they need, what a redesign may change, the look MAS asked for (23 Dec 2026), and which proof is real. The Impeccable design skill reads it first. Never published. The whole site as it was before that redesign is kept on GitHub as the branch `before-impeccable`: never change or delete that branch. |
+| `DESIGN.md` | The look, for whoever draws the next page (23 Dec 2026): the idea, the colours, the letters, the blocks, what to do and what never to do. Made with the Impeccable skill from the real values in site.css, section 2. If an older prompt or note describes a different look, DESIGN.md wins. Never published. |
+| `.impeccable/design.json` | The same look, in a form the Impeccable skill reads. Not made by hand: run "Impeccable document" again after DESIGN.md changes. Never published. |
 | `REDESIGN.md` | The redesign list (23 Dec 2026): the problems that repeat on many pages, then all 63 pages with a tick box and the main problem of each. Tick a page when its new look is live. Never published. |
 | `fable-website-new-version-check.md` | A short list of everything still left to do (19 Nov 2026), pointing into TODO.md. |
 | `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |

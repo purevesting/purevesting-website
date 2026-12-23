@@ -655,8 +655,7 @@ Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
 Last updated: 23 December 2026, the new look: the shared fixes in
-site.css and the new home page (built, not live yet; what is left for MAS:
-section 0, item 53). Before that, the same day, step 3.2 of the plan above: the map's two
+site.css and the new home page (live; notes in section 0, item 53). Before that, the same day, step 3.2 of the plan above: the map's two
 forms (hidden until item 46, job 7), hidden places and the 3-month check
 (what is left for MAS: section 0, items 46 and 52). Before that, the same
 day, step 3.4 of the plan above: the three
@@ -2310,12 +2309,9 @@ decision only he can make.
          up.* A red cross: tell the website chat.
       4. The two forms wait for item 46, job 7.
 
-- [ ] **53. The new look: say yes or no (added 23 Dec).** The new home page
-      and the shared fixes for all 63 pages are ready on the branch
-      claude/eager-hamilton-k1hgpl. Nothing is live yet.
-      1. Look at the before and after pictures in the chat.
-      2. Write **publish** in that chat to put it live, or say what to
-         change.
+- [x] ~~**53. The new look: say yes or no (added 23 Dec).**~~ DONE by MAS,
+      23 Dec 2026: he said "publish". The new home page and the shared
+      fixes for all 63 pages are live.
 
       Good to know: (a) the pictures people see when a link is shared
       (`assets/og/`) still have the old cream and dark green look; they

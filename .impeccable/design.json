@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T07:08:53Z",
+  "title": "Design System: Purevesting",
+  "extensions": {
+    "colorMeta": {
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#121212",
+          "#2B2B2B",
+          "#484848",
+          "#666666",
+          "#868686",
+          "#A8A8A8",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#EFF6FA",
+        "tonalRamp": [
+          "#0F1214",
+          "#282C2E",
+          "#44484B",
+          "#61676A",
+          "#81878A",
+          "#A3A9AC",
+          "#C7CBCE",
+          "#EBEFF1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#12222D",
+        "tonalRamp": [
+          "#0A1319",
+          "#222D35",
+          "#3C4A54",
+          "#586975",
+          "#778996",
+          "#9AAAB6",
+          "#BFCDD7",
+          "#E4F0F9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#465763",
+        "tonalRamp": [
+          "#0B1318",
+          "#222D34",
+          "#3C4A53",
+          "#586974",
+          "#788995",
+          "#9BAAB5",
+          "#BFCDD7",
+          "#E5F0F9"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#566773",
+        "tonalRamp": [
+          "#0B1318",
+          "#222D34",
+          "#3D4A53",
+          "#596974",
+          "#788995",
+          "#9BAAB5",
+          "#BFCDD6",
+          "#E5F0F8"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#D5E4ED",
+        "tonalRamp": [
+          "#0D1316",
+          "#252D31",
+          "#3F494F",
+          "#5C686F",
+          "#7B8890",
+          "#9EAAB1",
+          "#C2CCD2",
+          "#E7F0F5"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Bright emerald",
+        "canonical": "#0BA36F",
+        "tonalRamp": [
+          "#00170C",
+          "#023521",
+          "#035638",
+          "#047951",
+          "#1D9E6D",
+          "#5EBE91",
+          "#8FDFB7",
+          "#C3FFDF"
+        ]
+      },
+      "green-deep": {
+        "role": "primary",
+        "displayName": "Emerald",
+        "canonical": "#08805A",
+        "tonalRamp": [
+          "#00170D",
+          "#003523",
+          "#00563B",
+          "#0F7855",
+          "#3D9A74",
+          "#6EBA98",
+          "#9BDBBD",
+          "#C7FDE3"
+        ]
+      },
+      "green-tint": {
+        "role": "primary",
+        "displayName": "Pale emerald",
+        "canonical": "#D3F6E6",
+        "tonalRamp": [
+          "#06150F",
+          "#1D3028",
+          "#364E43",
+          "#506E61",
+          "#708E81",
+          "#94AFA3",
+          "#B9D1C6",
+          "#E0F4EB"
+        ]
+      },
+      "green-ink": {
+        "role": "primary",
+        "displayName": "Green ink",
+        "canonical": "#076A4B",
+        "tonalRamp": [
+          "#00170D",
+          "#003523",
+          "#0D553C",
+          "#277658",
+          "#4B9778",
+          "#77B89B",
+          "#A2D9BF",
+          "#CDFBE5"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "#1C96E3",
+        "tonalRamp": [
+          "#001323",
+          "#012E4B",
+          "#004C78",
+          "#036CA7",
+          "#1F8DD5",
+          "#5CB0F0",
+          "#9AD1FF",
+          "#E1F1FF"
+        ]
+      },
+      "sky-deep": {
+        "role": "secondary",
+        "displayName": "Deep sky",
+        "canonical": "#0A6CA8",
+        "tonalRamp": [
+          "#001323",
+          "#012E4C",
+          "#034C78",
+          "#186BA3",
+          "#408DC7",
+          "#6EAFE3",
+          "#9BD1FE",
+          "#E2F1FE"
+        ]
+      },
+      "sky-ink": {
+        "role": "secondary",
+        "displayName": "Sky ink",
+        "canonical": "#0B4A6F",
+        "tonalRamp": [
+          "#001322",
+          "#082E46",
+          "#204C6A",
+          "#376C90",
+          "#588CB3",
+          "#80AED0",
+          "#A8D0EF",
+          "#E0F1FF"
+        ]
+      },
+      "sky-field": {
+        "role": "secondary",
+        "displayName": "Strong sky",
+        "canonical": "#A6DDFC",
+        "tonalRamp": [
+          "#00141F",
+          "#0C2F40",
+          "#244D62",
+          "#3C6D86",
+          "#5C8DA8",
+          "#83AFC7",
+          "#ABD1E6",
+          "#DEF2FE"
+        ]
+      },
+      "sky-soft": {
+        "role": "secondary",
+        "displayName": "Soft sky",
+        "canonical": "#BDE4FB",
+        "tonalRamp": [
+          "#04141D",
+          "#182E3B",
+          "#304C5B",
+          "#4A6B7E",
+          "#698C9F",
+          "#8EADBF",
+          "#B5CFDF",
+          "#DDF2FF"
+        ]
+      },
+      "sky-tint": {
+        "role": "secondary",
+        "displayName": "Pale sky",
+        "canonical": "#DFF2FE",
+        "tonalRamp": [
+          "#0B1317",
+          "#232D33",
+          "#3D4A52",
+          "#596972",
+          "#798993",
+          "#9CAAB3",
+          "#C0CDD5",
+          "#E5F0F7"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Logo gold",
+        "canonical": "#EEBC35",
+        "tonalRamp": [
+          "#181000",
+          "#382901",
+          "#5A4401",
+          "#806103",
+          "#A78006",
+          "#CAA23D",
+          "#E9C676",
+          "#FFEDC4"
+        ]
+      },
+      "gold-deep": {
+        "role": "tertiary",
+        "displayName": "Gold deep",
+        "canonical": "#946200",
+        "tonalRamp": [
+          "#1B0F00",
+          "#3D2600",
+          "#624003",
+          "#8A5B03",
+          "#AC7C33",
+          "#CB9F63",
+          "#EAC390",
+          "#FFEBD2"
+        ]
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold ink",
+        "canonical": "#6B4700",
+        "tonalRamp": [
+          "#1B0F00",
+          "#3C2600",
+          "#5E4111",
+          "#825F28",
+          "#A47F49",
+          "#C3A273",
+          "#E3C69D",
+          "#FFEBD1"
+        ]
+      },
+      "gold-tint": {
+        "role": "tertiary",
+        "displayName": "Pale gold",
+        "canonical": "#FFF3CF",
+        "tonalRamp": [
+          "#161103",
+          "#312B17",
+          "#4F472F",
+          "#6F6648",
+          "#908667",
+          "#B1A78C",
+          "#D2CAB2",
+          "#F5EEDA"
+        ]
+      },
+      "sun": {
+        "role": "tertiary",
+        "displayName": "Sun",
+        "canonical": "#FFD358",
+        "tonalRamp": [
+          "#181000",
+          "#372901",
+          "#594503",
+          "#7E6201",
+          "#A48104",
+          "#C6A344",
+          "#E5C87A",
+          "#FFEDC0"
+        ]
+      },
+      "sun-text": {
+        "role": "tertiary",
+        "displayName": "Sun text",
+        "canonical": "#12222D",
+        "tonalRamp": [
+          "#0A1319",
+          "#222D35",
+          "#3C4A54",
+          "#586975",
+          "#778996",
+          "#9AAAB6",
+          "#BFCDD7",
+          "#E4F0F9"
+        ]
+      },
+      "sun-text-2": {
+        "role": "tertiary",
+        "displayName": "Sun text 2",
+        "canonical": "#5C4500",
+        "tonalRamp": [
+          "#181000",
+          "#382901",
+          "#574516",
+          "#79632D",
+          "#9A834D",
+          "#BAA576",
+          "#DBC9A0",
+          "#FCEDCB"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Amber",
+        "canonical": "#F5A524",
+        "tonalRamp": [
+          "#1C0E00",
+          "#3E2601",
+          "#633F03",
+          "#8C5A00",
+          "#B67707",
+          "#D9993E",
+          "#F7BF76",
+          "#FFEBD3"
+        ]
+      },
+      "amber-soft": {
+        "role": "tertiary",
+        "displayName": "Amber soft",
+        "canonical": "#FFE39B",
+        "tonalRamp": [
+          "#181000",
+          "#372901",
+          "#594507",
+          "#7B631F",
+          "#9C8342",
+          "#BBA66E",
+          "#DCC999",
+          "#FDEDC5"
+        ]
+      },
+      "leaf": {
+        "role": "drawing",
+        "displayName": "Leaf",
+        "canonical": "#2CC172",
+        "tonalRamp": [
+          "#001708",
+          "#00351A",
+          "#03572E",
+          "#037A43",
+          "#03A059",
+          "#56C180",
+          "#8AE1A8",
+          "#C6FFD7"
+        ]
+      },
+      "clay": {
+        "role": "drawing",
+        "displayName": "Clay",
+        "canonical": "#D9803F",
+        "tonalRamp": [
+          "#200B00",
+          "#461F00",
+          "#6F3601",
+          "#9C4E00",
+          "#C06E32",
+          "#DE9462",
+          "#FCBA8F",
+          "#FFEADD"
+        ]
+      },
+      "skin": {
+        "role": "drawing",
+        "displayName": "Skin",
+        "canonical": "#E3A878",
+        "tonalRamp": [
+          "#1F0C00",
+          "#422202",
+          "#663C17",
+          "#8B592D",
+          "#AD794D",
+          "#CC9D76",
+          "#EBC1A0",
+          "#FFEADB"
+        ]
+      },
+      "skin-2": {
+        "role": "drawing",
+        "displayName": "Skin 2",
+        "canonical": "#B97A4E",
+        "tonalRamp": [
+          "#200B00",
+          "#452002",
+          "#683A17",
+          "#8F562E",
+          "#B1774E",
+          "#D09A77",
+          "#EFBFA0",
+          "#FFEADC"
+        ]
+      },
+      "hair": {
+        "role": "drawing",
+        "displayName": "Hair",
+        "canonical": "#2B2A33",
+        "tonalRamp": [
+          "#111116",
+          "#2B2A31",
+          "#47474F",
+          "#66656E",
+          "#86858F",
+          "#A7A6B0",
+          "#CAC9D2",
+          "#EEEDF5"
+        ]
+      },
+      "room-riba": {
+        "role": "drawing",
+        "displayName": "Room riba",
+        "canonical": "#FFD9D2",
+        "tonalRamp": [
+          "#1B0D0B",
+          "#392622",
+          "#5A413C",
+          "#7C5E58",
+          "#9E7D78",
+          "#BDA09A",
+          "#DEC4BF",
+          "#FEE9E5"
+        ]
+      },
+      "room-save": {
+        "role": "drawing",
+        "displayName": "Room save",
+        "canonical": "#8AD0FA",
+        "tonalRamp": [
+          "#001420",
+          "#002F46",
+          "#144D6B",
+          "#2C6D91",
+          "#4E8EB3",
+          "#79B0D1",
+          "#A3D2EF",
+          "#DEF2FF"
+        ]
+      },
+      "room-invest": {
+        "role": "drawing",
+        "displayName": "Room invest",
+        "canonical": "#9FEBCB",
+        "tonalRamp": [
+          "#00170E",
+          "#013424",
+          "#16543F",
+          "#2F755B",
+          "#51967B",
+          "#7BB79E",
+          "#A5D8C2",
+          "#CFFAE7"
+        ]
+      },
+      "room-zakat": {
+        "role": "drawing",
+        "displayName": "Room zakat",
+        "canonical": "#FFD358",
+        "tonalRamp": [
+          "#181000",
+          "#372901",
+          "#594503",
+          "#7E6201",
+          "#A48104",
+          "#C6A344",
+          "#E5C87A",
+          "#FFEDC0"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Red",
+        "canonical": "#C2362B",
+        "tonalRamp": [
+          "#2A0000",
+          "#580001",
+          "#851610",
+          "#B23126",
+          "#D95547",
+          "#F68071",
+          "#FEB5AA",
+          "#FEE9E6"
+        ]
+      },
+      "danger-tint": {
+        "role": "tertiary",
+        "displayName": "Danger tint",
+        "canonical": "#FCE4E1",
+        "tonalRamp": [
+          "#180F0E",
+          "#342826",
+          "#534341",
+          "#74615F",
+          "#95817E",
+          "#B5A3A0",
+          "#D7C6C4",
+          "#F9EBE9"
+        ]
+      },
+      "danger-ink": {
+        "role": "tertiary",
+        "displayName": "Danger ink",
+        "canonical": "#8F2219",
+        "tonalRamp": [
+          "#2B0000",
+          "#530D08",
+          "#7C261E",
+          "#A64034",
+          "#CC6254",
+          "#E9897B",
+          "#FFB5A9",
+          "#FFE9E5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "The one H1. 3.5rem on a computer."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Each H2. 2.25rem on a computer."
+      },
+      "text-md": {
+        "displayName": "Line under a title",
+        "purpose": "One short line."
+      },
+      "text-body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs. 1.125rem on a computer."
+      },
+      "text-base": {
+        "displayName": "Buttons and tiles",
+        "purpose": "Buttons, tiles, lists."
+      },
+      "text-sm": {
+        "displayName": "Small print",
+        "purpose": "Labels and small print."
+      },
+      "text-xs": {
+        "displayName": "Captions",
+        "purpose": "Dates, captions, chips. The smallest size."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 2px 4px rgba(11, 74, 111, 0.06), 0 14px 32px rgba(11, 74, 111, 0.12)",
+        "purpose": "Only for things that float."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Quick, and settling gently at the end."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "computer",
+        "value": "46em"
+      },
+      {
+        "name": "wide",
+        "value": "64em"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The one main thing to do in each part of a page.",
+      "html": "<button class=\"ds-button\">Work out my zakat</button>",
+      "css": ".ds-button{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;font-size:16px;font-weight:700;line-height:1.2;border-radius:999px;cursor:pointer;transition:transform 120ms var(--ease),background-color 150ms ease;color:var(--white);background:var(--green-deep);border:2px solid var(--green-deep);}.ds-button:hover{background:var(--green-ink);border-color:var(--green-ink);}.ds-button:active{transform:scale(.97);}.ds-button:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px;}"
+    },
+    {
+      "name": "Second button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The second thing on offer, never the first.",
+      "html": "<button class=\"ds-button-quiet\">See an example</button>",
+      "css": ".ds-button-quiet{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;font-size:16px;font-weight:700;line-height:1.2;border-radius:999px;cursor:pointer;transition:transform 120ms var(--ease),background-color 150ms ease;color:var(--green-deep);background:var(--white);border:2px solid var(--green-deep);}.ds-button-quiet:hover{color:var(--green-ink);background:var(--green-tint);}.ds-button-quiet:active{transform:scale(.97);}.ds-button-quiet:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px;}"
+    },
+    {
+      "name": "Tap tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Pale blue with an arrow: tap this.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><span>Is my EPF halal?</span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-tile{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:132px;max-width:220px;padding:16px;font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);background:var(--sky-tint);border-radius:20px;text-decoration:none;transition:transform 150ms var(--ease),background-color 150ms ease;}.ds-tile .ds-arrow{color:var(--sky-deep);}.ds-tile:hover{background:var(--sky-soft);transform:translateY(-2px);}.ds-tile:active{transform:scale(.97);}.ds-arrow{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;}.ds-tile:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px;}"
+    },
+    {
+      "name": "Reading card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White with a thin line: read this.",
+      "html": "<div class=\"ds-card\"><h3>What is riba?</h3><p>Riba means interest.</p></div>",
+      "css": ".ds-card{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;max-width:320px;padding:20px;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:20px;}.ds-card h3{margin:0 0 8px;font-size:18px;}.ds-card p{margin:0;font-size:17px;line-height:1.65;}"
+    },
+    {
+      "name": "Answer box",
+      "kind": "card",
+      "refersTo": "answer",
+      "description": "Pale blue with a sky line: the answer.",
+      "html": "<div class=\"ds-answer\"><p>The answer goes here, in two or three short lines.</p></div>",
+      "css": ".ds-answer{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;max-width:360px;padding:20px;color:var(--ink);background:var(--sky-tint);border:2px solid var(--sky);border-radius:20px;}.ds-answer p{margin:0;font-size:17px;line-height:1.65;}"
+    },
+    {
+      "name": "Do this instead",
+      "kind": "card",
+      "refersTo": "do-card",
+      "description": "Pale green with an arrow: what people do instead. After every \"no\".",
+      "html": "<a class=\"ds-do\" href=\"#\"><span>See what people do instead</span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-do{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:340px;min-height:56px;padding:12px 16px;font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);background:var(--green-tint);border:2px solid transparent;border-radius:20px;text-decoration:none;transition:transform 150ms var(--ease),border-color 150ms ease;}.ds-do .ds-arrow{color:var(--green-ink);}.ds-do:hover{border-color:var(--green);transform:translateY(-2px);}.ds-do:active{transform:scale(.97);}.ds-arrow{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;}.ds-do:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px;}"
+    },
+    {
+      "name": "Amount box",
+      "kind": "input",
+      "refersTo": "unit-box",
+      "description": "A tool's box, with its unit at the side.",
+      "html": "<label class=\"ds-unit\"><span>₹</span><input type=\"text\" inputmode=\"numeric\" value=\"50,000\" aria-label=\"Amount\"></label>",
+      "css": ".ds-unit{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:flex;align-items:stretch;max-width:260px;min-height:48px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color 150ms ease,box-shadow 150ms ease;}.ds-unit:focus-within{border-color:var(--sky-deep);box-shadow:0 0 0 3px var(--sky-soft);}.ds-unit span{display:inline-flex;align-items:center;justify-content:center;min-width:42px;font-weight:700;color:var(--ink-2);background:var(--mist);border-right:1px solid var(--line);}.ds-unit input{flex:1;min-width:0;padding:8px 12px;font:600 17px \"Plus Jakarta Sans\",system-ui,sans-serif;color:var(--ink);background:transparent;border:0;outline:none;}"
+    },
+    {
+      "name": "Passes chip",
+      "kind": "chip",
+      "refersTo": "chip-pass",
+      "description": "One small fact, always with a sign or a word.",
+      "html": "<span class=\"ds-chip\">✓ Passes</span>",
+      "css": ".ds-chip{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:inline-flex;align-items:center;gap:.35em;padding:.25em .7em;font-size:13px;font-weight:700;color:var(--green-ink);background:var(--green-tint);border-radius:999px;}"
+    },
+    {
+      "name": "Bottom bar tab",
+      "kind": "nav",
+      "description": "The phone's bottom bar: the tab you are on is green.",
+      "html": "<nav class=\"ds-bar\" aria-label=\"Example\"><a class=\"ds-tab is-on\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11l8-7 8 7v9H4z\"/></svg>Home</a><a class=\"ds-tab\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 5h14v14H5z\"/></svg>Tools</a></nav>",
+      "css": ".ds-bar{font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;display:flex;max-width:220px;height:56px;background:var(--white);box-shadow:0 -1px 0 var(--line);}.ds-tab{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;line-height:1;color:var(--ink-2);text-decoration:none;}.ds-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;}.ds-tab.is-on{color:var(--green-ink);}.ds-tab.is-on svg{box-sizing:content-box;padding:2px 14px;margin:-2px 0;border-radius:999px;background:var(--green-tint);}.ds-tab:hover{color:var(--green-deep);}.ds-tab:active{background:var(--sky-tint);}.ds-tab:focus-visible{outline:3px solid var(--sky-deep);outline-offset:-4px;}"
+    },
+    {
+      "name": "Milestone",
+      "kind": "custom",
+      "description": "A step on the home page road.",
+      "html": "<span class=\"ds-stone\">1</span>",
+      "css": ".ds-stone{box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;width:60px;height:76px;padding-bottom:7px;font:800 34px/1 'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sun) 34%,var(--white) 0);border:3px solid var(--ink);border-radius:32px 32px 6px 6px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An Indian home, cut open",
+    "overview": "Purevesting looks after all of a family's money, so the home page is the\nfamily's house. Its four rooms are the four rooms of the site: loans, savings,\ninvesting, zakat. The road outside has milestones: the first three steps. At\nthe foot of every page is the street the house stands in.\n\nThe look is light, youthful and interesting. The page is white, and colour\ncomes in big flat blocks, never as a pale wash everywhere. A drawing comes\nbefore a paragraph, and the answer comes before both. Everything is simple\nenough for a beginner on a small phone.\n\nIt must never look like other finance sites. No dark green, no cream, no\nshine, no pictures of models shaking hands.",
+    "keyCharacteristics": [
+      "White page, with strong emerald, sky blue and gold in flat blocks.",
+      "The colour of a box tells you what the box is.",
+      "Flat drawings from one world: an Indian home and its street.",
+      "Two fonts, one scale of sizes, one scale of gaps, all used by name.",
+      "Things move once, then stay still."
+    ],
+    "rules": [
+      {
+        "name": "The No Dark Green Rule",
+        "body": "No block is ever dark green, and no page is cream. Where a strong block is needed, use strong sky or sun.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Interest Rule",
+        "body": "Red is never decoration. It is never put on investment figures or returns.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign With It Rule",
+        "body": "Colour never says something alone. A sign (a tick, a cross) or a word always goes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Words Rule",
+        "body": "Words on strong sky are `ink`, `ink-2`, `sky-ink` or `green-ink`. Words on sun are `sun-text` or `sun-text-2`. White words go only on `green-deep` and other deep colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The By Name Rule",
+        "body": "Never type a size in a rule. Pick a name from site.css, section 2.",
+        "section": "typography"
+      },
+      {
+        "name": "The 13 Pixel Rule",
+        "body": "Nothing is smaller than 13px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Answer First Rule",
+        "body": "Nothing sits between a visitor and the answer. On the home page, the free steps come before the paid Riba Check.",
+        "section": "layout"
+      },
+      {
+        "name": "The Never Clip Rule",
+        "body": "Never put `overflow: hidden` on the block that holds the search box. It cuts off the answers that drop down.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Until It Floats Rule",
+        "body": "If it does not sit on top of something else, it has no shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Side Stripe Rule",
+        "body": "A box never has a coloured stripe down one side.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give each page one drawing of its own, from the home and street world.",
+      "Do use the colour names from site.css, section 2.",
+      "Do keep every tap area at 44px or more, and main buttons at 48px.",
+      "Do put a pale green \"Do this instead\" after every \"no\".",
+      "Do keep the number or the answer in real text, not inside a drawing.",
+      "Do stop all movement when the phone asks for less motion."
+    ],
+    "donts": [
+      "Don't use dark green or cream anywhere.",
+      "Don't put a shadow on something that does not float.",
+      "Don't draw faces, piggy banks, rockets, raining coins or mosque skylines.",
+      "Don't use gold blocks (`sun`) for anything but the Riba Check and the full plan.",
+      "Don't make a wall of white cards. If all the boxes look the same, one of them is the wrong kind.",
+      "Don't change the logo or the two fonts."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "da88aca25e4bbff118d1b8f284b6b44e58ac1b2c2e74e7fc62b96d411e677a9c"
+  }
+}
