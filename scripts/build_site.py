@@ -209,7 +209,7 @@ PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "s
                   "checked_how", "found_on", "sources", "hidden"]
 # THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
 # False: the map pages show a plain link to /ask/ instead. Turn it to True
-# only when the helper is set up (TODO.md, section 0, item 46, part F).
+# only when the helper is set up (TODO.md, section 0, item 46, job 7).
 MAP_FORMS_ON = False
 PLACES_FIRST_DAY = "2026-12-22"                 # the day the map began (step 3.1)
 PLACE_IS_HIDDEN = "data-place-is-hidden"        # the mark the templates put on a hidden place's page

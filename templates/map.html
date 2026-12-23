@@ -28,7 +28,7 @@
       <h1>The halal map of <span class="word-green">India</span></h1>
 
       <!-- THE ANSWER: how many places, and when we last looked. -->
-      <p class="standfirst"><span data-count="all">{{ counts.all }}</span> in {{ city_count }}.{% if newest_iso %} Last looked up <time datetime="{{ newest_iso }}">{{ newest_text }}</time>.{% endif %}</p>
+      <p class="standfirst"><span data-count="all">{{ counts.all }}</span> in <span data-city-count>{{ city_count }}</span>.{% if newest_iso %} Last looked up <time datetime="{{ newest_iso }}">{{ newest_text }}</time>.{% endif %}</p>
 
       <!-- INDIA AS SQUARES: the city box, the chips, one square for each
            state, and every state A to Z (templates/map-squares.html). -->

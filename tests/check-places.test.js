@@ -28,7 +28,7 @@ function python(lines) {
 // A place, a made-up list, and the answer of check_one_place.
 const PLACE = {
   name: 'Noor Society', official_name: 'Noor Co-operative Credit Society Ltd.', type: 'cooperative', state: 'Telangana',
-  city: 'Hyderabad', registration_number: 'TS/HYD/12-A', badge: 'Listed · not checked yet', checked_on: '', checked_how: '',
+  city: 'Hyderabad', registration_number: 'TS/HYD/12-A', badge: 'Listed · not checked yet', checked_on: '', checked_how: '', slug: 'noor-society', hidden: '',
 };
 const RECORD = { name: 'NOOR COOPERATIVE CREDIT SOCIETY LIMITED', number: 'TS HYD 12 A', status: 'Active', address: 'Malakpet, Hyderabad' };
 
@@ -112,4 +112,34 @@ file = Path(${JSON.stringify(file)})
 c.write_sheet(file, *c.read_sheet(file))
 out = 1`);
   assert.equal(fs.readFileSync(file, 'utf8'), fs.readFileSync(path.join(SITE, 'data', 'places.csv'), 'utf8'));
+});
+
+
+/* --------------------------------------------------------------------------
+   THE 3-MONTH RE-CHECK (step 3.2)
+   -------------------------------------------------------------------------- */
+
+test('re-check: a list that did not open changes nothing, for a listed place too', () => {
+  const out = python('row = ' + JSON.stringify(PLACE) + `
+out = c.check_one_place(row, [c.ShutList("the test list", "no answer")], "2027-01-05", keep_if_shut=True)`);
+  assert.equal(out, null);
+});
+
+test('re-check: a place that left the list is hidden, once; a new badge is news; no change is no news', () => {
+  const out = python('place = ' + JSON.stringify(PLACE) + `
+def run(before, after, hidden=""):
+    row = dict(place, badge=before, hidden=hidden)
+    change = c.put_result_in(row, {"badge": after, "checked_on": "2027-01-05", "checked_how": "x"}, "2027-01-05")
+    return [change and change["what"], row["hidden"]]
+out = [run(c.REGISTERED, c.LISTED), run(c.LISTED, c.REGISTERED), run(c.LISTED, c.LISTED), run(c.LISTED, c.REGISTERED, "by hand")]`);
+  assert.deepEqual(out, [
+    ['hidden', '2027-01-05: the official list no longer shows it'], ['badge', ''], [null, ''], ['badge', 'by hand'],
+  ]);
+});
+
+test('re-check: the note to MAS names the places, and there is no note when nothing changed', () => {
+  const out = python(`out = [c.make_report([{"place": "noor-society", "what": "hidden", "detail": "d"}], ["amal-trust"], "2027-01-05"), c.make_report([], [], "2027-01-05")]`);
+  assert.match(out[0].title, /1 hidden, 0 changed badge, 1 not looked up/);
+  assert.match(out[0].words, /- noor-society[\s\S]*did not open[\s\S]*- amal-trust/);
+  assert.equal(out[1].title, '');
 });

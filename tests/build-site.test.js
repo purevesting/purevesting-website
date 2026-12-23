@@ -36,6 +36,7 @@
   10. (Step 3.3) The missing list: data/missing.csv makes /map/missing/ and
       one search answer for each line; a wrong line stops everything.
   11. SHOW_THE_MAP: off hides the map's pages, on shows them.
+  12. (Step 3.2) A hidden place is off the map; the two forms are off or on.
    Tests 2 to 6 work on a copy in a temporary folder; the real pages are
    never touched. The page maker ends a normal run by running the checker on
    that small copy, whose pages are bare on purpose, so these tests read the
@@ -676,7 +677,7 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.equal(count(city, 'place-listed'), 2, 'not checked yet: grey cards');
 
   const map = read(folder, 'map/index.html');
-  assert.match(map, /2 places in 1 city/);
+  assert.match(map, /2 places<\/span> in <span data-city-count>1 city/);
   assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
   assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
 });
@@ -784,4 +785,74 @@ test('the real site: while the map is off, no page outside map/ links to it, and
   // (sw.js too: /offline/ lists every page the app has saved.)
   pages.concat('sw.js', 'sitemap.xml', 'assets/data/answers.json', 'assets/site.js', 'assets/app-prompts.js', 'manifest.json')
     .forEach((file) => assert.ok(!/["'.]\/map\/|purevesting\.com\/map\//.test(read(SITE, file)), file + ' leads to the map'));
+});
+
+
+/* 12. A HIDDEN PLACE, AND THE MAP'S TWO FORMS (step 3.2) ================== */
+
+const AMAL = { slug: 'amal-trust', name: 'Amal Trust', type: 'trust', can_do: 'give' };
+const HIDDEN = { hidden: '2027-01-05: the official list no longer shows it' };
+const KEY = 'a-test-site-key';
+const PRIVACY_CARD = EMPTY_PAGE.replace('</body>', '<div id="map-forms"></div></body>');
+
+test('a hidden place is off the map, the city page and the search box; its own page says so', () => {
+  const folder = mapSite(placeLine(HIDDEN), placeLine(AMAL));
+  const result = run(folder);
+  assert.equal(count(result.out, 'Stopped'), 0, result.out);
+  ['map/index.html', 'map/telangana/hyderabad/index.html', ANSWERS, 'sitemap.xml']
+    .forEach((file) => assert.ok(!read(folder, file).includes('noor-society'), file));
+  assert.match(read(folder, 'map/index.html'), /1 place<\/span> in <span data-city-count>1 city/);
+  const page = read(folder, 'map/place/noor-society/index.html');
+  assert.match(page, /hidden from the map while we check it again/);
+  assert.equal(count(page, 'noindex'), 1);
+  assert.ok(!page.includes('google.com/maps') && !page.includes('TS/1'), 'its details are gone');
+  assert.ok(!page.includes('official list no longer'), 'the reason is not shown to visitors');
+});
+
+test('a city whose only place is hidden: the map is empty, the city page stays and says so', () => {
+  const folder = mapSite(placeLine(HIDDEN));
+  assert.equal(count(run(folder).out, 'Stopped'), 0);
+  assert.match(read(folder, 'map/index.html'), /0 places<\/span> in <span data-city-count>0 cities/);
+  assert.ok(!read(folder, 'map/index.html').includes('href="/map/telangana/hyderabad/"'));
+  assert.match(read(folder, 'map/telangana/hyderabad/index.html'), /No place to show here right now/);
+  assert.ok(!read(folder, ANSWERS).includes('hyderabad'));
+});
+
+// Switches the two forms on in a small site, with these two pages beside it.
+function sitePlusForms(askKey, privacy) {
+  const folder = makeSite({
+    'index.html': EMPTY_PAGE, 'privacy/index.html': privacy,
+    'ask/index.html': EMPTY_PAGE.replace('</body>', '<form data-turnstile-key="' + askKey + '"></form></body>'),
+  }, ASKED_HEADER, PLACES_HEADER + placeLine());
+  const script = path.join(folder, 'scripts', 'build_site.py');
+  fs.writeFileSync(script, fs.readFileSync(script, 'utf8').replace(/^MAP_FORMS_ON = \w+$/m, 'MAP_FORMS_ON = True'));
+  return folder;
+}
+
+test('the two forms: off, a link to /ask/ stands there and no form code is on the page', () => {
+  const folder = mapSite(placeLine());
+  const script = path.join(folder, 'scripts', 'build_site.py');
+  fs.writeFileSync(script, fs.readFileSync(script, 'utf8').replace(/^MAP_FORMS_ON = \w+$/m, 'MAP_FORMS_ON = False'));
+  run(folder);
+  ['map/index.html', 'map/telangana/hyderabad/index.html', 'map/place/noor-society/index.html'].forEach((file) => {
+    const page = read(folder, file);
+    assert.match(page, /class="map-form-link"><a class="place-more" href="\/ask\/"/, file);
+    assert.ok(!/data-map-form|map-forms\.js|map-hidden\.js/.test(page), file);
+  });
+});
+
+test('the two forms: on, each page has its form, starting hidden, with the Ask form\'s key', () => {
+  const folder = sitePlusForms(KEY, PRIVACY_CARD);
+  assert.equal(count(run(folder).out, 'Stopped'), 0);
+  const map = read(folder, 'map/index.html');
+  assert.ok(map.includes('data-map-form="/api/place/suggest" data-turnstile-key="' + KEY + '" hidden'));
+  const place = read(folder, 'map/place/noor-society/index.html');
+  assert.ok(place.includes('data-map-form="/api/place/report" data-turnstile-key="' + KEY + '" hidden'));
+  assert.ok(place.includes('name="place" value="noor-society"'));
+  assert.deepEqual([...place.matchAll(/name="reason" value="(\w+)"/g)].map((found) => found[1]), ['closed', 'wrong', 'money', 'other']);
+});
+
+test('the two forms cannot be switched on without the key, or without the words on /privacy/', () => {
+  assert.match(run(sitePlusForms('PASTE-THE-TURNSTILE-SITE-KEY-HERE', PRIVACY_CARD)).out, /site key is not in ask\/index\.html/);
+  assert.match(run(sitePlusForms(KEY, PRIVACY_CARD.replace('<div id', '<!-- <div id').replace('</div>', '</div> -->'))).out, /still inside comment marks/);
 });

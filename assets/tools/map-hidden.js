@@ -53,6 +53,10 @@
     main.querySelectorAll('[data-count]').forEach(function (number) {
       number.textContent = inWords(countIn(main, number.dataset.count));
     });
+    main.querySelectorAll('[data-city-count]').forEach(function (number) {
+      var left = main.querySelectorAll('.state-city').length;
+      number.textContent = left + (left === 1 ? ' city' : ' cities');
+    });
     main.querySelectorAll('[data-badge-count]').forEach(function (number) {
       number.textContent = main.querySelectorAll('[data-place][data-badge="' + number.dataset.badgeCount + '"]').length;
     });
