@@ -232,14 +232,20 @@
 
 <main>
 
+  <!-- WRITING RULES: read the top of README.md before writing a word.
+       Never name a madrasa, school of thought, council or mufti on this
+       page ("a fatwa", "scholars"): the links live in Sources. -->
+
   <!-- ============================================================
-       THE ANSWER, DRAWN (MAS, 8 Nov 2026, part 4): the compulsory part
-       and VPF side by side, each with its mark and the answer in a word
-       or two (site.css, section 32). data-share-text is the same answer
-       in sentences, for the "Share as image" picture.
+       THE ANSWER, DRAWN. Shows on: /instruments/epf/ (redrawn 23 Dec 2026).
+       Two parts side by side: the compulsory part, cut from the payslip by
+       law and locked away; and VPF, the coin you add with your own hand.
+       data-share-text is the same answer in sentences, for the
+       "Download as image" picture. On a wide screen "What people do
+       instead" stands beside it (site.css, sections 49, 52 and 53).
        ============================================================ -->
 
-  <section class="section">
+  <section class="section answer-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -249,19 +255,45 @@
 
       <h1>Is <span class="word-green">EPF</span> halal?</h1>
 
-      <div class="answer answer-parts" data-share-text="Scholars differ on the compulsory part: some fatwas say the extra amount is not riba (interest), so you may use it; others say it is riba, so give it away. On the voluntary top-up (VPF), most say it is riba, because you chose it.">
+      <div class="answer-beside">
+      <div>
+      <div class="answer answer-parts answer-rooms answer-blue" data-share-text="Scholars differ on the compulsory part: some fatwas say the extra amount is not riba (interest), so you may use it; others say it is riba, so give it away. On the voluntary top-up (VPF), most say it is riba, because you chose it.">
         <div class="part">
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- the payslip: a part is cut off by law, and goes into a locked money pot -->
+              <path class="fill-white" d="M20 20h112v72H20z"/><path class="fill-sky-deep" d="M20 20h112v14H20z"/>
+              <path class="line-bill" d="M32 48h54M32 62h74M32 76h40"/>
+              <g transform="rotate(5 76 122)"><path class="fill-sun" d="M20 106h112v32H20z"/><path class="line-coin" d="M34 122h52"/><circle class="fill-gold" cx="110" cy="122" r="9"/></g>
+              <path class="line-ink" d="M118 99l40-16M118 87l40 16"/><circle class="line-ink" cx="167" cy="80" r="9"/><circle class="line-ink" cx="167" cy="107" r="9"/>
+              <rect class="fill-sky-ink" x="198" y="18" width="106" height="144" rx="9"/><rect class="fill-sky-field" x="208" y="28" width="86" height="124" rx="4"/>
+              <g transform="translate(20 24) scale(1.42)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g>
+              <path class="line-bars" d="M229 28v124M251 28v124M273 28v124"/>
+              <path class="line-lock" d="M192 88v-9a11 11 0 0 1 22 0v9"/><rect class="fill-sun" x="184" y="86" width="38" height="30" rx="7"/><circle class="fill-ink" cx="203" cy="100" r="4"/>
+            </svg>
+          </div>
           <p class="part-what">Compulsory EPF</p>
           <p class="part-word"><span class="sign sign-differ" aria-hidden="true"></span>Scholars differ</p>
-          <p class="part-why">Some fatwas say the extra amount is not riba
-             (interest), so you may use it. Others say it is riba, so give
-             it away.</p>
+          <p class="part-why">Some fatwas say the extra amount is not riba (interest), so you may use it. Others say it is riba, so give it away.</p>
         </div>
         <div class="part">
+          <div class="part-art wall-blush">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- your own hand adds a coin; the red calendar is the interest -->
+              <path class="fill-white" d="M24 30h72v66q0 8-8 8H32q-8 0-8-8z"/><path class="fill-red" d="M32 20h56q8 0 8 8v12H24V28q0-8 8-8z"/><path class="line-red" d="M74 54L46 90"/><circle class="line-red" cx="48" cy="60" r="6"/><circle class="line-red" cx="72" cy="84" r="6"/>
+              <path class="line-table" d="M140 136l-6 24M204 136l6 24"/><rect class="fill-sky-ink" x="122" y="126" width="100" height="10" rx="5"/>
+              <g transform="translate(-89 -50) scale(1.6)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g>
+              <g class="coin"><g transform="translate(6 8)"><circle class="fill-sun" cx="166" cy="22" r="14"/><path class="line-coin" d="M160 16h12M160 21h12M162 16q10 0 6 6t-6 3l7 7"/></g></g>
+              <path class="line-sleeve" d="M322 68L276 54"/><path class="line-forearm" d="M270 52L204 33"/><circle class="fill-skin" cx="198" cy="31" r="10"/>
+            </svg>
+          </div>
           <p class="part-what">VPF, by choice</p>
           <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>Most say riba</p>
           <p class="part-why">Because you chose it.</p>
         </div>
+      </div>
       </div>
 
       <!-- WHAT PEOPLE DO INSTEAD (MAS, step 2.4, 6 Dec 2026): after every "no",
@@ -290,6 +322,7 @@
           </li>
         </ul>
       </div>
+      </div>
 
       <div class="byline">
         <img src="/assets/img/byline-96.webp"
@@ -306,74 +339,75 @@
 
 
   <!-- ============================================================
-       HOW EPF WORKS, AS A DRAWING: your money → where it goes → what
-       you get. The middle step's bars are EPFO's investment pattern for
-       new money, drawn as ranges: each bar runs from the lowest to the
-       highest share allowed (--from and --to, in %).
+       HOW EPF WORKS, DRAWN: what goes in, where it goes, what you get.
+       The bars are EPFO's investment pattern for new money, as ranges:
+       each runs from the lowest to the highest share allowed (--from and
+       --to, in %). Red: it pays interest. Blue: shares.
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="how-it-works">How EPF works</h2>
 
-      <ol class="money-path money-path-wide">
-        <li class="step" data-src="src-epf-code">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg></span>
-            <h3>Your money</h3>
-          </div>
-          <p>Paid in from your salary:</p>
-          <ul class="step-list">
-            <li>Your share <span class="tag">Compulsory, by law</span></li>
-            <li>Your employer's <span class="tag">Compulsory, by law</span></li>
-            <li>VPF, if you add it <span class="tag">Your choice</span></li>
-          </ul>
-        </li>
-        <li class="step">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3.5 20.5h17"/></svg></span>
-            <h3>Where it goes</h3>
-          </div>
-          <p>EPFO invests it, and most of it is <span class="mark">lent at
-             interest</span>. Share of new money:</p>
-          <div class="bars" data-src="src-epf-bands" role="group" aria-label="EPFO's investment pattern for new money">
-            <div class="bar-row" style="--from: 45; --to: 65">
-              <span class="bar-label">Government securities <small>Loans to the central and state governments, paying interest</small></span>
-              <span class="bar-value num">45–65%</span>
-              <span class="bar-track"><span class="bar"></span></span>
-            </div>
-            <div class="bar-row" style="--from: 20; --to: 45">
-              <span class="bar-label">Other debt instruments <small>Bonds of public sector undertakings and highly rated companies, paying interest</small></span>
-              <span class="bar-value num">20–45%</span>
-              <span class="bar-track"><span class="bar"></span></span>
-            </div>
-            <div class="bar-row" style="--from: 5; --to: 15">
-              <span class="bar-label">Equity <small>Exchange-traded funds tracking broad market indices</small></span>
-              <span class="bar-value num">5–15%</span>
-              <span class="bar-track"><span class="bar"></span></span>
-            </div>
-            <div class="bar-row" style="--to: 5">
-              <span class="bar-label">Short-term debt <small>Short-dated interest-bearing instruments</small></span>
-              <span class="bar-value num">Up to 5%</span>
-              <span class="bar-track"><span class="bar"></span></span>
-            </div>
-            <p class="bar-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.2 9.2h.01M14.8 14.8h.01"/></svg></span>
-            <h3>What you get</h3>
-          </div>
-          <p>A yearly interest credit on your balance. EPFO's Central Board
-             of Trustees declares the rate each year.</p>
-        </li>
-      </ol>
+      <h3 class="walk-title">Your money, paid in from your salary</h3>
+      <ul class="pay-parts" data-src="src-epf-code">
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M22 4h52v64H22z"/><path class="fill-sky-deep" d="M22 4h52v12H22z"/><path class="line-bill" d="M31 27h34M31 37h22M31 47h30"/><path class="fill-sun" d="M22 55h52v13H22z"/></svg><strong>Your share</strong> <small>Compulsory, by law</small></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M20 6h56v62H20z"/><path class="fill-white" d="M29 15h11v11H29zM56 15h11v11H56zM29 33h11v11H29zM56 33h11v11H56z"/><path class="fill-sky-ink" d="M40 50h16v18H40z"/></svg><strong>Your employer's</strong> <small>Compulsory, by law</small></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-sun" cx="30" cy="24" r="18"/><path class="line-rupee-big" d="M23 15h14M23 21h14M25 15q11 0 7 7t-7 4l8 9"/><path class="line-go" d="M56 36h26M72 26l10 10-10 10"/><path class="line-table" d="M8 60h44"/></svg><strong>VPF, if you add it</strong> <small>Your choice</small></li>
+      </ul>
 
-      <details class="source">
-        <summary>Read more: where the money goes, in detail</summary>
-        <div class="source-body">
+      <h3 class="walk-title">Where it goes</h3>
+      <p>EPFO invests it, and most of it is <span class="mark">lent at
+         interest</span>. Share of new money:</p>
+      <div class="bars bars-thick source-panel-here" data-src="src-epf-bands" role="group" aria-label="EPFO's investment pattern for new money">
+          <div class="bar-row is-interest" style="--from: 45; --to: 65">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M16 34h10v22H16zM36 34h10v22H36zM55 34h10v22H55zM72 34h10v22H72z"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+            <span class="bar-label">Government securities <small>Pays interest</small></span>
+            <span class="bar-value num">45–65%</span>
+            <span class="bar-track"><span class="bar"></span></span>
+          </div>
+          <div class="bar-row is-interest" style="--from: 20; --to: 45">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 10h76v50H10z"/><path class="line-interest" d="M22 22h34M22 32h22"/><path class="line-bill" d="M22 46h26"/><circle class="fill-red" cx="70" cy="46" r="13"/><path class="line-white" d="M75 41L65 51"/><path class="fill-red" d="M62 56l-3 14 11-5 11 5-3-14z"/></svg>
+            <span class="bar-label">Other debt instruments <small>Pays interest</small></span>
+            <span class="bar-value num">20–45%</span>
+            <span class="bar-track"><span class="bar"></span></span>
+          </div>
+          <div class="bar-row" style="--from: 5; --to: 15">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M20 52v-8M48 52V36M76 52V24"/><path class="fill-leaf" d="M20 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM76 30Q61 29 62 12q14 1 14 18 0-17 14-18 1 17-14 18z"/><path class="fill-clay" d="M9 52h22l-3 15H12zM37 52h22l-3 15H40zM65 52h22l-3 15H68z"/></svg>
+            <span class="bar-label">Equity <small>Shares, not Shariah-screened</small></span>
+            <span class="bar-value num">5–15%</span>
+            <span class="bar-track"><span class="bar"></span></span>
+          </div>
+          <div class="bar-row is-interest" style="--to: 5">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-red" d="M43 46h24v11H43z"/></svg>
+            <span class="bar-label">Short-term debt <small>Pays interest</small></span>
+            <span class="bar-value num">Up to 5%</span>
+            <span class="bar-track"><span class="bar"></span></span>
+          </div>
+        <p class="bar-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></p>
+      </div>
+
+      <h3 class="walk-title">What you get</h3>
+      <p>A yearly interest credit on your balance. EPFO's Central Board of
+         Trustees declares the rate each year.</p>
+
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Where the money goes, in detail</span>
+              <span class="fold-answer">What is lent, and which shares are in it</span>
+            </span>
+          </summary>
+          <div class="source-body">
+          <ul>
+            <li>Government securities: loans to the central and state governments, paying interest.</li>
+            <li>Other debt instruments: bonds of public sector undertakings and highly rated companies, paying interest.</li>
+            <li>Equity: exchange-traded funds tracking broad market indices.</li>
+            <li>Short-term debt: short-dated interest-bearing instruments.</li>
+          </ul>
           <p>Where the money goes is public. EPFO follows an investment
              pattern set by the Department of Financial Services in the
              Ministry of Finance. It gives ranges, not fixed numbers, so the
@@ -386,19 +420,17 @@
              and the Bharat 22 index. None of these use a Shariah screen, so
              that part includes banks, finance companies and other businesses
              a Shariah screen would remove.</p>
-        </div>
-      </details>
-
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT SCHOLARS SAY — one short card per fatwa: where it is from,
-       its answer on the compulsory part and on VPF, one line, and its
-       exact words under "What the fatwa says". Never name who gave a
-       fatwa: no madrasa, school of thought or mufti (README.md, rule 1).
-       Each fatwa's link is in Sources.
+       WHAT SCHOLARS SAY, as a fold list (site.css, section 49, part 5):
+       where each ruling is from, and its two answers; a tap opens the rest,
+       with its exact words. Never name who gave it (README.md, rule 1).
        ============================================================ -->
 
   <section class="section reveal">
@@ -406,42 +438,42 @@
 
       <h2 id="standards">What scholars say</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card fatwa">
-          <h3>A fatwa from India</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-yes" aria-hidden="true"></span><span><strong>Compulsory:</strong> not riba; may be taken</span></li>
-            <li><span class="sign sign-none" aria-hidden="true"></span><span><strong>VPF:</strong> not asked</span></li>
-          </ul>
-          <p>Asked about provident fund cut from salary by law, it calls the
-             extra amount a gift from the employer or the government for your
-             service. It is about Indian provident funds, so it fits EPF most
-             closely.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body">
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-173 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g><path class="line-lock" d="M64 46v-7a9 9 0 0 1 18 0v7"/><rect class="fill-sun" x="57" y="44" width="32" height="25" rx="6"/><circle class="fill-ink" cx="73" cy="56" r="3.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fatwa from India</span>
+              <span class="fold-answer"><span class="sign sign-yes" aria-hidden="true"></span>Compulsory: not riba; may be taken</span>
+              <span class="fold-answer"><span class="sign sign-none" aria-hidden="true"></span>VPF: not asked</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Asked about provident fund cut from salary by law, it calls the extra amount a gift from the employer or the government for your service. It is about Indian provident funds, so it fits EPF most closely.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote">
               "The provident fund that the employees receive with double amount is a
               gift from the company or the government that is given to an employee
               after he is retired with good performance. It is not interest as per
               the Shariah."
               <!-- Checked word for word against the fatwa page, 1 Oct 2026. -->
               — Fatwa 1084/915/B=1432.
+            </p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fatwa from Sri Lanka</span>
+              <span class="fold-answer"><span class="sign sign-yes" aria-hidden="true"></span>Compulsory: not riba; part of salary</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>VPF: similar to riba; take back only what you put in</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>A fatwa from Sri Lanka</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-yes" aria-hidden="true"></span><span><strong>Compulsory:</strong> not riba; part of salary</span></li>
-            <li><span class="sign sign-no" aria-hidden="true"></span><span><strong>VPF:</strong> similar to riba; take back only what you put in</span></li>
-          </ul>
-          <p>It draws the line between compulsory and voluntary clearly. It is
-             about Sri Lanka's EPF and ETF, not India's.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body">
+          </summary>
+          <div class="source-body">
+            <p>It draws the line between compulsory and voluntary clearly. It is about Sri Lanka's EPF and ETF, not India's.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote">
               "The amount earned as interest on compulsory provident fund
               distribution does not fall in the [ambit] of riba (interest) but can be
               considered a part of employee's salary. It is therefore legitimate to
@@ -451,42 +483,43 @@
               become the means to earning interest. It is therefore recommended that
               the employee should forego amount of interest and accept the principal
               only."
+            </p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-sun" cx="30" cy="24" r="18"/><path class="line-rupee-big" d="M23 15h14M23 21h14M25 15q11 0 7 7t-7 4l8 9"/><path class="line-go" d="M56 36h26M72 26l10 10-10 10"/><path class="line-table" d="M8 60h44"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fatwa from the UK</span>
+              <span class="fold-answer"><span class="sign sign-none" aria-hidden="true"></span>Compulsory: not asked</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>VPF: not permissible</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>A fatwa from the UK</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-none" aria-hidden="true"></span><span><strong>Compulsory:</strong> not asked</span></li>
-            <li><span class="sign sign-no" aria-hidden="true"></span><span><strong>VPF:</strong> not permissible</span></li>
-          </ul>
-          <p>VPF pays interest and joining it is your own choice, so it
-             should be avoided.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body">
+          </summary>
+          <div class="source-body">
+            <p>VPF pays interest and joining it is your own choice, so it should be avoided.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote">
               "[A]s the Voluntary Provident Fund (VPF) scheme attracts interest in
               the payout to those who sign up for it, it will not be permissible …
               As it is a voluntary contribution it will need to be avoided."
               <!-- Checked word for word against the fatwa page, 2 Oct 2026. -->
               — Fatwa 05248, 17 April 2021.
+            </p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-red" cx="48" cy="36" r="31"/><path class="line-white" d="M61 23L35 49"/><circle class="line-white" cx="37" cy="26" r="5.5"/><circle class="line-white" cx="59" cy="46" r="5.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A scholar's answer</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>Compulsory: riba where you have a choice; give it away</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>VPF: riba</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>A scholar's answer</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-no" aria-hidden="true"></span><span><strong>Compulsory:</strong> riba where you have a choice; give it away</span></li>
-            <li><span class="sign sign-no" aria-hidden="true"></span><span><strong>VPF:</strong> riba</span></li>
-          </ul>
-          <p>If you have any say in whether interest is added, refuse it. If
-             it is added anyway and you can't refuse it, work out the exact
-             interest amount and give it to people in need.</p>
-          <details class="source">
-            <summary>What the answer says</summary>
-            <span class="source-body">
+          </summary>
+          <div class="source-body">
+            <p>If you have any say in whether interest is added, refuse it. If it is added anyway and you can't refuse it, work out the exact interest amount and give it to people in need.</p>
+            <p class="fold-said">What the answer says</p>
+            <p class="fold-quote">
               "When you are given this discretion to allow your provident fund to be
               credited with the amount of interest, which these funds are getting on
               investment, that interest is indeed Riba. A God-fearing Muslim should
@@ -494,21 +527,23 @@
               default … you should be aware of the exact amount of interest, so that
               you may draw that much, and pass it onto some poor or needy person(s),
               or institution(s) helping them out."
-            </span>
-          </details>
-        </div>
-
+            </p>
+          </div>
+        </details>
       </div>
 
-      <p class="after-cards" data-src="src-epf-malaysia"><strong>India's
-         EPF has no Shariah option.</strong> Malaysia's EPF has one next to
-         its normal one, with its own Shariah committee and its own declared
-         dividend. India's EPFO has nothing like it, so you can't ask for
-         your balance to be invested the Shariah way.</p>
+      <h2 id="choice">Why two answers for one account?</h2>
 
-      <details class="source">
-        <summary>Read more: why compulsory and voluntary get different answers</summary>
-        <div class="source-body">
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">It comes down to choice</span>
+              <span class="fold-answer">With VPF, you chose. With the rest, the law did</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>How can two scholars look at the same 8% credit and give
              opposite answers? It comes down to choice.</p>
           <p>The fatwas that allow it don't say EPF's investments are halal.
@@ -525,15 +560,32 @@
              who pays only the compulsory amount is in a different position
              from someone who has added VPF for years, even though both have
              one EPF account.</p>
-        </div>
-      </details>
-
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-white" cx="48" cy="36" r="31"/><circle class="line-dash-big" cx="48" cy="36" r="29"/><path class="line-question" d="M37 29a11.500 11.500 0 1 1 17 10q-6 3-6 9M48 57v.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Is there a Shariah option?</span>
+              <span class="fold-answer">Not in India's EPF. Malaysia's has one</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p data-src="src-epf-malaysia"><strong>India's EPF has no Shariah
+               option.</strong> Malaysia's EPF has one next to its normal one,
+               with its own Shariah committee and its own declared dividend.
+               India's EPFO has nothing like it, so you can't ask for your
+               balance to be invested the Shariah way.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT PEOPLE DO — icon cards on a blue band.
+       WHAT PEOPLE DO: small icons and few words, no boxes (site.css,
+       section 49, part 7). Practical steps, never a ruling.
        ============================================================ -->
 
   <section class="section band reveal">
@@ -541,45 +593,39 @@
 
       <h2 id="practice">What people do</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
+      <ul class="do-steps">
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg></span>
-          <h3>Take it as pay</h3>
-          <p>Following the fatwas from India and Sri Lanka, they treat the
-             credit on the compulsory part as pay for their service, and use
-             it normally.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Take it as pay</h3>
+            <p>Following the fatwas from India and Sri Lanka, they treat the credit on the compulsory part as pay for their service, and use it normally.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5.5 7 5 7 7.2 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3 5-3.5 5-1.3 0 1.3-5 1.3-5 1.3z"/></svg></span>
-          <h3>Give the interest away</h3>
-          <p>Following the view that it is riba, they find the interest in
-             their yearly statement, give it away without expecting reward,
-             and keep what they put in.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Give the interest away</h3>
+            <p>Following the view that it is riba, they find it in their yearly statement, give it away without expecting reward, and keep what they put in.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg></span>
-          <h3>Stop or avoid VPF</h3>
-          <p>Because the fatwas agree more closely against the voluntary
-             top-up, some pay only the compulsory amount and save the rest
-             somewhere else.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Stop or avoid VPF</h3>
+            <p>The fatwas agree more closely against it. Some pay only the compulsory amount and save the rest somewhere else.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
-          <h3>Ask before you touch the balance</h3>
-          <p>EPF has withdrawal rules, tax effects and a linked pension, so
-             leaving it is not only a Shariah question. Ask first, and don't
-             act in a hurry.</p>
-        </div>
-
-      </div>
+          <div>
+            <h3>Ask before you touch the balance</h3>
+            <p>EPF has withdrawal rules, tax effects and a linked pension. Ask first, and don't act in a hurry.</p>
+          </div>
+        </li>
+      </ul>
 
       <p class="after-cards">Your yearly EPF statement shows the interest
-         separately from what you paid in. You can get it from the EPFO
-         member portal.</p>
+         separately. You can get it from the EPFO member portal.</p>
 
       <!-- THE RIBA CHECK BOX (22 Dec 2026): one calm line to /riba-check/.
            ?from=epf tells the counter this page sent the visitor. On this article, data-rck-slide also lets site.js (part 12) show the
@@ -598,7 +644,9 @@
 
 
   <!-- ============================================================
-       RELATED
+       RELATED, then SOURCES: one closed list at the very end (README.md,
+       rule 5). The ids are what the figures above point at (data-src).
+       Link text never names who gave a ruling (rule 1).
        ============================================================ -->
 
   <section class="section reveal">
@@ -613,18 +661,6 @@
         <li><a href="/instruments/">Every instrument, checked</a></li>
       </ul>
 
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       SOURCES — one closed list (README.md, rule 5). The ids are what
-       the figures above point at (data-src). Link text never names who
-       gave a fatwa (rule 1).
-       ============================================================ -->
-
-  <section class="section">
-    <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>
         <div class="source-body">
@@ -654,6 +690,7 @@
           </ul>
         </div>
       </details>
+
     </div>
   </section>
 

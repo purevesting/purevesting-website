@@ -232,14 +232,20 @@
 
 <main>
 
+  <!-- WRITING RULES: read the top of README.md before writing a word.
+       Never name a madrasa, school of thought, council or mufti on this
+       page ("a fatwa", "scholars"): the links live in Sources. -->
+
   <!-- ============================================================
-       THE ANSWER, DRAWN (MAS, 8 Nov 2026, part 4): the interest and the
-       account side by side, each with its mark (site.css, section 32).
-       data-share-text is the same answer in sentences, for the "Share as
-       image" picture.
+       THE ANSWER, DRAWN. Shows on: /instruments/ppf/ (redrawn 23 Dec 2026).
+       Two parts side by side: the interest, the red lines of the passbook;
+       and the account, which may stay when the interest is given away.
+       data-share-text is the same answer in sentences, for the
+       "Download as image" picture. On a wide screen "What people do
+       instead" stands beside it (site.css, sections 49, 52 and 53).
        ============================================================ -->
 
-  <section class="section">
+  <section class="section answer-page stocks-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -249,20 +255,44 @@
 
       <h1>Is <span class="word-green">PPF</span> halal?</h1>
 
-      <div class="answer answer-parts" data-share-text="Every fatwa found says PPF interest is riba (interest), because you chose to put your own money in. But a fatwa also says you may use a PPF account to save income tax, if you give the interest to the poor without expecting reward.">
+      <div class="answer-beside">
+      <div>
+      <div class="answer answer-parts answer-rooms answer-blue" data-share-text="Every fatwa found says PPF interest is riba (interest), because you chose to put your own money in. But a fatwa also says you may use a PPF account to save income tax, if you give the interest to the poor without expecting reward.">
         <div class="part">
+          <div class="part-art wall-blush">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- the passbook, open: the red lines are the interest -->
+              <path class="fill-sky-deep" d="M28 30h264v120H28z"/>
+              <path class="fill-white" d="M38 22q66-8 122 8v112q-56-16-122-8zM282 22q-66-8-122 8v112q56-16 122-8z"/>
+              <path class="line-bill" d="M54 46h84M54 70h64M54 118h70M182 46h84M182 94h64"/>
+              <path class="line-interest" d="M56 94h62M184 70h62M184 118h62"/>
+              <circle class="fill-red" cx="270" cy="128" r="28"/><path class="line-white" d="M281 116l-22 24"/><circle class="line-white" cx="260" cy="119" r="4.5"/><circle class="line-white" cx="280" cy="137" r="4.5"/>
+            </svg>
+          </div>
           <p class="part-what">The interest</p>
           <p class="part-word"><span class="sign sign-no" aria-hidden="true"></span>Riba</p>
-          <p class="part-why">Every fatwa found says so, because you chose
-             to put your own money in.</p>
+          <p class="part-why">Every fatwa found says so, because you chose to put your own money in.</p>
         </div>
         <div class="part">
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- the passbook stays; the interest goes to a neighbour -->
+              <path class="fill-sky-ink" d="M18 40h92v122H18z"/><path class="fill-white" d="M30 54h68v24H30z"/><path class="line-bill" d="M38 66h52"/><path class="line-white" d="M34 96h60M34 108h40"/>
+              <circle class="fill-green" cx="98" cy="142" r="22"/><path class="line-tick-white" d="M88 142l8 8 13-16"/>
+              <path class="line-go" d="M128 112h34M152 100l12 12-12 12"/>
+              <path class="fill-gold" d="M184 104q-14 34 4 42h26q18-8 4-42z"/><path class="fill-gold" d="M188 86h26l-7 15h-12z"/><path class="line-white" d="M188 104h26"/><path class="line-leg-ink" d="M262 132v32M284 132v32"/>
+              <path class="fill-sky-deep" d="M242 140V88q0-24 24-24h14q24 0 24 24v52z"/>
+              <path class="fill-skin-2" d="M265 52h16v14q-8 7-16 0z"/><circle class="fill-skin-2" cx="273" cy="38" r="20"/><path class="fill-white" d="M253 34q2-19 20-19t20 19z"/><path class="fill-hair" d="M254 42q19 12 38 0 0 17-19 17t-19-17z"/>
+              <path class="line-arm-sky" d="M250 90l-28 16"/><circle class="fill-skin-2" cx="220" cy="108" r="8"/>
+            </svg>
+          </div>
           <p class="part-what">The account</p>
           <p class="part-word"><span class="sign sign-yes" aria-hidden="true"></span>You may keep it</p>
-          <p class="part-why">A fatwa says you may use it to save income
-             tax, if you give the interest to the poor without expecting
-             reward.</p>
+          <p class="part-why">A fatwa says you may use it to save income tax, if you give the interest to the poor without expecting reward.</p>
         </div>
+      </div>
       </div>
 
       <!-- WHAT PEOPLE DO INSTEAD (MAS, step 2.4, 6 Dec 2026): after every "no",
@@ -290,6 +320,7 @@
           </li>
         </ul>
       </div>
+      </div>
 
       <div class="byline">
         <img src="/assets/img/byline-96.webp"
@@ -306,71 +337,75 @@
 
 
   <!-- ============================================================
-       HOW PPF WORKS, AS A DRAWING: your money → where it goes → what
-       you get. data-src: tapping a figure shows its line in Sources.
-       EVERY QUARTER: the rate in "What you get" (TODO.md, 0b).
+       HOW PPF WORKS, DRAWN: your money, where it goes, what you get; then
+       the years it is locked, one square for each (site.css, section 53).
+       data-src: tapping a figure shows its line in Sources.
+       EVERY QUARTER: the rate in "7.1% a year" (TODO.md, 0b).
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="how-it-works">How PPF works</h2>
 
       <p>Simpler than EPF: no fund manager, no shares and no market risk.</p>
 
-      <ol class="money-path">
-        <li class="step" data-src="src-ppf-rules">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg></span>
-            <h3>Your money</h3>
+      <ol class="money-walk">
+        <li data-src="src-ppf-rules">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-sun" cx="30" cy="24" r="18"/><path class="line-rupee-big" d="M23 15h14M23 21h14M25 15q11 0 7 7t-7 4l8 9"/><path class="line-go" d="M56 36h26M72 26l10 10-10 10"/><path class="line-table" d="M8 60h44"/></svg>
+          <div>
+            <h3>You choose to pay in</h3>
+            <p><span class="num">₹500</span> to <span class="num">₹1,50,000</span> in a financial year. Nobody is enrolled automatically.</p>
           </div>
-          <p>You choose to open an account and deposit
-             <span class="num">₹500</span> to <span class="num">₹1,50,000</span>
-             in a financial year. Nobody is enrolled automatically.</p>
-          <p>It is locked for <span class="num">15</span> years, then you
-             can extend it in <span class="num">5</span>-year blocks.</p>
         </li>
-        <li class="step">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3.5 20.5h17"/></svg></span>
-            <h3>Where it goes</h3>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M16 34h10v22H16zM36 34h10v22H36zM55 34h10v22H55zM72 34h10v22H72z"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+          <div>
+            <h3>It is <span class="mark">lent to governments at interest</span></h3>
+            <p>Through the National Small Savings Fund, which buys special central and state government securities.</p>
           </div>
-          <p>Into the National Small Savings Fund, which buys special central
-             and state government securities. In other words, it
-             <span class="mark">lends the money to governments at
-             interest</span>.</p>
         </li>
-        <li class="step" data-src="src-ppf-rate">
-          <div class="step-head">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.2 9.2h.01M14.8 14.8h.01"/></svg></span>
-            <h3>What you get</h3>
+        <li data-src="src-ppf-rate">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-red" cx="48" cy="36" r="31"/><path class="line-white" d="M61 23L35 49"/><circle class="line-white" cx="37" cy="26" r="5.5"/><circle class="line-white" cx="59" cy="46" r="5.5"/></svg>
+          <div>
+            <h3>You get <span class="num">7.1%</span> a year</h3>
+            <p>Compounded annually. The Ministry of Finance sets it, announced every quarter.</p>
+            <p>Plus a Section 80C deduction, tax-free interest and tax-free maturity.</p>
           </div>
-          <p><span class="num">7.1%</span> a year, compounded annually. The
-             Ministry of Finance sets it, announced every quarter.</p>
-          <p>A Section 80C deduction, tax-free interest and tax-free
-             maturity.</p>
         </li>
       </ol>
 
-      <details class="source">
-        <summary>Read more: the rate and the loan underneath</summary>
-        <div class="source-body">
+      <div class="year-strip strip-20">
+        <h3>Locked for <span class="num" data-src="src-ppf-rules">15</span> years, then <span class="num" data-src="src-ppf-rules">5</span> at a time, if you extend</h3>
+        <ol role="img" aria-label="15 years locked, then you can extend it in 5-year blocks"><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-on"></li><li class="strip-more"></li><li class="strip-more"></li><li class="strip-more"></li><li class="strip-more"></li><li class="strip-more"></li></ol>
+      </div>
+
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-table" d="M48 12v48"/><path class="fill-sky-ink" d="M28 60h40v7H28z"/><path class="line-ink" d="M16 18h64"/><path class="fill-sun" d="M2 42h28q0 13-14 13T2 42z"/><path class="fill-sky" d="M66 42h28q0 13-14 13T66 42z"/><path class="line-string" d="M16 18L4 42M16 18l12 24M80 18L68 42M80 18l12 24"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The loan underneath</span>
+              <span class="fold-answer">You deposit, the government pays interest</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <p>You deposit money, the government adds interest at a rate it
              sets, and it pays everything back at the end. The rate you get
              and the rate the governments pay are set separately, but
              underneath it is a loan that pays a fixed return.</p>
-        </div>
-      </details>
-
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT SCHOLARS SAY — one short card per fatwa, with its exact
-       words under "What the fatwa says". Never name who gave a fatwa:
-       no madrasa, school of thought or mufti (README.md, rule 1). Each
-       fatwa's link is in Sources.
+       WHAT SCHOLARS SAY, as a fold list: the question and its answer; a
+       tap opens the rest, with the exact words. Then PPF next to a
+       compulsory provident fund: the same fatwa office answers them in
+       opposite ways. Never name who gave a fatwa (README.md, rule 1).
        ============================================================ -->
 
   <section class="section reveal">
@@ -378,25 +413,23 @@
 
       <h2 id="standards">What scholars say</h2>
 
-      <p>Both fatwas come from the same fatwa office in India, years apart,
-         and answer two different questions. They don't contradict each
-         other.</p>
+      <p>Two fatwas from the same office in India, years apart. They answer
+         two different questions, and don't contradict each other.</p>
 
-      <div class="grid grid-2">
-
-        <div class="card fatwa">
-          <h3>A fatwa on PPF interest</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-no" aria-hidden="true"></span><span><strong>The interest:</strong> riba; not lawful to use</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span><strong>Zakat:</strong> due on what you deposited, not on the interest</span></li>
-          </ul>
-          <p>Asked if PPF interest is like the interest on a government
-             provident fund, it said no: PPF is voluntary and the money is
-             yours. The interest should be given to the poor, without
-             expecting reward.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body">
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-red" cx="48" cy="36" r="31"/><path class="line-white" d="M61 23L35 49"/><circle class="line-white" cx="37" cy="26" r="5.5"/><circle class="line-white" cx="59" cy="46" r="5.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fatwa on PPF interest</span>
+              <span class="fold-answer"><span class="sign sign-no" aria-hidden="true"></span>The interest: riba; not lawful to use</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Zakat: due on what you deposited, not on the interest</span>
+            </span>
+          </summary>
+          <div class="source-body">
+            <p>Asked if PPF interest is like the interest on a government provident fund, it said no: PPF is voluntary and the money is yours. The interest should be given to the poor, without expecting reward.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote">
               Since PPF is voluntary and the depositor owns the invested amount,
               "the interest which is levied on it shall be interest as per the
               government rules as well as according to Shariah. Hence it is not
@@ -405,49 +438,95 @@
               deposited amount but not on the interest.
               <!-- Checked word for word against the fatwa page, 1 Oct 2026. -->
               — Fatwa 894/876/SN=09/1437.
+            </p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="18" y="8" width="58" height="60" rx="6"/><rect class="fill-white" x="28" y="20" width="38" height="15" rx="3"/><path class="line-white" d="M30 46h34M30 54h20"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">A fatwa on using PPF to save tax</span>
+              <span class="fold-answer"><span class="sign sign-yes" aria-hidden="true"></span>The account: you may use it to save income tax</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>The condition: give the extra amount to the poor</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>A fatwa on using PPF to save tax</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-yes" aria-hidden="true"></span><span><strong>The account:</strong> you may use it to save income tax</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span><strong>The condition:</strong> give the extra amount to the poor</span></li>
-          </ul>
-          <p>This is the answer most people need, because saving tax is
-             usually why a PPF account is opened.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body">
+          </summary>
+          <div class="source-body">
+            <p>This is the answer most people need, because saving tax is usually why a PPF account is opened.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote">
               "Yes, you can avail PF to save your hard-earned income from income
               tax. However, the extra amount which you receive on it, give it in
               charity to poor and needy ones without the intention of reward."
               <!-- Checked word for word against the fatwa page, 1 Oct 2026. -->
               — Fatwa 634/510/B=1431.
+            </p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-white" cx="48" cy="36" r="31"/><circle class="line-dash-big" cx="48" cy="36" r="29"/><path class="line-question" d="M37 29a11.500 11.500 0 1 1 17 10q-6 3-6 9M48 57v.5"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Does any fatwa say the opposite?</span>
+              <span class="fold-answer">None was found</span>
             </span>
-          </details>
-        </div>
-
+          </summary>
+          <div class="source-body">
+            <p>On EPF, scholars really do disagree. On PPF, no fatwa saying the opposite was found. If you know of one that says PPF interest is not riba, send it to <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> and I'll add it here.</p>
+          </div>
+        </details>
       </div>
 
-      <p class="after-cards">On EPF, scholars really do disagree. On PPF, no
-         fatwa saying the opposite was found. If you know of one that says
-         PPF interest is not riba, send it to
-         <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> and
-         I'll add it here.</p>
+      <h2 id="vs-epf">Why PPF and EPF get different answers</h2>
 
-      <!-- PPF NEXT TO EPF: the same fatwa office answers them in opposite
-           ways. One line on show; the four differences under Read more. -->
-      <h3 id="vs-epf">Why PPF and EPF get different answers</h3>
+      <p>Both pay a rate the government sets. The difference is not the rate,
+         and not who the money is lent to.</p>
 
-      <p>Both pay a rate the government sets. The difference is not the
-         rate, and not who the money is lent to. It is whether the money was
-         yours first, and whether you chose.</p>
+      <ul class="choice-pair">
+        <li>
+          <div class="part-art wall-green">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- PPF: the money is in your hand first -->
+              <rect class="fill-white" x="22" y="26" width="76" height="62" rx="6"/><path class="fill-sky" d="M30 34h60v46H30z"/><path class="line-white" d="M60 34v46M30 57h60"/>
+              <path class="line-table" d="M140 136l-6 24M204 136l6 24"/><rect class="fill-sky-ink" x="122" y="126" width="100" height="10" rx="5"/>
+              <g transform="translate(-89 -50) scale(1.6)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g>
+              <g class="coin"><g transform="translate(6 8)"><circle class="fill-sun" cx="166" cy="22" r="14"/><path class="line-coin" d="M160 16h12M160 21h12M162 16q10 0 6 6t-6 3l7 7"/></g></g>
+              <path class="line-sleeve" d="M322 68L276 54"/><path class="line-forearm" d="M270 52L204 33"/><circle class="fill-skin" cx="198" cy="31" r="10"/>
+            </svg>
+          </div>
+          <h3>PPF: you chose</h3>
+          <p>The money was yours first.</p>
+        </li>
+        <li>
+          <div class="part-art wall-sky">
+            <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- compulsory provident fund: cut from the payslip -->
+              <path class="fill-white" d="M20 20h112v72H20z"/><path class="fill-sky-deep" d="M20 20h112v14H20z"/>
+              <path class="line-bill" d="M32 48h54M32 62h74M32 76h40"/>
+              <g transform="rotate(5 76 122)"><path class="fill-sun" d="M20 106h112v32H20z"/><path class="line-coin" d="M34 122h52"/><circle class="fill-gold" cx="110" cy="122" r="9"/></g>
+              <path class="line-ink" d="M118 99l40-16M118 87l40 16"/><circle class="line-ink" cx="167" cy="80" r="9"/><circle class="line-ink" cx="167" cy="107" r="9"/>
+              <rect class="fill-sky-ink" x="198" y="18" width="106" height="144" rx="9"/><rect class="fill-sky-field" x="208" y="28" width="86" height="124" rx="4"/>
+              <g transform="translate(20 24) scale(1.42)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g>
+              <path class="line-bars" d="M229 28v124M251 28v124M273 28v124"/>
+              <path class="line-lock" d="M192 88v-9a11 11 0 0 1 22 0v9"/><rect class="fill-sun" x="184" y="86" width="38" height="30" rx="7"/><circle class="fill-ink" cx="203" cy="100" r="4"/>
+            </svg>
+          </div>
+          <h3>Compulsory fund: the law did</h3>
+          <p>It is cut before your salary reaches you.</p>
+        </li>
+      </ul>
 
-      <details class="source">
-        <summary>Read more: PPF next to a compulsory provident fund</summary>
-        <div class="source-body">
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-table" d="M48 12v48"/><path class="fill-sky-ink" d="M28 60h40v7H28z"/><path class="line-ink" d="M16 18h64"/><path class="fill-sun" d="M2 42h28q0 13-14 13T2 42z"/><path class="fill-sky" d="M66 42h28q0 13-14 13T66 42z"/><path class="line-string" d="M16 18L4 42M16 18l12 24M80 18L68 42M80 18l12 24"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Side by side</span>
+              <span class="fold-answer">PPF next to a compulsory provident fund</span>
+            </span>
+          </summary>
+          <div class="source-body">
           <div class="table-scroll table-stack">
             <table>
               <caption class="visually-hidden">The difference between PPF and a compulsory provident fund, in the fatwa's reasoning</caption>
@@ -485,15 +564,16 @@
           <p>Some scholars see the compulsory case differently: the
              <a href="/instruments/epf/">EPF page</a> has their views. So if
              you have both EPF and PPF, one answer doesn't cover both.</p>
-        </div>
-      </details>
-
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT PEOPLE DO — icon cards on a blue band.
+       WHAT PEOPLE DO: small icons and few words, no boxes (site.css,
+       section 49, part 7). Practical steps, never a ruling.
        ============================================================ -->
 
   <section class="section band reveal">
@@ -501,40 +581,36 @@
 
       <h2 id="practice">What people do</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
+      <ul class="do-steps">
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5.5 7 5 7 7.2 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3 5-3.5 5-1.3 0 1.3-5 1.3-5 1.3z"/></svg></span>
-          <h3>Keep the account, give the interest away</h3>
-          <p>As the second fatwa describes: use it for the Section 80C
-             deduction, note the interest added each year in the passbook,
-             and give that amount to the poor.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Keep the account, give the interest away</h3>
+            <p>As the second fatwa describes: use it for the Section 80C deduction, note the interest added each year, and give that amount to the poor.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11l-3-3"/><path d="M17.5 16h-11l3 3"/></svg></span>
-          <h3>Use a different 80C deduction</h3>
-          <p>Section 80C is one limit that several things can fill, not just
-             PPF. Some fill it with something else they already pay or
-             hold.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Use a different 80C deduction</h3>
+            <p>Section 80C is one limit that several things can fill. Some fill it with something else they already pay or hold.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg></span>
-          <h3>Stop new deposits, leave the balance</h3>
-          <p>PPF is locked for 15 years, with only limited withdrawals from
-             the seventh year. Some stop paying in and give away the interest
-             added in the meantime.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Stop new deposits, leave the balance</h3>
+            <p>PPF is locked for 15 years, with only limited withdrawals from the seventh year. Some stop paying in and give away the interest added in the meantime.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
-          <h3>Ask before closing an account</h3>
-          <p>Closing or extending has tax and lock-in effects, and it often
-             holds a child's education savings. People usually ask first.</p>
-        </div>
-
-      </div>
+          <div>
+            <h3>Ask before closing an account</h3>
+            <p>Closing or extending has tax and lock-in effects, and it often holds a child's education savings. People usually ask first.</p>
+          </div>
+        </li>
+      </ul>
 
       <p class="after-cards">Your PPF passbook shows the interest separately
          from your deposits. You can get it from your bank or post office,
@@ -557,7 +633,9 @@
 
 
   <!-- ============================================================
-       RELATED
+       RELATED, then SOURCES: one closed list at the very end (README.md,
+       rule 5). The ids are what the figures above point at (data-src).
+       Link text never names who gave a ruling (rule 1).
        ============================================================ -->
 
   <section class="section reveal">
@@ -572,18 +650,6 @@
         <li><a href="/instruments/">Every instrument, checked</a></li>
       </ul>
 
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       SOURCES — one closed list (README.md, rule 5). The ids are what
-       the figures above point at (data-src). Link text never names who
-       gave a fatwa (rule 1).
-       ============================================================ -->
-
-  <section class="section">
-    <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>
         <div class="source-body">
@@ -610,6 +676,7 @@
           </ul>
         </div>
       </details>
+
     </div>
   </section>
 

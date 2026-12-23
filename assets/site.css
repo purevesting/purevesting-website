@@ -84,6 +84,8 @@
          purification is in three drawings
      52. Stocks and funds, drawn — the street of shops, the count and its
          squares, two streets, what is out, three tanks, the list of funds
+     53. Savings guides, drawn — the money's walk, years as squares, two
+         ways in, the cupboard, thick bars, three pots
    ========================================================================== */
 
 
@@ -3917,33 +3919,6 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 .money-path .bars { gap: 0.7rem; margin: 0.75rem 0 0; }
 .money-path .bar-label { font-size: var(--text-sm); }
 
-/* A short list inside a step: a word or two, then a grey or blue tag. */
-.step-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: var(--space-1) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-sm);
-}
-
-.step-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--mist);
-  border-radius: var(--radius-sm);
-}
-
-.step-list .tag {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--sky-deep);
-}
-
 /* 3. WHAT SCHOLARS SAY — a card per fatwa. */
 .fatwa h3 { margin: 0 0 var(--space-3); font-size: var(--text-body); }
 .fatwa > p { font-size: var(--text-sm); color: var(--ink-2); }
@@ -4032,9 +4007,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   .three-parts .part + .part { padding: 0 0 0 var(--space-5); border-top: 0; border-left: 1px solid var(--line); }
   .three-parts .part-word { font-size: var(--text-lg); }
 
-  /* Across: the middle step is wider when it holds a chart. */
   .money-path { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: start; }
-  .money-path.money-path-wide { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.9fr); }
   .money-path > li + li::before { left: -1.7rem; top: 2.35rem; width: 1.15rem; height: 2px; }
   .money-path > li + li::after {
     left: -0.62rem;
@@ -9353,4 +9326,233 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .fund-line { padding: var(--space-4) 0; }
   .fund-line h3 { font-size: var(--text-md); }
   .fund-about { font-size: var(--text-sm); }
+}
+
+
+/* 53. SAVINGS GUIDES, DRAWN ===============================================
+   Shows on: /save/, /instruments/ and its five pages: /epf/, /ppf/, /nps/,
+   /sukanya-samriddhi/ and /digital-gold/ (redrawn 23 Dec 2026). Their
+   drawings use the colour names of sections 41, 49 and 52, and their folded
+   lines are the fold list of section 49, part 5.
+
+   1. MORE COLOURS AND LINES FOR DRAWINGS.
+   2. THE ANSWER, WITH "WHAT PEOPLE DO INSTEAD" BESIDE IT on a computer.
+   3. YOUR MONEY'S WALK ("money-walk"): what you pay in, where it goes, what
+      you get. A dotted path joins the small drawings.
+   4. YEARS AS SQUARES ("year-strip"): how long the money is locked.
+   5. TWO WAYS IN ("choice-pair"): you chose it, or the law did.
+   6. THE CUPBOARD (/instruments/): one shelf for each scheme.
+   7. WHOSE MONEY, AND THE THICK BARS (/instruments/epf/).
+   8. THREE POTS (/instruments/nps/).
+   ========================================================================== */
+
+/* 1. MORE COLOURS AND LINES FOR DRAWINGS. */
+.wall-blush { background: var(--room-riba); }
+.art .line-interest    { stroke: var(--danger); stroke-width: 5; }
+.art .line-sleeve-blue { stroke: var(--sky-deep); stroke-width: 24; }
+.art .line-sleeve-sm   { stroke: var(--green-deep); stroke-width: 14; }
+.art .line-forearm-2   { stroke: var(--skin-2); stroke-width: 14; }
+.art .line-forearm-3   { stroke: var(--skin); stroke-width: 10; }
+.art .line-forearm-sm  { stroke: var(--skin); stroke-width: 9; }
+.art .line-dash-big    { stroke: var(--ink-3); stroke-width: 3; stroke-dasharray: 7 7; }
+.art .line-rupee-big   { stroke: var(--gold-ink); stroke-width: 4; }
+
+/* 2. THE ANSWER, WITH THE WAY FORWARD BESIDE IT. On a phone it is under. */
+.answer-beside .do-instead { margin-top: var(--space-5); }
+
+/* A link that jumps to one step ("Gold in hand, same day") leaves air above it. */
+.do-steps li { scroll-margin-top: var(--space-5); }
+
+/* A list of answers that stands on the page itself, not in a card. */
+.answers-plain { gap: var(--space-3); max-width: 46rem; }
+.answers-plain li { font-size: var(--text-base); }
+
+/* 3. YOUR MONEY'S WALK. The dots run down on a phone, across on a computer. */
+.walk-title { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-md); }
+
+.money-walk {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.money-walk li { position: relative; display: flex; gap: var(--space-3); }
+.money-walk .spot { width: 5rem; height: 3.75rem; }
+.money-walk h3 { margin: 0 0 var(--space-1); font-size: var(--text-base); line-height: 1.3; }
+.money-walk p { margin: 0 0 var(--space-1); font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+
+.money-walk li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(2.5rem - 2px);
+  top: 4.25rem;
+  bottom: calc(var(--space-4) * -1);
+  border-left: 4px dotted var(--sky);
+}
+
+/* 4. YEARS AS SQUARES. Blue: you pay in, or the money is locked. Red:
+   interest is added. An empty square: nothing is paid in that year. */
+.year-strip { max-width: 46rem; margin: var(--space-5) 0 0; }
+.year-strip h3 { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-base); }
+.strip-girls { display: block; width: 100%; height: auto; }
+
+.year-strip ol {
+  display: grid;
+  grid-template-columns: repeat(var(--squares, 20), minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip-21 { --squares: 21; }
+
+/* Room between the squares and what stands under them. */
+.year-strip + .money-walk { margin-top: var(--space-6); }
+.stocks-page ~ .section .year-strip + .fold-list,
+.stocks-page ~ .section .money-walk + .fold-list,
+.stocks-page ~ .section .answers-plain + .fold-list,
+.stocks-page ~ .section .choice-pair + .fold-list { margin-top: var(--space-5); }
+.year-strip li { height: 1.75rem; margin: 0; background: var(--white); border-radius: 4px; }
+.year-strip .strip-on { background: var(--sky); }
+.year-strip .strip-more { background: none; border: 2px dashed var(--sky); }
+.year-strip .strip-interest { background: var(--danger); }
+
+/* 5. TWO WAYS IN. Two drawings side by side, with a few words under each. */
+.choice-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: 46rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-pair h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-base); line-height: 1.3; }
+.choice-pair p { margin: 0; font-size: var(--text-sm); line-height: 1.45; color: var(--ink-2); }
+
+/* 6. THE CUPBOARD. A steel almirah: the blue frame, and a shelf under each
+   scheme. The whole shelf is the link. */
+.almirah {
+  position: relative;
+  margin: var(--space-5) 0 var(--space-4);
+  padding: var(--space-3);
+  background: var(--sky-ink);
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+/* Its two feet. */
+.almirah::before,
+.almirah::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 2.5rem;
+  height: 0.75rem;
+  background: var(--sky-ink);
+  border-radius: 0 0 6px 6px;
+}
+.almirah::before { left: var(--space-5); }
+.almirah::after { right: var(--space-5); }
+
+.almirah > li { margin: 0; }
+.almirah > li + li { margin-top: var(--space-2); }
+
+.shelf {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+  color: var(--ink);
+  background: var(--sky-tint);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.shelf:hover { background: var(--white); }
+.shelf:focus-visible { outline-color: var(--sun); border-radius: var(--radius-sm); }
+.shelf .spot { grid-row: 1 / 3; width: 5rem; height: 3.75rem; }
+.shelf-name { align-self: end; margin: 0; font-size: var(--text-md); line-height: 1.25; }
+.shelf-signs { display: grid; align-self: start; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); line-height: 1.4; }
+.shelf-signs li { display: flex; gap: var(--space-2); margin: 0; }
+.shelf-signs .sign { flex: none; width: 1.25rem; height: 1.25rem; border-width: 1.5px; background-size: 0.8rem; }
+.shelf .sign-note,
+.shelf .sign-differ,
+.shelf .sign-open { background-color: var(--white); }
+.shelf .tile-arrow { top: calc(50% - 0.625rem); }
+
+/* 7. WHOSE MONEY. Three small drawings in a row. */
+.pay-parts,
+.three-pots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.pay-parts li { margin: 0; font-size: var(--text-sm); line-height: 1.3; }
+.pay-parts .spot { width: 5rem; height: 3.75rem; margin: 0 auto var(--space-2); }
+.pay-parts strong,
+.pay-parts small { display: block; }
+.pay-parts small { margin-top: var(--space-1); font-size: var(--text-xs); color: var(--ink-2); }
+
+/* THE THICK BARS: a small drawing, then the name and the figure over the
+   bar. Red: it pays interest. Blue: shares. */
+.bars-thick { gap: var(--space-4); max-width: 46rem; margin: var(--space-4) 0 0; }
+.bars-thick .bar-row { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); }
+.bars-thick .bar-row .spot { grid-row: 1 / 3; align-self: center; width: 4rem; height: 3rem; }
+.bars-thick .bar-label { font-size: var(--text-base); }
+.bars-thick .bar-label small { font-size: var(--text-sm); color: var(--ink-2); }
+.bars-thick .bar-value { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; }
+.bars-thick .bar-track { grid-column: 2 / -1; height: 1.25rem; border-radius: 6px; }
+.bars-thick .bar { border-radius: 6px; }
+.bars-thick .is-interest .bar { background: var(--danger); }
+.bars-thick .bar-scale { margin: calc(var(--space-3) * -1) 0 0 calc(4rem + var(--space-3)); color: var(--ink-2); }
+
+/* 8. THREE POTS. The letter is the class's own name. */
+.three-pots { margin: var(--space-4) 0 var(--space-5); }
+.three-pots li { display: grid; justify-items: center; align-content: start; gap: var(--space-1); margin: 0; }
+.three-pots .art { width: 100%; max-width: 8rem; height: auto; }
+.three-pots strong { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; line-height: 1; }
+.three-pots span { font-size: var(--text-sm); line-height: 1.3; }
+.three-pots small { font-size: var(--text-xs); line-height: 1.3; color: var(--ink-2); }
+
+@media (min-width: 46em) {
+  .money-walk { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .money-walk li { flex-direction: column; }
+  .money-walk .spot { width: 7rem; height: 5.25rem; }
+  .money-walk h3 { font-size: var(--text-md); }
+  .money-walk li:not(:last-child)::after { left: 8rem; right: 0; top: calc(2.625rem - 2px); bottom: auto; border-left: 0; border-top: 4px dotted var(--sky); }
+
+  .year-strip li { height: 2.25rem; }
+  .choice-pair { gap: var(--space-5); }
+  .choice-pair h3 { font-size: var(--text-md); }
+
+  .almirah { padding: var(--space-4); }
+  .shelf { grid-template-columns: 7rem minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-5); min-height: 6.5rem; }
+  .shelf .spot { grid-row: auto; width: 7rem; height: 5.25rem; }
+  .shelf-name { align-self: center; font-size: var(--text-lg); }
+  .shelf-signs { align-self: center; font-size: var(--text-base); }
+
+  .pay-parts li { font-size: var(--text-base); }
+  .pay-parts .spot { width: 7rem; height: 5.25rem; }
+  .three-pots .art { max-width: 10rem; }
+  .three-pots span { font-size: var(--text-base); }
+  .three-pots small { font-size: var(--text-sm); }
+}
+
+@media (min-width: 60em) {
+  .answer-beside { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; gap: var(--space-6); }
+  .answer-beside .do-instead { margin-top: var(--space-4); }
+  .answer-beside .do-instead-list { grid-template-columns: 1fr; }
 }

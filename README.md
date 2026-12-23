@@ -351,7 +351,7 @@ purevesting.com/ask/.
 | `purification-calculator/` | How much to give away from share income. Three small drawings say why; "Your shares" (2 boxes), then "The company's year" (4 boxes, with "Where do I find these?"); one bar for each of the three methods. New look since 23 Dec 2026. |
 | `compare/shariah-mutual-funds/` | The six Shariah mutual funds: six drawn plants for the answer (four, one and one), then one list. On a phone three buttons pick the return over 1, 3 or 5 years; a computer shows all three. New look since 23 Dec 2026. |
 | `sip-calculator/`, `loan-calculator/` | The two calculators. The loan: five drawn buttons with typical rates, three boxes, and the interest as red houses beside the blue one you borrow. The SIP: the amount and the years, three returns to tap, and a row of plants, one per year. Tables and rates are folded. New look since 23 Dec 2026. |
-| `instruments/` | EPF & more: one card per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
+| `instruments/` | EPF & more: a drawn cupboard with one shelf per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. Since 23 Dec 2026 `tools/` opens with a street stall drawing and lists the tools in three groups (Loans and interest, Shares and SIPs, Zakat); the app tile and the chips are under them. |
 | `join/` | "Join": the one place to join the email list. The heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. Under them (since 23 Dec 2026): an envelope with the free guide coming out and MAS's photo as its stamp, three short points, and a link to the example email on /newsletter/. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
 | `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with an example email coming out of its envelope (made from the answer on /instruments/epf/: if that answer changes, change it here too; since 23 Dec 2026); the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
@@ -384,7 +384,7 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 52 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 53 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
@@ -2021,11 +2021,11 @@ Copy from the page named in brackets.
   not asked. The words beside a sign always say the answer too. In an
   icon card a sign can take the icon's place: `<span class="icon sign
   sign-no">` (`official/`).
-- **How it works, drawn** (`instruments/ppf/`): `<ol class="money-path">`
-  with three `<li class="step">`, each with a `step-head` (an icon and a
-  heading). Add `money-path-wide` when the middle step holds a chart
-  (`instruments/epf/`).
-- **A fatwa card** (`instruments/epf/`): `<div class="card fatwa">` — a
+- **How it works, in cards** (`save/how-a-cooperative-works/`): `<ol
+  class="money-path">` with three `<li class="step">`, each with a
+  `step-head` (an icon and a heading). The savings pages draw it instead:
+  "Your money's walk", below.
+- **A fatwa card** (`_template.html`): `<div class="card fatwa">` — a
   heading saying where it is from (never who), its answers as a
   `<ul class="fatwa-answers">` of signs, one line, and its exact words in
   a `<details class="source">` "What the fatwa says".
@@ -2183,6 +2183,9 @@ bottom bar:
   three phone screens. To put a page in a room, add its tile under
   "Everything in this room", add it to the list in the page's structured
   data, and add one line to the room's list in `partials/header.html`.
+  `/save/`, `/invest/` and `/zakat/` have a drawing at the top
+  (`room-door`), and no link comes twice: their second list is "Also in
+  this room" (`room-asks`).
 - **A numbered start tile** (`riba/`): `<li><a class="tile">` whose icon
   holds the number (1, 2, 3) instead of a drawing, then `tile-text`
   holding `tile-question` and `tile-name`, then `tile-arrow`. Number 2 on
@@ -2311,3 +2314,27 @@ sections after it then sit closer together:
   class="fund-line">` per fund, with three `fund-return` parts (`years-1`,
   `years-3`, `years-5`). Three plain radio buttons pick one on a phone, so
   it works without JavaScript.
+
+Added on 23 December 2026 — the savings pages in the new look (site.css,
+section 53). These pages use `stocks-page` too:
+
+- **The answer with "What people do instead" beside it** (`instruments/ppf/`):
+  a `<div class="answer-beside">` around the two. On a phone the cards come
+  under the answer.
+- **Your money's walk** (`instruments/ppf/`): `<ol class="money-walk">` with
+  three `<li>`: a small drawing, then a heading and a line or two. The dots
+  between them come by themselves.
+- **Years as squares** (`instruments/sukanya-samriddhi/`): `<div
+  class="year-strip strip-21">` with an `<h3>` and an `<ol>` of 21 empty
+  `<li>`. `strip-on` is blue (you pay in), `strip-interest` red (interest is
+  added), `strip-more` dashed (only if you extend). The `aria-label` says the
+  same in words, for blind visitors.
+- **Two ways in** (`instruments/`): `<ul class="choice-pair">`, two drawings
+  side by side with a heading and a line under each.
+- **The cupboard** (`instruments/`): `<ul class="almirah">`, one `<a
+  class="shelf">` per scheme: a small drawing, `shelf-name` and
+  `shelf-signs`. The marks must say the same as that scheme's own page.
+- **Thick bars** (`instruments/epf/`): `<div class="bars bars-thick">`, with a
+  small drawing in each row. `is-interest` makes a bar red. `--from` and
+  `--to` are the lowest and the highest share.
+- **Three pots** (`instruments/nps/`): `<ul class="three-pots">`.

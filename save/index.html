@@ -278,108 +278,156 @@
 <main>
 
   <!-- ============================================================
-       THE SAVE & BANK ROOM'S FRONT PAGE. Shows on: /save/.
+       THE SAVE & BANK ROOM'S FRONT PAGE. Shows on: /save/ (redrawn 23 Dec 2026).
        A room page (README.md, "Building blocks"): three phone screens at
-       most. The room's name and one line; "Start with these 3", numbered
-       tiles; "Everything in this room", a tile for every page that
-       belongs to it; then the ask line and the join line. To add a page
-       to this room: add a tile under "Everything in this room", add the
-       page to the list in the structured data at the top, and add one
-       line to this room's list in partials/header.html.
+       most, and every link once. First the room's name, one line and a
+       drawing: a mother and her son at the gullak (clay money pot), and the
+       family's cupboard open behind them. Then "Start with these 3" and
+       "Also in this room". To add a page to this room: add a tile, add the
+       page to the list in the structured data at the top, and add one line
+       to this room's list in partials/header.html.
        ============================================================ -->
 
-  <section class="section room-page">
+  <section class="room-door">
     <div class="wrap">
 
-      <h1>Save &amp; <span class="word-green">bank</span></h1>
+      <div class="room-door-words">
+        <h1>Save &amp; <span class="word-green">bank</span></h1>
+        <p class="standfirst">Short answers on EPF, PPF, NPS, Sukanya Samriddhi and digital gold, and what to do about each.</p>
+      </div>
 
-      <p class="standfirst">Short answers on EPF, PPF, NPS, Sukanya Samriddhi and digital gold, and what to do about each.</p>
-
-      <h2>Start with these 3</h2>
-      <ol class="room-start">
-        <li>
-          <a class="tile" href="/instruments/epf/">
-            <span class="icon" aria-hidden="true">1</span>
-            <span class="tile-text">
-              <span class="tile-question">Is EPF halal?</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="tile" href="/instruments/ppf/">
-            <span class="icon" aria-hidden="true">2</span>
-            <span class="tile-text">
-              <span class="tile-question">Is PPF halal?</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="tile" href="/instruments/digital-gold/">
-            <span class="icon" aria-hidden="true">3</span>
-            <span class="tile-text">
-              <span class="tile-question">Is digital gold halal?</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-      </ol>
+        <svg class="art room-scene" viewBox="112 -6 526 336" aria-hidden="true">
+          <!-- the back wall of the house, its white roof edge -->
+          <path class="fill-sky" d="M188 74h428v256H188z"/>
+          <rect class="fill-white" x="174" y="50" width="456" height="32" rx="6"/>
+          <path class="line-arches" d="M206 72v-6a9 9 0 0 1 18 0v6M250 72v-6a9 9 0 0 1 18 0v6M294 72v-6a9 9 0 0 1 18 0v6M338 72v-6a9 9 0 0 1 18 0v6M382 72v-6a9 9 0 0 1 18 0v6M426 72v-6a9 9 0 0 1 18 0v6M470 72v-6a9 9 0 0 1 18 0v6M514 72v-6a9 9 0 0 1 18 0v6M558 72v-6a9 9 0 0 1 18 0v6"/>
+          <!-- the washing on the roof -->
+          <path class="line-ink" d="M470 50V2M598 50V2"/><path class="line-string" d="M470 8q64 14 128 0"/>
+          <path class="fill-sun" d="M488 12h30v30h-30z"/><path class="fill-white" d="M532 14h24v24h-24z"/><path class="fill-green" d="M566 13h20v30h-20z"/>
+          <!-- the steel cupboard, its two doors open -->
+          <path class="fill-sky-deep" d="M396 112l-34-12v230l34-8zM574 112l34-12v230l-34-8z"/>
+          <path class="line-white" d="M371 200v26M599 200v26"/>
+          <rect class="fill-sky-ink" x="392" y="104" width="186" height="222" rx="8"/>
+          <path class="fill-sky-field" d="M404 116h162v58H404zM404 184h162v58H404zM404 252h162v62H404z"/>
+          <!-- top shelf: passbooks and a family photo -->
+          <path class="fill-green" d="M414 132h14v42h-14z"/><path class="fill-sun" d="M430 138h12v36h-12z"/><path class="fill-white" d="M444 130h14v44h-14z"/><path class="fill-red" d="M460 136h11v38h-11z"/>
+          <path class="fill-gold" d="M496 126h54v48h-54z"/><path class="fill-white" d="M502 132h42v36h-42z"/><path class="fill-green" d="M506 168q0-14 11-14t11 14z"/><circle class="fill-skin" cx="517" cy="147" r="7"/><path class="fill-sky-deep" d="M524 168q0-11 9-11t9 11z"/><circle class="fill-skin-2" cx="533" cy="151" r="6"/>
+          <!-- middle shelf: gold, and steel tins -->
+          <path class="fill-gold" d="M412 242l7-19h28l7 19zM454 242l7-19h28l7 19z"/><path class="fill-sun" d="M433 221l7-19h28l7 19z"/>
+          <path class="fill-steel-light" d="M508 210h22v32h-22zM534 218h22v24h-22z"/><path class="fill-white" d="M506 203h26v8h-26zM532 211h26v8h-26z"/>
+          <!-- bottom shelf: folded clothes -->
+          <path class="fill-green" d="M414 300h64v14h-64z"/><path class="fill-white" d="M414 286h64v14h-64z"/><path class="fill-sun" d="M414 272h64v14h-64z"/>
+          <path class="fill-clay" d="M500 314v-34q0-6 6-6h42q6 0 6 6v34z"/><path class="line-clay" d="M500 292h54"/>
+          <!-- the mother -->
+          <path class="fill-sun" d="M208 330l14-104q22-20 44 0l14 104z"/>
+          <path class="fill-green" d="M216 178q0-31 28-31t28 31q0 18 8 46-16 14-38 12t-36-10q10-20 10-48z"/>
+          <path class="fill-skin-2" d="M229 178q0-18 16-18t16 18-16 20-16-20z"/>
+          <!-- the stool and the gullak (clay money pot) -->
+          <path class="line-table" d="M292 292l-6 36M344 292l6 36"/><rect class="fill-sky-ink" x="276" y="282" width="84" height="11" rx="5"/>
+          <g transform="translate(74 121) scale(1.5)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g>
+          <path class="line-arm-sun" d="M262 238L296 206"/><circle class="fill-skin-2" cx="300" cy="202" r="8"/>
+          <g class="coin"><circle class="fill-sun" cx="318" cy="192" r="14"/><path class="line-coin" d="M312 186h12M312 191h12M314 186q10 0 6 6t-6 3l7 7"/></g>
+          <!-- her son brings his own coin -->
+          <path class="line-leg" d="M150 294v34M166 294v34"/><path class="fill-sky-ink" d="M138 276h40v24h-16l-4-8-4 8h-16z"/>
+          <path class="fill-white" d="M138 282v-24q0-18 20-18t20 18v24z"/><path class="fill-skin" d="M152 230h12v12q-6 4-12 0z"/>
+          <circle class="fill-skin" cx="159" cy="219" r="17"/><path class="fill-hair" d="M142 221q-4-22 17-22t18 20q-10 0-20-5-4 6-15 7z"/>
+          <path class="line-arm-white" d="M172 258L192 244"/><circle class="fill-skin" cx="195" cy="242" r="7"/><circle class="fill-gold" cx="201" cy="230" r="9"/>
+        </svg>
 
     </div>
   </section>
 
 
+  <!-- ===== START WITH THESE 3: the three questions most people come with,
+       each with its small drawing (site.css, section 49, part 3). ===== -->
+
+  <section class="section room-page">
+    <div class="wrap">
+
+      <h2>Start with these 3</h2>
+      <ul class="room-start">
+        <li>
+        <a class="tile" href="/instruments/epf/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-173 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g><path class="line-lock" d="M64 46v-7a9 9 0 0 1 18 0v7"/><rect class="fill-sun" x="57" y="44" width="32" height="25" rx="6"/><circle class="fill-ink" cx="73" cy="56" r="3.5"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is EPF halal?</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+        <li>
+        <a class="tile" href="/instruments/ppf/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="18" y="8" width="58" height="60" rx="6"/><rect class="fill-white" x="28" y="20" width="38" height="15" rx="3"/><path class="line-white" d="M30 46h34M30 54h20"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is PPF halal?</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+        <li>
+        <a class="tile" href="/instruments/digital-gold/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="14" y="4" width="40" height="66" rx="7"/><rect class="fill-white" x="19" y="11" width="30" height="50" rx="2"/><circle class="fill-sun" cx="34" cy="28" r="9"/><path class="line-bill" d="M26 45h16M28 52h12"/><path class="fill-gold" d="M52 70l8-22h22l8 22z"/><path class="line-shine" d="M65 55h12"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is digital gold halal?</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+
+  <!-- ===== THE REST OF THE ROOM, then the ask line and the join line. ===== -->
+
   <section class="section band reveal room-all">
     <div class="wrap">
 
-      <h2>Everything in this room</h2>
+      <h2>Also in this room</h2>
 
-      <div class="tiles">
-        <a class="tile" href="/instruments/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg></span>
-          <span class="tile-question">All of them, checked</span>
-          <span class="tile-name">EPF, PPF, NPS, Sukanya Samriddhi, digital gold</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/instruments/epf/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3.5 20.5h17"/></svg></span>
-          <span class="tile-question">Is EPF halal?</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/instruments/ppf/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg></span>
-          <span class="tile-question">Is PPF halal?</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
+      <div class="room-asks">
         <a class="tile" href="/instruments/nps/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-          <span class="tile-question">Is NPS halal?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(0 -17)"><path class="fill-sky" d="M2 52q0-15 14-15t14 15q0 17-9 17H11q-9 0-9-17z"/><path class="fill-red" d="M34 52q0-15 14-15t14 15q0 17-9 17H43q-9 0-9-17zM66 52q0-15 14-15t14 15q0 17-9 17H75q-9 0-9-17z"/><path class="line-ink" d="M11 41h10M43 41h10M75 41h10"/></g></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is NPS halal?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/instruments/sukanya-samriddhi/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>
-          <span class="tile-question">Is Sukanya Samriddhi halal?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sun" d="M20 2h56v68H20z"/><path class="fill-sky-field" d="M27 9h42v54H27z"/><path class="fill-green" d="M32 63q0-20 16-20t16 20z"/><circle class="fill-skin" cx="48" cy="33" r="10"/><path class="fill-hair" d="M38 34q-2-15 10-15t10 15q-3-6-7-7-5 4-9 6v13q-5-3-4-12z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is Sukanya Samriddhi halal?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
-        <a class="tile" href="/instruments/digital-gold/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20 5 15h6l1.5 5z"/><path d="M11.5 20l1.5-5h6l1.5 5z"/><path d="M7.5 13 9 8h6l1.5 5z"/></svg></span>
-          <span class="tile-question">Is digital gold halal?</span>
+        <a class="tile" href="/instruments/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-ink" x="16" y="3" width="64" height="64" rx="6"/><path class="fill-sky-field" d="M23 10h50v14H23zM23 29h50v14H23zM23 48h50v13H23z"/><path class="fill-white" d="M28 14h14v10H28z"/><path class="fill-clay" d="M50 18q0-6 8-6t8 6-4 6h-8q-4 0-4-6z"/><path class="fill-gold" d="M28 43l4-9h12l4 9z"/><path class="fill-sun" d="M56 33h12v10H56z"/><path class="fill-green" d="M29 52h18v9H29z"/><path class="fill-sky-deep" d="M54 50h12v11H54z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">All of them, checked</span>
+            <span class="tile-name">Every answer on one page</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/halal-bank-india/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 10.5v7M18.5 10.5v7"/><path d="M3.5 20.5h17"/><path d="M10 12.5a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1M12 17.7h.01"/></svg></span>
-          <span class="tile-question">Is there a halal bank in India?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is there a halal bank in India?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/is-it-registered/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5c0 4.4-2.9 7.6-7 9.2-4.1-1.6-7-4.8-7-9.2v-5z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
-          <span class="tile-question">Is this "halal" scheme real?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is this "halal" scheme real?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/save/how-a-cooperative-works/">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
-          <span class="tile-question">How does an interest-free cooperative work?</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M4 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin" cx="19" cy="24" r="11"/><path class="fill-hair" d="M8 24q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><path class="fill-green" d="M62 66V50q0-13 13-13h4q13 0 13 13v16z"/><circle class="fill-skin-2" cx="77" cy="24" r="11"/><path class="fill-hair" d="M66 24q-1-13 11-13t11 13q-10 0-13-5-3 5-9 5z"/><circle class="fill-sun" cx="48" cy="48" r="12"/><path class="line-coin" d="M43 43h10M43 48h10M45 43q8 0 5 5t-5 2l6 6"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How does an interest-free cooperative work?</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
       </div>

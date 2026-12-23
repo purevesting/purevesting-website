@@ -654,8 +654,10 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, the five stock and fund pages in the new
-look (site.css section 52; live).
+Last updated: 23 December 2026, the seven savings pages in the new look
+(site.css section 53; waiting for MAS's yes, section 0, item 58).
+Before that, the same day, the five stock and fund pages in the new look
+(site.css section 52; live).
 Before that, the same day, the seven zakat pages in the new look
 (site.css section 49; live).
 Before that, the same day, the new look: the shared fixes in
@@ -2339,6 +2341,13 @@ decision only he can make.
       (added 23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes, publish".
       The five pages are live, and ticked in REDESIGN.md.
 
+- [ ] **58. The seven savings pages in the new look: say yes or no (added
+      23 Dec).** /save/, /instruments/, EPF, PPF, NPS, Sukanya Samriddhi and
+      digital gold, on branch redesign-6-savings (site.css section 53). Look
+      at the before and after pictures in the chat. Say "yes, publish", or
+      say what to change. Then the pages go live and get their ticks in
+      REDESIGN.md.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2370,6 +2379,8 @@ Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
 `save/index.html`: the last tile, right after "How does an interest-free
 cooperative work?". On
 `tools/index.html`: right before the tile "Purevesting on my phone".
+(Since 23 Dec 2026 the tiles on `save/index.html` have small drawings: there,
+copy the tile above it and change its address, its words and its drawing.)
 
 ```html
         <a class="tile" href="/map/">
@@ -2702,8 +2713,8 @@ Each one says what to send or change, and where.
 - [ ] **Small savings rates.** Around 31 Mar, 30 Jun, 30 Sep and 31 Dec the
       Ministry of Finance announces the next quarter's rates. Open the
       Department of Economic Affairs link (in the PPF page's Sources part),
-      then update the rate in "What you get" (the third card of "How PPF
-      works" and of "How Sukanya Samriddhi works", since 8 Nov), the
+      then update the rate in the third drawing of "How PPF works" and of
+      "How Sukanya Samriddhi works" (since 23 Dec), the
       quarter in the Sources part, and the "Last updated" date and
       dateModified on the PPF and Sukanya pages (and their dates in
       `sitemap.xml`).
