@@ -21,8 +21,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
 - [x] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
 - [x] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
-- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages, the sign-up pages, the calculators and the stock and fund pages have theirs. Still to draw: the other pages' own.
-- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check, sign-up, calculator, stock and fund pages use fewer of them. The other pages still have to.
+- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)* **Started:** the family of drawings exists (the house, the street in every footer; DESIGN.md). The seven zakat pages, the Riba Check pages, the sign-up pages, the calculators, the stock and fund pages and the savings pages have theirs. Still to draw: the other pages' own.
+- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)* **Half done:** the five kinds of block now look different. The zakat, Riba Check, sign-up, calculator, stock, fund and savings pages use fewer of them. The other pages still have to.
 - [x] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
 - [x] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
 - [x] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)* **Decided:** both fonts stay (MAS, 23 Dec 2026).
@@ -32,8 +32,8 @@ Made on 23 Dec 2026. No page was changed to make this list.
 - [x] **9. Numbers you can tap are too small.** Pages: 19. The dotted numbers that open a source are mostly 18 to 29px tall. Our rule is 44px. *Fix once:* `button.figure-button` in `assets/site.css`, section 21. *(eye)*
 - [x] **10. Some calculator boxes and buttons are a little short.** Pages: 4 (loan, SIP, purification, stock check). They are 38 to 42px. Our rule is 44px. *(eye)*
 - [x] **11. The footer is very long on a phone.** Pages: 63. It is about one and a quarter phone screens. On 8 short pages it is longer than the page itself. *Fix once:* `partials/footer.html`. *(eye)*
-- [ ] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)* **Started:** the layout exists on the three zakat answer pages (site.css, section 49), and the stock and fund pages use it too.
-- [ ] **13. The same links twice on one page.** Pages: 4, the room pages. "Start with these 3" shows links that come again just below, in "Everything in this room". *Fix once:* one room layout. *(eye)* **Started:** the layout exists on `/zakat/` and `/invest/`. The other two rooms can copy it.
+- [ ] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)* **Started:** the layout exists on the three zakat answer pages (site.css, section 49), and the stock, fund and savings pages use it too.
+- [ ] **13. The same links twice on one page.** Pages: 4, the room pages. "Start with these 3" shows links that come again just below, in "Everything in this room". *Fix once:* one room layout. *(eye)* **Started:** the layout exists on `/zakat/`, `/invest/` and `/save/`. The last room, `/riba/`, can copy it.
 
 ### Small finishing
 
@@ -90,13 +90,13 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 6. Savings guides (7)
 
-- [ ] **Save & bank (room)** `/save/` — Three links are shown twice, and there are nine more boxes that look the same.
-- [ ] **All savings checked** `/instruments/` — Five answers in five wordy boxes; a small picture table would show them at once.
-- [ ] **Is EPF halal?** `/instruments/epf/` — 7 screens; where the money goes is shown with thin bars and small words.
-- [ ] **Is PPF halal?** `/instruments/ppf/` — 7 screens, and the money's journey is three boxes of text.
-- [ ] **Is NPS halal?** `/instruments/nps/` — Three different answers in one tall box, hard to take in quickly.
-- [ ] **Is Sukanya Samriddhi halal?** `/instruments/sukanya-samriddhi/` — Looks the same as the PPF page, with nothing about a daughter's savings to see.
-- [ ] **Is digital gold halal?** `/instruments/digital-gold/` — 9 screens, and no drawing of the main idea: is the gold really yours?
+- [x] **Save & bank (room)** `/save/` — Three links are shown twice, and there are nine more boxes that look the same. **Done: a family at the gullak with their cupboard open, and each link once. Live since 23 Dec 2026.**
+- [x] **All savings checked** `/instruments/` — Five answers in five wordy boxes; a small picture table would show them at once. **Done: a cupboard with one shelf for each scheme, and its answer in signs. Live since 23 Dec 2026.**
+- [x] **Is EPF halal?** `/instruments/epf/` — 7 screens; where the money goes is shown with thin bars and small words. **Done: the payslip cut and the coin you add yourself, and thick bars for where the money goes. About 5 screens. Live since 23 Dec 2026.**
+- [x] **Is PPF halal?** `/instruments/ppf/` — 7 screens, and the money's journey is three boxes of text. **Done: the passbook with the interest in red, the money's walk in three drawings, and the locked years as squares. About 5 screens. Live since 23 Dec 2026.**
+- [x] **Is NPS halal?** `/instruments/nps/` — Three different answers in one tall box, hard to take in quickly. **Done: a drawing for each of the three answers, and three money pots. About 5 screens. Live since 23 Dec 2026.**
+- [x] **Is Sukanya Samriddhi halal?** `/instruments/sukanya-samriddhi/` — Looks the same as the PPF page, with nothing about a daughter's savings to see. **Done: a daughter who grows up over 21 squares, 15 to pay in and 21 of interest. About 5 screens. Live since 23 Dec 2026.**
+- [x] **Is digital gold halal?** `/instruments/digital-gold/` — 9 screens, and no drawing of the main idea: is the gold really yours? **Done: a numbered bar in your hand next to an app where no bar has your name. About 5 screens. Live since 23 Dec 2026.**
 
 ### 7. Loans and banking guides (5)
 
