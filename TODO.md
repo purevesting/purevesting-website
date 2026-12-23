@@ -2307,6 +2307,14 @@ decision only he can make.
          open, an issue (and so an email) names the places it could not look
          up.* A red cross: tell the website chat.
       4. The two forms wait for item 46, job 7.
+- [ ] **53. Send the real proof for the new design (added 23 Dec 2026).**
+      You said these exist. The design leaves them out until you send them
+      in the website chat:
+      1. Your YouTube subscribers and Instagram followers, and the date you
+         looked.
+      2. Two or three real comments or messages, with the person's yes to
+         show them, and the name they want shown.
+      3. A bigger photo of you (at least 1000px wide).
 
 ---
 
