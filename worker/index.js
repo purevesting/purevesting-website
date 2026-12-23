@@ -5,7 +5,7 @@
    plain file and never wakes this code, so if this code is broken or not
    set up yet, every page still loads.
 
-   WHAT IT DOES, IN SIX PARTS
+   WHAT IT DOES, IN SEVEN PARTS
      1. POST /api/ask     The Ask form. Checks the visitor is human
                           (Cloudflare Turnstile) and that they wait a minute
                           between questions, saves the question in the
@@ -24,7 +24,9 @@
                           every minute and sends the messages you wrote in
                           notifications.txt. The encryption is in push.js,
                           the message-list reader in schedule.js.
-     6. Everything else under /api/ answers "not found".
+     6. The halal map (step 3.2): /api/place/…, in its own file, places.js:
+                          suggestions, reports, and one email a month.
+     7. Everything else under /api/ answers "not found".
 
    THE THREE SECRETS (set in the Cloudflare dashboard, never in this file):
      RESEND_API_KEY     lets this code send email through Resend
@@ -32,6 +34,8 @@
      EXPORT_KEY         the password for /api/export (at least 16 letters)
    TWO MORE SECRETS FOR NOTIFICATIONS (9 Dec 2026): VAPID_PUBLIC_KEY and
    VAPID_PRIVATE_KEY, made by  node scripts/make-push-keys.js
+   ONE MORE FOR THE MAP (step 3.2): MAP_KEY, the password of the map's
+   3-month check and, later, the autopilot.
    THE DATABASE: DB, a Cloudflare D1 database (worker/schema.sql makes the
    tables). THE AUTOMATIC REPLY: worker/auto-reply.txt — change the words there.
 
@@ -49,6 +53,9 @@ import autoReplyFile from "./auto-reply.txt";
 import { checkSubscription, makeSender } from "./push.js";
 import { sendDueNotifications, pushIsReady, ourKeys } from "./sender.js";
 import notificationsFile from "./notifications.txt";
+
+// The halal map (step 3.2): suggestions, reports, and the monthly email.
+import { handleSuggest, handleReport, handleHidden, handleWork, sendMonthlySummary, cleanUpPlaces } from "./places.js";
 
 
 /* ==========================================================================
@@ -650,6 +657,19 @@ async function handlePushUnsubscribe(request, env) {
    Shows on: nothing a visitor sees. Sends each /api/ address to its part.
    ========================================================================== */
 
+// The small tools of this file that places.js borrows (step 3.2).
+const TOOLS = {
+  answerJson, refuse, cleanText, fromAnotherWebsite, visitorAddress, readJson,
+  isHuman, scramble, takeATurn, giveTheTurnBack, sendEmail, keyIsRight,
+};
+
+// The map's monthly work. Each half in its own step, so a problem in one
+// (or a database made before step 3.2) never stops the other.
+async function mapMonthly(env) {
+  try { await sendMonthlySummary(env, TOOLS); } catch (problem) { console.error("The map's monthly email stopped on a problem"); }
+  try { await cleanUpPlaces(env); } catch (problem) { console.error("The map's clean-up stopped on a problem"); }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -661,9 +681,14 @@ export default {
       if (path === "/api/push/key") return await handlePushKey(request, env);
       if (path === "/api/push/subscribe") return await handlePushSubscribe(request, env);
       if (path === "/api/push/unsubscribe") return await handlePushUnsubscribe(request, env);
+      if (path === "/api/place/suggest") return await handleSuggest(request, env, TOOLS);
+      if (path === "/api/place/report") return await handleReport(request, env, TOOLS);
+      if (path === "/api/place/hidden") return await handleHidden(request, env, TOOLS);
+      if (path === "/api/place/work") return await handleWork(request, env, TOOLS);
     } catch (problem) {
       console.error("The helper stopped on a problem");
       if (path === "/api/ask") return refuse(SAY.failed, 500);
+      if (path.indexOf("/api/place/") === 0) return refuse("Sorry, that did not go through. Please email me at " + OUR_EMAIL + ".", 500);
       if (path.indexOf("/api/push/") === 0) return answerJson({ ok: false }, 500);
       return new Response(null, { status: 500 });
     }
@@ -671,7 +696,7 @@ export default {
   },
 
   // Cloudflare calls this on the schedules in wrangler.jsonc: every minute
-  // for the notification sender, once a month for the clean-up.
+  // for the notification sender, once a month for the clean-up and the map's email.
   async scheduled(controller, env, ctx) {
     if (controller && controller.cron === SEND_CRON) {
       ctx.waitUntil(sendDueNotifications(env, Date.now(), notificationsFile).catch(function (problem) {
@@ -679,6 +704,7 @@ export default {
       }));
     } else {
       ctx.waitUntil(cleanUp(env));
+      ctx.waitUntil(mapMonthly(env));
     }
   },
 };

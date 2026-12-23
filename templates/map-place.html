@@ -12,7 +12,8 @@
 #}
 {% import "templates/map-parts.html" as parts %}
 {{ parts.head(title, description, url, found_iso, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, city_url], [name, url]], pv_answer) }}
-</head>
+{% if hidden and show_the_map %}<meta name="robots" content="noindex">
+{% endif %}</head>
 
 <body>
 
@@ -20,6 +21,28 @@
 <!-- HEADER END -->
 
 <main>
+
+{% if hidden %}
+  <!-- HIDDEN (step 3.2): the "hidden" cell of data/places.csv has words in
+       it, so the page says only this. -->
+  <section class="section" data-place-is-hidden>
+    <div class="wrap place-page">
+      <p class="eyebrow room-link"><a href="{{ city_url }}">{{ city }}</a></p>
+      <h1>{{ name }}</h1>
+      {{ parts.hidden_note() }}
+    </div>
+  </section>
+{% else %}
+{% if map_forms_key %}
+  <!-- HIDDEN BY REPORTS (step 3.2): assets/tools/map-hidden.js shows this
+       instead of the page when 2 people have reported the place. -->
+  <section class="section" id="place-hidden" data-this-place="{{ slug }}" hidden>
+    <div class="wrap place-page">
+      <h1>{{ name }}</h1>
+      {{ parts.hidden_note() }}
+    </div>
+  </section>
+{% endif %}
 
   <section class="section">
     <div class="wrap place-page">
@@ -115,6 +138,8 @@
         <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
 
+      {{ parts.report(slug) }}
+
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
 
@@ -136,6 +161,7 @@
       </details>
     </div>
   </section>
+{% endif %}
 
 </main>
 
@@ -143,7 +169,7 @@
 <!-- FOOTER END -->
 
 <script src="/assets/site.js"></script>
-
+{% if not hidden %}{{ parts.form_scripts() }}{% endif %}
 <!-- BOTTOM BAR START -->
 <!-- BOTTOM BAR END -->
 

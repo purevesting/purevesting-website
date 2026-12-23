@@ -206,8 +206,13 @@ PLACES_BY_CITY = "data/places.csv, by city"     # the same file, one item for ea
 PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "state", "city", "area", "address",
                   "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
                   "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge", "checked_on",
-                  "checked_how", "found_on", "sources"]
+                  "checked_how", "found_on", "sources", "hidden"]
+# THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
+# False: the map pages show a plain link to /ask/ instead. Turn it to True
+# only when the helper is set up (TODO.md, section 0, item 46, job 7).
+MAP_FORMS_ON = False
 PLACES_FIRST_DAY = "2026-12-22"                 # the day the map began (step 3.1)
+PLACE_IS_HIDDEN = "data-place-is-hidden"        # the mark the templates put on a hidden place's page
 PLACE_TYPES = {"cooperative": "Cooperative society", "trust": "Charity trust", "charity": "Charity",
                "company": "Company", "other": "Other"}
 PLACE_ACTIONS = {"save": "Save", "borrow": "Borrow", "give": "Give", "get help": "Get help"}
@@ -383,6 +388,7 @@ def jinja_environment():
         undefined=jinja2.StrictUndefined,          # a name missing in the data is an error, not a blank
         keep_trailing_newline=True,
     )
+    environment.globals["map_forms_key"] = map_forms_key()     # every template may ask "are the forms on?"
     environment.globals["show_the_map"] = SHOW_THE_MAP      # the map's templates ask for it
     return environment, jinja2
 
@@ -658,6 +664,26 @@ def asked_rooms(rows):
 # cell starts a new paragraph. The badge is set by scripts/check_places.py.
 # ==========================================================================
 
+def map_forms_key():
+    """The key of the human check (Cloudflare Turnstile) for the map's two
+    forms: the same one the Ask form has, read from ask/index.html. Empty
+    while the forms are off."""
+    if not MAP_FORMS_ON:
+        return ""
+    ask_page, _ = read_page(SITE / "ask/index.html")
+    found = re.search(r'data-turnstile-key="([^"]+)"', ask_page)
+    if not found or "PASTE" in found.group(1):
+        problems.append("MAP_FORMS_ON is True, but the Turnstile site key is not in ask/index.html yet "
+                        "(TODO.md, item 46). Without it the forms cannot work.")
+        return ""
+    privacy_page, _ = read_page(SITE / "privacy/index.html")
+    if 'id="map-forms"' not in re.sub(r"<!--.*?-->", "", privacy_page, flags=re.S):
+        problems.append('MAP_FORMS_ON is True, but the card "The map\'s forms" on privacy/index.html is still '
+                        "inside comment marks. Take the two marks away first.")
+        return ""
+    return found.group(1)
+
+
 def split_cell(text, mark="|"):
     """"one | two" -> ["one", "two"]."""
     return [part.strip() for part in text.split(mark) if part.strip()]
@@ -775,6 +801,8 @@ def read_places():
         other_name = row["official_name"] if row["official_name"] != row["name"] else ""
         places.append({
             "slug": row["slug"], "url": f"/map/place/{row['slug']}/", "name": row["name"],
+            # Anything written in "hidden" takes the place off the map (step 3.2).
+            "hidden": bool(row["hidden"]),
             "official_name": row["official_name"] or row["name"], "kind": PLACE_TYPES[row["type"]],
             "cooperative": cooperative,
             "actions": [PLACE_ACTIONS[action] for action in PLACE_ACTIONS if action in actions],
@@ -821,17 +849,20 @@ def count_places(places):
 
 
 def read_place_cities():
-    """One item for each city in data/places.csv, with its places."""
+    """One item for each city in data/places.csv, with the places it shows
+    (a hidden place is left out; its city keeps its page)."""
     groups = {}
     for place in read_places():
         groups.setdefault((place["state"], place["city"]), []).append(place)
     cities = []
-    for (state, city), places in sorted(groups.items()):
+    for (state, city), all_places in sorted(groups.items()):
+        places = [place for place in all_places if not place["hidden"]]
         cities.append({
             "state": state, "city": city, "state_slug": make_slug(state), "city_slug": make_slug(city),
-            "url": places[0]["city_url"], "places": places, "counts": count_places(places),
+            "url": all_places[0]["city_url"], "places": places, "counts": count_places(places),
+            "first_day": min(place["found_iso"] for place in all_places),
             "action_keys": [key for key in PLACE_FILTERS if any(key in place["action_keys"] for place in places)],
-            "changed_iso": max(place["changed_iso"] for place in places),
+            "changed_iso": max(place["changed_iso"] for place in all_places),
             "pv_answer": {"q": f"Halal money places in {city}", "a": count_places(places)["all"] + " listed", "sign": "none",
                           "room": "save", "words": [city.lower(), state.lower(), "near me", "halal map"]},
         })
@@ -840,7 +871,9 @@ def read_place_cities():
 
 def map_states(cities):
     """What /map/ needs on top of its cities: every state with its square
-    (step 3.3), the counts, and the day of the newest look in the registers."""
+    (step 3.3), the counts, and the day of the newest look in the registers.
+    A city whose places are all hidden is not on the map."""
+    cities = [city for city in cities if city["places"]]
     places = [place for city in cities for place in city["places"]]
     checked_days = [place["checked_iso"] for place in places if place["checked_iso"]]
     newest = max(checked_days) if checked_days else ""
@@ -1245,8 +1278,8 @@ def work_out_answers(new_pages):
         if rel_path.startswith("map/") and not SHOW_THE_MAP:
             continue                       # the map is hidden for now
         found = read_answer_block(rel_path, new_pages[rel_path])
-        if not found:
-            continue
+        if not found or PLACE_IS_HIDDEN in new_pages[rel_path]:
+            continue                       # a hidden place is in no answer (step 3.2)
         for placeholder, value in numbers.items():
             found["a"] = found["a"].replace(placeholder, value)
         if "{" in found["a"] or "}" in found["a"]:

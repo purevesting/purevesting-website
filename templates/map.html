@@ -28,7 +28,7 @@
       <h1>The halal map of <span class="word-green">India</span></h1>
 
       <!-- THE ANSWER: how many places, and when we last looked. -->
-      <p class="standfirst">{{ counts.all }} in {{ city_count }}.{% if newest_iso %} Last looked up <time datetime="{{ newest_iso }}">{{ newest_text }}</time>.{% endif %}</p>
+      <p class="standfirst"><span data-count="all">{{ counts.all }}</span> in <span data-city-count>{{ city_count }}</span>.{% if newest_iso %} Last looked up <time datetime="{{ newest_iso }}">{{ newest_text }}</time>.{% endif %}</p>
 
       <!-- INDIA AS SQUARES: the city box, the chips, one square for each
            state, and every state A to Z (templates/map-squares.html). -->
@@ -53,14 +53,16 @@
       <div class="card map-badges">
         <h2>How we check a place</h2>
         <dl>
-          <dt><span class="chip chip-registered">Registered · checked online</span> <span class="meta">{{ badge_counts.registered }} now</span></dt>
+          <dt><span class="chip chip-registered">Registered · checked online</span> <span class="meta"><span data-badge-count="registered">{{ badge_counts.registered }}</span> now</span></dt>
           <dd>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</dd>
-          <dt><span class="chip chip-visited">Visited by Moin</span> <span class="meta">{{ badge_counts.visited }} now</span></dt>
+          <dt><span class="chip chip-visited">Visited by Moin</span> <span class="meta"><span data-badge-count="visited">{{ badge_counts.visited }}</span> now</span></dt>
           <dd>I went there myself.</dd>
-          <dt><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">{{ badge_counts.listed }} now</span></dt>
+          <dt><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta"><span data-badge-count="listed">{{ badge_counts.listed }}</span> now</span></dt>
           <dd>We found it on the web, but no official list we can open shows it yet. These cards are grey, with a dashed edge.</dd>
         </dl>
       </div>
+
+      {{ parts.suggest() }}
 
       <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
       <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
@@ -76,7 +78,7 @@
 <script src="/assets/tools/map-filter.js"></script>
 <script src="/assets/calc/map.js"></script>
 <script src="/assets/tools/map-page.js"></script>
-
+{{ parts.form_scripts() }}
 <!-- BOTTOM BAR START -->
 <!-- BOTTOM BAR END -->
 

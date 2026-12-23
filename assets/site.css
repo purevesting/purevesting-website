@@ -7873,6 +7873,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
    made by the page maker from templates/map*.html.
      1. The filter chips   2. The grid of cards   3. The place cards
      4. The badges         5. A place's own page
+     6. "Suggest a place" and "Report a problem" (step 3.2)
    Green is not used for a badge: on this site green means "Halal", and a
    badge only says what a public register shows.
    ========================================================================== */
@@ -8012,6 +8013,15 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .place-page .fact-list { max-width: 44rem; }
 .place-page .fact-list > div { background: var(--white); }
 .place-page .fact-list dd { overflow-wrap: anywhere; }
+
+/* 6. THE TWO FORMS: "Suggest a place" (/map/, city pages) and "Report a
+   problem" (place pages). While they are off, only a heading and a link show. */
+.map-form { max-width: 38rem; margin: var(--space-6) 0; }
+.map-form h2 { margin: 0 0 var(--space-2); font-size: 1.4rem; }
+.map-form .place-more { margin: 0; }
+.map-form form[hidden], .map-form-link[hidden] { display: none; }
+.map-form .form-stack { margin-bottom: 0; }
+.map-form .pick span { white-space: normal; }
 
 @media (min-width: 46em) {
   .place-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

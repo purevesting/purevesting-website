@@ -506,12 +506,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       `scripts/build_site.py`, `assets/site.css` (comments), README.md
       ("How the full plan works"), this file. What is left for MAS: section
       0, item 45, part G.
-- [x] **2.6 Check-up page — DROPPED by MAS on 23 Dec 2026.** The Riba Check
-      (/riba-check/, ₹49, live) took its place. Never build /check-up/ or
-      mention a "check-up" on the site. The old branch
-      claude/tender-archimedes-t2yoc9 is abandoned: do not merge it. The two
-      "call" blocks it waited for (debt planner, zakat calculator) were
-      removed from the pages.
+- [ ] **2.6 Check-up page**
 - [x] **2.7 Ask with automatic reply** — done 8 Dec 2026, on branch
       claude/quirky-wozniak-qyghc6 (the branch this session was given).
       **Not live yet:** it goes live when MAS says "go live", and it
@@ -578,9 +573,26 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       sideways scrolling at 360, 390 and 1280 px, on /how-we-work/ and on
       /about/ with the new part switched on (tried on a scratch copy);
       /how-we-work/ is 2.3 screens of a 360 × 800 phone without the footer
-      (3.5 with it); every tap area is 44 px or more. **Phase 2 finished on 23 December 2026.**
-      (MAS dropped step 2.6, the check-up page: the Riba Check replaced
-      it.) What is left for MAS: section 0, item 47.
+      (3.5 with it); every tap area is 44 px or more. **Phase 2 is NOT
+      finished.** The brief for this step said to write "Phase 2 finished
+      on …", but step 2.6 (the check-up page, built on branch
+      claude/tender-archimedes-t2yoc9, not on main) is still open. Step 2.7
+      has since gone live on main. When 2.6 is done, write "Phase 2
+      finished on [that date]" here. What is left for MAS: section 0,
+      item 47.
+
+- [x] **3.2 Visitors help keep the map right** — done 23 Dec 2026, on
+      branch claude/exciting-hamilton-kl4f46, live since 23 Dec 2026, with the two
+      forms HIDDEN until the setup is done (section 0, item 46, job 7).
+      Until then a link to /ask/ stands in their place. **Built:** "Suggest
+      a place" (/map/ and the city pages) and "Report a problem" (every
+      place page); 2 reports hide a place at once; the column `hidden` in
+      `data/places.csv` hides one for good; the 3-month check on a GitHub
+      timer (`.github/workflows/check-places.yml`); the monthly email; the
+      words for /privacy/ (they wait with the forms). **Not built:** the
+      autopilot (step 1.6). Until then the research of suggestions is a
+      repeating job (section 0b, "Every month"). README.md, "Suggestions, reports
+      and hidden places".
 
 - [x] **Extra, 9 Dec 2026: install popup and notifications** — done 9 Dec
       2026, on branch claude/pwa-install-notifications-qbiglk (not merged:
@@ -641,7 +653,10 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, step 3.4 of the plan above: the three
+Last updated: 23 December 2026, step 3.2 of the plan above: the map's two
+forms (hidden until item 46, job 7), hidden places and the 3-month check
+(what is left for MAS: section 0, items 46 and 52). Before that, the same
+day, step 3.4 of the plan above: the three
 answer pages /halal-bank-india/, /save/how-a-cooperative-works/ and
 /is-it-registered/ (what is left for MAS: section 0, item 51). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
 /how-we-work/, "My own road" built (switched off) on /about/, and "How we
@@ -1129,10 +1144,10 @@ decision only he can make.
       (l) The words of the six questions and answers, of "Read more" and
       of the helper lines without visitor words in the rules are mine,
       made from the rules (no rulings in them).
-- [ ] **35. Two things waiting (added 21 Nov, step 1.2).** (a) **REMOVED 23 Dec 2026: the check-up was dropped and the block is gone.** ~~The
+- [ ] **35. Two things waiting (added 21 Nov, step 1.2).** (a) The
       "check it with me on a call" block is in the page, inside comment
       marks: remove them only when the zakat check-up is live and the
-      lawyer has said yes.~~ (b) ~~Step 1.3: "Interest to give away", under
+      lawyer has said yes. (b) ~~Step 1.3: "Interest to give away", under
       "What next", goes to /tools/ until the interest page exists.~~ DONE
       in step 1.3: it goes to /interest-to-give-away/.
 - [ ] **36. The links page: put it to work (added 26 Nov, links page).**
@@ -1644,7 +1659,7 @@ decision only he can make.
       (sachet.rbi.org.in and cms.rbi.org.in). Both addresses are written
       exactly as RBI's own pages give them.
       **C. Two things to decide.**
-      1. **REMOVED 23 Dec 2026 (the check-up was dropped; the block is gone from the page).** ~~**The "go through it with me on a call" block** on the planner is
+      1. **The "go through it with me on a call" block** on the planner is
          switched off, inside comment marks, until the check-up page is
          live. Easiest: ask the website chat "switch on the call block".
          By hand: on github.com open **debt-planner/index.html** → the
@@ -1652,7 +1667,7 @@ decision only he can make.
          line and, a few lines below, the line that says only `-->` → in
          the block, change the button's address `/ask/` to the check-up
          page's address → **Commit changes**. "A family that has already
-         missed payments never pays for a check-up." stays in the block.~~
+         missed payments never pays for a check-up." stays in the block.
       2. **/your-rights/ is not on /learn/.** It is in the "Loans & riba"
          list of the menu, on /riba/ and linked from the planner's "What
          next". Say if you want a card on /learn/ too.
@@ -1817,7 +1832,7 @@ decision only he can make.
       advertised", explains each word. It needs item 46 done (the helper).
 
 - [ ] **46. Step 2.7: set up the helper, then test it (added 8 Dec,
-      step 2.7).** Six jobs only you can do, in this order. Each says what
+      step 2.7).** Seven jobs only you can do, in this order (job 7 is for the map, step 3.2). Each says what
       you should see when it worked. Cloudflare and Resend sometimes rename
       their menus: if a word below is not there, look for the word in
       brackets or one that looks the same. **Until you finish them, nothing
@@ -1945,6 +1960,43 @@ decision only he can make.
          agreed, notified, replied.* Save it and open it in Google Sheets
          or Excel. Add `&table=counts` to the end to see the counts. *With
          a wrong key you see only "Not found".*
+      **7. Switch on the map's two forms (step 3.2, added 23 Dec).** Do this
+      after jobs 1 to 6 work. Until then a link to /ask/ stands in
+      their place, and nothing is broken.
+      1. **Three new tables.** Cloudflare → **Storage & databases** → **D1
+         SQL database** → **purevesting-helper** → **Console**. On github.com
+         open `worker/schema.sql`, press **Copy raw file**, paste it into the
+         Console and press **Execute**. It is safe to run again: nothing is
+         lost. *Under **Tables** you now also see `place_suggestions`,
+         `place_reports` and `place_news`.*
+      2. **One more password, `MAP_KEY`.** Make up a new long one: at least
+         16 letters and numbers, not the same as `EXPORT_KEY`. In Cloudflare:
+         **Workers & Pages** → **purevesting-website** → **Settings** →
+         **Variables and Secrets** → **Add** → Type **Secret**, name
+         `MAP_KEY`, your password → **Deploy**.
+      3. **The same password on GitHub,** so the 3-month check can put its
+         news in your monthly email. On github.com open
+         **purevesting-website** → **Settings** → **Secrets and variables** →
+         **Actions** → **New repository secret**. Name `MAP_KEY`, the same
+         password → **Add secret**. (Never send it to the chat.)
+      4. Tell the website chat: **"switch the map's forms on"**. The chat
+         sets `MAP_FORMS_ON = True` in `scripts/build_site.py`, takes away
+         the two comment marks around "The map's forms" on
+         `privacy/index.html`, changes that page's two dates, runs the page
+         maker and the tests, and waits for your "go live".
+      5. **Test "Suggest a place".** On your phone open purevesting.com/map/,
+         scroll to "Know a place we missed?", fill it in with a made-up
+         place and tap **Suggest this place**. *You see "Sent. I check every
+         place before it goes on the map."* In Cloudflare, **Console**, run
+         `SELECT * FROM place_suggestions;` *You see your test.*
+      6. **Test "Report a problem".** Open any place page, scroll to "Is
+         something wrong here?", tap a reason, tap **Send report**. *You see
+         "Sent. Thank you."* The place is still on the map: one report is
+         not enough. Now do the same from a second internet: a friend's
+         phone, or your phone on mobile data if the first was on Wi-Fi. *An
+         email "[Map] Hidden: …" comes to salam@, and the place is gone from
+         /map/.*
+      7. **Show the place again:** README.md, "A place that is hidden".
       **A. Check these.** (a) Open any page with the internet off: pages
       still open (the helper is only for `/api/`). (b) Open /asked/: you
       see the two example questions, grouped under "Save & bank" and "Zakat
@@ -2065,9 +2117,10 @@ decision only he can make.
          Delete the line that starts `<!-- MAS: remove the comment marks
          when you have checked` and the line `-->` under the card. Change
          `"dateModified"` and the sitemap date.
-      **D. What I decided. Say if you want any the other way.** (a) **Phase 2 is
-      finished (23 Dec 2026):** step 2.6 (the check-up page) was dropped by you, and step 2.7
-      is live. (b) The page ends with the
+      **D. What I decided. Say if you want any the other way.** (a) **I did
+      not write "Phase 2 finished".** Step 2.6 (the check-up page) is built
+      on another branch and is not live. Step 2.7 is not built. When both
+      are done, say so, and I write it. (b) The page ends with the
       "Is it really us?" tile and the Ask line, and no Join line, because it
       is not an article. (c) "My own road" is a blue band under the first
       part, so the page keeps its rhythm (cream, blue, cream, blue, cream).
@@ -2241,6 +2294,20 @@ decision only he can make.
       2. Tap **Call 1930 now**: your phone should show 1930, ready to
          dial. Do not press call.
 
+- [ ] **52. Step 3.2: look at the map's two new links, and run the check once
+      (added 23 Dec).**
+      1. On your phone open purevesting.com/map/ and scroll to "Know a place
+         we missed?". Tap **Tell me about it**: /ask/ opens.
+      2. Open one place, scroll to "Is something wrong here?" and tap **Tell
+         me what is wrong**: /ask/ opens.
+      3. Run the 3-month check once by hand, because it has never run on
+         GitHub: github.com → **purevesting-website** → **Actions** → **The
+         halal map's 3-month check** → **Run workflow** → **Run workflow**.
+         *After about 3 minutes you see a green tick. If a list did not
+         open, an issue (and so an email) names the places it could not look
+         up.* A red cross: tell the website chat.
+      4. The two forms wait for item 46, job 7.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2360,6 +2427,15 @@ Each one says what to send or change, and where.
 
 ### By itself — nothing to do
 
+- [ ] **The halal map's 3-month check: automatic (since step 3.2).** GitHub
+      runs `.github/workflows/check-places.yml` on 5 January, April, July
+      and October. It looks every place up again and hides a place that has
+      left its official list. If something changed, or a list did not open,
+      it opens an issue on GitHub, and you get an email. It never adds a
+      place and never shows a hidden one again. **Only if** the issue "The
+      map's 3-month check did not run" appears: ask the website chat to fix
+      it. By hand: "run the places check".
+
 - [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
       after Eid — automatic (since step 1.4; MAS: "I don't want to come
       again").** GitHub runs `.github/workflows/season-switch.yml` every
@@ -2401,6 +2477,19 @@ Each one says what to send or change, and where.
       updates itself". First run: see section 0, item 32.
 
 ### Every month
+
+- [ ] **The halal map: look into the suggestions and the reports (since step
+      3.2; starts when the forms are on).** The email "[Map] Last month on
+      the halal map" comes on the 1st. If it has a new suggestion or a
+      hidden place: in Cloudflare → **D1** → **purevesting-helper** →
+      **Console**, run
+      `SELECT id, name, city, contact, reg_no FROM place_suggestions WHERE done = 0;`
+      Send the rows to the website chat: "research these places". The chat
+      checks each one, puts the good ones on a branch, and waits for your
+      "go live". Then mark them as done:
+      `UPDATE place_suggestions SET done = 1 WHERE id IN (1, 2);` with the
+      ids you sent. A hidden place: README.md, "A place that is hidden".
+      Once the autopilot exists (step 1.6), it does this job.
 
 - [ ] **Write next month's notifications (since 9 Dec 2026).** MAS does
       not write them: ask the chat ("write next month's notifications") and
@@ -2546,11 +2635,6 @@ Each one says what to send or change, and where.
       in .assetsignore.
 
 ### Every quarter
-
-- [ ] **The halal map's check (since step 3.1).** Run
-      `python3 scripts/check_places.py`, then `python3 scripts/build_site.py`
-      (or tell the website chat: "run the places check"). It looks every
-      place up again and prints which official lists opened.
 
 - [ ] **The missing list** (since step 3.3). Look again for the six things in
       `data/missing.csv`: open each source, search the web once, and change

@@ -31,6 +31,9 @@
   "assets": {
     // The whole folder is the site. What stays off it is listed in .assetsignore.
     "directory": ".",
+    // The name the helper uses to look at the site's own files (step 3.2: it
+    // checks that a reported place really has a page).
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     // ONLY these addresses wake the helper. Everything else is a plain file.
     "run_worker_first": ["/api/*"]

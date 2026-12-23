@@ -67,7 +67,7 @@
                 <h3><a class="map-city" href="{{ city.url }}">{{ city.city }}</a></h3>
                 <ul>
                   {% for place in city.places %}
-                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }} · {{ place.badge | replace(" ·", ",") }}</span></li>
+                  <li data-do="{{ place.action_keys | join(' ') }}" data-badge="{{ place.badge_key }}" data-place="{{ place.slug }}"><a href="{{ place.url }}">{{ place.name }}</a><span class="state-place-kind">{{ place.kind }} · {{ place.badge | replace(" ·", ",") }}</span></li>
                   {% endfor %}
                 </ul>
               </div>
