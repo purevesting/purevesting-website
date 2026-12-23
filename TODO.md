@@ -581,19 +581,18 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       finished on [that date]" here. What is left for MAS: section 0,
       item 47.
 
-- [ ] **3.2 Visitors help keep the map right** — STARTED 22 Dec 2026, on
-      branch claude/exciting-hamilton-kl4f46, NOT finished, not live.
-      **Built and tested:** the helper's half (`worker/places.js`):
-      saving suggestions and reports, hiding a place after 2 reports with
-      an email to salam@, and the monthly email. **Not built:** the two
-      forms on the pages, hiding on the pages, the 3-month re-check, the
-      autopilot, the words on /privacy/. Why: step 3.1 (the map, its
-      places sheet and check_places.py) was not on GitHub yet, and no
-      autopilot (step 1.6) exists in this repo. **Before the forms can
-      work, MAS must:** finish item 46 (Turnstile and Resend: the live
-      helper still answers "not working right now"), paste
-      `worker/schema.sql` into the database again, and add the secret
-      `MAP_KEY`. The exact clicks come when the step is finished.
+- [x] **3.2 Visitors help keep the map right** — done 23 Dec 2026, on
+      branch claude/exciting-hamilton-kl4f46, live since 23 Dec 2026, with the two
+      forms HIDDEN until the setup is done (section 0, item 46, job 7).
+      Until then a link to /ask/ stands in their place. **Built:** "Suggest
+      a place" (/map/ and the city pages) and "Report a problem" (every
+      place page); 2 reports hide a place at once; the column `hidden` in
+      `data/places.csv` hides one for good; the 3-month check on a GitHub
+      timer (`.github/workflows/check-places.yml`); the monthly email; the
+      words for /privacy/ (they wait with the forms). **Not built:** the
+      autopilot (step 1.6). Until then the research of suggestions is a
+      repeating job (section 0b, "Every month"). README.md, "Suggestions, reports
+      and hidden places".
 
 - [x] **Extra, 9 Dec 2026: install popup and notifications** — done 9 Dec
       2026, on branch claude/pwa-install-notifications-qbiglk (not merged:
@@ -628,6 +627,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       all five places are "Listed · not checked yet", so Telangana has a
       dashed edge. Open points: section 0, item 50.
 
+- [x] **3.4 Three answer pages that make the map safe to use** — done 22
+      Dec 2026, on branch claude/serene-maxwell-qy44hv (the branch this
+      session was given), live since 23 Dec 2026. New: /halal-bank-india/
+      ("No. Not yet."), /save/how-a-cooperative-works/ (a drawing, five
+      questions, two views on the service charge) and /is-it-registered/
+      (seven warning signs, how to check, 1930 if you already paid). All
+      three are in the search box, on /save/ and in the Save & bank menu
+      list, with a link picture each. Every place page has "Before you
+      join": two tiles, to how a cooperative works and to "Is it real?"
+      (`templates/map-place.html`). The links to /map/ and /map/missing/
+      are switched off while the map is hidden: they wait in "Show the
+      map", section 0a, step 6. What is left for MAS: section 0, item 51.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -641,7 +653,12 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 8 December 2026, step 2.8 of the plan above: the trust page
+Last updated: 23 December 2026, step 3.2 of the plan above: the map's two
+forms (hidden until item 46, job 7), hidden places and the 3-month check
+(what is left for MAS: section 0, items 46 and 52). Before that, the same
+day, step 3.4 of the plan above: the three
+answer pages /halal-bank-india/, /save/how-a-cooperative-works/ and
+/is-it-registered/ (what is left for MAS: section 0, item 51). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
 /how-we-work/, "My own road" built (switched off) on /about/, and "How we
 work" in every footer (what is left for MAS: section 0, item 47). Before that, 8 December 2026, an extra step after 2.5: the Riba Check
 result page at /result/ (not live until MAS says "go live"), with its sums
@@ -1815,7 +1832,7 @@ decision only he can make.
       advertised", explains each word. It needs item 46 done (the helper).
 
 - [ ] **46. Step 2.7: set up the helper, then test it (added 8 Dec,
-      step 2.7).** Six jobs only you can do, in this order. Each says what
+      step 2.7).** Seven jobs only you can do, in this order (job 7 is for the map, step 3.2). Each says what
       you should see when it worked. Cloudflare and Resend sometimes rename
       their menus: if a word below is not there, look for the word in
       brackets or one that looks the same. **Until you finish them, nothing
@@ -1943,6 +1960,43 @@ decision only he can make.
          agreed, notified, replied.* Save it and open it in Google Sheets
          or Excel. Add `&table=counts` to the end to see the counts. *With
          a wrong key you see only "Not found".*
+      **7. Switch on the map's two forms (step 3.2, added 23 Dec).** Do this
+      after jobs 1 to 6 work. Until then a link to /ask/ stands in
+      their place, and nothing is broken.
+      1. **Three new tables.** Cloudflare → **Storage & databases** → **D1
+         SQL database** → **purevesting-helper** → **Console**. On github.com
+         open `worker/schema.sql`, press **Copy raw file**, paste it into the
+         Console and press **Execute**. It is safe to run again: nothing is
+         lost. *Under **Tables** you now also see `place_suggestions`,
+         `place_reports` and `place_news`.*
+      2. **One more password, `MAP_KEY`.** Make up a new long one: at least
+         16 letters and numbers, not the same as `EXPORT_KEY`. In Cloudflare:
+         **Workers & Pages** → **purevesting-website** → **Settings** →
+         **Variables and Secrets** → **Add** → Type **Secret**, name
+         `MAP_KEY`, your password → **Deploy**.
+      3. **The same password on GitHub,** so the 3-month check can put its
+         news in your monthly email. On github.com open
+         **purevesting-website** → **Settings** → **Secrets and variables** →
+         **Actions** → **New repository secret**. Name `MAP_KEY`, the same
+         password → **Add secret**. (Never send it to the chat.)
+      4. Tell the website chat: **"switch the map's forms on"**. The chat
+         sets `MAP_FORMS_ON = True` in `scripts/build_site.py`, takes away
+         the two comment marks around "The map's forms" on
+         `privacy/index.html`, changes that page's two dates, runs the page
+         maker and the tests, and waits for your "go live".
+      5. **Test "Suggest a place".** On your phone open purevesting.com/map/,
+         scroll to "Know a place we missed?", fill it in with a made-up
+         place and tap **Suggest this place**. *You see "Sent. I check every
+         place before it goes on the map."* In Cloudflare, **Console**, run
+         `SELECT * FROM place_suggestions;` *You see your test.*
+      6. **Test "Report a problem".** Open any place page, scroll to "Is
+         something wrong here?", tap a reason, tap **Send report**. *You see
+         "Sent. Thank you."* The place is still on the map: one report is
+         not enough. Now do the same from a second internet: a friend's
+         phone, or your phone on mobile data if the first was on Wi-Fi. *An
+         email "[Map] Hidden: …" comes to salam@, and the place is gone from
+         /map/.*
+      7. **Show the place again:** README.md, "A place that is hidden".
       **A. Check these.** (a) Open any page with the internet off: pages
       still open (the helper is only for `/api/`). (b) Open /asked/: you
       see the two example questions, grouped under "Save & bank" and "Zakat
@@ -2230,6 +2284,30 @@ decision only he can make.
       written by others and on my own search, because no official list
       exists. That is why they say "We searched and found…".
 
+- [ ] **51. Step 3.4: test three links on your phone (added 22 Dec, step
+      3.4).**
+      1. On /is-it-registered/, tap these three and see that each opens
+         (they did not answer the website chat's computer): **National
+         Cooperative Database** (cooperatives.gov.in), **RBI's Sachet
+         website** (sachet.rbi.org.in) and **Open the website**
+         (cybercrime.gov.in). Tell the chat if one does not.
+      2. Tap **Call 1930 now**: your phone should show 1930, ready to
+         dial. Do not press call.
+
+- [ ] **52. Step 3.2: look at the map's two new links, and run the check once
+      (added 23 Dec).**
+      1. On your phone open purevesting.com/map/ and scroll to "Know a place
+         we missed?". Tap **Tell me about it**: /ask/ opens.
+      2. Open one place, scroll to "Is something wrong here?" and tap **Tell
+         me what is wrong**: /ask/ opens.
+      3. Run the 3-month check once by hand, because it has never run on
+         GitHub: github.com → **purevesting-website** → **Actions** → **The
+         halal map's 3-month check** → **Run workflow** → **Run workflow**.
+         *After about 3 minutes you see a green tick. If a list did not
+         open, an issue (and so an email) names the places it could not look
+         up.* A red cross: tell the website chat.
+      4. The two forms wait for item 46, job 7.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2258,7 +2336,8 @@ Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
 ```
 
 **3. The two tiles.** The same tile goes on two pages. On
-`save/index.html`: right after the tile "Is digital gold halal?". On
+`save/index.html`: the last tile, right after "How does an interest-free
+cooperative work?". On
 `tools/index.html`: right before the tile "Purevesting on my phone".
 
 ```html
@@ -2272,13 +2351,13 @@ Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
 
 **4. Google's list on the same two pages** (the block near the top with
 `"@type": "ListItem"`). Add this item. On `save/index.html` it is the last
-one, position 7. On `tools/index.html` it is position 9, before "Install the
+one, position 10. On `tools/index.html` it is position 9, before "Install the
 app", which becomes 10. Put a comma between two items.
 
 ```json
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 10,
             "name": "The halal map of India",
             "url": "https://purevesting.com/map/"
           }
@@ -2299,7 +2378,41 @@ one (v9 becomes v10). Under the line that starts `var DEBT_URL`, add
 In the last test of `tests/sw-push.test.js`, change `v9` to the new number
 (two places).
 
-**6. Finish.** Run `python3 scripts/build_site.py`, then
+**6. The three safety pages (step 3.4).** Their links to the map are kept
+here, not in the pages. Add all three:
+
+(a) `halal-bank-india/index.html`, "What exists instead": on the card
+"Interest-free cooperatives", change the address
+`/save/how-a-cooperative-works/` to `/map/`.
+
+(b) The same page: right under the comment "WHAT IS STILL MISSING", add:
+
+```html
+      <a class="tile next-tool" href="/map/missing/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M12 8v4.5M12 16h.01"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">What is still missing in India?</span>
+          <span class="tile-name">The halal options that do not exist yet</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+(c) `save/how-a-cooperative-works/index.html`, near the end: right above the
+tile "Is it real? Check in three minutes", add:
+
+```html
+      <a class="tile next-tool" href="/map/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">Find one near you</span>
+          <span class="tile-name">The halal map: save, borrow, give</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+**7. Finish.** Run `python3 scripts/build_site.py`, then
 `node --test tests/`, then `python3 scripts/check_site.py`. The tests know
 the switch: no other test needs a change. Then take "Hidden for now" out of
 README.md (two places; the `sw.js` row there also gets the new version
@@ -2313,6 +2426,15 @@ Jobs that never finish, because the data or the videos keep changing.
 Each one says what to send or change, and where.
 
 ### By itself — nothing to do
+
+- [ ] **The halal map's 3-month check: automatic (since step 3.2).** GitHub
+      runs `.github/workflows/check-places.yml` on 5 January, April, July
+      and October. It looks every place up again and hides a place that has
+      left its official list. If something changed, or a list did not open,
+      it opens an issue on GitHub, and you get an email. It never adds a
+      place and never shows a hidden one again. **Only if** the issue "The
+      map's 3-month check did not run" appears: ask the website chat to fix
+      it. By hand: "run the places check".
 
 - [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
       after Eid — automatic (since step 1.4; MAS: "I don't want to come
@@ -2355,6 +2477,19 @@ Each one says what to send or change, and where.
       updates itself". First run: see section 0, item 32.
 
 ### Every month
+
+- [ ] **The halal map: look into the suggestions and the reports (since step
+      3.2; starts when the forms are on).** The email "[Map] Last month on
+      the halal map" comes on the 1st. If it has a new suggestion or a
+      hidden place: in Cloudflare → **D1** → **purevesting-helper** →
+      **Console**, run
+      `SELECT id, name, city, contact, reg_no FROM place_suggestions WHERE done = 0;`
+      Send the rows to the website chat: "research these places". The chat
+      checks each one, puts the good ones on a branch, and waits for your
+      "go live". Then mark them as done:
+      `UPDATE place_suggestions SET done = 1 WHERE id IN (1, 2);` with the
+      ids you sent. A hidden place: README.md, "A place that is hidden".
+      Once the autopilot exists (step 1.6), it does this job.
 
 - [ ] **Write next month's notifications (since 9 Dec 2026).** MAS does
       not write them: ask the chat ("write next month's notifications") and
@@ -2501,11 +2636,6 @@ Each one says what to send or change, and where.
 
 ### Every quarter
 
-- [ ] **The halal map's check (since step 3.1).** Run
-      `python3 scripts/check_places.py`, then `python3 scripts/build_site.py`
-      (or tell the website chat: "run the places check"). It looks every
-      place up again and prints which official lists opened.
-
 - [ ] **The missing list** (since step 3.3). Look again for the six things in
       `data/missing.csv`: open each source, search the web once, and change
       `checked_on`. If one now exists, delete its line and tell people on
@@ -2556,6 +2686,12 @@ Each one says what to send or change, and where.
 
 ### Every few months
 
+- [ ] **The three safety pages (since step 3.4).** Search for anything new
+      from RBI, Parliament or the government on interest-free or Islamic
+      banking. If there is, /halal-bank-india/ changes the same day; if
+      not, only its "as of" date changes. Then open every link on
+      /is-it-registered/ and in the Sources of all three pages, and check
+      that the helpline is still 1930. Tell the website chat what changed.
 - [ ] **The Riba Check's other typical rates (since 8 Dec 2026).** Once or
       twice a year, look at the rest of the list in
       `assets/calc/riba-settings.js`: the loan rates (home, personal, car or

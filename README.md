@@ -302,6 +302,9 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked; where this money goes (the two views); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". It only does arithmetic and never says to stop paying a loan. A "go through it with me on a call" block waits inside comment marks until the check-up page is live. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first (what an agent may and may not do), then one card per rule: ✓ what an agent may do, ✗ what an agent may not, "If a rule is broken" (the lender's complaint desk first, then RBI's complaint system), loan apps, and "Nobody can waive your loan for a fee". Every rule says which lenders it covers and carries RBI's source and date; "In force now" or "Starts 1 Jan 2027" is written on it. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Everything in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
+| `halal-bank-india/` | "Is there a halal bank in India?" — "No. Not yet." first, then why, in one short card (RBI's rule on interest, the law, RBI's 2017 decision), then "What exists instead": a current account (explained lower on the page), interest-free cooperatives, Shariah-screened funds. A tile to /map/missing/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
+| `save/how-a-cooperative-works/` | "How does an interest-free cooperative work?" — what it is and is not, side by side; the drawing (members pay in, one shared pool, a member borrows); five questions to ask before joining; the two views on the service charge, each with the ruling's own words. A tile to /map/ is added when MAS says "show the map" (TODO.md, section 0a). Since 22 Dec 2026 (step 3.4). |
+| `is-it-registered/` | "Is this "halal" scheme real?" — seven warning signs, three steps to check, four cards with the official search pages (SEBI, RBI, the registrars of cooperatives), and "If you already paid" (1930 and cybercrime.gov.in). No real case is told on it. How the three are kept right: "How the three safety pages are kept right", below. All three are in the Save & bank menu list, on /save/ and in the search box. Since 22 Dec 2026 (step 3.4). |
 | `map/missing/` | "What does not exist in India yet" (step 3.3, 22 Dec 2026): one card each for an Islamic bank, a halal home loan, takaful, a Shariah pension, a Shariah debt fund and a halal credit card. Each says what is true today, with its source and the day it was checked, what people do meanwhile, and has a "Tell me when it exists" button to /join/. Made by the page maker from `data/missing.csv`. See "India as squares, and the missing list". |
 | `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A deep green top with the question, the gold button and an example report; four parts of the report as they look in it; a picture of the PDF; how it works; short answers; a last box. The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the riba they pay and receive, the total, EMI pressure, five areas with a light each, "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
@@ -319,7 +322,7 @@ purevesting.com/ask/.
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. `riba-settings.js`: **the one file of the Riba Check's rates and limits**, the plan link and the coupon: the file you edit. `riba-check.js`: the Riba Check's sums (reads the link, works out the riba paid and received, EMI pressure, the five areas, the saving and the steps). Both since the Riba Check (8 Dec 2026). `map.js`: the map's rules, no money in it (which colour a square gets, which cities match what is typed). Since step 3.3. |
-| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-filter.js`: keeps your chip from /map/ to a city (step 3.1). `map-page.js`: the squares, the city box and the opened state on /map/ (step 3.3). |
+| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-filter.js`: keeps your chip from /map/ to a city (step 3.1). `map-page.js`: the squares, the city box and the opened state on /map/ (step 3.3). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer, and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Its words are in section 0, tested by `tests/share-card.test.js` and `tests/debt.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
@@ -341,7 +344,7 @@ purevesting.com/ask/.
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`, and since step 3.1 the halal map from `data/places.csv`. |
-| `scripts/check_places.py` | **The places checker** (step 3.1): looks up each place of `data/places.csv` in the official lists it can open, and sets its badge. See "The halal map". |
+| `scripts/check_places.py` | **The places checker** (step 3.1): looks up each place of `data/places.csv` in the official lists it can open, and sets its badge. With `--recheck` it also hides a place that has left its list (the 3-month check, step 3.2). See "The halal map". |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
 | `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). `map.html`, `map-city.html`, `map-place.html` and `map-parts.html` make the halal map (step 3.1). `map-squares.html` is the squares, the city box and the A-to-Z list inside /map/, and `map-missing.html` is /map/missing/ (step 3.3). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
@@ -353,6 +356,7 @@ purevesting.com/ask/.
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
+| `.github/workflows/check-places.yml` | Tells GitHub to look up every place on the halal map again every 3 months, hide one that has left its official list, and tell MAS with an issue. Since step 3.2. |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
@@ -826,23 +830,51 @@ against a real small SQLite database, with Resend and Turnstile pretended.
 `node --test tests/` runs it with all the others.
 
 
-### The map's helper (step 3.2 — only this half is built)
+### Suggestions, reports and hidden places (step 3.2)
 
-`worker/places.js` is the part of the helper that looks after the halal map.
-The forms on the pages, the 3-month re-check and the autopilot are not built
-yet: they need the map itself (step 3.1).
+Visitors help keep the halal map right with two forms. "Suggest a place" is on
+/map/ and the city pages. "Report a problem" is on every place page.
+
+**The forms are off for now.** They need the helper's setup (TODO.md, item 46,
+job 7). Until then a link to /ask/ stands in their place. The switch is
+`MAP_FORMS_ON` near the top of `scripts/build_site.py`. The page maker
+refuses to switch them on while the human-check key is missing on /ask/, or
+while the card "The map's forms" on /privacy/ is still inside comment marks.
+
+**Two ways to hide a place**
+
+| How | What happens |
+| --- | --- |
+| 2 different people report it | The helper puts it on a list. The map's pages ask for that list each time they open (`assets/tools/map-hidden.js`) and leave the place out at once. You get an email. Works only while the forms are on. |
+| Words in its `hidden` cell in `data/places.csv` | The page maker leaves it off the map, the city page and the search box. Its own page only says that we are checking it. The 3-month check fills this cell in when a place leaves its official list. |
+
+**A place that is hidden: how to show it again**
+
+1. Check it again (ask the website chat).
+2. If the `hidden` cell has words: empty it, run `python3 scripts/build_site.py`,
+   and go live.
+3. If people reported it: in Cloudflare → D1 → purevesting-helper → Console,
+   run this, with the last part of the place's address in place of
+   `the-place`. It closes the reports and wipes the codes of who sent them:
+   `UPDATE place_reports SET open = 0, who = '' WHERE place = 'the-place' AND open = 1;`
+
+**The 3-month check** is `.github/workflows/check-places.yml`. On 5 January,
+April, July and October, GitHub runs `scripts/check_places.py --recheck`, the
+page maker, the checker and the tests, and saves the result to main. If a
+place was hidden, a badge changed or a list did not open, it opens an issue,
+which reaches MAS as an email. A list that did not open changes nothing.
+
+**The helper's half** is `worker/places.js`:
 
 | Address | What it does |
 | --- | --- |
 | `POST /api/place/suggest` | "Suggest a place". Saves name, city, phone or website, and registration number. Nothing goes on the map from here. |
 | `POST /api/place/report` | "Report a problem". Saves which place and one of four reasons: closed, wrong, money, other. |
-| `GET /api/place/hidden` | The places to leave off the map now. The map pages will read it. |
-| `/api/place/work` | For the autopilot only, with the secret `MAP_KEY`: what waits to be checked, and "this one is done". |
+| `GET /api/place/hidden` | The places hidden by reports. The map's pages read it. |
+| `/api/place/work` | Needs the secret `MAP_KEY`. The 3-month check sends its news here; the autopilot (step 1.6, not built yet) will read what waits to be checked. |
 
-**The rule of 2.** When 2 different people report one place, it is hidden at
-once and you get an email. The same person twice counts once. The number is
-`REPORTS_TO_HIDE` at the top of the file. The place shows again only when it
-has been checked and its reports are closed.
+**The rule of 2.** The same person twice counts once. The number is
+`REPORTS_TO_HIDE` at the top of `worker/places.js`.
 
 **The monthly email** goes to salam@ on the 1st, about the month before: new
 suggestions, reports, places hidden, places that changed badge.
@@ -851,7 +883,8 @@ suggestions, reports, places hidden, places that changed badge.
 code, never the internet address, and the code is wiped when the report is
 closed. Finished suggestions and closed reports are deleted after 11 months.
 
-Its tests: `tests/places.test.js`.
+**Tests:** `tests/places.test.js` (the helper), `tests/check-places.test.js`
+(the check) and `tests/build-site.test.js`, part 12 (hidden places, the forms).
 
 ### Install popup and notifications (9 Dec 2026)
 
@@ -1121,6 +1154,7 @@ switch for most of it. To show the map, follow TODO.md, "Show the map".
 | `badge`, `checked_on`, `checked_how` | Set by the checker. You touch these only for a visit. |
 | `found_on` | The day you found these facts. The Sources part shows it. |
 | `sources` | Words, a space, the link. `\|` between two: `Its branches https://… \| News report, 18 July 2017 https://…` |
+| `hidden` | Empty for a place on the map. Any words here hide it. See "Suggestions, reports and hidden places". |
 
 This repo is public on GitHub, so anyone can read this sheet there. Write
 nothing private in it.
@@ -1711,6 +1745,28 @@ number and explains that the lender comes first. Which lenders RBI's
 complaint system covers is written the way RBI's own explanation says it
 (a short list in "Read more").
 
+### How the three safety pages are kept right
+
+/halal-bank-india/, /save/how-a-cooperative-works/ and /is-it-registered/
+(step 3.4, 22 Dec 2026). They make the map safe to use.
+
+- **"No. Not yet." has one job: to be true today.** If RBI, Parliament or
+  the government says anything new, change the answer, the "Why not yet?"
+  card, its "as of" date and the `pv-answer` line together.
+- **Never write that a cooperative is safe, or that registered means
+  safe.** Registered means an office knows who they are. Savings there are
+  not insured. Never call a cooperative a "bank".
+- **The two views on the service charge** come from one ruling, and its
+  words in quotes stay word for word. We do not pick a side.
+- **Real cases:** only in the agency's or the court's own words, with the
+  link. If you cannot open the agency's own page, leave the case out.
+- **No names of fake schemes, no blame, no politics.**
+- **Every place page** gets the "Before you join" block (two tiles, to
+  /save/how-a-cooperative-works/ and /is-it-registered/). It is written once,
+  in `templates/map-place.html`, so every new place has it by itself.
+- **The links from these pages to /map/ and /map/missing/ are switched off**
+  while the map is hidden: TODO.md, "Show the map", step 6.
+
 ### How /how-we-work/ and "My own road" are kept true
 
 /how-we-work/ and the new part of /about/ (step 2.8, 8 Dec 2026). They are
@@ -2126,6 +2182,15 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
   `<a class="tile next-tool">` with an icon, a `tile-text` holding
   `tile-question` and `tile-name`, and the `tile-arrow`.
 
+Added in step 3.4 (22 December 2026) — the three safety pages:
+
+- **"Before you join"** (`templates/map-place.html`): two
+  `tile next-tool` tiles, on every place page.
+- **Three wider green-edged cards** (`halal-bank-india/`): `<div
+  class="do-instead do-instead-wide">`, for cards with long words.
+- **Steps with a number** (`is-it-registered/`, `your-rights/`): `<ol
+  class="rule-steps">` with one `<li class="card">` per step.
+
 Added in step 2.8 (8 December 2026) — the trust page and "My own road":
 
 - **A trust card** (`how-we-work/`): the icon card of /about/, `<div
@@ -2145,4 +2210,4 @@ Added in step 2.8 (8 December 2026) — the trust page and "My own road":
   same number.
 - **The wide tile to the next page** (`your-rights/`, `how-we-work/`,
   `official/`): `<a class="tile next-tool">`, unchanged; site.css says it
-  is used on those three pages.
+  is used on those three pages, and on two of the step 3.4 pages.

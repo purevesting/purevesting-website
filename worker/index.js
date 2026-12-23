@@ -34,7 +34,8 @@
      EXPORT_KEY         the password for /api/export (at least 16 letters)
    TWO MORE SECRETS FOR NOTIFICATIONS (9 Dec 2026): VAPID_PUBLIC_KEY and
    VAPID_PRIVATE_KEY, made by  node scripts/make-push-keys.js
-   ONE MORE FOR THE MAP (step 3.2): MAP_KEY, the autopilot's password.
+   ONE MORE FOR THE MAP (step 3.2): MAP_KEY, the password of the map's
+   3-month check and, later, the autopilot.
    THE DATABASE: DB, a Cloudflare D1 database (worker/schema.sql makes the
    tables). THE AUTOMATIC REPLY: worker/auto-reply.txt — change the words there.
 
