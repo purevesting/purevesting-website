@@ -29,6 +29,7 @@ colors:
   amber-soft: "#FFE39B"
   leaf: "#2CC172"
   clay: "#D9803F"
+  steel-light: "#C3D3DE"
   skin: "#E3A878"
   skin-2: "#B97A4E"
   hair: "#2B2A33"
@@ -237,7 +238,8 @@ Three strong colours from the logo and the sky, on white. Each has one job.
 
 ### Only for drawings
 
-`leaf`, `clay`, `skin`, `skin-2`, `hair`, and the four room walls: `room-riba`
+`leaf`, `clay`, `steel-light` (silver, steel tins), `skin`, `skin-2`, `hair`,
+and the four room walls: `room-riba`
 (pale red), `room-save` (blue), `room-invest` (green), `room-zakat` (gold).
 
 ### Named Rules

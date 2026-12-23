@@ -505,6 +505,8 @@
     var scenario = answer.high;
     var typedSomething = scenario.counted > 0 || scenario.takenOff > 0;
     var amountLine = card.querySelector('.answer-amount');
+    // Nothing typed yet: the card shows its drawing, not ₹0 (site.css, section 49).
+    card.classList.toggle('is-empty', !typedSomething);
     show('zakat-range', answer.isRange);
     amountLine.hidden = answer.isRange;
 

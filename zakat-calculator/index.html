@@ -313,7 +313,7 @@
             </legend>
 
             <div class="step-field step-field-row" data-quick>
-              <label class="step-label" for="cash-bank">Cash and bank balance</label>
+              <label class="step-label label-drawn" for="cash-bank"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="14" y="10" width="72" height="38" rx="5"/><rect class="fill-leaf" x="8" y="22" width="72" height="40" rx="5"/><circle class="fill-white" cx="44" cy="42" r="12"/><path class="line-rupee" d="M39 36h10M39 40h10M41 36q8 0 5 5t-5 3l6 6"/></svg>Cash and bank balance</label>
               <div class="unit-box"><span class="unit-chip" aria-hidden="true">₹</span><input id="cash-bank" class="step-input" type="text" inputmode="decimal" autocomplete="off" data-money></div>
               <p class="step-help">Your numbers stay on this phone.</p>
               <p class="step-help" data-full-only>Cash at home and in all your bank accounts. Leave out interest the bank added: it is not yours. Give away the interest before your zakat date.</p>
@@ -366,7 +366,7 @@
               <div class="row-list" id="gold-rows">
                 <div class="step-field metal-row" data-row="gold">
                   <div class="metal-head">
-                    <label class="step-label" for="gold-1">Gold</label>
+                    <label class="step-label label-drawn" for="gold-1"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="line-bangle-big" cx="34" cy="38" r="21"/><circle class="line-bangle-sun" cx="58" cy="38" r="21"/></svg>Gold</label>
                     <div class="pick-group" role="radiogroup" aria-label="Karat">
                       <label class="pick"><input type="radio" name="gold-1-karat" value="24"><span>24K</span></label>
                       <label class="pick"><input type="radio" name="gold-1-karat" value="22" checked><span>22K</span></label>
@@ -384,8 +384,13 @@
                   <p class="step-equal" data-equal hidden></p>
                 </div>
               </div>
-              <p class="step-help">1 tola = 11.66 g. Some jewellers say 10 g. Check the grams on your bill.</p>
-              <p class="step-help">9K or less: not counted as gold.</p>
+              <details class="source gold-help">
+                <summary>Tola? 9K?</summary>
+                <div class="source-body">
+                  <p>1 tola = 11.66 g. Some jewellers say 10 g. Check the grams on your bill.</p>
+                  <p>9K or less: not counted as gold.</p>
+                </div>
+              </details>
               <button type="button" class="add-row" id="add-gold" data-full-only>Add more gold</button>
             </div>
 
@@ -743,7 +748,7 @@
             </legend>
 
             <div class="step-field step-field-row" data-quick>
-              <label class="step-label" for="pay-now">What you must pay now</label>
+              <label class="step-label label-drawn" for="pay-now"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-soft" d="M24 4h48v60l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="line-bill" d="M34 18h16M34 30h12M34 42h16"/><path class="line-bill" d="M58 18h5M56 30h7M58 42h5"/></svg>What you must pay now</label>
               <div class="unit-box"><span class="unit-chip" aria-hidden="true">₹</span><input id="pay-now" class="step-input" type="text" inputmode="decimal" autocomplete="off" data-money></div>
               <p class="step-help">Bills and borrowed money due now.</p>
             </div>
@@ -856,12 +861,51 @@
              away; the zakat date; how many answers scholars differ on;
              then Save · Share · What next, always in that order.
              zakat-page.js fills it in. Printing shows only this card,
-             with the date.
+             with the date. Before anything is typed it is "is-empty": a
+             drawing of what zakat is shows instead of ₹0.
              ====================================================== -->
-        <div class="answer-card zakat-answer" id="answer" tabindex="-1">
+        <div class="answer-card zakat-answer is-empty" id="answer" tabindex="-1">
           <p class="print-only answer-printed" id="answer-printed">Zakat worked out on <span id="printed-date"></span> at purevesting.com/zakat-calculator</p>
 
           <p class="answer-label">Your zakat</p>
+
+          <!-- BEFORE YOU TYPE: what zakat is, drawn. 40 tins on a kitchen
+               shelf, and one of them given: 2.5% is one in 40. zakat-page.js
+               takes "is-empty" off the card at the first number, and the
+               amount shows in its place. -->
+          <div class="answer-start">
+            <p class="answer-start-words"><span class="big-number">2.5%</span> <span>One part in every 40</span></p>
+            <svg class="art tins" viewBox="0 0 330 180" aria-hidden="true">
+              <!-- one steel tin; the pattern repeats it: 4 shelves of 10 -->
+              <defs>
+                <pattern id="tin" width="21" height="40" patternUnits="userSpaceOnUse">
+                  <rect class="fill-steel-light" x="3" y="13" width="16" height="22" rx="2.5"/>
+                  <rect class="fill-sky-deep" x="2" y="8" width="18" height="7" rx="2.5"/>
+                  <rect class="fill-sky-ink" x="0" y="35" width="21" height="5"/>
+                </pattern>
+              </defs>
+              <rect class="fill-white" x="0" y="0" width="220" height="168" rx="10"/>
+              <g transform="translate(5 4)"><rect width="210" height="160" fill="url(#tin)"/></g>
+              <!-- the empty place on the shelf: one tin is taken -->
+              <path class="fill-white" d="M194 88h21v31h-21z"/>
+              <!-- the floor -->
+              <rect class="fill-floor" x="0" y="168" width="330" height="12"/>
+              <!-- the man, holding out the one gold tin -->
+              <path class="line-leg-ink" d="M282 144v26M298 144v26"/>
+              <path class="fill-green" d="M266 152V94q0-20 24-20t24 20v58z"/>
+              <path class="fill-skin" d="M284 62h12v12q-6 5-12 0z"/>
+              <circle class="fill-skin" cx="289" cy="50" r="17"/>
+              <path class="fill-hair" d="M273 52q2 21 17 21t17-21q-4 8-11 7-8-3-23-7z"/>
+              <path class="fill-white" d="M272 46q0-17 17-17t17 17q-17-5-34 0z"/>
+              <path class="line-arm-green" d="M276 96L254 110"/>
+              <g class="tin-given">
+                <rect class="fill-gold" x="229" y="96" width="22" height="28" rx="3"/>
+                <rect class="fill-gold-deep" x="227" y="89" width="26" height="9" rx="3"/>
+              </g>
+              <circle class="fill-skin" cx="251" cy="113" r="6.5"/>
+            </svg>
+          </div>
+
           <p class="answer-amount" aria-live="polite" aria-atomic="true"><span class="big-number" id="zakat-amount">₹0</span></p>
 
           <!-- THE TWO NUMBERS of "Not sure", side by side, with the scales

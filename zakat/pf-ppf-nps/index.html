@@ -249,12 +249,13 @@
 
   <!-- ============================================================
        THE ANSWER, DRAWN. Shows on: /zakat/pf-ppf-nps/.
-       Three parts (site.css, section 32, "three-parts"): compulsory PF,
-       VPF and PPF, NPS. One under another on a phone, three across on a
-       computer. All of it is on the first screen of a 360px phone.
+       Three parts (site.css, sections 32 and 49), three gullaks (clay money
+       pots): one locked away (compulsory PF), one you fill yourself (VPF
+       and PPF), one still a question (NPS). One under another on a phone,
+       three across on a computer.
        ============================================================ -->
 
-  <section class="section">
+  <section class="section answer-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -264,21 +265,82 @@
 
       <h1>Is there zakat on <span class="word-green">PF</span>, PPF and NPS?</h1>
 
-      <div class="answer answer-parts three-parts" data-share-text="Compulsory PF: no zakat until you receive it, then after one year. VPF and PPF: zakat every year on the money you put in, not the interest. NPS: no fatwa found yet; the nearest rules say your own extra payments every year, the compulsory part like PF.">
+      <div class="answer answer-parts three-parts answer-rooms" data-share-text="Compulsory PF: no zakat until you receive it, then after one year. VPF and PPF: zakat every year on the money you put in, not the interest. NPS: no fatwa found yet; the nearest rules say your own extra payments every year, the compulsory part like PF.">
         <div class="part">
-          <p class="part-what">Compulsory PF</p>
-          <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Not yet</p>
-          <p class="part-why">No zakat until you receive it. Then once a year has passed.</p>
+          <div class="part-art wall-sky">
+          <svg class="art" viewBox="0 0 320 170" aria-hidden="true">
+            <rect class="fill-floor" x="0" y="150" width="320" height="20"/>
+            <!-- the gullak (clay money pot), locked in the almirah -->
+            <rect class="fill-sky-ink" x="86" y="8" width="148" height="146" rx="10"/>
+            <rect class="fill-sky-field" x="98" y="20" width="124" height="122" rx="5"/>
+            <g transform="translate(-101 -28) scale(1.6)">
+              <path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/>
+              <path class="line-clay" d="M139 84q24 9 48 0"/>
+              <path class="line-slit" d="M154 70h18"/>
+            </g>
+            <path class="line-bars" d="M122 20v122M147 20v122M173 20v122M198 20v122"/>
+            <!-- the lock -->
+            <path class="line-lock" d="M212 84v-10a12 12 0 0 1 24 0v10"/>
+            <rect class="fill-sun" x="204" y="82" width="40" height="32" rx="7"/>
+            <circle class="fill-ink" cx="224" cy="96" r="4"/>
+            <path class="line-ink" d="M224 97v7"/>
+          </svg>
+          </div>
+          <div class="part-words">
+            <p class="part-what">Compulsory PF</p>
+            <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Not yet</p>
+            <p class="part-why">No zakat until you receive it. Then once a year has passed.</p>
+          </div>
         </div>
         <div class="part">
-          <p class="part-what">VPF and PPF</p>
-          <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Every year</p>
-          <p class="part-why">On the money you put in, not the interest.</p>
+          <div class="part-art wall-green">
+          <svg class="art" viewBox="0 0 320 170" aria-hidden="true">
+            <rect class="fill-floor" x="0" y="150" width="320" height="20"/>
+            <!-- the calendar on the wall -->
+            <rect class="fill-white" x="28" y="24" width="72" height="72" rx="8"/>
+            <path class="fill-green" d="M36 24h56a8 8 0 0 1 8 8v10H28V32a8 8 0 0 1 8-8z"/>
+            <path class="line-tick" d="M48 68l11 11 21-22"/>
+            <!-- the stool and the open gullak -->
+            <path class="line-table" d="M136 128l-6 24M196 128l6 24"/>
+            <rect class="fill-sky-ink" x="118" y="118" width="96" height="10" rx="5"/>
+            <g transform="translate(-95 -58) scale(1.6)">
+              <path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/>
+              <path class="line-clay" d="M139 84q24 9 48 0"/>
+              <path class="line-slit" d="M154 70h18"/>
+            </g>
+            <!-- your own hand, putting a coin in -->
+            <g class="coin">
+              <circle class="fill-sun" cx="166" cy="22" r="14"/>
+              <path class="line-coin" d="M160 16h12M160 21h12M162 16q10 0 6 6t-6 3l7 7"/>
+            </g>
+            <path class="line-sleeve" d="M320 60L272 46"/>
+            <path class="line-forearm" d="M266 44L196 24"/>
+            <circle class="fill-skin" cx="190" cy="22" r="10"/>
+          </svg>
+          </div>
+          <div class="part-words">
+            <p class="part-what">VPF and PPF</p>
+            <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Every year</p>
+            <p class="part-why">On the money you put in, not the interest.</p>
+          </div>
         </div>
         <div class="part">
-          <p class="part-what">NPS</p>
-          <p class="part-word"><span class="sign sign-open" aria-hidden="true"></span>No fatwa yet</p>
-          <p class="part-why">The nearest rules: your own extra payments every year; the compulsory part like PF.</p>
+          <div class="part-art wall-pale">
+          <svg class="art" viewBox="0 0 320 170" aria-hidden="true">
+            <rect class="fill-floor" x="0" y="150" width="320" height="20"/>
+            <!-- a gullak we can't fill in yet -->
+            <g transform="translate(-166 -70) scale(2)">
+              <path class="line-dash" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/>
+              <path class="line-dash" d="M154 70h18"/>
+            </g>
+            <path class="line-question" d="M145 90a15 15 0 1 1 22 13q-7 4-7 11M160 128v1"/>
+          </svg>
+          </div>
+          <div class="part-words">
+            <p class="part-what">NPS</p>
+            <p class="part-word"><span class="sign sign-open" aria-hidden="true"></span>No fatwa yet</p>
+            <p class="part-why">The nearest rules: your own extra payments every year; the compulsory part like PF.</p>
+          </div>
         </div>
       </div>
 
@@ -297,9 +359,40 @@
 
 
   <!-- ============================================================
-       WHAT SCHOLARS SAY — short cards, one point each: where it is from
-       (never who), its answer as a sign, one line, and its exact words
-       under "What the fatwa says".
+       YEAR BY YEAR, DRAWN: one square is one year (site.css, section 49,
+       part 8). Gold means zakat is counted that year. It shows the two
+       rules of the answer above, nothing new.
+       ============================================================ -->
+
+  <section class="section band reveal">
+    <div class="wrap">
+
+      <h2 id="years">Year by year</h2>
+
+      <div class="years">
+        <div class="years-row">
+          <h3>Compulsory PF</h3>
+          <ol class="years-line" aria-label="Not counted while you work, not counted in the year you receive it, then counted">
+            <li class=""></li><li class=""></li><li class=""></li><li class="years-paid"><span>You receive it</span></li><li class="years-on"></li><li class="years-on"></li>
+          </ol>
+        </div>
+        <div class="years-row">
+          <h3>VPF and PPF</h3>
+          <ol class="years-line" aria-label="Counted every year">
+            <li class="years-on"></li><li class="years-on"></li><li class="years-on"></li><li class="years-on"></li><li class="years-on"></li><li class="years-on"></li>
+          </ol>
+        </div>
+        <p class="years-key"><span><i class="years-on"></i>Counted</span> <span><i></i>Not counted</span></p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHAT SCHOLARS SAY, as a fold list (site.css, section 49, part 5): the
+       question and its answer in a few words; a tap opens the rest, with
+       the ruling's exact words.
        ============================================================ -->
 
   <section class="section reveal">
@@ -307,81 +400,80 @@
 
       <h2 id="scholars">What scholars say</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card fatwa">
-          <h3>The compulsory part of PF</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-none" aria-hidden="true"></span><span>Not counted until you receive it</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Then counted once a year has passed</span></li>
-          </ul>
-          <p>Scholars in India decided this in 1992, and a fatwa from India
-             says the same for PF cut from your salary without your
-             consent.</p>
-          <details class="source">
-            <summary>What the decision says</summary>
-            <span class="source-body" data-src="src-pf">
-              "Zakāt will not be due on the provident fund unless it is finally
-              received by the employee. If it amounts to the Nisaab, Zakāt will
-              be due on it after one year of its receipt by the employee."
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-lock" d="M33 32V22a15 15 0 0 1 30 0v10"/><rect class="fill-sun" x="22" y="30" width="52" height="38" rx="8"/><circle class="fill-ink" cx="48" cy="46" r="5"/><path class="line-ink" d="M48 48v8"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The compulsory part of PF</span>
+              <span class="fold-answer"><span class="sign sign-none" aria-hidden="true"></span>Not counted until you receive it</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Extra PF by choice (VPF)</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Counted every year</span></li>
-          </ul>
-          <p>Money you choose to put in on top of the compulsory part is
-             counted every year, once you reach the nisab.</p>
-          <details class="source">
-            <summary>What the decision says</summary>
-            <span class="source-body" data-src="src-pf">
-              "In case the accumulated amount thus voluntarily contributed
-              reaches the level of Nisaab, then Zakāt will become obligatory
-              every year on that amount."
+          </summary>
+          <div class="source-body">
+            <p>Then counted once a year has passed.</p>
+            <p>Scholars in India decided this in 1992, and a fatwa from India
+               says the same for PF cut from your salary without your
+               consent.</p>
+            <p class="fold-said">What the decision says</p>
+            <p class="fold-quote" data-src="src-pf">"Zakāt will not be due on the provident fund unless it is finally
+            received by the employee. If it amounts to the Nisaab, Zakāt will
+            be due on it after one year of its receipt by the employee."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="fold-words">
+              <span class="fold-question">Extra PF by choice (VPF)</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Counted every year</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>PPF</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Counted: the money you put in</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Pay every year, or all the years when you get it</span></li>
-          </ul>
-          <p>A fatwa from India gives two ways to pay it. Another fatwa says
-             to pay each year.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-ppf">
-              "One option to pay its zakah is that you pay its zakah every year
-              from your money and the second option is that when you get the
-              amount then pay the zakah of all the years."
+          </summary>
+          <div class="source-body">
+            <p>Money you choose to put in on top of the compulsory part is
+               counted every year, once you reach the nisab.</p>
+            <p class="fold-said">What the decision says</p>
+            <p class="fold-quote" data-src="src-pf">"In case the accumulated amount thus voluntarily contributed
+            reaches the level of Nisaab, then Zakāt will become obligatory
+            every year on that amount."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="18" y="8" width="58" height="56" rx="6"/><rect class="fill-white" x="28" y="20" width="38" height="15" rx="3"/><path class="line-white" d="M30 46h34M30 54h20"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">PPF</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Counted: the money you put in</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>The interest part</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-none" aria-hidden="true"></span><span>Not counted for zakat</span></li>
-            <li><span class="sign sign-no" aria-hidden="true"></span><span>Given away, without hoping for reward</span></li>
-          </ul>
-          <p>On deposits, zakat is on the money you put in. The interest is
-             given away. Whether compulsory EPF's credit is interest at all,
-             scholars differ: <a href="/instruments/epf/">Is EPF halal?</a></p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-interest">
-              "Zakah shall be wajib on the capital amount of fixed deposit as
-              per the condition of zakah not on its interest amount. It shall
-              be necessary to give the interest money in charity."
+          </summary>
+          <div class="source-body">
+            <p>Pay every year, or all the years when you get it.</p>
+            <p>A fatwa from India gives two ways to pay it. Another fatwa says
+               to pay each year.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-ppf">"One option to pay its zakah is that you pay its zakah every year
+            from your money and the second option is that when you get the
+            amount then pay the zakah of all the years."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M8 14h54v42H8z"/><path class="fill-sky-soft" d="M8 14h54L35 38z"/><circle class="fill-sun" cx="35" cy="38" r="8"/><path class="line-go" d="M66 35h22M79 25l10 10-10 10"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">The interest part</span>
+              <span class="fold-answer"><span class="sign sign-none" aria-hidden="true"></span>Not counted. It is given away</span>
             </span>
-          </details>
-        </div>
-
+          </summary>
+          <div class="source-body">
+            <p>Given away, without hoping for reward.</p>
+            <p>On deposits, zakat is on the money you put in. The interest is
+               given away. Whether compulsory EPF's credit is interest at all,
+               scholars differ: <a href="/instruments/epf/">Is EPF halal?</a></p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-interest">"Zakah shall be wajib on the capital amount of fixed deposit as
+            per the condition of zakah not on its interest amount. It shall
+            be necessary to give the interest money in charity."</p>
+          </div>
+        </details>
       </div>
 
     </div>
@@ -391,7 +483,7 @@
   <!-- ============================================================
        NPS: NO FATWA FOUND. The two nearest rules, in two cards of the
        same size (site.css, section 36: "views"), then "Ask a scholar you
-       trust".
+       trust". The rulings open on a tap.
        ============================================================ -->
 
   <section class="section band reveal">
@@ -405,46 +497,44 @@
       <div class="views">
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Like PF: when you receive it</p>
-          <p>The compulsory part, and what an employer or the government
-             adds, is like compulsory PF: not counted until you receive
-             it.</p>
+          <p>The compulsory part, and what an employer or the government adds.</p>
           <details class="source">
             <summary>What the decision says</summary>
-            <span class="source-body" data-src="src-pf">
-              "Zakāt will not be due on the provident fund unless it is finally
-              received by the employee."
-            </span>
+            <div class="source-body">
+              <p>The compulsory part, and what an employer or the government
+                 adds, is like compulsory PF: not counted until you receive
+                 it.</p>
+              <p class="fold-quote" data-src="src-pf">"Zakāt will not be due on the provident fund unless it is finally
+                received by the employee."</p>
+            </div>
           </details>
         </div>
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Every year, if you choose the investments</p>
-          <p>An international resolution: savings in an account in your name,
-             where you decide the investments, are counted every year.</p>
+          <p>Savings in an account in your name.</p>
           <details class="source">
             <summary>What the resolution says</summary>
-            <span class="source-body" data-src="src-savings">
-              "If it is deposited in a special account in the name of the
-              employee or worker so that he can decide the types of investment
-              to which the amount is to be channelled, he should add these
-              funds to his Zakāh-liable assets and pay Zakāh on it."
-            </span>
+            <div class="source-body">
+              <p>An international resolution: savings in an account in your name,
+                 where you decide the investments, are counted every year.</p>
+              <p class="fold-quote" data-src="src-savings">"If it is deposited in a special account in the name of the
+                employee or worker so that he can decide the types of investment
+                to which the amount is to be channelled, he should add these
+                funds to his Zakāh-liable assets and pay Zakāh on it."</p>
+            </div>
           </details>
         </div>
       </div>
 
       <p class="ask-scholar">Ask a scholar you trust.</p>
 
-      <p class="after-cards">The zakat calculator counts the money you put
-         into NPS by your own choice every year, not its returns. The
-         compulsory and employer part goes with the PF question, which
-         starts with "leave it out until received".</p>
-
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT PEOPLE DO — icon cards. Practical steps, never a ruling.
+       WHAT PEOPLE DO: small icons and few words, no boxes (site.css,
+       section 49, part 7). Practical steps, never a ruling.
        ============================================================ -->
 
   <section class="section reveal">
@@ -452,41 +542,40 @@
 
       <h2 id="practice">What people do</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
+      <ul class="do-steps">
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
-          <h3>Read the passbook</h3>
-          <p>The yearly EPF statement shows the interest separately from
-             what was paid in.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Read the passbook</h3>
+            <p>The yearly EPF statement shows the interest separately from what was paid in.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></span>
-          <h3>Note the day it arrives</h3>
-          <p>When PF is paid out, they note the date: the year for its zakat
-             starts then.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Note the day it arrives</h3>
+            <p>When PF is paid out, they note the date: the year for its zakat starts then.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5.5 7 5 7 7.2 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3 5-3.5 5-1.3 0 1.3-5 1.3-5 1.3z"/></svg></span>
-          <h3>Give the interest away</h3>
-          <p>They add up the interest and give it away.
-             <a href="/interest-to-give-away/">Interest to give away</a></p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Give the interest away</h3>
+            <p>They add up the interest and give it away. <a href="/interest-to-give-away/">Interest to give away</a></p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7M4 12h7M4 17h7M15 7h5M15 12h5M15 17h5"/></svg></span>
-          <h3>Keep PPF on one list</h3>
-          <p>Those who pay PPF's zakat later keep a note of what they put in
-             each year.</p>
-        </div>
-
-      </div>
+          <div>
+            <h3>Keep PPF on one list</h3>
+            <p>Those who pay PPF's zakat later keep a note of what they put in each year.</p>
+          </div>
+        </li>
+      </ul>
 
       <!-- THE TOOL: one link (README.md, the answer-page pattern). -->
       <a class="tile nisab-next" href="/zakat-calculator/">
-        <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
         <span class="tile-text">
           <span class="tile-question">Work out your zakat</span>
           <span class="tile-name">The zakat calculator has a box for each: compulsory PF, VPF, PPF and NPS.</span>
@@ -520,6 +609,12 @@
       <details class="source zakat-method" id="more">
         <summary>Read more: why compulsory and voluntary differ</summary>
         <div class="source-body">
+
+          <h3>What the zakat calculator does with NPS</h3>
+          <p>The zakat calculator counts the money you put
+             into NPS by your own choice every year, not its returns. The
+             compulsory and employer part goes with the PF question, which
+             starts with "leave it out until received".</p>
 
           <h3>Why the compulsory part waits</h3>
           <p data-src="src-pf">Compulsory PF is cut from your pay by rule, and

@@ -654,7 +654,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, the new look: the shared fixes in
+Last updated: 23 December 2026, the seven zakat pages in the new look
+(site.css section 49; not live until MAS says yes: section 0, item 54).
+Before that, the same day, the new look: the shared fixes in
 site.css and the new home page (live; notes in section 0, item 53). Before that, the same day, step 3.2 of the plan above: the map's two
 forms (hidden until item 46, job 7), hidden places and the 3-month check
 (what is left for MAS: section 0, items 46 and 52). Before that, the same
@@ -2318,6 +2320,12 @@ decision only he can make.
       can be made again in a later step. (b) In the full plan's PDF, the
       green box in the loan table touches the date beside it. It was so
       before the new look too.
+
+- [ ] **54. The seven zakat pages in the new look: say yes or no (added 23
+      Dec).** Not live. Look at the before and after pictures in the chat
+      "IM3.1 Redesign pages with Impeccable skill", then say "publish" there. No
+      fact, number, fatwa or sum changed. When it is live: tick the seven
+      pages in REDESIGN.md, and this line.
 
 ---
 

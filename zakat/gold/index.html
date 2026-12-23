@@ -249,13 +249,13 @@
 
   <!-- ============================================================
        THE ANSWER, DRAWN. Shows on: /zakat/gold/.
-       Two parts side by side (site.css, section 32): gold you keep, and
-       jewellery a woman wears. The gold-only line under them. All of it
-       is on the first screen of a 360px phone. data-share-text is the
-       same answer in sentences, for "Share as image".
+       Two parts side by side (site.css, sections 32 and 49): gold you keep
+       (an open almirah), and jewellery a woman wears (a woman wearing it).
+       The gold-only line under them. data-share-text is the same answer in
+       sentences, for "Share as image".
        ============================================================ -->
 
-  <section class="section">
+  <section class="section answer-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -265,14 +265,65 @@
 
       <h1>Is there zakat on my <span class="word-green">gold</span> and jewellery?</h1>
 
-      <div class="answer answer-parts" data-share-text="Gold you keep (coins, bars, men's gold, jewellery kept as savings) is counted for zakat. On jewellery a woman wears regularly, scholars differ. Only gold, and no cash of your own? Then zakat starts at 87.48 g of gold.">
+      <div class="answer answer-parts answer-rooms" data-share-text="Gold you keep (coins, bars, men's gold, jewellery kept as savings) is counted for zakat. On jewellery a woman wears regularly, scholars differ. Only gold, and no cash of your own? Then zakat starts at 87.48 g of gold.">
         <p class="parts-lead">Zakat is 2.5% of what you own, once it reaches the minimum (nisab).</p>
         <div class="part">
+          <div class="part-art wall-gold">
+          <svg class="art" viewBox="0 0 320 190" aria-hidden="true">
+            <rect class="fill-floor" x="0" y="168" width="320" height="22"/>
+            <!-- the steel almirah, both doors open -->
+            <rect class="fill-steel" x="26" y="12" width="52" height="160" rx="8"/>
+            <rect class="fill-steel" x="242" y="12" width="52" height="160" rx="8"/>
+            <rect class="fill-sky-soft" x="36" y="26" width="30" height="62" rx="4"/>
+            <circle class="fill-sun" cx="252" cy="96" r="5"/>
+            <rect class="fill-sky-ink" x="72" y="8" width="176" height="164" rx="8"/>
+            <path class="line-shelf" d="M82 62h156M82 114h156"/>
+            <!-- gold bars -->
+            <path class="fill-gold" d="M98 59l6-18h28l6 18zM144 59l6-18h28l6 18z"/>
+            <path class="fill-sun" d="M121 40l6-18h28l6 18z"/>
+            <!-- coins, in two piles -->
+            <path class="fill-sun" d="M100 103h32v8h-32zM100 85h32v8h-32zM142 103h32v8h-32z"/>
+            <path class="fill-gold" d="M100 94h32v8h-32zM142 94h32v8h-32z"/>
+            <circle class="fill-sun" cx="208" cy="94" r="17"/>
+            <circle class="line-gold-ring" cx="208" cy="94" r="11"/>
+            <!-- the jewellery box: a necklace and bangles put away -->
+            <path class="fill-clay" d="M96 142h70v28H96z"/>
+            <path class="fill-clay" d="M100 122h62l4 20H96z"/>
+            <path class="line-gold-ring" d="M110 128q21 26 42 0"/>
+            <circle class="fill-sun" cx="131" cy="143" r="5"/>
+            <circle class="line-bangle" cx="194" cy="155" r="13"/>
+            <circle class="line-bangle" cx="216" cy="155" r="13"/>
+          </svg>
+          </div>
           <p class="part-what">Gold you keep</p>
           <p class="part-word"><span class="sign sign-note" aria-hidden="true"></span>Counted</p>
           <p class="part-why">Coins, bars, men's gold, and jewellery kept as savings.</p>
         </div>
         <div class="part">
+          <div class="part-art wall-sky">
+          <svg class="art" viewBox="0 0 320 190" aria-hidden="true">
+            <!-- the mirror on the wall -->
+            <rect class="fill-white" x="30" y="26" width="62" height="96" rx="31"/>
+            <rect class="fill-sky-soft" x="38" y="34" width="46" height="80" rx="23"/>
+            <!-- the woman: her kurta, her neck and her face -->
+            <path class="fill-green" d="M92 190q2-64 72-66 70 2 72 66z"/>
+            <path class="fill-skin" d="M152 92h24v26q14 4 20 10-10 24-32 24t-32-24q8-8 20-10z"/>
+            <path class="fill-hair" d="M129 122q-8-82 35-82t35 82q-12 0-23-6h-24q-11 6-23 6z"/>
+            <path class="fill-skin" d="M152 92h24v26q-12 14-24 0z"/>
+            <ellipse class="fill-skin" cx="164" cy="76" rx="22" ry="27"/>
+            <!-- her scarf -->
+            <path class="fill-white" d="M164 20c-38 0-48 28-46 62 1 34-12 66-30 108h38c12-30 16-52 12-74-6-14-10-28-8-44 3-20 14-30 34-30s31 10 34 30c2 16-2 30-8 44-4 22 0 44 12 74h38c-18-42-31-74-30-108 2-34-8-62-46-62z"/>
+            <!-- the necklace and the earrings -->
+            <path class="line-necklace" d="M141 124q23 38 46 0"/>
+            <circle class="fill-sun" cx="164" cy="147" r="8"/>
+            <path class="fill-gold" d="M136 92l7 14h-14zM192 92l7 14h-14z"/>
+            <!-- her hand at her ear, with three bangles -->
+            <path class="line-sleeve" d="M232 186L258 156"/>
+            <path class="line-forearm" d="M256 154L208 106"/>
+            <circle class="fill-skin" cx="205" cy="103" r="9"/>
+            <path class="line-bangle" d="M229 113l-13 13M238 122l-13 13M247 131l-13 13"/>
+          </svg>
+          </div>
           <p class="part-what">Jewellery a woman wears</p>
           <p class="part-word"><span class="sign sign-differ" aria-hidden="true"></span>Scholars differ</p>
           <p class="part-why">If she wears it regularly.</p>
@@ -295,9 +346,55 @@
 
 
   <!-- ============================================================
+       WHICH GOLD COUNTS, DRAWN: five rings, 24K to 9K (site.css, section
+       49, part 9). The answer it comes from is under "More".
+       ============================================================ -->
+
+  <section class="section band reveal">
+    <div class="wrap">
+
+      <h2 id="karat">Which gold counts?</h2>
+
+      <div class="karats">
+        <div class="karat-group">
+          <ul class="karat-rings">
+            <li><svg class="art ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="line-ring" cx="32" cy="32" r="23"/></svg><span>24K</span></li>
+            <li><svg class="art ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="line-ring" cx="32" cy="32" r="23"/></svg><span>22K</span></li>
+            <li><svg class="art ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="line-ring" cx="32" cy="32" r="23"/></svg><span>18K</span></li>
+            <li><svg class="art ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="line-ring" cx="32" cy="32" r="23"/></svg><span>14K</span></li>
+          </ul>
+          <p><span class="sign sign-note" aria-hidden="true"></span>The whole weight counts as gold</p>
+        </div>
+        <div class="karat-group karat-not">
+          <ul class="karat-rings">
+            <li><svg class="art ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="line-ring-pale" cx="32" cy="32" r="23"/></svg><span>9K</span></li>
+          </ul>
+          <p><span class="sign sign-none" aria-hidden="true"></span>9K or less: not counted as gold</p>
+        </div>
+      </div>
+
+      <details class="source karat-more">
+        <summary>Why 14K, and the mixed metal</summary>
+        <div class="source-body">
+          <p>Gold is counted when it is more than half of a piece. 14K is about
+             <span class="num" data-src="src-hallmark">58.5%</span> gold; 9K is
+             less than half.</p>
+          <p class="fold-said">What the answer says</p>
+          <p class="fold-quote" data-src="src-alloys">"Zakat is obligatory on gold items in which gold constitutes more
+            than 50% of the total composition. If the proportion of gold is
+            less than half, zakat is not obligatory."</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
        WORN JEWELLERY: THE TWO VIEWS, side by side in two cards of the
        same size (site.css, section 36: "views"), then "Ask a scholar you
-       trust". Each card quotes its ruling under "What the fatwa says".
+       trust". One short line shows; the ruling and its exact words open
+       on a tap.
        ============================================================ -->
 
   <section class="section reveal">
@@ -308,49 +405,46 @@
       <div class="views">
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Count it</p>
-          <p>A fatwa from India says scholars of one school count jewellery
-             that is worn, and scholars of another do not. It adds that paying
-             anyway, to be safe, earns reward.</p>
+          <p>Paying anyway, to be safe, earns reward.</p>
           <details class="source">
             <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-worn-count">
-              "If your sister pays the zakah as precaution then surely she
-              shall get reward."
-            </span>
+            <div class="source-body">
+              <p>A fatwa from India says scholars of one school count jewellery
+                 that is worn, and scholars of another do not. It adds that paying
+                 anyway, to be safe, earns reward.</p>
+              <p class="fold-quote" data-src="src-worn-count">"If your sister pays the zakah as precaution then surely she
+                shall get reward."</p>
+            </div>
           </details>
         </div>
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Don't count it</p>
-          <p>A fatwa from Singapore does not count jewellery a woman wears,
-             with two limits: all of it is counted when it is more than the
-             usual amount, and jewellery kept as an investment is counted.</p>
+          <p>Unless it is more than the usual amount, or kept as an investment.</p>
           <details class="source">
             <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-worn-limits">
-              "Gold jewellery can be subject to zakat payment under two
-              conditions: when the amount of gold jewellery is above the urf
-              [the usual amount]; when gold jewellery is purchased with the
-              intention of keeping it for investment."
-            </span>
+            <div class="source-body">
+              <p>A fatwa from Singapore does not count jewellery a woman wears,
+                 with two limits: all of it is counted when it is more than the
+                 usual amount, and jewellery kept as an investment is counted.</p>
+              <p class="fold-quote" data-src="src-worn-limits">"Gold jewellery can be subject to zakat payment under two
+                conditions: when the amount of gold jewellery is above the urf
+                [the usual amount]; when gold jewellery is purchased with the
+                intention of keeping it for investment."</p>
+            </div>
           </details>
         </div>
       </div>
 
       <p class="ask-scholar">Ask a scholar you trust.</p>
 
-      <p class="after-cards">Coins, bars, men's gold and jewellery kept as
-         savings are always counted. The zakat calculator asks how many
-         grams are jewellery a woman wears regularly, and shows both
-         answers if you are not sure.</p>
-
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT SCHOLARS SAY — short cards, one point each: where it is from
-       (never who), its answer as a sign, one line, and its exact words
-       under "What the fatwa says". Each link is in Sources.
+       WHAT SCHOLARS SAY, as a fold list (site.css, section 49, part 5): the
+       question and its answer in a few words; a tap opens the rest, with
+       the ruling's exact words. Each link is in Sources.
        ============================================================ -->
 
   <section class="section band reveal">
@@ -358,182 +452,149 @@
 
       <h2 id="scholars">What scholars say</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card fatwa">
-          <h3>Whose gold is it?</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Each person counts their own</span></li>
-          </ul>
-          <p>Husband and wife count separately. Jewellery given to a wife as
-             hers is her zakat. Given only to wear, it stays the giver's.
-             Meaning to give it to a daughter later does not delay it.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-person">
-              "Each one should calculate his or her property separately …
-              If you intend to give the jewellery to your daughter then too it
-              is wajib on you to pay its zakah right now."
+      <div class="fold-list">
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 68V52q0-18 19-18t19 18v16z"/><circle class="fill-skin" cx="27" cy="20" r="13"/><path class="fill-hair" d="M14 20q-1-15 13-15t13 14q-5-7-11-7-7 4-15 8z"/><path class="fill-green" d="M52 68V54q0-18 18-18t18 18v14z"/><path class="fill-white" d="M70 4c-13 0-17 9-16 20 0 8-3 14-6 20 14 6 30 6 44 0-3-6-6-12-6-20 1-11-3-20-16-20z"/><ellipse class="fill-skin-2" cx="70" cy="23" rx="9" ry="11"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Whose gold is it?</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Each person counts their own</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Only gold</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Gold alone: the gold minimum, <span class="num" data-src="src-weights">87.48&nbsp;g</span></span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Gold with any cash: the silver minimum</span></li>
-          </ul>
-          <p>You entered only gold? When gold is all you own, zakat starts at
-             87.48&nbsp;g of gold. If you have any cash or bank money of your
-             own, even a little, scholars add everything together and use the
-             lower, silver minimum.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-gold-only">
-              "In case no cash or silver is available except gold then if it
-              is equal to nisab then zakah would be wajib and in that case the
-              nisab of gold should be taken into consideration."
+          </summary>
+          <div class="source-body">
+            <p>Husband and wife count separately. Jewellery given to a wife as
+               hers is her zakat. Given only to wear, it stays the giver's.
+               Meaning to give it to a daughter later does not delay it.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-person">"Each one should calculate his or her property separately …
+            If you intend to give the jewellery to your daughter then too it
+            is wajib on you to pay its zakah right now."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-gold" d="M18 60l12-32h36l12 32z"/><path class="line-shine" d="M34 38h28"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Only gold?</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Then the gold minimum is used</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Grams and tola</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Gold: <span class="num" data-src="src-weights">87.48&nbsp;g</span> · silver: <span class="num" data-src="src-weights">612.36&nbsp;g</span></span></li>
-          </ul>
-          <p>1 tola = <span class="num" data-src="src-tola">11.66&nbsp;g</span>.
-             Some jewellers say 10&nbsp;g. Check the grams on your bill: 7.5
-             "tola" of 10&nbsp;g is only 75&nbsp;g.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-weights">
-              "The nisab of gold is 87 gram and 480 milligram, while the nisab
-              of silver is 612 gram and 360 milligram."
+          </summary>
+          <div class="source-body">
+            <p>Gold alone: the gold minimum, <span class="num" data-src="src-weights">87.48&nbsp;g</span>.
+               Gold with any cash: the silver minimum.</p>
+            <p>You entered only gold? When gold is all you own, zakat starts at
+               87.48&nbsp;g of gold. If you have any cash or bank money of your
+               own, even a little, scholars add everything together and use the
+               lower, silver minimum.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-gold-only">"In case no cash or silver is available except gold then if it
+            is equal to nisab then zakah would be wajib and in that case the
+            nisab of gold should be taken into consideration."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-gold" d="M36 22l5-14h16l5 14z"/><path class="fill-sky-deep" d="M14 22h68v8H14z"/><path class="fill-sky-ink" d="M24 30h48l8 38H16z"/><circle class="fill-white" cx="48" cy="49" r="13"/><path class="line-ink" d="M48 49l6-6"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Grams and tola</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>1 tola = 11.66&nbsp;g. Check your bill</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Which rate</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Today's market rate is better</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>A jeweller's buy-back rate is enough</span></li>
-          </ul>
-          <p>A fatwa says today's market rate is better. The lower price a
-             jeweller pays for old gold is also enough.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-rate">
-              "It is better that you calculate it as per the market price and
-              pay its fortieth part as zakah … But if you pay your zakah
-              according to the price in which your gold is sold in the market
-              then too your fardh will be fulfilled."
+          </summary>
+          <div class="source-body">
+            <p>1 tola = <span class="num" data-src="src-tola">11.66&nbsp;g</span>.
+               Some jewellers say 10&nbsp;g. Check the grams on your bill: 7.5
+               "tola" of 10&nbsp;g is only 75&nbsp;g.</p>
+            <p>The minimum. Gold: <span class="num" data-src="src-weights">87.48&nbsp;g</span> ·
+               silver: <span class="num" data-src="src-weights">612.36&nbsp;g</span>.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-weights">"The nisab of gold is 87 gram and 480 milligram, while the nisab
+            of silver is 612 gram and 360 milligram."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-green" d="M12 36l22-24h48a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H34z"/><circle class="fill-white" cx="32" cy="36" r="5"/><path class="line-white" d="M50 24h22M50 33h22M53 24q17 0 11 9t-11 5l13 13"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Which rate?</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Today's market rate is better</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>14K, 9K and the mixed metal</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>14K to 24K: the whole weight counts as gold</span></li>
-            <li><span class="sign sign-none" aria-hidden="true"></span><span>9K or less: not counted as gold</span></li>
-          </ul>
-          <p>Gold is counted when it is more than half of a piece. 14K is about
-             <span class="num" data-src="src-hallmark">58.5%</span> gold; 9K is
-             less than half.</p>
-          <details class="source">
-            <summary>What the answer says</summary>
-            <span class="source-body" data-src="src-alloys">
-              "Zakat is obligatory on gold items in which gold constitutes more
-              than 50% of the total composition. If the proportion of gold is
-              less than half, zakat is not obligatory."
+          </summary>
+          <div class="source-body">
+            <p>A fatwa says today's market rate is better. The lower price a
+               jeweller pays for old gold is also enough.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-rate">"It is better that you calculate it as per the market price and
+            pay its fortieth part as zakah … But if you pay your zakah
+            according to the price in which your gold is sold in the market
+            then too your fardh will be fulfilled."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M10 26h52q0 34-26 34T10 26z"/><path class="fill-sky-deep" d="M6 20h60v8H6z"/><path class="fill-steel-light" d="M70 10h18l-3 50H73z"/><path class="fill-sky-deep" d="M68 8h22v7H68z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Silver</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Counted: jewellery, coins, utensils</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Silver</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Counted: jewellery, coins, utensils</span></li>
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Silver alone: <span class="num" data-src="src-weights">612.36&nbsp;g</span></span></li>
-          </ul>
-          <p>Silver jewellery is often 92.5% silver (925). The mixed metal in
-             gold or silver ornaments is counted with the gold or silver.</p>
-          <details class="source">
-            <summary>What the fatwa says</summary>
-            <span class="source-body" data-src="src-rate">
-              "The adulteration in gold or silver ornaments is counted with
-              the original gold and silver as it is generally very less."
+          </summary>
+          <div class="source-body">
+            <p>Silver alone: <span class="num" data-src="src-weights">612.36&nbsp;g</span>.
+               Silver jewellery is often 92.5% silver (925). The mixed metal in
+               gold or silver ornaments is counted with the gold or silver.</p>
+            <p class="fold-said">What the fatwa says</p>
+            <p class="fold-quote" data-src="src-rate">"The adulteration in gold or silver ornaments is counted with
+            the original gold and silver as it is generally very less."</p>
+          </div>
+        </details>
+        <details class="source fold" id="other-forms">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-ink" x="26" y="2" width="44" height="68" rx="8"/><rect class="fill-white" x="31" y="9" width="34" height="52" rx="3"/><path class="fill-gold" d="M35 54V40h7v14zM45 54V31h7v23zM55 54V20h7v34z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Gold funds and ETFs</span>
+              <span class="fold-answer"><span class="sign sign-note" aria-hidden="true"></span>Counted at today's value</span>
             </span>
-          </details>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       GOLD IN OTHER FORMS: funds, SGB, digital gold, as short cards.
-       SGB and digital gold have no fatwa on their zakat yet (the "?"
-       sign): the card says what the calculator does, and why.
-       ============================================================ -->
-
-  <section class="section reveal">
-    <div class="wrap">
-
-      <h2 id="other-forms">Gold funds, SGB and digital gold</h2>
-
-      <div class="grid grid-3">
-
-        <div class="card fatwa">
-          <h3>Gold funds and ETFs</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-note" aria-hidden="true"></span><span>Counted at today's value</span></li>
-          </ul>
-          <p>A zakat guide counts a gold ETF that holds real gold like gold
-             itself: 2.5% of its value on your zakat date.</p>
-          <details class="source">
-            <summary>What the guide says</summary>
-            <span class="source-body" data-src="src-etf">
-              "Physically-backed gold ETF: Yes [zakatable]. 2.5% of market
-              value (or gold weight × price)."
+          </summary>
+          <div class="source-body">
+            <p>A zakat guide counts a gold ETF that holds real gold like gold
+               itself: 2.5% of its value on your zakat date.</p>
+            <p class="fold-said">What the guide says</p>
+            <p class="fold-quote" data-src="src-etf">"Physically-backed gold ETF: Yes [zakatable]. 2.5% of market
+            value (or gold weight × price)."</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky" x="10" y="8" width="76" height="52" rx="5"/><path class="line-bill" d="M22 22h40M22 33h28"/><circle class="fill-gold" cx="68" cy="46" r="11"/><path class="fill-gold-deep" d="M61 54l-3 16 10-5 10 5-3-16q-7 5-14 0z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Sovereign Gold Bonds (SGB)</span>
+              <span class="fold-answer"><span class="sign sign-open" aria-hidden="true"></span>No fatwa on its zakat found yet</span>
             </span>
-          </details>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Sovereign Gold Bonds (SGB)</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-open" aria-hidden="true"></span><span>No fatwa on its zakat found yet</span></li>
-          </ul>
-          <p data-src="src-sgb">An SGB is a government security counted in
-             grams of gold, with 2.5% interest a year. The zakat calculator
-             counts its grams at today's 24K rate, and leaves the interest
-             out: give the interest away.</p>
-        </div>
-
-        <div class="card fatwa">
-          <h3>Digital gold</h3>
-          <ul class="fatwa-answers">
-            <li><span class="sign sign-open" aria-hidden="true"></span><span>No fatwa on its zakat found yet</span></li>
-          </ul>
-          <p>An answer says digital gold backed by real stored gold is like a
-             gold ETF. The zakat calculator counts its grams as gold, at
-             today's rate. <a href="/instruments/digital-gold/">Is digital gold halal?</a></p>
-          <details class="source">
-            <summary>What the answer says</summary>
-            <span class="source-body" data-src="src-digital">
-              "The rationale supporting the validity of purchasing shares in
-              Shari'a-compliant ETFs and mutual funds applies here as well, as
-              there is fundamentally no difference between the two."
+          </summary>
+          <div class="source-body">
+            <p data-src="src-sgb">An SGB is a government security counted in
+               grams of gold, with 2.5% interest a year. The zakat calculator
+               counts its grams at today's 24K rate, and leaves the interest
+               out: give the interest away.</p>
+          </div>
+        </details>
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-ink" x="26" y="2" width="44" height="68" rx="8"/><rect class="fill-white" x="31" y="9" width="34" height="52" rx="3"/><path class="fill-gold" d="M34 46l5-15h18l5 15z"/></svg>
+            <span class="fold-words">
+              <span class="fold-question">Digital gold</span>
+              <span class="fold-answer"><span class="sign sign-open" aria-hidden="true"></span>No fatwa on its zakat found yet</span>
             </span>
-          </details>
-        </div>
-
+          </summary>
+          <div class="source-body">
+            <p>An answer says digital gold backed by real stored gold is like a
+               gold ETF. The zakat calculator counts its grams as gold, at
+               today's rate. <a href="/instruments/digital-gold/">Is digital gold halal?</a></p>
+            <p class="fold-said">What the answer says</p>
+            <p class="fold-quote" data-src="src-digital">"The rationale supporting the validity of purchasing shares in
+            Shari'a-compliant ETFs and mutual funds applies here as well, as
+            there is fundamentally no difference between the two."</p>
+          </div>
+        </details>
       </div>
 
     </div>
@@ -542,10 +603,10 @@
 
   <!-- ============================================================
        GOLD KEPT FOR A GOLD LOAN: THE TWO VIEWS, in two cards of the same
-       size, then "Ask a scholar you trust".
+       size, then "Ask a scholar you trust". The rulings open on a tap.
        ============================================================ -->
 
-  <section class="section band reveal">
+  <section class="section reveal">
     <div class="wrap">
 
       <h2 id="gold-loan">Gold kept with a lender for a gold loan: two views</h2>
@@ -553,85 +614,81 @@
       <div class="views">
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Count it</p>
-          <p>An answer says zakat is due on gold kept with a bank for a loan.
-             Another fatwa says being pledged does not free it from zakat, for
-             scholars who count gold that is worn.</p>
           <details class="source">
             <summary>What the answer says</summary>
-            <span class="source-body" data-src="src-gold-loan">
-              "Yes, you would have to pay Zakat on such gold."
-            </span>
+            <div class="source-body">
+              <p>An answer says zakat is due on gold kept with a bank for a loan.
+                 Another fatwa says being pledged does not free it from zakat, for
+                 scholars who count gold that is worn.</p>
+              <p class="fold-quote" data-src="src-gold-loan">"Yes, you would have to pay Zakat on such gold."</p>
+            </div>
           </details>
         </div>
         <div class="card fatwa view">
           <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Not while the lender has it</p>
-          <p>A classical text, quoted in a fatwa from India: no zakat on
-             pledged gold, for the lender or for the owner.</p>
           <details class="source">
             <summary>What the text says</summary>
-            <span class="source-body" data-src="src-gold-loan">
-              No zakat "on pledged property after it is handed over": "not on
-              the lender, because he does not own it, and not on the owner,
-              because it is not in his hands." (From the Arabic.)
-            </span>
+            <div class="source-body">
+              <p>A classical text, quoted in a fatwa from India: no zakat on
+                 pledged gold, for the lender or for the owner.</p>
+              <p class="fold-quote" data-src="src-gold-loan">No zakat "on pledged property after it is handed over": "not on
+                the lender, because he does not own it, and not on the owner,
+                because it is not in his hands." (From the Arabic.)</p>
+            </div>
           </details>
         </div>
       </div>
 
       <p class="ask-scholar">Ask a scholar you trust.</p>
 
-      <p class="after-cards">The loan itself: the zakat calculator takes off
-         its loan part due in the next 12 months, never the interest.</p>
-
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHAT PEOPLE DO — icon cards (README.md, the answer-page pattern).
-       Practical steps, never a ruling.
+       WHAT PEOPLE DO: small icons and few words, no boxes (site.css,
+       section 49, part 7). Practical steps, never a ruling.
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="practice">What people do</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
+      <ul class="do-steps">
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M12 4.5v15"/><path d="M6 8h12"/><path d="M6 8 3.5 13.5a2.5 2.5 0 0 0 5 0zM18 8l-2.5 5.5a2.5 2.5 0 0 0 5 0z"/></svg></span>
-          <h3>Weigh it in grams</h3>
-          <p>They take the grams from the bill, or ask a jeweller to weigh
-             it, and count only the metal, not the stones.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Weigh it in grams</h3>
+            <p>They take the grams from the bill, or ask a jeweller to weigh it, and count only the metal, not the stones.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12 8.5v7"/></svg></span>
-          <h3>Read the hallmark</h3>
-          <p data-src="src-hallmark">916 is 22K, 750 is 18K, 585 is 14K. They
-             look for this number on the bill.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>Read the hallmark</h3>
+            <p data-src="src-hallmark">916 is 22K, 750 is 18K, 585 is 14K. They look for this number on the bill.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
-          <h3>One sheet per person</h3>
-          <p>Husband, wife and grown children each list their own gold, and
-             work out their own zakat.</p>
-        </div>
-
-        <div class="card card-icon">
+          <div>
+            <h3>One sheet per person</h3>
+            <p>Husband, wife and grown children each list their own gold, and work out their own zakat.</p>
+          </div>
+        </li>
+        <li>
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18l-2.3-5.5H5.3z"/><path d="M7.6 14l1.9-5h5l1.9 5"/></svg></span>
-          <h3>Use today's rate</h3>
-          <p>On their zakat date they check the gold rate of that day:
-             <a href="/zakat/nisab-today/">Nisab today</a> shows IBJA's.</p>
-        </div>
-
-      </div>
+          <div>
+            <h3>Use today's rate</h3>
+            <p>On their zakat date they check the gold rate of that day: <a href="/zakat/nisab-today/">Nisab today</a> shows IBJA's.</p>
+          </div>
+        </li>
+      </ul>
 
       <!-- THE TOOL: one link (README.md, the answer-page pattern). -->
       <a class="tile nisab-next" href="/zakat-calculator/">
-        <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
         <span class="tile-text">
           <span class="tile-question">Work out your zakat</span>
           <span class="tile-name">The zakat calculator: gold in grams or tola, 24K to 14K, at today's rates.</span>
@@ -667,6 +724,14 @@
       <details class="source zakat-method" id="more">
         <summary>Read more: the gold-only rule, and other kinds of gold</summary>
         <div class="source-body">
+
+          <h3>What the zakat calculator does</h3>
+          <p>Coins, bars, men's gold and jewellery kept as
+             savings are always counted. The zakat calculator asks how many
+             grams are jewellery a woman wears regularly, and shows both
+             answers if you are not sure.</p>
+          <p>A gold loan itself: the zakat calculator takes off
+             its loan part due in the next 12 months, never the interest.</p>
 
           <h3>Why a little cash changes the answer</h3>
           <p>Say a woman has 50&nbsp;g of 22K jewellery of her own and no cash

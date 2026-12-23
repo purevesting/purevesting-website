@@ -239,7 +239,7 @@
        reading can be older than the rates).
        ============================================================ -->
 
-  <section class="section nisab-page">
+  <section class="section nisab-page answer-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -249,11 +249,27 @@
 
       <h1>What is the <span class="word-green">nisab</span> today?</h1>
 
+      <!-- Two shelves (site.css, section 49, part 10): seven silver bars and
+           one gold bar, because 612.36 g is seven times 87.48 g. -->
       <!-- NISAB START -->
       <div class="answer nisab-answer" data-src="src-rates">
-        <p class="nisab-main">Nisab today: <span class="num big-number" data-nisab="silver-nisab">₹90,660</span></p>
-        <p class="nisab-means">The value of <span class="num" data-src="none">612.36&nbsp;g</span> of silver. Zakat is due once your wealth reaches it.</p>
-        <p class="nisab-gold">By gold: <span class="num" data-nisab="gold-nisab">₹10,92,538</span>, the value of <span class="num" data-src="none">87.48&nbsp;g</span> of gold.</p>
+        <div class="nisab-shelf">
+          <div>
+            <p class="nisab-main">Nisab today: <span class="num big-number" data-nisab="silver-nisab">₹90,660</span></p>
+            <p class="nisab-means">The value of <span class="num" data-src="none">612.36&nbsp;g</span> of silver. Zakat is due once your wealth reaches it.</p>
+          </div>
+          <svg class="art metal" viewBox="0 0 196 72" aria-hidden="true">
+            <!-- seven silver bars -->
+            <path class="fill-steel-light" d="M4 72l7-20h30l7 20z"/><path class="line-shine" d="M13 57h26"/><path class="fill-steel-light" d="M51 72l7-20h30l7 20z"/><path class="line-shine" d="M60 57h26"/><path class="fill-steel-light" d="M98 72l7-20h30l7 20z"/><path class="line-shine" d="M107 57h26"/><path class="fill-steel-light" d="M145 72l7-20h30l7 20z"/><path class="line-shine" d="M154 57h26"/><path class="fill-steel-light" d="M28 49l7-20h30l7 20z"/><path class="line-shine" d="M37 34h26"/><path class="fill-steel-light" d="M75 49l7-20h30l7 20z"/><path class="line-shine" d="M84 34h26"/><path class="fill-steel-light" d="M122 49l7-20h30l7 20z"/><path class="line-shine" d="M131 34h26"/>
+          </svg>
+        </div>
+        <div class="nisab-shelf">
+          <p class="nisab-gold">By gold: <span class="num" data-nisab="gold-nisab">₹10,92,538</span><span class="visually-hidden">,</span> the value of <span class="num" data-src="none">87.48&nbsp;g</span> of gold.</p>
+          <svg class="art metal" viewBox="0 0 196 72" aria-hidden="true">
+            <!-- one gold bar -->
+            <path class="fill-gold" d="M145 72l7-20h30l7 20z"/><path class="line-shine" d="M154 57h26"/>
+          </svg>
+        </div>
         <p class="nisab-gold-only">Only gold, and no cash or other savings of your own? Then your minimum is <span class="num" data-src="none">87.48&nbsp;g</span> of gold.</p>
         <p class="nisab-date">As of <time datetime="2026-12-21" data-nisab="as-of">21 December 2026</time> · Source: <a href="https://ibjarates.com/">IBJA</a></p>
       </div>
@@ -264,35 +280,28 @@
 
 
   <!-- ============================================================
-       HOW IT IS WORKED OUT, AS A DRAWING: for silver and for gold, a
-       small sum: the grams, × today's rate for 1 gram, = the nisab.
-       The rates and the answers are rewritten by themselves, like the
-       answer's (the markers below).
+       HOW IT IS WORKED OUT, on one line each: the grams × today's rate for
+       1 gram = the nisab. The rates and the answers are rewritten by
+       themselves, like the answer's (the markers below).
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="how">How it is worked out</h2>
 
       <!-- NISAB START -->
-      <div class="grid grid-2 nisab-sums" data-src="src-rates">
-        <div class="card nisab-sum">
-          <div class="nisab-sum-head">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="2.75"/><path d="M5 6.5v5c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75v-5"/><path d="M5 11.5v5c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75v-5"/></svg></span>
-            <h3>By silver</h3>
-          </div>
+      <div class="nisab-sums" data-src="src-rates">
+        <div class="nisab-sum">
+          <h3>By silver</h3>
           <ol class="nisab-sum-lines">
             <li><span class="sum-sign"></span><span class="sum-value num" data-src="src-weights">612.36&nbsp;g</span><span class="sum-what">of silver</span></li>
             <li><span class="sum-sign">×</span><span class="sum-value num" data-nisab="silver-rate">₹148.05</span><span class="sum-what">today's rate for 1&nbsp;g</span></li>
             <li class="sum-answer"><span class="sum-sign">=</span><span class="sum-value num" data-nisab="silver-nisab">₹90,660</span><span class="sum-what">the nisab</span></li>
           </ol>
         </div>
-        <div class="card nisab-sum">
-          <div class="nisab-sum-head">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18l-2.3-5.5H5.3z"/><path d="M7.6 14l1.9-5h5l1.9 5"/></svg></span>
-            <h3>By gold</h3>
-          </div>
+        <div class="nisab-sum">
+          <h3>By gold</h3>
           <ol class="nisab-sum-lines">
             <li><span class="sum-sign"></span><span class="sum-value num" data-src="src-weights">87.48&nbsp;g</span><span class="sum-what">of gold</span></li>
             <li><span class="sum-sign">×</span><span class="sum-value num" data-nisab="gold-rate">₹12,489</span><span class="sum-what">today's 24K rate for 1&nbsp;g</span></li>
@@ -307,22 +316,33 @@
 
 
   <!-- ============================================================
-       SILVER OR GOLD? Scholars differ on which minimum to use for
-       money. MAS's card words (step 1.1), exactly as they are. No
-       scholar or body is named here; the links are in Sources.
+       SILVER OR GOLD? Scholars differ on which minimum to use for money.
+       MAS's words (step 1.1), exactly as they are, set as two views of the
+       same size. No scholar or body is named here; the links are in
+       Sources.
        ============================================================ -->
 
-  <section class="section band reveal">
+  <section class="section reveal">
     <div class="wrap">
 
-      <div class="card card-icon nisab-choice">
-        <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13a2.5 2.5 0 0 0 5 0zM19 7.5 16.5 13a2.5 2.5 0 0 0 5 0z"/></svg></span>
-        <h2 id="silver-or-gold">Silver or gold?</h2>
-        <p>Scholars differ on which minimum to use for money. Many fatwas in
-           India use silver: a lower minimum means more help reaches the
-           poor. Some scholars use gold, because silver has lost much of its
-           value. Ask a scholar you trust.</p>
+      <h2 id="silver-or-gold">Silver or gold?</h2>
+
+      <p>Scholars differ on which minimum to use for money.</p>
+
+      <div class="views">
+        <div class="card fatwa view">
+          <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Silver</p>
+          <p>Many fatwas in India use silver: a lower minimum means more help
+             reaches the poor.</p>
+        </div>
+        <div class="card fatwa view">
+          <p class="view-word"><span class="sign sign-differ" aria-hidden="true"></span>Gold</p>
+          <p>Some scholars use gold, because silver has lost much of its
+             value.</p>
+        </div>
       </div>
+
+      <p class="ask-scholar">Ask a scholar you trust.</p>
 
     </div>
   </section>
@@ -336,7 +356,7 @@
        what a fatwa says about which rate to use (Sources).
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section band reveal">
     <div class="wrap">
 
       <h2 id="your-rate">With your jeweller's rate</h2>
@@ -367,7 +387,7 @@
 
       <!-- THE NEXT STEP: the zakat calculator (step 1.2). -->
       <a class="tile nisab-next" href="/zakat-calculator/">
-        <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
         <span class="tile-text">
           <span class="tile-question">Work out your zakat</span>
           <span class="tile-name">The zakat calculator: one person at a time, with these rates.</span>

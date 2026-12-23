@@ -269,122 +269,200 @@
 
 <main>
 
+  <!-- THE LOGO'S THREE LEAVES, once: every plant on this page is a copy.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+    <symbol id="logo-leaves" viewBox="336 121 592 984">
+              <g transform="translate(0,1254) scale(0.1,-0.1)">
+              <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+              <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+              <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+              </g>
+              </symbol>
+  </svg>
+
   <!-- ============================================================
-       THE ZAKAT ROOM'S FRONT PAGE. Shows on: /zakat/.
+       THE ZAKAT ROOM'S FRONT PAGE. Shows on: /zakat/ (redrawn 23 Dec 2026).
        A room page (README.md, "Building blocks"): three phone screens at
-       most. The room's name and one line; "Start with these 3", numbered
-       tiles; "Everything in this room", a tile for every page that
-       belongs to it; then, only in this room, the closed part "Where
-       should I give?"; then the ask line and the join line. Gold icons, because
-       gold is for zakat, sadaqah and purification (README.md, "The
-       colours"). To add a page to this room: add a tile, add it to the
-       list in the structured data at the top, and add one line to the
-       Zakat list in partials/header.html.
+       most, and every link once. The front door: the room's name, one line
+       and a drawing, a family at its door giving to a neighbour. Then
+       "Start with these 3"; "Is there zakat on…?", one tile for each kind
+       of money; and "Also in this room". Then, only in this room, the
+       closed part "Where should I give?"; then the ask line and the join
+       line. To add a page to this room: add a tile, add it to the list in
+       the structured data at the top, and add one line to the Zakat list
+       in partials/header.html.
        ============================================================ -->
+
+  <section class="room-door">
+    <div class="wrap">
+
+      <div class="room-door-words">
+        <h1>Zakat &amp; <span class="word-green">giving</span></h1>
+        <p class="standfirst">Work out your zakat, see today's nisab, and see how much interest to give away.</p>
+      </div>
+
+        <svg class="art room-scene" viewBox="110 -12 526 342" aria-hidden="true">
+          <!-- the front of the house: a gold wall, the white roof edge with its small arches -->
+          <path class="fill-sun" d="M262 70h358v260H262z"/>
+          <rect class="fill-white" x="250" y="46" width="382" height="34" rx="6"/>
+          <path class="line-arches" d="M280 70v-7a9 9 0 0 1 18 0v7M320 70v-7a9 9 0 0 1 18 0v7M360 70v-7a9 9 0 0 1 18 0v7M400 70v-7a9 9 0 0 1 18 0v7M440 70v-7a9 9 0 0 1 18 0v7M480 70v-7a9 9 0 0 1 18 0v7M520 70v-7a9 9 0 0 1 18 0v7M560 70v-7a9 9 0 0 1 18 0v7M596 70v-7a9 9 0 0 1 18 0v7"/>
+          <!-- the plant on the roof -->
+          <path class="fill-leaf" d="M585 26q-20-3-18-25 16 2 18 25 2-25 20-28 4 24-20 28z"/>
+          <path class="fill-clay" d="M569 24h32l-4 22h-24z"/>
+          <!-- the window, with its bars -->
+          <rect class="fill-white" x="508" y="122" width="88" height="92" rx="8"/>
+          <rect class="fill-sky-field" x="517" y="131" width="70" height="74" rx="3"/>
+          <path class="line-white" d="M534 131v74M552 131v74M570 131v74"/>
+          <rect class="fill-white" x="500" y="210" width="104" height="10" rx="5"/>
+          <!-- the open door: the room is bright inside -->
+          <path class="fill-white" d="M334 330V188a70 70 0 0 1 140 0v142z"/>
+          <path class="fill-sky-ink" d="M348 330V190a56 56 0 0 1 112 0v140z"/>
+          <path class="fill-sky-deep" d="M348 330V190a56 56 0 0 1 24-46v186z"/>
+          <!-- the lamp beside the door -->
+          <path class="line-ink" d="M302 80v26"/>
+          <path class="fill-white" d="M290 104h24l-5 20h-14z"/>
+          <!-- the woman at the door -->
+          <path class="fill-green" d="M376 226q30-14 58 0l14 104h-84z"/>
+          <path class="line-hem" d="M368 316h76"/>
+          <path class="fill-white" d="M376 184q0-30 28-30t28 30q0 16 8 44-16 14-38 12t-36-10q10-18 10-46z"/>
+          <path class="fill-skin-2" d="M389 184q0-18 16-18t16 18-16 20-16-20z"/>
+          <path class="line-arm-green" d="M384 236L336 252"/>
+          <circle class="fill-skin-2" cx="333" cy="253" r="8"/>
+          <!-- the bag she gives -->
+          <g class="gift">
+            <path class="fill-sky-deep" d="M290 250q-14 38 4 44h30q18-6 4-44z"/>
+            <path class="fill-sky-deep" d="M296 232h26l-8 14h-10z"/>
+            <path class="line-white" d="M294 249h30"/>
+            <circle class="fill-sun" cx="309" cy="272" r="10"/>
+          </g>
+          <!-- the neighbour -->
+          <path class="line-leg-ink" d="M224 286v42M246 286v42"/>
+          <path class="fill-white" d="M206 294v-60q0-26 29-26t29 26v60z"/>
+          <path class="fill-skin" d="M227 196h16v14q-8 8-16 0z"/>
+          <circle class="fill-skin" cx="236" cy="180" r="21"/>
+          <path class="fill-hair" d="M215 180q-1-25 22-25t21 27q-8-13-18-14-12 6-25 12z"/>
+          <path class="line-arm-white" d="M250 236L284 254"/>
+          <circle class="fill-skin" cx="287" cy="256" r="8"/>
+          <!-- his child, waiting -->
+          <path class="line-leg" d="M162 296v32M178 296v32"/>
+          <path class="fill-sky-ink" d="M150 276h40v26h-16l-4-8-4 8h-16z"/>
+          <path class="fill-sky" d="M150 282v-24q0-18 20-18t20 18v24z"/>
+          <path class="fill-skin" d="M164 230h12v12q-6 4-12 0z"/>
+          <circle class="fill-skin" cx="171" cy="219" r="17"/>
+          <path class="fill-hair" d="M154 221q-4-22 17-22t18 20q-10 0-20-5-4 6-15 7z"/>
+          <path class="line-arm-skysoft" d="M186 258L204 268"/>
+          <!-- sacks of grain by the wall -->
+          <path class="fill-white" d="M516 330q-10-50 8-66h44q18 16 8 66z"/>
+          <path class="fill-clay" d="M524 264q22-24 44 0z"/>
+          <path class="fill-leaf" d="M546 314q-14-14 0-32 14 18 0 32z"/>
+          <path class="fill-white" d="M572 330q-6-34 6-44h30q12 10 6 44z"/>
+          <path class="fill-gold" d="M578 286q15-16 30 0z"/>
+        </svg>
+
+    </div>
+  </section>
+
+
+  <!-- ===== START WITH THESE 3: the three questions most people come with,
+       each with its small drawing (site.css, section 49, part 3). ===== -->
 
   <section class="section room-page">
     <div class="wrap">
 
-      <h1>Zakat &amp; <span class="word-green">giving</span></h1>
-
-      <p class="standfirst">Work out your zakat, see today's nisab, and see how much interest to give away.</p>
-
       <h2>Start with these 3</h2>
-      <ol class="room-start">
+      <ul class="room-start">
         <li>
-          <a class="tile" href="/zakat-calculator/">
-            <span class="icon icon-gold" aria-hidden="true">1</span>
-            <span class="tile-text">
-              <span class="tile-question">Zakat calculator</span>
-              <span class="tile-name">How much zakat do I owe?</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
+        <a class="tile" href="/zakat-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Zakat calculator</span>
+            <span class="tile-name">How much zakat do I owe?</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
         </li>
         <li>
-          <a class="tile" href="/zakat/nisab-today/">
-            <span class="icon icon-gold" aria-hidden="true">2</span>
-            <span class="tile-text">
-              <span class="tile-question">Nisab today</span>
-              <span class="tile-name">The minimum for zakat, in rupees</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
+        <a class="tile" href="/zakat/nisab-today/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M4 60l8-22h28l8 22z"/><path class="line-shine" d="M15 45h22"/><path class="fill-gold" d="M50 60l8-22h28l8 22z"/><path class="line-shine" d="M61 45h22"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Nisab today</span>
+            <span class="tile-name">The minimum for zakat, in rupees</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
         </li>
         <li>
-          <a class="tile" href="/interest-to-give-away/">
-            <span class="icon icon-gold" aria-hidden="true">3</span>
-            <span class="tile-text">
-              <span class="tile-question">Interest to give away</span>
-              <span class="tile-name">Add up your bank interest</span>
-            </span>
-            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
+        <a class="tile" href="/interest-to-give-away/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M8 14h54v42H8z"/><path class="fill-sky-soft" d="M8 14h54L35 38z"/><circle class="fill-sun" cx="35" cy="38" r="8"/><path class="line-go" d="M66 35h22M79 25l10 10-10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Interest to give away</span>
+            <span class="tile-name">Add up your bank interest</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
         </li>
-      </ol>
+      </ul>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       EVERYTHING IN THIS ROOM, then "Where should I give?" as a closed part
-       on the same blue band, then the ask line and the join line. Sources
-       at the bottom.
+       THE REST OF THE ROOM: "Is there zakat on…?", then two more tools.
+       Then "Where should I give?" as a closed part on the same blue band,
+       the ask line and the join line. Sources at the bottom.
        ============================================================ -->
 
   <section class="section band reveal room-all">
     <div class="wrap">
 
-      <h2>Everything in this room</h2>
+      <h2>Is there zakat on…</h2>
 
-      <div class="tiles zakat-tiles">
-        <a class="tile" href="/zakat-calculator/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
-          <span class="tile-question">Zakat calculator</span>
-          <span class="tile-name">How much zakat do I owe?</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/zakat/nisab-today/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="2.75"/><path d="M5 6.5v5c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75v-5"/><path d="M5 11.5v5c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75v-5"/></svg></span>
-          <span class="tile-question">Nisab today</span>
-          <span class="tile-name">The minimum for zakat, in rupees</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
+      <div class="room-asks">
         <a class="tile" href="/zakat/gold/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18l-2.3-5.5H5.3z"/><path d="M7.6 14l1.9-5h5l1.9 5"/></svg></span>
-          <span class="tile-question">Zakat on gold and jewellery</span>
-          <span class="tile-name">Worn jewellery, grams and tola, which rate</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="line-bangle-big" cx="34" cy="38" r="21"/><circle class="line-bangle-sun" cx="58" cy="38" r="21"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Gold and jewellery</span>
+            <span class="tile-name">Worn jewellery, grams and tola, which rate</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/zakat/shares-mutual-funds/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20.5h18"/></svg></span>
-          <span class="tile-question">Zakat on shares and mutual funds</span>
-          <span class="tile-name">Shares, SIPs, job shares and dividends</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M48 52V40"/><use href="#logo-leaves" x="34" y="0" width="28" height="46"/><path class="fill-sky-deep" d="M28 48h40l-6 22H34z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Shares and mutual funds</span>
+            <span class="tile-name">Shares, SIPs, job shares and dividends</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/zakat/pf-ppf-nps/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
-          <span class="tile-question">Zakat on PF, PPF and NPS</span>
-          <span class="tile-name">When each one is counted</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+          <span class="tile-text">
+            <span class="tile-question">PF, PPF and NPS</span>
+            <span class="tile-name">When each one is counted</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
+      </div>
+
+      <h2>Also in this room</h2>
+
+      <div class="room-asks room-asks-two">
         <a class="tile" href="/zakat/checklist/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5l1.5 1.5 2.5-2.5M8.5 14.5l1.5 1.5 2.5-2.5M14.5 9h1M14.5 15h1"/></svg></span>
-          <span class="tile-question">Zakat checklist</span>
-          <span class="tile-name">What to gather, on one sheet to print</span>
-          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-        <a class="tile" href="/interest-to-give-away/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5.5 7 5 7 7.2 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3 5-3.5 5-1.3 0 1.3-5 1.3-5 1.3z"/></svg></span>
-          <span class="tile-question">Interest to give away</span>
-          <span class="tile-name">Add up your bank interest</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="22" y="6" width="52" height="62" rx="6"/><rect class="fill-white" x="28" y="14" width="40" height="48" rx="3"/><rect class="fill-sun" x="38" y="2" width="20" height="12" rx="4"/><path class="line-tick-small" d="M33 28l4 4 6-7M33 46l4 4 6-7"/><path class="line-bill" d="M49 30h12M49 48h12"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Zakat checklist</span>
+            <span class="tile-name">What to gather, on one sheet to print</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <a class="tile" href="/purification-calculator/">
-          <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0c0-4.4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></span>
-          <span class="tile-question">Purification calculator</span>
-          <span class="tile-name">How much to give away from share income</span>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Purification calculator</span>
+            <span class="tile-name">How much to give away from share income</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
       </div>

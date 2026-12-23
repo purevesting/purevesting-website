@@ -222,6 +222,18 @@
 
 <main>
 
+  <!-- THE LOGO'S THREE LEAVES, once: every plant on this page is a copy.
+       Draws nothing by itself. -->
+  <svg class="art-parts" width="0" height="0" aria-hidden="true">
+    <symbol id="logo-leaves" viewBox="336 121 592 984">
+              <g transform="translate(0,1254) scale(0.1,-0.1)">
+              <path class="fill-logo-green" d="M8060 11308 c-1 -60 -154 -451 -235 -603 -54 -101 -192 -306 -272 -405 -98 -122 -326 -353 -483 -490 -291 -254 -466 -383 -1083 -801 -1132 -766 -1700 -1250 -2079 -1769 -181 -249 -326 -528 -415 -800 -158 -484 -157 -990 3 -1534 150 -510 461 -1068 902 -1616 87 -108 122 -147 107 -121 -6 10 -4 12 4 7 6 -4 9 -11 7 -15 -5 -8 54 -85 60 -78 2 2 -19 57 -47 123 -377 886 -394 1746 -50 2514 157 351 410 699 753 1036 321 316 509 461 1148 889 656 439 876 610 1186 926 165 169 274 304 396 489 222 336 337 667 357 1026 16 292 -14 520 -117 879 -46 157 -141 388 -142 343z"/>
+              <path class="fill-leaf" d="M8526 9393 c-166 -512 -456 -977 -852 -1364 -272 -266 -462 -412 -963 -739 -568 -371 -799 -544 -1076 -803 -246 -231 -436 -448 -591 -677 -430 -634 -575 -1297 -449 -2048 69 -406 212 -795 440 -1196 74 -130 99 -163 75 -100 -39 102 -95 376 -115 564 -80 742 150 1364 706 1905 74 72 188 174 254 226 116 93 377 276 527 370 712 448 918 582 1124 734 591 438 978 974 1129 1565 49 192 59 281 59 520 1 284 -22 449 -100 730 -33 117 -113 352 -132 385 -5 11 -16 -11 -36 -72z"/>
+              <path class="fill-gold" d="M9072 7456 c-44 -210 -133 -442 -245 -639 -207 -367 -601 -748 -1137 -1102 -187 -123 -216 -141 -630 -380 -630 -363 -873 -536 -1155 -819 -395 -397 -617 -828 -691 -1341 -25 -171 -25 -541 0 -730 21 -165 65 -389 105 -542 51 -196 125 -423 132 -405 3 9 9 69 12 133 34 597 221 1111 558 1529 90 112 289 308 409 403 181 144 424 296 815 509 822 449 1147 662 1425 938 325 322 500 646 582 1075 20 106 23 150 22 380 0 269 -9 367 -55 605 -22 113 -107 457 -118 478 -4 7 -17 -34 -29 -92z"/>
+              </g>
+              </symbol>
+  </svg>
+
   <!-- ============================================================
        THE ZAKAT CHECKLIST (step 1.4, MAS, 30 Nov 2026). Shows on:
        /zakat/checklist/. One printable page for one person: what to
@@ -233,7 +245,7 @@
        and, in Ramadan, from /join/ (the line inside comment marks).
        ============================================================ -->
 
-  <section class="section">
+  <section class="section answer-page">
     <div class="wrap">
 
       <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
@@ -251,93 +263,174 @@
 
       <div class="checklist">
 
-        <!-- 1. WHAT TO GATHER. Each line has a line to write on, on paper. -->
-        <div class="checklist-part">
-          <h2><span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>What to gather</h2>
-          <ul>
-            <li><label class="check-line"><input type="checkbox"><span>
+        <!-- 1. WHAT TO GATHER: each thing with its small drawing. A tap
+             anywhere on the line ticks it. On paper each has a line to
+             write on. -->
+        <div class="checklist-part checklist-part-wide">
+          <h2><span class="check-number" aria-hidden="true">1</span>What to gather</h2>
+          <ul class="gather-list">
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="14" y="10" width="72" height="38" rx="5"/><rect class="fill-leaf" x="8" y="22" width="72" height="40" rx="5"/><circle class="fill-white" cx="44" cy="42" r="12"/><path class="line-rupee" d="M39 36h10M39 40h10M41 36q8 0 5 5t-5 3l6 6"/></svg>
+              <span>
                 <span class="check-what">Bank balances</span>
                 <span class="check-help">Cash at home and in all your bank accounts. Leave out the interest the bank added.</span>
                 <span class="write-line"></span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="line-bangle-big" cx="34" cy="38" r="21"/><circle class="line-bangle-sun" cx="58" cy="38" r="21"/></svg>
+              <span>
                 <span class="check-what">Gold: the weight in grams</span>
                 <span class="check-help">Each piece and its karat: 24K, 22K, 18K or 14K. The grams are on your bill. 1 tola = 11.66 g.</span>
                 <span class="write-line"></span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M48 52V40"/><use href="#logo-leaves" x="34" y="0" width="28" height="46"/><path class="fill-sky-deep" d="M28 48h40l-6 22H34z"/></svg>
+              <span>
                 <span class="check-what">Shares and mutual funds: their value today</span>
                 <span class="write-line"></span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+              <span>
                 <span class="check-what">PF and VPF</span>
                 <span class="check-help">The compulsory part, cut from your salary, and the extra you put in by choice (VPF).</span>
                 <span class="write-line"></span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-handle" d="M48 36v22a7 7 0 0 0 14 0"/><path class="fill-sky" d="M10 38a38 34 0 0 1 76 0z"/><path class="fill-sky-ink" d="M35 38q0-28 13-34 13 6 13 34z"/></svg>
+              <span>
                 <span class="check-what">LIC policies and ULIPs: the premiums you paid</span>
                 <span class="check-help">Premiums paid so far, minus money already paid back to you.</span>
                 <span class="write-line"></span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-soft" d="M24 4h48v60l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="line-bill" d="M34 18h16M34 30h12M34 42h16"/><path class="line-riba" d="M56 18h7M53 30h10M56 42h7"/></svg>
+              <span>
                 <span class="check-what">Loans: the loan left, the rate and the EMI</span>
                 <span class="check-help">One line for each loan, as its statement shows them.</span>
                 <span class="write-line"></span>
-              </span></label></li>
+              </span>
+              <input type="checkbox">
+            </label></li>
           </ul>
         </div>
 
-        <!-- 2. WHERE SCHOLARS DIFFER: the calculator's own choices. -->
-        <div class="checklist-part">
-          <h2><span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13a2.5 2.5 0 0 0 5 0zM19 7.5 16.5 13a2.5 2.5 0 0 0 5 0z"/></svg></span>Where scholars differ</h2>
-          <ul>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Which minimum (nisab) for money: silver or gold?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Women's jewellery worn regularly: count it, or don't count it?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Gold kept with a lender for a gold loan: count it, or don't count it while the lender has it?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Shares, funds and vested job shares kept for the long term: the full value, or a part of the value your scholar gave you?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Compulsory PF and NPS (and the employer's part): leave it out until you receive it, or count it now?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Your policy's premiums: count them every year, or don't count them until you get money back?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">A plot or land: why did you buy it? To sell it, to build or use, or you didn't decide?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">A flat or shop booked to resell: count what you have paid, or not until you get it?</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
-                <span class="check-what">Long loans paid in EMIs: take off the loan part of the next 12 months, or the whole loan left?</span>
-              </span></label></li>
+        <!-- 2. WHERE SCHOLARS DIFFER: the calculator's own choices, closed
+             until tapped. Each question has its answers as buttons to
+             choose from; on paper, circle one. The script at the bottom of
+             this page opens it before printing, so the sheet is complete. -->
+        <details class="checklist-part checklist-part-wide decide-part" id="decide">
+          <summary>
+            <h2><span class="check-number" aria-hidden="true">2</span>Where scholars differ</h2>
+            <span class="check-help">9 questions: choose what you follow</span>
+          </summary>
+          <ul class="decide-list">
+            <li>
+              <fieldset class="decide">
+                <legend>Which minimum (nisab) for money?</legend>
+                <label class="pick"><input type="radio" name="decide-1"><span>Silver</span></label>
+                <label class="pick"><input type="radio" name="decide-1"><span>Gold</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Women's jewellery worn regularly</legend>
+                <label class="pick"><input type="radio" name="decide-2"><span>Count it</span></label>
+                <label class="pick"><input type="radio" name="decide-2"><span>Don't count it</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Gold kept with a lender for a gold loan</legend>
+                <label class="pick"><input type="radio" name="decide-3"><span>Count it</span></label>
+                <label class="pick"><input type="radio" name="decide-3"><span>Don't count it while the lender has it</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Shares, funds and vested job shares kept for the long term</legend>
+                <label class="pick"><input type="radio" name="decide-4"><span>The full value</span></label>
+                <label class="pick"><input type="radio" name="decide-4"><span>A part of the value your scholar gave you</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Compulsory PF and NPS (and the employer's part)</legend>
+                <label class="pick"><input type="radio" name="decide-5"><span>Leave it out until you receive it</span></label>
+                <label class="pick"><input type="radio" name="decide-5"><span>Count it now</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Your policy's premiums</legend>
+                <label class="pick"><input type="radio" name="decide-6"><span>Count them every year</span></label>
+                <label class="pick"><input type="radio" name="decide-6"><span>Don't count them until you get money back</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>A plot or land: why did you buy it?</legend>
+                <label class="pick"><input type="radio" name="decide-7"><span>To sell it</span></label>
+                <label class="pick"><input type="radio" name="decide-7"><span>To build or use</span></label>
+                <label class="pick"><input type="radio" name="decide-7"><span>Didn't decide</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>A flat or shop booked to resell</legend>
+                <label class="pick"><input type="radio" name="decide-8"><span>Count what you have paid</span></label>
+                <label class="pick"><input type="radio" name="decide-8"><span>Not until you get it</span></label>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="decide">
+                <legend>Long loans paid in EMIs: what do you take off?</legend>
+                <label class="pick"><input type="radio" name="decide-9"><span>The loan part of the next 12 months</span></label>
+                <label class="pick"><input type="radio" name="decide-9"><span>The whole loan left</span></label>
+              </fieldset>
+            </li>
           </ul>
           <p class="checklist-foot">Not sure? The calculator shows the lowest and the highest. Ask a scholar you trust.</p>
-        </div>
+        </details>
 
-        <!-- 3. THE THREE STEPS, numbered in gold circles. -->
+        <!-- 3. THE THREE STEPS. -->
         <div class="checklist-part checklist-part-wide">
-          <h2><span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>The three steps</h2>
-          <ul class="checklist-steps">
-            <li><label class="check-line"><input type="checkbox"><span>
+          <h2><span class="check-number" aria-hidden="true">3</span>The three steps</h2>
+          <ul class="gather-list">
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="22" y="6" width="52" height="62" rx="6"/><rect class="fill-white" x="28" y="14" width="40" height="48" rx="3"/><rect class="fill-sun" x="38" y="2" width="20" height="12" rx="4"/><path class="line-tick-small" d="M33 28l4 4 6-7M33 46l4 4 6-7"/><path class="line-bill" d="M49 30h12M49 48h12"/></svg>
+              <span>
                 <span class="check-what">List</span>
                 <span class="check-help">Add up what is yours: cash and bank money, gold and silver, savings, shares and business stock.</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-soft" d="M24 4h48v60l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="line-bill" d="M34 18h16M34 30h12M34 42h16"/><path class="line-bill" d="M58 18h5M56 30h7M58 42h5"/></svg>
+              <span>
                 <span class="check-what">Take off</span>
                 <span class="check-help">Take off what you must pay now.</span>
-              </span></label></li>
-            <li><label class="check-line"><input type="checkbox"><span>
+              </span>
+              <input type="checkbox">
+            </label></li>
+            <li><label class="check-line gather">
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
+              <span>
                 <span class="check-what">2.5%</span>
                 <span class="check-help">If what is left reaches the nisab, zakat is 2.5% of all of it. The nisab changes every day: see Nisab today.</span>
-              </span></label></li>
+              </span>
+              <input type="checkbox">
+            </label></li>
           </ul>
         </div>
 
@@ -437,11 +530,27 @@
 <script src="/assets/site.js"></script>
 <script src="/assets/share-card.js"></script>
 
-<!-- "Print this sheet": opens the phone's or computer's print window. -->
+<!-- PRINTING. "Print this sheet" opens the phone's or computer's print
+     window. The questions of part 2 are closed on the screen, so they open
+     just before printing, and close again after. -->
 <script>
+(function () {
+  var questions = document.getElementById('decide');
+  var openedForPrinting = false;
+
+  window.addEventListener('beforeprint', function () {
+    openedForPrinting = !questions.open;
+    questions.open = true;
+  });
+
+  window.addEventListener('afterprint', function () {
+    if (openedForPrinting) questions.open = false;
+  });
+
   document.getElementById('print-checklist').addEventListener('click', function () {
     window.print();
   });
+})();
 </script>
 
 <!-- Visitor counting: Cloudflare Web Analytics is switched on in the

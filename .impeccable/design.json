@@ -409,6 +409,21 @@
           "#FFEADD"
         ]
       },
+      "steel-light": {
+        "role": "drawing",
+        "displayName": "Steel",
+        "canonical": "#C3D3DE",
+        "tonalRamp": [
+          "#0A1319",
+          "#1D2A33",
+          "#34444F",
+          "#4F606C",
+          "#6D7F8C",
+          "#8FA1AE",
+          "#B1C3CF",
+          "#E6F0F6"
+        ]
+      },
       "skin": {
         "role": "drawing",
         "displayName": "Skin",
