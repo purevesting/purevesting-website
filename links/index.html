@@ -223,24 +223,39 @@
        on the visiting card. Most people arrive by scanning that QR
        code, on a phone, so: the name and one line, then one big button
        per link, all on the first screen of a phone. No JavaScript
-       needed. Not an article: no byline (README.md). The footer's own
+       needed. Redrawn 23 Dec 2026: the top is the "short door" of
+       site.css, section 55. Not an article: no byline (README.md). The footer's own
        sign-up hides on this page, because the list already has it
        (site.css, section 8).
        Shows on: /links/ (purevesting.com/links also lands here).
        ============================================================ -->
 
-  <section class="section links-page">
+  <!-- WHO WE ARE: the logo, the name and one line. The line is the same as
+       the footer's and the About page's. -->
+  <section class="room-door door-short links-page">
     <div class="wrap">
 
-      <!-- WHO WE ARE: the logo in a white circle, the name (with the
-           logo's green dot after it, drawn by site.css) and one line.
-           The line is the same as the footer's and the About page's. -->
-      <div class="links-head">
-        <span class="links-logo"><img src="/assets/img/logo.svg" width="56" height="56" alt=""></span>
-        <h1>Purevesting</h1>
-        <p class="links-about">Halal finance for Muslims in India: investing,
+      <div class="room-door-words">
+        <h1><img class="door-logo" src="/assets/img/logo.svg" width="56" height="56" alt="">Purevesting</h1>
+        <p class="standfirst">Halal finance for Muslims in India: investing,
           saving and borrowing.</p>
       </div>
+
+      <svg class="art room-scene" viewBox="20 20 274 160" aria-hidden="true">
+        <!-- the front door of a house, and someone waving from it -->
+<path class="fill-sky" d="M92 52h188v128H92z"/><rect class="fill-white" x="82" y="38" width="208" height="20" rx="5"/>
+<path class="line-pole" d="M206 58v16M256 58v16"/><rect class="fill-white" x="194" y="74" width="74" height="42" rx="5"/><g transform="translate(231 95)"><path class="fill-leaf" d="M-1 14q-20-6-13-28 18 6 13 28z"/><path class="fill-gold" d="M2 14q-4-22 14-28 6 20-14 28z"/></g>
+<path class="fill-white" d="M106 180v-68a32 32 0 0 1 64 0v68z"/><path class="fill-sky-ink" d="M113 180v-68a25 25 0 0 1 50 0v68z"/>
+<g transform="translate(138 180) scale(0.56 0.56)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/><path class="line-arm-green" d="M22 -96L50 -124"/><circle class="fill-skin" cx="56" cy="-124" r="8"/></g>
+<g transform="translate(206 180) scale(0.7)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g><g transform="translate(258 180) scale(0.7)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-white" d="M-17 -28h34l-6 28h-22z"/></g>
+<path class="line-string" d="M46 70q14 30-4 62"/><path class="fill-sun" d="M46 70l-20-24 26-20 16 28z"/>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section links-buttons">
+    <div class="wrap">
 
       <!-- ==========================================================
            THE BUTTONS — one <li> per link, top to bottom in the order
@@ -254,11 +269,11 @@
 
            TO MAKE ONE STAND OUT (something new, for a few weeks): add
            " link-new" after "link-button" in its class, and put it
-           first. It turns solid green with a small "New" label. Only
+           first. It gets a green edge and a small "New" label. Only
            one at a time, or none stands out.
 
-           ICONS: each <svg> is a small line drawing (24 by 24). Copy
-           one from another block, or from any page on the site.
+           DRAWINGS: each <svg class="art spot"> is a small flat drawing (96
+           by 72). Copy one from another block, or from any page on the site.
            ========================================================== -->
 
       <ul class="links-list">
@@ -266,7 +281,7 @@
         <!-- THE WEBSITE. The main button: solid green, first. -->
         <li>
           <a class="link-button link-main" href="/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M22 34h52v34H22z"/><path class="fill-clay" d="M16 24h64v11H16z"/><path class="fill-sun" d="M30 42h12v12H30zM54 42h12v12H54z"/><path class="fill-ink" d="M43 68V56a5 5 0 0 1 10 0v12z"/><path class="fill-leaf" d="M66 24q-9-1-9-12 9 1 9 12 0-11 9-12 0 11-9 12z"/></svg>
             <span class="link-words">
               <span class="link-name">Website</span>
               <span class="link-line">Stock check, calculators &amp; more</span>
@@ -278,7 +293,7 @@
         <!-- YOUTUBE. -->
         <li>
           <a class="link-button" href="https://www.youtube.com/@purevesting" rel="me">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="10" y="8" width="76" height="46" rx="7"/><rect class="fill-sky-field" x="16" y="14" width="64" height="34" rx="3"/><path class="fill-red" d="M40 21l20 10-20 10z"/><path class="fill-ink" d="M32 62h32v6H32zM45 54h6v10h-6z"/></svg>
             <span class="link-words">
               <span class="link-name">YouTube</span>
               <span class="link-line">Videos on halal money</span>
@@ -290,7 +305,7 @@
         <!-- INSTAGRAM. -->
         <li>
           <a class="link-button" href="https://www.instagram.com/purevesting/" rel="me">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="14" y="18" width="68" height="46" rx="8"/><path class="fill-sky-ink" d="M34 18l5-9h18l5 9z"/><circle class="fill-white" cx="48" cy="41" r="16"/><circle class="fill-ink" cx="48" cy="41" r="10"/><circle class="fill-sky" cx="48" cy="41" r="5"/><circle class="fill-sun" cx="73" cy="27" r="4"/></svg>
             <span class="link-words">
               <span class="link-name">Instagram</span>
               <span class="link-line">Short reels, @purevesting</span>
@@ -303,7 +318,7 @@
              email list (MAS, 17 Nov 2026, step 0.3). -->
         <li>
           <a class="link-button" href="/join/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8"/><path d="M8 12.5h5"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 30l34-22 34 22v36H14z"/><path class="fill-white" d="M22 14h52v38H22z"/><path class="line-bill" d="M30 24h26M30 33h36"/><path class="fill-sky-deep" d="M14 30l34 22 34-22v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/></svg>
             <span class="link-words">
               <span class="link-name">Newsletter</span>
               <span class="link-line">One free email a week</span>
@@ -316,7 +331,7 @@
              a mail app can still read and copy it. -->
         <li>
           <a class="link-button" href="mailto:salam@purevesting.com">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="16" width="68" height="46" rx="5"/><path class="fill-sky" d="M14 21q0-5 5-5h58q5 0 5 5L48 44z"/></svg>
             <span class="link-words">
               <span class="link-name">Email</span>
               <span class="link-line">salam@purevesting.com</span>
@@ -336,7 +351,7 @@
         <!--
         <li>
           <a class="link-button" href="/zakat-calculator/">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
             <span class="link-words">
               <span class="link-name">Zakat calculator</span>
               <span class="link-line">How much zakat do I owe?</span>
@@ -349,7 +364,7 @@
         <!--
         <li>
           <a class="link-button" href="PASTE-THE-RIBA-AUDIT-LINK-HERE">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="m9 13 2 2 4-4"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="8" width="50" height="58" rx="5"/><path class="line-bill" d="M24 22h28M24 34h18"/><path class="line-go" d="M24 52q6-8 12 0t12 0"/><path class="fill-sun" d="M56 44l22-30 10 8-22 30-12 5z"/><path class="fill-ink" d="M56 44l10 8-12 5z"/></svg>
             <span class="link-words">
               <span class="link-name">Riba audit</span>
               <span class="link-line">MAS: write the short line here</span>
@@ -362,7 +377,7 @@
         <!--
         <li>
           <a class="link-button" href="PASTE-THE-COURSE-LINK-HERE">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2V11"/><path d="M21.5 9v5"/></svg></span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 12q20-8 40 2v50q-20-10-40-2zM88 12q-20-8-40 2v50q20-10 40-2z"/><path class="fill-white" d="M13 15q18-6 32 2v40q-16-7-32-2zM83 15q-18-6-32 2v40q16-7 32-2z"/></svg>
             <span class="link-words">
               <span class="link-name">Halal finance course</span>
               <span class="link-line">MAS: write the short line here</span>

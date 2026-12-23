@@ -2351,6 +2351,13 @@ decision only he can make.
       no (added 23 Dec).**~~ DONE by MAS, 23 Dec 2026: he said "yes,
       publish". The five pages are live, and ticked in REDESIGN.md.
 
+- [ ] **60. The last 27 pages in the new look: say yes or no (added 23 Dec).**
+      Start, Learn, Search, Videos, Ask, About, How we work, Official, Links,
+      App, the map, Corrections, Disclaimer, Privacy, Offline, 404 and Stop
+      the genocide (group 8 of REDESIGN.md). They wait on the branch
+      `step-redesign-everything-else`. Say "publish" and Claude puts them
+      live and ticks them.
+
 ---
 
 ## 0a. Show the map — how to switch it on
@@ -2572,7 +2579,8 @@ Each one says what to send or change, and where.
 
 - [ ] **New video? One line in `videos/list.js` (since 24 Oct).** Every
       time a video goes up, add a line at the TOP of that file: the link,
-      a `|`, then the title (the top of the file shows an example). The
+      a `|`, the title, a `|`, then its room: riba, save, invest or zakat
+      (the top of the file shows an example). The
       home page shows the newest three, and /videos/ shows every one —
       nothing else to change. To feature an older video on the home page,
       move its line to the top. The list was filled on 24 Oct with the 15

@@ -177,14 +177,18 @@
        it every answer for the words in the address, grouped by room. The
        words are matched on the phone: /assets/tools/answer-box.js reads
        /assets/data/answers.json. Without JavaScript: the box is a plain
-       form, and the four rooms below are plain links.
+       form, and the questions and rooms below are plain links.
+       Redrawn 23 Dec 2026: the box stands in the sky; six questions to start
+       from, and the four rooms. Once there are answers, the drawing and the
+       six questions step aside (site.css, section 55).
        Marked noindex, on purpose. README.md, "How the one box works".
        ============================================================ -->
 
-  <section class="section search-page" data-search-page>
+  <section class="room-door door-search">
     <div class="wrap">
 
-      <h1>Search Purevesting</h1>
+      <div class="room-door-words search-page">
+        <h1>Search Purevesting</h1>
 
       <form class="one-box" id="one-box" action="/search/" method="get" role="search" data-one-box>
         <label class="visually-hidden" for="one-box-input">Type a company or a money question</label>
@@ -194,46 +198,117 @@
         </div>
         <ul class="one-box-list" id="one-box-list" role="listbox" aria-label="Answers" hidden></ul>
       </form>
+      </div>
+
+      <svg class="art room-scene" viewBox="16 8 480 162" aria-hidden="true">
+        <!-- someone with a magnifying glass, looking along the street -->
+<path class="fill-white" d="M236 96h70v74h-70z"/><path class="fill-red" d="M230 82h82v16h-82z"/><path class="fill-sky" d="M246 108h18v18h-18zM276 108h18v18h-18z"/><path class="fill-sky-ink" d="M260 170v-28h22v28z"/>
+<path class="fill-sun" d="M320 66h74v104h-74z"/><path class="fill-white" d="M314 54h86v14h-86zM330 80h20v20h-20zM364 80h20v20h-20zM330 112h20v20h-20z"/><path class="fill-ink" d="M362 170v-36a11 11 0 0 1 22 0v36z"/>
+<path class="fill-sky-deep" d="M408 104h70v66h-70z"/><path class="fill-white" d="M402 92h82v14h-82zM420 118h16v16h-16z"/><path class="fill-ink" d="M446 170v-40h20v40z"/>
+<path class="fill-leaf" d="M443 92q-13-2-12-18 12 1 12 18 0-17 12-18 1 16-12 18z"/>
+<g transform="translate(116 170) scale(0.86 0.86)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-white" d="M22 -96L62 -104"/><circle class="fill-skin-2" cx="68" cy="-104" r="8"/></g>
+<path class="line-lens-hand" d="M174 80l14-14"/><circle class="fill-white" cx="204" cy="50" r="24"/><circle class="line-lens" cx="204" cy="50" r="24"/>
+<g transform="translate(44 170) scale(1.2)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section search-answers" data-search-page>
+    <div class="wrap">
 
       <!-- The answers. The script fills these two in: the heading (it
            says what was searched for) and the groups, one per room. -->
       <h2 class="search-heading" data-search-heading hidden></h2>
       <div class="search-groups" data-search-groups></div>
 
+      <!-- SIX QUESTIONS TO START FROM: plain links to our own pages. They
+           hide once there are answers. -->
+      <div class="search-start">
+        <h2>Start with one of these</h2>
+        <div class="room-asks">
+          <a class="tile" href="/instruments/epf/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-173 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g><path class="line-lock" d="M64 46v-7a9 9 0 0 1 18 0v7"/><rect class="fill-sun" x="57" y="44" width="32" height="25" rx="6"/><circle class="fill-ink" cx="73" cy="56" r="3.5"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Is EPF halal?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tile" href="/loan-calculator/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 60V32h30v28z"/><path class="fill-sky-deep" d="M4 26h38v7H4z"/><path class="fill-white" d="M18 42h10v18H18z"/><path class="fill-red" d="M56 60V32h30v28z"/><path class="fill-red" d="M52 26h38v7H52z"/><path class="line-white" d="M64 54l14-14"/><circle class="fill-white" cx="65" cy="41" r="4"/><circle class="fill-white" cx="77" cy="53" r="4"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">What does my loan really cost?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tile" href="/halal-bank-india/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Is there a halal bank in India?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tile" href="/screener/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Is my stock halal?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tile" href="/zakat-calculator/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">How much zakat do I owe?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tile" href="/instruments/digital-gold/">
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="14" y="4" width="40" height="66" rx="7"/><rect class="fill-white" x="19" y="11" width="30" height="50" rx="2"/><circle class="fill-sun" cx="34" cy="28" r="9"/><path class="line-bill" d="M26 45h16M28 52h12"/><path class="fill-gold" d="M52 70l8-22h22l8 22z"/><path class="line-shine" d="M65 55h12"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Is digital gold halal?</span>
+            </span>
+            <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
       <!-- THE FOUR ROOMS, always shown: the way on for a visitor with no
            words to search, or no JavaScript. -->
       <div class="search-rooms">
         <h2>Or pick a room</h2>
-        <div class="tiles room-tiles">
-
+        <div class="room-asks room-asks-two">
           <a class="tile room-tile" href="/riba/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
-            <span class="tile-question">Loans &amp; riba</span>
-            <span class="tile-name">What a loan really costs</span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 8h48v56l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 8h48v13H24z"/><path class="line-red" d="M57 30L40 50"/><circle class="line-red" cx="40" cy="33" r="4"/><circle class="line-red" cx="57" cy="47" r="4"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Loans &amp; riba</span>
+              <span class="tile-name">What a loan really costs</span>
+            </span>
             <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
-
           <a class="tile room-tile" href="/save/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3.5 20.5h17"/></svg></span>
-            <span class="tile-question">Save &amp; bank</span>
-            <span class="tile-name">EPF, PPF, NPS and gold</span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+            <span class="tile-text">
+              <span class="tile-question">Save &amp; bank</span>
+              <span class="tile-name">EPF, PPF, NPS and gold</span>
+            </span>
             <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
-
           <a class="tile room-tile" href="/invest/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 16.5l5-5 4 4 7.5-7.5"/><path d="M15 8h5v5"/><path d="M3.5 20.5h17"/></svg></span>
-            <span class="tile-question">Invest</span>
-            <span class="tile-name">Stocks, funds and SIP</span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M20 52v-8M48 52V36M76 52V24"/><path class="fill-leaf" d="M20 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM76 30Q61 29 62 12q14 1 14 18 0-17 14-18 1 17-14 18z"/><path class="fill-clay" d="M9 52h22l-3 15H12zM37 52h22l-3 15H40zM65 52h22l-3 15H68z"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Invest</span>
+              <span class="tile-name">Stocks, funds and SIP</span>
+            </span>
             <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
-
           <a class="tile room-tile" href="/zakat/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
-            <span class="tile-question">Zakat &amp; giving</span>
-            <span class="tile-name">Zakat, nisab, interest to give</span>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-gold" d="M30 30q-16 34 4 38h28q20-4 4-38z"/><path class="fill-sun" d="M34 12h28l-8 18H42z"/><path class="line-white" d="M34 30h28"/><path class="fill-white" d="M48 60q-13-8-13-16 0-6 6-6 5 0 7 5 2-5 7-5 6 0 6 6 0 8-13 16z"/></svg>
+            <span class="tile-text">
+              <span class="tile-question">Zakat &amp; giving</span>
+              <span class="tile-name">Zakat, nisab, interest to give</span>
+            </span>
             <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
-
         </div>
       </div>
 

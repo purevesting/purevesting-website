@@ -211,33 +211,65 @@
 
 <main>
 
-  <section class="section">
+  <!-- A legal page: no name line (README.md), but the date stays: the
+       "When this page changes" line below promises it. The top is the short
+       door of site.css, section 55. -->
+  <section class="room-door door-short door-lead">
     <div class="wrap">
 
-      <h1>Privacy, <span class="word-green">in plain words</span></h1>
-
-      <p class="standfirst">Purevesting has no accounts and no adverts, the
+      <div class="room-door-words">
+        <h1>Privacy, <span class="word-green">in plain words</span></h1>
+        <p class="standfirst">Purevesting has no accounts and no adverts, the
         site's own code sets no cookies, and nothing about you is ever
         sold.</p>
+        <p class="meta">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
+      </div>
 
-      <!-- A legal page: no name line (README.md), but the date stays — the
-           "When this page changes" card below promises it. -->
-      <p class="meta">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
+      <svg class="art room-scene" viewBox="40 16 250 170" aria-hidden="true">
+        <!-- your cupboard at home, locked, and the key in your own hand -->
+<rect class="fill-sky-ink" x="156" y="22" width="126" height="158" rx="7"/><path class="fill-sky-deep" d="M163 30h54v142h-54zM221 30h54v142h-54z"/><path class="line-white" d="M210 90v20M228 90v20"/>
+<path class="fill-sky-ink" d="M163 180h16v6h-16zM258 180h16v6h-16z"/>
+<path class="line-lock" d="M206 104v-10a13 13 0 0 1 26 0v10"/><rect class="fill-sun" x="198" y="102" width="42" height="34" rx="7"/><circle class="fill-ink" cx="219" cy="117" r="4.5"/><path class="fill-ink" d="M217 118h4v10h-4z"/>
+<g transform="translate(80 180) scale(0.8 0.8)"><path class="fill-sun" d="M-40 0l14-112q26-22 52 0l14 112z"/><path class="fill-green" d="M-32 -166q0-34 32-34t32 34q0 20 9 50-18 16-42 14t-40-12q9-20 9-52z"/><path class="fill-skin" d="M-18 -166q0-20 18-20t18 20-18 23-18-23z"/><path class="line-arm-sun" d="M26 -92L54 -112"/><circle class="fill-skin" cx="60" cy="-112" r="8"/></g>
+<circle class="line-gold-ring" cx="134" cy="76" r="8" stroke-width="5"/><path class="line-gold-ring" d="M134 84v26M134 100h8M134 108h8" stroke-width="5"/>
+      </svg>
+
+    </div>
+  </section>
+
+
+  <section class="section plain-page">
+    <div class="wrap">
 
       <h2 id="short">In short</h2>
 
-      <ul>
-        <li>You share something about yourself only when you choose to: a
+      <ul class="do-steps short-list">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 8h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H46L32 68V54H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path class="line-white" d="M41 23a8 8 0 1 1 11 8q-3 2-3 6M49 44v.3"/></svg>
+          <p>You share something about yourself only when you choose to: a
             question, feedback, a newsletter sign-up, or the Riba Check
-            form.</li>
-        <li>Visits and the use of tools are counted as totals, without
-            cookies.</li>
-        <li>Pages you open are kept on your own phone, so they still work
-            offline. Those copies never leave it.</li>
-        <li>Notifications are off until you turn them on. If you do,
+            form.</p>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="12" y="6" width="72" height="60" rx="5"/><path class="fill-sky" d="M22 38h11v20H22z"/><path class="fill-green" d="M42 26h11v32H42z"/><path class="fill-sun" d="M62 16h11v42H62z"/></svg>
+          <p>Visits and the use of tools are counted as totals, without
+            cookies.</p>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="3" width="42" height="66" rx="7"/><rect class="fill-sky-field" x="33" y="10" width="32" height="51" rx="2"/><path class="line-go" d="M49 18v22M39 32l10 10 10-10"/><path class="line-go" d="M39 52h20"/></svg>
+          <p>Pages you open are kept on your own phone, so they still work
+            offline. Those copies never leave it.</p>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sun" d="M22 52q8-6 8-22 0-18 18-18t18 18q0 16 8 22z"/><circle class="fill-sun" cx="48" cy="10" r="5"/><path class="fill-ink" d="M39 57h18q-1 10-9 10t-9-10z"/></svg>
+          <p>Notifications are off until you turn them on. If you do,
             Purevesting keeps only your phone's private address for
-            them.</li>
-        <li>Nothing about you is ever sold.</li>
+            them.</p>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M48 3l29 10v21q0 24-29 36Q19 58 19 34V13z"/><path class="line-tick-white" d="M34 36l10 11 19-23"/></svg>
+          <p>Nothing about you is ever sold.</p>
+        </li>
       </ul>
 
     </div>
@@ -246,28 +278,29 @@
 
   <!-- ============================================================
        WRITTEN FROM WHAT THE CODE DOES (12 Oct 2026; shorter since
-       8 Nov 2026, part 4): one card per topic, one plain line on show,
-       the full words under its "Read more". Each card keeps its old
+       8 Nov 2026, part 4): one folded line per topic, with a drawing and
+       one plain sentence; a tap opens the full words. Redrawn 23 Dec 2026:
+       only the look changed, not the words. Each line keeps its old
        address (/privacy/#forms, #newsletter …: the Ask and newsletter
        pages link to them). If a page starts loading something from
        another website, or a new form or service is added, add it here
        and change the dates.
        ============================================================ -->
 
-  <section class="section band reveal">
+  <section class="section band plain-page">
     <div class="wrap">
 
       <h2 id="leaves">What leaves your phone, and why</h2>
 
-      <div class="grid grid-2">
+      <div class="fold-list">
 
-        <div class="card card-icon" id="forms">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5z"/><path d="M10.2 8.6a2 2 0 1 1 2.5 1.9c-.4.1-.7.5-.7.9v.4"/><path d="M12 13.4h.01"/></svg></span>
-          <h3>Questions and feedback</h3>
-          <p>What you type in the Ask forms reaches our inbox. A question is kept for up to 12 months, to answer it.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="forms">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 8h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H46L32 68V54H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path class="line-white" d="M41 23a8 8 0 1 1 11 8q-3 2-3 6M49 44v.3"/></svg>
+            <span class="fold-words"><span class="fold-question">Questions and feedback</span><span class="fold-answer"><span>What you type in the Ask forms reaches our inbox. A question is kept for up to 12 months, to answer it.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>The question form on the <a href="/ask/">Ask a question</a> page
                sends what you type: your question, your email address (needed,
                so a reply can reach you) and the topic you chose. Only if you
@@ -318,9 +351,8 @@
 
             <p>If you email us directly, your message and address sit in the same inbox, and are
                used only to reply.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
         <!-- THE MAP'S FORMS (step 3.2). Switched off with the two forms: to
              switch it on, take away the line with the opening mark and the line with the
@@ -328,13 +360,13 @@
              "Last updated" date. The page maker will not switch the forms on
              while this card is off. -->
         <!--
-        <div class="card card-icon" id="map-forms">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-          <h3>The map's forms</h3>
-          <p>"Suggest a place" and "Report a problem" don't ask for your name or email.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="map-forms">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
+            <span class="fold-words"><span class="fold-question">The map's forms</span><span class="fold-answer"><span>"Suggest a place" and "Report a problem" don't ask for your name or email.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p><strong>Suggest a place</strong> saves what you type about the
                place: its name, city, phone or website, and its registration
                number if you know it. Please give the place's own phone, not a
@@ -359,26 +391,24 @@
 
             <p>When you first tap a form, it loads Cloudflare Turnstile, the
                same human check as the Ask form.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
         -->
 
         <!-- THE RIBA CHECK. MAS's own words (22 Dec 2026): do not change
              them. They are said only here, nowhere else on the site. -->
-        <div class="card card-icon" id="riba-check">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/><path d="M8 11l2 2 4-4"/></svg></span>
-          <h3>Riba Check</h3>
-          <p>We save your answers to make your report, and use them without your name for research. We never sell or share your personal details.</p>
+        <div class="fold fold-open" id="riba-check">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="2" width="40" height="68" rx="8"/><rect class="fill-white" x="33" y="9" width="30" height="52" rx="3"/><path class="fill-ink" d="M38 16h16v6H38z"/><path class="fill-red" d="M38 28h15v5H38z"/><path class="fill-gold" d="M53 28h5v5h-5z"/><path class="line-bill" d="M39 42h18M39 51h12"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Riba Check</h3><p class="fold-answer"><span>We save your answers to make your report, and use them without your name for research. We never sell or share your personal details.</span></p></div>
         </div>
 
-        <div class="card card-icon" id="newsletter">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
-          <h3>The newsletter</h3>
-          <p>Your email address, given to Beehiiv when you sign up, to send you one email a week.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="newsletter">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 30l34-22 34 22v36H14z"/><path class="fill-white" d="M22 14h52v38H22z"/><path class="line-bill" d="M30 24h26M30 33h36"/><path class="fill-sky-deep" d="M14 30l34 22 34-22v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/></svg>
+            <span class="fold-words"><span class="fold-question">The newsletter</span><span class="fold-answer"><span>Your email address, given to Beehiiv when you sign up, to send you one email a week.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>The sign-up box on the <a href="/join/">join page</a> and the
                <a href="/newsletter/">newsletter page</a> is the form of Beehiiv,
                the service that sends HalalEdge. It takes your email address, to
@@ -390,17 +420,16 @@
                tracks where each sign-up came from; Purevesting leaves it out on
                purpose. What Beehiiv keeps is set out in
                <a href="https://www.beehiiv.com/privacy">Beehiiv's privacy policy</a>.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="youtube">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z"/></svg></span>
-          <h3>Video pictures</h3>
-          <p>Fetched from YouTube's image server, which sees your internet address. No YouTube player loads.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="youtube">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="10" y="8" width="76" height="46" rx="7"/><rect class="fill-sky-field" x="16" y="14" width="64" height="34" rx="3"/><path class="fill-red" d="M40 21l20 10-20 10z"/><path class="fill-ink" d="M32 62h32v6H32zM45 54h6v10h-6z"/></svg>
+            <span class="fold-words"><span class="fold-question">Video pictures</span><span class="fold-answer"><span>Fetched from YouTube's image server, which sees your internet address. No YouTube player loads.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>The home page and the <a href="/videos/">videos page</a> show a
                picture for each video, and some other pages show one for a video
                on the same topic — the screener, the halal stocks, methodology,
@@ -415,17 +444,16 @@
                you tap a card, which opens YouTube itself. YouTube is part of
                Google: <a href="https://policies.google.com/privacy">Google's
                privacy policy</a>.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="cloudflare">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18.5z"/></svg></span>
-          <h3>Delivering pages and counting visits</h3>
-          <p>Cloudflare hosts the site, and counts visits as totals, without cookies.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="cloudflare">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M22 58a15 15 0 0 1 0-30 20 20 0 0 1 38-6 18 18 0 0 1 14 36z"/><path class="line-white" d="M48 50V34M41 41l7-7 7 7"/></svg>
+            <span class="fold-words"><span class="fold-question">Delivering pages and counting visits</span><span class="fold-answer"><span>Cloudflare hosts the site, and counts visits as totals, without cookies.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>Cloudflare hosts the site. Like any web host, its servers see each
                request — your internet address and the address of the page — so
                that they can deliver the page.</p>
@@ -445,17 +473,16 @@
                the site can get better.
                <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's
                privacy policy</a>.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="counting">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20.5h18"/></svg></span>
-          <h3>Counting what is used</h3>
-          <p>A plain total for each day: a result shown, Share tapped, a search that found nothing. Never who, never what you typed.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="counting">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="12" y="6" width="72" height="60" rx="5"/><path class="fill-sky" d="M22 38h11v20H22z"/><path class="fill-green" d="M42 26h11v32H42z"/><path class="fill-sun" d="M62 16h11v42H62z"/></svg>
+            <span class="fold-words"><span class="fold-question">Counting what is used</span><span class="fold-answer"><span>A plain total for each day: a result shown, Share tapped, a search that found nothing. Never who, never what you typed.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>When a calculator shows a result, when someone taps Share or
                Join, when the search box finds nothing, when "Tell me when it
                exists" is tapped, when a question is sent, when the install card
@@ -473,17 +500,16 @@
                number you typed, no word you searched for, no cookie, and nothing
                that says who you are. The totals show which tools people use, so
                the site can get better.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="notifications">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5h12l-1.4-1.6V11a4.6 4.6 0 0 0-9.2 0v3.9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg></span>
-          <h3>Notifications, if you turn them on</h3>
-          <p>Only your phone's private address for them, kept until you turn them off. No name, no email.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="notifications">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sun" d="M22 52q8-6 8-22 0-18 18-18t18 18q0 16 8 22z"/><circle class="fill-sun" cx="48" cy="10" r="5"/><path class="fill-ink" d="M39 57h18q-1 10-9 10t-9-10z"/></svg>
+            <span class="fold-words"><span class="fold-question">Notifications, if you turn them on</span><span class="fold-answer"><span>Only your phone's private address for them, kept until you turn them off. No name, no email.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>Notifications are off until you tap <strong>Turn on</strong>. Then
                your browser asks the company behind it (Google for Chrome and most
                Android phones, Apple for iPhone, Mozilla for Firefox) for a private
@@ -503,9 +529,8 @@
                them. When you tap a note, the site adds one to a plain counter for
                that day and that page, like the other counts (see
                <a href="#counting">Counting what is used</a>).</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
       </div>
 
@@ -513,20 +538,20 @@
   </section>
 
 
-  <section class="section reveal">
+  <section class="section plain-page">
     <div class="wrap">
 
       <h2 id="stays">What stays on your phone</h2>
 
-      <div class="grid grid-2">
+      <div class="fold-list">
 
-        <div class="card card-icon" id="saved">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16.5v-9M8.5 13 12 16.5 15.5 13"/><path d="M5 19.5h14"/></svg></span>
-          <h3>Pages saved on your phone</h3>
-          <p>Copies of the pages you open, kept in your browser so they work offline. Never sent anywhere.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="saved">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="3" width="42" height="66" rx="7"/><rect class="fill-sky-field" x="33" y="10" width="32" height="51" rx="2"/><path class="line-go" d="M49 18v22M39 32l10 10 10-10"/><path class="line-go" d="M39 52h20"/></svg>
+            <span class="fold-words"><span class="fold-question">Pages saved on your phone</span><span class="fold-answer"><span>Copies of the pages you open, kept in your browser so they work offline. Never sent anywhere.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>Once you have visited, the site keeps copies of the pages you open,
                with its own style, script, font and image files, in your browser's
                storage on your phone or computer. If you install the
@@ -544,17 +569,16 @@
             <p>The copies and those notes stay on your device and are never sent
                anywhere. To delete them, clear this site's data in your browser's
                settings, or uninstall the app.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="on-your-phone">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-          <h3>Calculators, searches and share images</h3>
-          <p>What you type is worked out on your phone and never sent anywhere.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="on-your-phone">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="24" y="4" width="48" height="64" rx="7"/><rect class="fill-sky-field" x="31" y="11" width="34" height="14" rx="3"/><path class="fill-white" d="M31 32h9v8h-9zM43 32h9v8h-9zM31 44h9v8h-9zM43 44h9v8h-9zM31 56h9v6h-9zM43 56h9v6h-9z"/><path class="fill-leaf" d="M56 32h9v30h-9z"/></svg>
+            <span class="fold-words"><span class="fold-question">Calculators, searches and share images</span><span class="fold-answer"><span>What you type is worked out on your phone and never sent anywhere.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>What you type into the SIP, loan and purification calculators, and
                into the search on the <a href="/screener/">screener page</a>
                itself, is worked out on your phone and never sent anywhere. The
@@ -564,23 +588,22 @@
             <p>"Share as image" draws its picture on your phone and hands it to
                your phone's share menu (on a computer, it downloads). It isn't
                uploaded anywhere.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
       </div>
 
       <h2 id="your-say">Nothing sold, and your say</h2>
 
-      <div class="grid grid-2">
+      <div class="fold-list">
 
-        <div class="card card-icon" id="delete">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg></span>
-          <h3>Asking for deletion</h3>
-          <p>Email <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> with what to delete.</p>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
+        <details class="source fold" id="delete">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M28 22h40l-5 46H33z"/><path class="fill-sky-ink" d="M22 14h52v9H22zM40 7h16v8H40z"/><path class="line-white" d="M41 32l2 26M55 32l-2 26"/></svg>
+            <span class="fold-words"><span class="fold-question">Asking for deletion</span><span class="fold-answer"><span>Email <a href="mailto:salam@purevesting.com">salam@purevesting.com</a> with what to delete.</span></span></span>
+            <span class="visually-hidden">Read more</span>
+          </summary>
+          <div class="source-body">
             <p>Say what to delete — a question or feedback you sent, your Riba
                Check answers, or your address on the newsletter list — with the
                email address or phone number you used, so it can be found. A question will be deleted from the helper's
@@ -593,38 +616,30 @@
                policy</a>; Purevesting cannot delete that. To stop the
                newsletter, the unsubscribe link in any issue works at any
                time.</p>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
-        <div class="card card-icon" id="sold">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
-          <h3>Nothing is sold</h3>
-            <p>Purevesting doesn't sell, rent or trade anything about you. There
+        <div class="fold fold-open" id="sold">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M48 3l29 10v21q0 24-29 36Q19 58 19 34V13z"/><path class="line-tick-white" d="M34 36l10 11 19-23"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Nothing is sold</h3><p class="fold-answer"><span>Purevesting doesn't sell, rent or trade anything about you. There
          are no adverts from other companies and no advertising trackers.
          The site does show its own paid service, the
-         <a href="/riba-check/">Riba Check</a>.</p>
-
-
+         <a href="/riba-check/">Riba Check</a>.</span></p></div>
         </div>
 
-        <div class="card card-icon" id="links">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
-          <h3>Links to other sites</h3>
-            <p>A link to another site — YouTube, Instagram, Beehiiv, Tally (the Riba
+        <div class="fold fold-open" id="links">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 14h40v44H10z"/><path class="fill-sky-deep" d="M10 14h40v9H10z"/><path class="line-bill" d="M17 33h24M17 42h16"/><path class="line-go" d="M54 38h28M72 27l11 11-11 11"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Links to other sites</h3><p class="fold-answer"><span>A link to another site — YouTube, Instagram, Beehiiv, Tally (the Riba
          Check form), Topmate (its payment), NSE, a fund house — takes you to that site, and its own privacy policy applies
-         there.</p>
-
-
+         there.</span></p></div>
         </div>
 
-        <div class="card card-icon" id="changes">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></span>
-          <h3>When this page changes</h3>
-            <p>If the site starts using another service, it will be added here,
+        <div class="fold fold-open" id="changes">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+          <div class="fold-words"><h3 class="fold-question">When this page changes</h3><p class="fold-answer"><span>If the site starts using another service, it will be added here,
          and the "Last updated" date at the top will change. What the site
          promises about its content is on the
-         <a href="/disclaimer/">disclaimer</a> page.</p>
+         <a href="/disclaimer/">disclaimer</a> page.</span></p></div>
         </div>
 
       </div>

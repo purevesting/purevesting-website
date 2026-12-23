@@ -211,31 +211,22 @@
 
 <main>
 
-  <section class="section">
+  <section class="section boycott-page">
     <div class="wrap">
 
       <h1>Stop the <span class="mark">genocide</span></h1>
 
-      <!-- A list page: no byline (README.md). One short line, then the
-           search first and the long list behind one button (MAS, 6 Nov
-           2026, part 3). Where the list comes from is said once, right
+      <!-- A list page: no byline (README.md). The search first, then
+           what the list is, and the long list behind one button (MAS, 6 Nov
+           2026, part 3; redrawn 23 Dec 2026, on purpose without a
+           cheerful drawing). Where the list comes from is said once, right
            under the search, in plain words; the dataset is named and
            linked in Sources at the bottom. -->
-      <p class="standfirst">In September 2025, a UN commission of inquiry
-        found that Israel has committed genocide in Gaza. Boycott campaigns
-        ask people not to buy from companies tied to it.</p>
-
-      <!-- TWO DIFFERENT QUESTIONS (MAS, 17 Nov 2026, step 0.2): being on
-           this list and passing a Shariah screen are separate things, so
-           the page says so near the top. -->
-      <p>A brand on this list can still pass a Shariah screen for its
-        shares. These are two different questions.</p>
-
       <!-- THE SEARCH. Needs JavaScript, so it stays hidden without it; the
            list below opens either way. The answer shows under it, big:
            "On the boycott list", with the entries that match, or "Not on
            this list". -->
-      <div class="screener-search" role="search">
+      <div class="screener-search boycott-ask" role="search">
         <label for="boycott-search-box">Is a brand you buy on the boycott list?</label>
         <input id="boycott-search-box" type="search" autocomplete="off" spellcheck="false"
                placeholder="e.g. Pepsi, Nestlé, Puma">
@@ -243,10 +234,22 @@
 
       <div class="search-answer boycott-answer" id="boycott-result" aria-live="polite" hidden></div>
 
-      <p class="meta boycott-about">This list comes from an open boycott dataset,
-        last updated in February 2024, so some entries may be out of date.
-        Seen a change? Write to
-        <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>.</p>
+      <!-- WHY, AND WHAT IT IS NOT. TWO DIFFERENT QUESTIONS (MAS, 17 Nov 2026,
+           step 0.2): being on this list and passing a Shariah screen are
+           separate things, so the page says so near the top. -->
+      <ul class="do-steps short-list boycott-why-list">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M16 62q26-6 60-50"/><path class="fill-green" d="M34 56q-16 8-26-2 14-10 26 2zM36 53q-6-16 6-24 8 12-6 24zM50 42q16 2 24-8-14-10-24 8zM52 38q-8-14 2-24 10 10-2 24zM64 26q14 0 20-10-14-8-20 10z"/><circle class="fill-ink" cx="46" cy="60" r="6"/></svg>
+          <p>In September 2025, a UN commission of inquiry
+        found that Israel has committed genocide in Gaza. Boycott campaigns
+        ask people not to buy from companies tied to it.</p>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M6 8h36v50H6z"/><path class="fill-sun" d="M6 8h36v9H6z"/><path class="line-bill" d="M13 27h22M13 36h22M13 45h14"/><path class="fill-white" d="M54 8h36v50H54z"/><path class="fill-sky-deep" d="M54 8h36v9H54z"/><path class="fill-sky" d="M60 50V38h6v12zM69 50V32h6v18zM78 50V26h6v24z"/></svg>
+          <p>A brand on this list can still pass a Shariah screen for its
+        shares. These are two different questions.</p>
+        </li>
+      </ul>
 
       <!-- THE LIST, behind one button. It is a <details>, so every name is
            in the page and it opens without JavaScript. The entries are
@@ -698,21 +701,50 @@
         </div>
       </details>
 
+      <p class="meta boycott-about">This list comes from an open boycott dataset,
+        last updated in February 2024, so some entries may be out of date.
+        Seen a change? Write to
+        <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>.</p>
+
     </div>
   </section>
 
 
-  <section class="section reveal">
+  <section class="section band plain-page">
     <div class="wrap">
 
       <h2 id="more">More lists and research</h2>
 
-      <ul class="route-list">
-        <li><a href="https://bdsmovement.net/Act-Now-Against-These-Companies-Profiting-From-Genocide">BDS movement — its short list of targeted boycotts</a></li>
-        <li><a href="https://www.whoprofits.org/">Who Profits — research on companies in the occupation</a></li>
-        <li><a href="https://afsc.org/companies-behind-2023-attack-gaza">AFSC — companies profiting from the attack on Gaza</a></li>
-        <li><a href="https://github.com/TechForPalestine/boycott-israeli-consumer-goods-dataset">Tech for Palestine — the full dataset, with alternatives</a></li>
-      </ul>
+      <div class="room-asks room-asks-two boycott-more">
+        <a class="tile" href="https://bdsmovement.net/Act-Now-Against-These-Companies-Profiting-From-Genocide">
+          <span class="tile-text">
+            <span class="tile-question">BDS movement</span>
+            <span class="tile-name">Its short list of targeted boycotts</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://www.whoprofits.org/">
+          <span class="tile-text">
+            <span class="tile-question">Who Profits</span>
+            <span class="tile-name">Research on companies in the occupation</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://afsc.org/companies-behind-2023-attack-gaza">
+          <span class="tile-text">
+            <span class="tile-question">AFSC</span>
+            <span class="tile-name">Companies profiting from the attack on Gaza</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://github.com/TechForPalestine/boycott-israeli-consumer-goods-dataset">
+          <span class="tile-text">
+            <span class="tile-question">Tech for Palestine</span>
+            <span class="tile-name">The full dataset, with alternatives</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
       <p>These lists don't always agree with each other or with the list
          above. The BDS movement focuses its boycott on a small number of
@@ -722,7 +754,7 @@
   </section>
 
 
-  <section class="section">
+  <section class="section page-end sources-end">
     <div class="wrap">
 
       <details class="source sources" id="sources">

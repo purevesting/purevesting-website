@@ -197,33 +197,52 @@
 
 <main>
 
-  <!-- ============================================================
-       THE CARDS. One for each thing India does not have yet
-       (site.css, section 47, part 1): a small drawing, what it is, what
-       is true today with its source and date, what people do meanwhile,
-       and a button to hear from me when it starts.
-       ============================================================ -->
-
   
   
 
-  <section class="section">
+  <section class="room-door door-short map-door">
     <div class="wrap">
 
-      <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
-      <h1>What does not exist <span class="word-green">in India yet</span></h1>
-      <p class="standfirst">Six things we looked for and did not find. Last checked <time datetime="2026-12-22">22 December 2026</time>.</p>
+      <div class="room-door-words">
+        <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
+        <h1>What does not exist <span class="word-green">in India yet</span></h1>
+        <p class="standfirst">Six things we looked for and did not find. Last checked <time datetime="2026-12-22">22 December 2026</time>.</p>
+      </div>
 
-      <div class="grid grid-2 missing-grid">
+      <svg class="art room-scene" viewBox="34 40 256 140" aria-hidden="true">
+        <!-- an empty plot with a dashed house, and someone who looks for it -->
+<path class="fill-white" d="M146 92l66-44 66 44v88H146z" opacity=".55"/><path class="line-dash-big" d="M150 180V96l62-42 62 42v84M136 100l76-52 76 52M194 180v-44h36v44"/>
+<path class="line-pole" d="M116 180v-50"/><path class="fill-clay" d="M94 100h44v32H94z"/><path class="line-white" d="M103 111h26M103 121h16"/>
+<g transform="translate(66 180) scale(0.8 0.8)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-green" d="M22 -96L40 -128"/><circle class="fill-skin" cx="46" cy="-128" r="8"/></g>
+<circle class="line-lens" cx="122" cy="60" r="15"/><path class="line-lens-hand" d="M113 71l-10 10"/>
+      </svg>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       THE LIST. One folded line for each thing India does not have yet: a
+       drawing with a gap in it, its name and the short answer. A tap opens
+       what it is, what is true today with its source and date, what people
+       do meanwhile, and a button to hear from me when it starts. A link to
+       its address (/map/missing/#takaful) opens the line by itself.
+       ============================================================ -->
+
+  <section class="section plain-page">
+    <div class="wrap">
+
+      <div class="fold-list missing-list">
         
 
-        <article class="card missing-card" id="islamic-bank" data-src="src-islamic-bank">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5 12 4l8.5 5.5z"/><path d="M6 9.5V17M10 9.5V17M14 9.5V17M18 9.5V17"/><path d="M3.5 20h17"/></svg></span>
-          <h2 class="missing-name">An Islamic bank</h2>
-          <p class="missing-means">A bank that takes no interest and pays none.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> RBI&#39;s list of banks has no Islamic bank. In 2017 RBI said it would not take the idea further.</span></p>
-          <p class="missing-source">Source: <a href="https://www.rbi.org.in/scripts/banklinks.aspx">RBI&#39;s list of banks in India</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="islamic-bank" data-src="src-islamic-bank">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+            <span class="fold-words"><span class="fold-question">An Islamic bank</span><span class="fold-answer">No, not yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>A bank that takes no interest and pays none.</p>
+            <p><strong>Today:</strong> RBI&#39;s list of banks has no Islamic bank. In 2017 RBI said it would not take the idea further.</p>
+            <p class="fold-source">Source: <a href="https://www.rbi.org.in/scripts/banklinks.aspx">RBI&#39;s list of banks in India</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/interest-to-give-away/">
               <span class="do-card-words">Work out the interest to give away</span>
@@ -231,16 +250,18 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: An Islamic bank</span></a>
           </div>
-        </article>
+        </details>
         
 
-        <article class="card missing-card" id="halal-home-loan" data-src="src-halal-home-loan">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/></svg></span>
-          <h2 class="missing-name">A halal home loan</h2>
-          <p class="missing-means">A way to buy a home without paying interest.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> We searched and found no bank or home loan company that offers one.</span></p>
-          <p class="missing-source">Source: <a href="https://www.halalwallet.in/home-financing">A guide to home finance in India, reviewed 6 August 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="halal-home-loan" data-src="src-halal-home-loan">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-dash-big" d="M14 34L48 8l34 26M22 32v34h52V32"/><path class="fill-sky-deep" d="M41 44h14v22H41z"/><circle class="fill-sun" cx="70" cy="56" r="11"/><path class="line-coin" d="M65 51h10M65 55h10M67 51q8 0 5 5t-5 2l6 6"/></svg>
+            <span class="fold-words"><span class="fold-question">A halal home loan</span><span class="fold-answer">None found, not yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>A way to buy a home without paying interest.</p>
+            <p><strong>Today:</strong> We searched and found no bank or home loan company that offers one.</p>
+            <p class="fold-source">Source: <a href="https://www.halalwallet.in/home-financing">A guide to home finance in India, reviewed 6 August 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/sip-calculator/">
               <span class="do-card-words">See how saving up first could grow</span>
@@ -248,16 +269,18 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: A halal home loan</span></a>
           </div>
-        </article>
+        </details>
         
 
-        <article class="card missing-card" id="takaful" data-src="src-takaful">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 4z"/><path d="M12 12.5V18a2 2 0 0 0 4 0"/></svg></span>
-          <h2 class="missing-name">Takaful (Islamic insurance)</h2>
-          <p class="missing-means">People put money in one pot, and the pot helps whoever has a loss.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> The insurance regulator&#39;s lists of companies have no takaful company.</span></p>
-          <p class="missing-source">Source: <a href="https://irdai.gov.in/en/list-of-life-insurers1">The insurance regulator&#39;s list of life insurers, updated 21 December 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="takaful" data-src="src-takaful">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-handle" d="M48 36v22a7 7 0 0 0 14 0"/><path class="fill-steel-light" d="M10 38a38 34 0 0 1 76 0q-6-6-13 0-6-6-12 0-7-6-13 0-6-6-13 0-6-6-12 0-7-6-13 0z"/><path class="line-cross" d="M20 10l54 52"/></svg>
+            <span class="fold-words"><span class="fold-question">Takaful (Islamic insurance)</span><span class="fold-answer">No, not yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>People put money in one pot, and the pot helps whoever has a loss.</p>
+            <p><strong>Today:</strong> The insurance regulator&#39;s lists of companies have no takaful company.</p>
+            <p class="fold-source">Source: <a href="https://irdai.gov.in/en/list-of-life-insurers1">The insurance regulator&#39;s list of life insurers, updated 21 December 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/ask/">
               <span class="do-card-words">Ask me about your insurance</span>
@@ -265,16 +288,18 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: Takaful (Islamic insurance)</span></a>
           </div>
-        </article>
+        </details>
         
 
-        <article class="card missing-card" id="shariah-pension" data-src="src-shariah-pension">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
-          <h2 class="missing-name">A Shariah pension scheme</h2>
-          <p class="missing-means">A pension that stays away from interest and haram business.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> NPS has no Shariah scheme. We read the names of all 20 newer schemes on the NPS Trust&#39;s list.</span></p>
-          <p class="missing-source">Source: <a href="https://npstrust.org.in/msf-asset-allocation">The NPS Trust&#39;s list of newer schemes, as of 31 October 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="shariah-pension" data-src="src-shariah-pension">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-dash-big" d="M10 58q-4-32 26-34h8q30 2 26 34z"/><path class="line-slit" d="M32 34h16"/><circle class="fill-white" cx="72" cy="46" r="18"/><path class="line-ink" d="M72 36v11l8 5"/></svg>
+            <span class="fold-words"><span class="fold-question">A Shariah pension scheme</span><span class="fold-answer">Not in NPS yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>A pension that stays away from interest and haram business.</p>
+            <p><strong>Today:</strong> NPS has no Shariah scheme. We read the names of all 20 newer schemes on the NPS Trust&#39;s list.</p>
+            <p class="fold-source">Source: <a href="https://npstrust.org.in/msf-asset-allocation">The NPS Trust&#39;s list of newer schemes, as of 31 October 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/compare/shariah-mutual-funds/">
               <span class="do-card-words">Compare the Shariah-screened funds</span>
@@ -282,16 +307,18 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: A Shariah pension scheme</span></a>
           </div>
-        </article>
+        </details>
         
 
-        <article class="card missing-card" id="shariah-debt-fund" data-src="src-shariah-debt-fund">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.9A8.5 8.5 0 0 1 20.1 9H15z"/></svg></span>
-          <h2 class="missing-name">A Shariah debt fund</h2>
-          <p class="missing-means">A lower-risk fund that earns without lending on interest.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> India&#39;s Shariah funds all invest in shares. The mutual fund industry&#39;s list has no Shariah debt fund.</span></p>
-          <p class="missing-source">Source: <a href="https://portal.amfiindia.com/spages/NAVAll.txt">The mutual fund industry&#39;s list of every fund, 22 December 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="shariah-debt-fund" data-src="src-shariah-debt-fund">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M14 46h14v20H14z"/><path class="fill-sky" d="M34 34h14v32H34z"/><path class="line-dash-big" d="M56 18h26v48H56z"/><path class="line-ask" d="M64 34a5 5 0 1 1 7 5q-2 1-2 4M69 51v.2"/></svg>
+            <span class="fold-words"><span class="fold-question">A Shariah debt fund</span><span class="fold-answer">No, not yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>A lower-risk fund that earns without lending on interest.</p>
+            <p><strong>Today:</strong> India&#39;s Shariah funds all invest in shares. The mutual fund industry&#39;s list has no Shariah debt fund.</p>
+            <p class="fold-source">Source: <a href="https://portal.amfiindia.com/spages/NAVAll.txt">The mutual fund industry&#39;s list of every fund, 22 December 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/instruments/">
               <span class="do-card-words">See EPF, PPF and gold, one by one</span>
@@ -299,16 +326,18 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: A Shariah debt fund</span></a>
           </div>
-        </article>
+        </details>
         
 
-        <article class="card missing-card" id="halal-credit-card" data-src="src-halal-credit-card">
-          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/><path d="M7 14.5h3"/></svg></span>
-          <h2 class="missing-name">A halal credit card</h2>
-          <p class="missing-means">A card with no interest in its rules.</p>
-          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> We searched and found no Indian bank that offers one.</span></p>
-          <p class="missing-source">Source: <a href="https://islamiccreditcard.com/india.html">A guide to halal cards in India, updated 27 November 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
-          <div class="missing-ways">
+        <details class="source fold missing-card" id="halal-credit-card" data-src="src-halal-credit-card">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="line-dash-big" x="12" y="14" width="72" height="46" rx="6"/><path class="fill-sky-ink" d="M14 24h68v9H14z"/><path class="line-bill" d="M22 46h20"/><circle class="fill-sun" cx="68" cy="47" r="6"/></svg>
+            <span class="fold-words"><span class="fold-question">A halal credit card</span><span class="fold-answer">None found, not yet</span></span>
+          </summary>
+          <div class="source-body">
+            <p>A card with no interest in its rules.</p>
+            <p><strong>Today:</strong> We searched and found no Indian bank that offers one.</p>
+            <p class="fold-source">Source: <a href="https://islamiccreditcard.com/india.html">A guide to halal cards in India, updated 27 November 2026</a>. Checked <time datetime="2026-12-22">22 December 2026</time>.</p>
             <p class="missing-meanwhile">Meanwhile</p>
             <a class="do-card" href="/debt-planner/">
               <span class="do-card-words">Plan to close your card dues</span>
@@ -316,7 +345,7 @@
             </a>
             <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: A halal credit card</span></a>
           </div>
-        </article>
+        </details>
         
 
       </div>
@@ -328,7 +357,7 @@
 
 
   <!-- SOURCES — closed. One line for each card, from the same sheet. -->
-  <section class="section">
+  <section class="section page-end sources-end">
     <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>

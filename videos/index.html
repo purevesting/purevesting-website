@@ -212,26 +212,92 @@
 
 <main>
 
-  <section class="section">
+  <!-- ============================================================
+       THE VIDEOS PAGE. Shows on: /videos/ (redrawn 23 Dec 2026). A hub page:
+       one short line, no byline (README.md). A drawing, the three newest
+       videos, then every video by room: one closed line each, a tap opens it.
+       ============================================================ -->
+
+  <section class="room-door">
     <div class="wrap">
 
-      <h1>Every Purevesting <span class="word-green">video</span></h1>
+      <div class="room-door-words">
+        <h1>Every Purevesting <span class="word-green">video</span></h1>
+        <p class="standfirst">Halal stocks, Zakat, NPS, FDs and purification,
+          explained in Hinglish.</p>
+        <p class="door-button"><a class="button" href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>Subscribe on YouTube</a></p>
+      </div>
 
-      <!-- A hub page: one short line, no byline (README.md). -->
-      <p class="standfirst">Halal stocks, Zakat, NPS, FDs and purification,
-        explained in Hinglish.</p>
+      <svg class="art room-scene" viewBox="14 24 452 276" aria-hidden="true">
+        <!-- MAS talks to a phone on its stand; a lamp shines on him -->
+<path class="fill-sky" d="M40 44h400v256H40z"/><rect class="fill-white" x="26" y="28" width="428" height="24" rx="6"/>
+<path class="fill-white" d="M70 86h76v56H70z"/><path class="fill-sun" d="M76 92h64v44H76z"/><path class="fill-leaf" d="M108 128q-16-2-16-22 16 1 16 22 0-21 16-22 0 20-16 22z"/>
+<g transform="translate(210 300) scale(1.12 1.12)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/><path class="line-arm-green" d="M22 -96L58 -118"/><circle class="fill-skin" cx="64" cy="-118" r="8"/></g>
+<path class="fill-sky-ink" d="M130 244h166v14H130zM144 258h12v42h-12zM270 258h12v42h-12z"/><path class="fill-white" d="M160 226h50v18h-50z"/><path class="fill-red" d="M160 226h8v18h-8z"/>
+<path class="fill-clay" d="M226 230q0-12 12-12t12 12q0 14-7 14h-10q-7 0-7-14z"/>
+<path class="line-ink" d="M362 188l-26 112M362 188l26 112M362 188v112"/>
+<rect class="fill-ink" x="320" y="112" width="84" height="66" rx="8"/><rect class="fill-sky-field" x="328" y="120" width="68" height="50" rx="3"/><path class="fill-red" d="M352 130l22 15-22 15z"/><path class="fill-ink" d="M354 176h16v14h-16z"/>
+<path class="line-ink" d="M428 300V108"/><path class="fill-sun" d="M404 82l48 12-10 34-44-14z"/>
+      </svg>
 
-      <p><a class="button" href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>Subscribe on YouTube</a></p>
+    </div>
+  </section>
+
+  <section class="section plain-page">
+    <div class="wrap">
 
       <!-- ALL THE VIDEOS, drawn from /videos/list.js by /assets/videos.js.
-           To add a video, add its link at the top of /videos/list.js —
-           nothing to change on this page. On a phone each video is a short
-           row (its picture, then its title), so the list stays short
-           (site.css, section 16). The line inside the box shows only if
-           the list can't be read (or without JavaScript). -->
-      <div class="grid grid-3 video-all" data-videos="all">
+           To add a video, add its link at the top of /videos/list.js,
+           nothing to change on this page. The script puts the three newest
+           in the first box, and each video in the line of its room (the word
+           at the end of its line in the list). A line with no video hides.
+           The words inside the first box show only if the list can't be
+           read (or without JavaScript). -->
+      <h2>Newest</h2>
+      <div class="grid grid-3 video-all" data-videos="3">
         <p class="meta">Watch the videos on
           <a href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA">Purevesting's YouTube channel</a>.</p>
+      </div>
+
+      <div class="video-rooms" data-video-rooms hidden>
+        <h2>All of them, by room</h2>
+        <div class="fold-list">
+          <details class="source fold" data-video-room="invest">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-stem" d="M20 52v-8M48 52V36M76 52V24"/><path class="fill-leaf" d="M20 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM76 30Q61 29 62 12q14 1 14 18 0-17 14-18 1 17-14 18z"/><path class="fill-clay" d="M9 52h22l-3 15H12zM37 52h22l-3 15H40zM65 52h22l-3 15H68z"/></svg>
+              <span class="fold-words"><span class="fold-question">Stocks and investing</span><span class="fold-answer" data-video-count></span></span>
+            </summary>
+            <div class="source-body"><div class="grid video-all" data-video-place></div></div>
+          </details>
+          <details class="source fold" data-video-room="zakat">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
+              <span class="fold-words"><span class="fold-question">Zakat &amp; giving</span><span class="fold-answer" data-video-count></span></span>
+            </summary>
+            <div class="source-body"><div class="grid video-all" data-video-place></div></div>
+          </details>
+          <details class="source fold" data-video-room="save">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(-163 -67) scale(1.295)"><path class="fill-clay" d="M137 88q0-24 26-24t26 24q0 22-14 22h-24q-14 0-14-22z"/><path class="line-clay" d="M139 84q24 9 48 0"/><path class="line-slit" d="M154 70h18"/></g></svg>
+              <span class="fold-words"><span class="fold-question">FD, NPS, gold and saving</span><span class="fold-answer" data-video-count></span></span>
+            </summary>
+            <div class="source-body"><div class="grid video-all" data-video-place></div></div>
+          </details>
+          <details class="source fold" data-video-room="riba">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 8h48v56l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 8h48v13H24z"/><path class="line-red" d="M57 30L40 50"/><circle class="line-red" cx="40" cy="33" r="4"/><circle class="line-red" cx="57" cy="47" r="4"/></svg>
+              <span class="fold-words"><span class="fold-question">Loans &amp; riba</span><span class="fold-answer" data-video-count></span></span>
+            </summary>
+            <div class="source-body"><div class="grid video-all" data-video-place></div></div>
+          </details>
+          <details class="source fold" data-video-room="more">
+            <summary>
+              <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="3" width="42" height="66" rx="7"/><rect class="fill-sky-field" x="33" y="10" width="32" height="51" rx="2"/><path class="fill-red" d="M42 25l16 10-16 10z"/></svg>
+              <span class="fold-words"><span class="fold-question">More videos</span><span class="fold-answer" data-video-count></span></span>
+            </summary>
+            <div class="source-body"><div class="grid video-all" data-video-place></div></div>
+          </details>
+        </div>
       </div>
 
     </div>

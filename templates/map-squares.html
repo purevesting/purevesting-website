@@ -49,18 +49,17 @@
       </ul>
 
       {# 5. THE STATE YOU TAPPED opens here, right under the squares. #}
-      <div class="india-open card" id="india-open" tabindex="-1" hidden></div>
+      <div class="india-open" id="india-open" tabindex="-1" hidden></div>
     </div>
 
     {# 6. EVERY STATE, A TO Z, with its count. #}
     <div class="india-list">
       <h2 id="states">States, A to Z</h2>
       <ul class="state-list">
-        {% for state in india %}
+        {% for state in india if state.cities %}
         <li class="state-line" data-do="{{ state.action_keys | join(' ') }}" data-state="{{ state.slug }}" data-name="{{ state.name }}">
-          {% if state.cities %}
-          <details>
-            <summary><span class="state-name">{{ state.name }}</span> <span class="state-count">{{ parts.count(state.counts) }}</span></summary>
+          <details class="source fold">
+            <summary><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(48 68) scale(1.1)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g></svg><span class="state-name">{{ state.name }}</span> <span class="state-count">{{ parts.count(state.counts) }}</span></summary>
             <div class="state-cities" id="state-{{ state.slug }}">
               {% for city in state.cities %}
               <div class="state-city" data-do="{{ city.action_keys | join(' ') }}" data-city="{{ city.city }}">
@@ -74,12 +73,27 @@
               {% endfor %}
             </div>
           </details>
-          {% else %}
-          <p id="state-{{ state.slug }}"><span class="state-name">{{ state.name }}</span> <span class="state-count">0 places</span></p>
-          {% endif %}
         </li>
         {% endfor %}
       </ul>
+
+      {# The states with no place yet, closed. The squares above still open each
+         of them. data-do is empty, so Save, Borrow and Give hide this line. #}
+      <details class="source fold state-none" data-do="">
+        <summary>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-dash-big" d="M48 66q-22-26-22-40a22 22 0 0 1 44 0q0 14-22 40z"/><circle class="fill-steel-light" cx="48" cy="27" r="8"/></svg>
+          <span class="fold-words"><span class="fold-question">Nothing listed yet</span><span class="fold-answer">{{ india | rejectattr("cities") | list | length }} states and union territories</span></span>
+        </summary>
+        <div class="source-body">
+          <ul class="state-list">
+            {% for state in india if not state.cities %}
+            <li class="state-line" data-do="{{ state.action_keys | join(' ') }}" data-state="{{ state.slug }}" data-name="{{ state.name }}">
+              <p id="state-{{ state.slug }}"><span class="state-name">{{ state.name }}</span> <span class="state-count">0 places</span></p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </div>

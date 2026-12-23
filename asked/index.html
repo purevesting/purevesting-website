@@ -192,21 +192,41 @@
 
 <main>
 
-  <section class="section">
+  <section class="room-door door-short">
     <div class="wrap">
 
-      <h1>People <span class="word-green">asked</span></h1>
+      <div class="room-door-words">
+        <h1>People <span class="word-green">asked</span></h1>
+        <p class="standfirst">Your questions, with my answers.</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="36 14 240 166" aria-hidden="true">
+        <!-- two neighbours talk over a cup of tea -->
+<g transform="translate(70 180) scale(0.78 0.78)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-sky-deep" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-sky" d="M22 -92L46 -80"/><circle class="fill-skin" cx="52" cy="-80" r="8"/></g>
+<g transform="translate(236 180) scale(0.78 0.78)"><path class="fill-sun" d="M-40 0l14-112q26-22 52 0l14 112z"/><path class="fill-green" d="M-32 -166q0-34 32-34t32 34q0 20 9 50-18 16-42 14t-40-12q9-20 9-52z"/><path class="fill-skin-2" d="M-18 -166q0-20 18-20t18 20-18 23-18-23z"/><path class="line-arm-sun" d="M-24 -92L-46 -80"/><circle class="fill-skin-2" cx="-52" cy="-80" r="8"/></g>
+<path class="fill-clay" d="M120 124h72v9h-72zM150 133h12v47h-12z"/><path class="fill-white" d="M130 108h16v16h-16zM166 108h16v16h-16z"/>
+<g transform="translate(92 18) scale(0.85)"><path class="fill-white" d="M0 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H18L6 52z"/><path class="line-ask" d="M22 14a7 7 0 1 1 10 6q-3 2-3 6M29 32v.3"/></g><path class="fill-white" d="M164 22h42a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5h-6l2 12-14-12h-24a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5z"/><path class="line-tick-small" d="M175 38l7 8 14-16"/>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section plain-page">
+    <div class="wrap">
 
       
       
       
       <h2 id="save">Save &amp; bank</h2>
 
-      <div class="tiles asked-tiles">
+      <div class="room-asks room-asks-two asked-list">
         
         <a class="tile" href="/asked/example-epf/">
-          <span class="tile-question">EXAMPLE — delete: Is the interest on my EPF halal?</span>
-          <span class="tile-name">Scholars differ</span>
+          <span class="sign sign-differ" aria-hidden="true"></span>
+          <span class="tile-text">
+            <span class="tile-question">EXAMPLE — delete: Is the interest on my EPF halal?</span>
+            <span class="tile-name">Scholars differ</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         
@@ -214,11 +234,14 @@
       
       <h2 id="zakat">Zakat &amp; giving</h2>
 
-      <div class="tiles asked-tiles">
+      <div class="room-asks room-asks-two asked-list">
         
         <a class="tile" href="/asked/example-gold-coins/">
-          <span class="tile-question">EXAMPLE — delete: Do I pay zakat on gold coins I keep?</span>
-          <span class="tile-name">Counted for zakat</span>
+          <span class="sign sign-note" aria-hidden="true"></span>
+          <span class="tile-text">
+            <span class="tile-question">EXAMPLE — delete: Do I pay zakat on gold coins I keep?</span>
+            <span class="tile-name">Counted for zakat</span>
+          </span>
           <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         

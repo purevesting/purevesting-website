@@ -44,99 +44,167 @@
   </section>
 {% endif %}
 
-  <section class="section">
+  <section class="room-door door-short map-door">
+    <div class="wrap">
+
+      <div class="room-door-words">
+        <p class="eyebrow room-link"><a href="{{ city_url }}">{{ city }}</a></p>
+        <h1>{{ name }}</h1>
+        {{ parts.badge({"badge": badge, "badge_key": badge_key, "badge_date": badge_date}) }}
+        <p class="standfirst">{{ kind }}{% if area %}, {{ area }}{% endif %}</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="50 32 280 148" aria-hidden="true">
+        <!-- the place: a society's counter, a trust's house or a charity's office -->
+<g transform="translate(132 34) scale(2.03)">{%- if cooperative %}<path class="fill-sky-deep" d="M12 28h72v40H12z"/><path class="fill-sky-ink" d="M6 18h84v12H6z"/><path class="fill-white" d="M20 38h22v16H20z"/><path class="fill-sky-ink" d="M56 38h18v30H56z"/><circle class="fill-sun" cx="31" cy="46" r="5"/><path class="fill-clay" d="M16 54h30v4H16z"/><path class="fill-white" d="M34 6h28v12H34z"/><path class="line-bill" d="M40 12h16"/>{% elif kind == 'Charity trust' %}<path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/>{% else %}<path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/>{% endif -%}</g>
+<g transform="translate(84 180) scale(0.72 0.72)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-white" d="M-23 -166q0-24 23-24t23 24q-23-8-46 0z"/><path class="line-arm-white" d="M22 -92L46 -112"/><circle class="fill-skin-2" cx="52" cy="-112" r="8"/></g>
+<g transform="translate(116 180) scale(0.8)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section plain-page">
     <div class="wrap place-page">
 
-      <p class="eyebrow room-link"><a href="{{ city_url }}">{{ city }}</a></p>
-      <h1>{{ name }}</h1>
-
-      <!-- THE ANSWER: what you can do there, the badge and its date. -->
-      <div class="answer">
-        {{ parts.actions({"actions": actions}) }}
-        {{ parts.badge({"badge": badge, "badge_key": badge_key, "badge_date": badge_date}) }}
-        <a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a>
+      <!-- THE NOTE every place page has. A cooperative's says first, on dark
+           blue, that it is not a bank. -->
+      {% if cooperative %}
+      <div class="place-note place-note-strong">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
+        <div>
+          <p class="place-note-first">Not a bank. Savings here are not insured.</p>
+          <p>Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.</p>
+        </div>
       </div>
-
-      <!-- THE NOTE every place page has, and one more line on a cooperative. -->
+      {% else %}
       <div class="place-note">
-        {% if cooperative %}<p><strong>Not a bank. Savings here are not insured.</strong></p>{% endif %}
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
         <p>Check this place yourself before you put in any money. Purevesting does not hold money and does not vouch for any place.</p>
       </div>
-
-      {% if about %}
-      <h2>What you can do there</h2>
-      {% for paragraph in about %}
-      <p>{{ paragraph }}</p>
-      {% endfor %}
       {% endif %}
 
+      <!-- HOW TO REACH IT, FIRST: call, write, open. Plain links; the map
+           opens on Google's site. -->
       <h2 id="join">{{ join_words }}</h2>
+      <ul class="place-reach">
+        {% for phone in phones %}
+        <li><a class="tile" href="{{ phone.href }}"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-green" x="28" y="2" width="40" height="68" rx="9"/><path class="fill-white" d="M39 22q3-3 6 0l3 6q1 2-2 4 2 7 8 10 3-3 5-1l5 3q3 3 0 6-5 6-14 1Q38 43 36 30q0-5 3-8z"/><path class="line-ink" d="M78 22q7 14 0 28M18 22q-7 14 0 28"/></svg><span class="tile-text"><span class="tile-question">Call {{ phone.text }}</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        {% endfor %}
+        {% if email %}<li><a class="tile" href="mailto:{{ email }}"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="16" width="68" height="46" rx="5"/><path class="fill-sky" d="M14 21q0-5 5-5h58q5 0 5 5L48 44z"/></svg><span class="tile-text"><span class="tile-question">{{ email }}</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>{% endif %}
+        {% if website %}<li><a class="tile" href="{{ website }}" rel="noopener nofollow"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="16" y="6" width="64" height="46" rx="6"/><rect class="fill-white" x="22" y="12" width="52" height="34" rx="2"/><path class="line-bill" d="M29 21h24M29 30h36"/><path class="fill-green" d="M29 36h18v6H29z"/><path class="fill-sky-ink" d="M6 54h84l-5 11H11z"/></svg><span class="tile-text"><span class="tile-question">{{ website_name }}</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>{% endif %}
+        <li><a class="tile" href="{{ maps_url }}" rel="noopener"><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 18l25-8 26 8 25-8v46l-25 8-26-8-25 8z"/><path class="fill-sky-soft" d="M35 10l26 8v46l-26-8z"/><g transform="translate(50 54) scale(0.8)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g></svg><span class="tile-text"><span class="tile-question">Open in Google Maps</span></span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      {% if not phones %}<p class="meta">We did not find a phone number we are sure of.</p>{% endif %}
       {% for paragraph in how_to_join %}
       <p>{{ paragraph }}</p>
       {% else %}
       <p>We did not find this. Ask them.</p>
       {% endfor %}
 
-      <!-- CALL, WRITE, OPEN: plain links. The map opens on Google's site. -->
-      <ul class="place-links">
-        {% for phone in phones %}
-        <li><a class="room-chip" href="{{ phone.href }}">Call {{ phone.text }}</a></li>
-        {% endfor %}
-        {% if email %}<li><a class="room-chip" href="mailto:{{ email }}">{{ email }}</a></li>{% endif %}
-        {% if website %}<li><a class="room-chip" href="{{ website }}" rel="noopener nofollow">{{ website_name }}</a></li>{% endif %}
-        <li><a class="room-chip" href="{{ maps_url }}" rel="noopener">Open in Google Maps</a></li>
-      </ul>
-      {% if not phones %}<p class="meta">We did not find a phone number we are sure of.</p>{% endif %}
+      <h2>What you can do there</h2>
+      {{ parts.actions({"actions": actions}) }}
+      {% for paragraph in about %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
 
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section band plain-page">
     <div class="wrap place-page">
 
-      <h2>The cost, in their words</h2>
-      {% for paragraph in cost %}
-      <p>{{ paragraph }}</p>
-      {% else %}
-      <p>We did not find a cost on their pages.</p>
-      {% endfor %}
+      <!-- WHAT WE KNOW ABOUT IT: one folded line for each thing we found, and
+           one last line for everything we did not find. An empty cell of the
+           CSV moves its line there by itself; it is never a guess. -->
+      <h2>What we know about it</h2>
+      <p><a class="place-more" href="/map/#how-we-check">How we check a place <span aria-hidden="true">&rarr;</span></a></p>
 
-      <h2>Their Shariah check, as they describe it</h2>
-      {% for paragraph in shariah_check %}
-      <p>{{ paragraph }}</p>
-      {% else %}
-      <p>We did not find one on their pages. Ask them who checks their work.</p>
-      {% endfor %}
-
-      <h2>Registration</h2>
-      <dl class="fact-list">
-        <div class="wide"><dt>Full name</dt><dd>{{ official_name }}</dd></div>
-        <div class="wide"><dt>Kind of place</dt><dd>{{ kind }}</dd></div>
-        <div class="wide"><dt>Law</dt><dd>{{ registration_law or "We did not find this" }}</dd></div>
-        <div class="wide"><dt>Number, as they print it</dt><dd>{{ registration_number or "We did not find this" }}</dd></div>
-        {% if checked_how %}<div class="wide"><dt>What the public lists show</dt><dd>{{ checked_how }}</dd></div>{% endif %}
-        {% if address %}<div class="wide"><dt>Address</dt><dd>{{ address }}</dd></div>{% endif %}
-      </dl>
+      <div class="fold-list">
+        {% if cost %}
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M18 3h42v64l-7-5-7 5-7-5-7 5-7-5-7 5z"/><path class="line-bill" d="M26 15h26M26 25h18"/><g transform="translate(66 46) scale(1.14286)"><circle class="fill-sun" cx="0" cy="0" r="14"/><path class="line-coin" d="M-6 -6h12M-6 -1h12M-4 -6q10 0 6 6t-6 3l7 7"/></g></svg>
+            <span class="fold-words"><span class="fold-question">The cost, in their words</span></span>
+          </summary>
+          <div class="source-body">
+            {% for paragraph in cost %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+        {% if shariah_check %}
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+            <span class="fold-words"><span class="fold-question">Their Shariah check, as they describe it</span></span>
+          </summary>
+          <div class="source-body">
+            {% for paragraph in shariah_check %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 8h76v50H10z"/><path class="line-gold-ring" d="M15 13h66v40H15z"/><path class="line-bill" d="M30 24h36M36 33h24"/><circle class="fill-sun" cx="66" cy="50" r="10"/><path class="fill-gold" d="M60 58l-3 12 9-4 9 4-3-12z"/></svg>
+            <span class="fold-words"><span class="fold-question">Registration</span><span class="fold-answer">Its full name{% if registration_number %}, its number{% endif %}{% if address %}{% if registration_number %},{% else %} and{% endif %} its address{% endif %}{% if checked_how %}, and what the public lists show{% endif %}</span></span>
+          </summary>
+          <div class="source-body">
+            <dl class="fact-list">
+              <div class="wide"><dt>Full name</dt><dd>{{ official_name }}</dd></div>
+              <div class="wide"><dt>Kind of place</dt><dd>{{ kind }}</dd></div>
+              {% if registration_law %}<div class="wide"><dt>Law</dt><dd>{{ registration_law }}</dd></div>{% endif %}
+              {% if registration_number %}<div class="wide"><dt>Number, as they print it</dt><dd>{{ registration_number }}</dd></div>{% endif %}
+              {% if checked_how %}<div class="wide"><dt>What the public lists show</dt><dd>{{ checked_how }}</dd></div>{% endif %}
+              {% if address %}<div class="wide"><dt>Address</dt><dd>{{ address }}</dd></div>{% endif %}
+            </dl>
+          </div>
+        </details>
+        {% if not (cost and shariah_check and registration_law and registration_number) %}
+        <details class="source fold">
+          <summary>
+            <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 6h72v60H12z"/><path class="line-bill" d="M22 18h34M22 28h24"/><path class="line-dash-big" d="M22 40h52v16H22z"/></svg>
+            {% set not_found = [] %}
+            {% if not cost %}{% set _ = not_found.append("cost") %}{% endif %}
+            {% if not shariah_check %}{% set _ = not_found.append("Shariah check") %}{% endif %}
+            {% if not registration_law %}{% set _ = not_found.append("law") %}{% endif %}
+            {% if not registration_number %}{% set _ = not_found.append("registration number") %}{% endif %}
+            <span class="fold-words"><span class="fold-question">What we did not find</span><span class="fold-answer">{{ (not_found | join(", ")) | replace("cost", "Cost", 1) if not cost else (not_found | join(", ")) }}</span></span>
+          </summary>
+          <div class="source-body">
+            {% if not cost %}<p><strong>The cost:</strong> We did not find a cost on their pages.</p>{% endif %}
+            {% if not shariah_check %}<p><strong>Their Shariah check:</strong> We did not find one on their pages. Ask them who checks their work.</p>{% endif %}
+            {% if not registration_law %}<p><strong>Registration, the law:</strong> We did not find this.</p>{% endif %}
+            {% if not registration_number %}<p><strong>Registration, the number:</strong> We did not find this.</p>{% endif %}
+          </div>
+        </details>
+        {% endif %}
+      </div>
 
       <!-- BEFORE YOU JOIN (step 3.4): two tiles on every place page, so nobody
            pays before they know how it works and how to check it. -->
       <h2 id="before-you-join">Before you join</h2>
-      <a class="tile next-tool" href="/save/how-a-cooperative-works/">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
-        <span class="tile-text">
-          <span class="tile-question">How does a cooperative work?</span>
-          <span class="tile-name">One drawing, and five questions to ask</span>
-        </span>
-        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
-      <a class="tile next-tool" href="/is-it-registered/">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5c0 4.4-2.9 7.6-7 9.2-4.1-1.6-7-4.8-7-9.2v-5z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
-        <span class="tile-text">
-          <span class="tile-question">Is it real?</span>
-          <span class="tile-name">Check it in three minutes</span>
-        </span>
-        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
+      <div class="room-asks room-asks-two">
+        <a class="tile" href="/save/how-a-cooperative-works/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-skin" cx="48" cy="9" r="7"/><path class="fill-ink" d="M38 28q0-11 10-11t10 11z"/><circle class="fill-skin-2" cx="24" cy="44" r="7"/><path class="fill-sky" d="M14 63q0-11 10-11t10 11z"/><circle class="fill-skin" cx="48" cy="44" r="7"/><path class="fill-sky" d="M38 63q0-11 10-11t10 11z"/><circle class="fill-skin-2" cx="72" cy="44" r="7"/><path class="fill-sky" d="M62 63q0-11 10-11t10 11z"/><path class="line-bill" d="M42 31L30 36M48 31v5M54 31l12 5"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How does a cooperative work?</span>
+            <span class="tile-name">One drawing, and five questions to ask</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/is-it-registered/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/><path class="line-tick-small" d="M53 38l5 5 9-10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is it real?</span>
+            <span class="tile-name">Check it in three minutes</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
       {{ parts.report(slug) }}
 
@@ -146,7 +214,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section page-end sources-end">
     <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>

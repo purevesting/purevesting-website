@@ -219,16 +219,23 @@
 
 <main>
 
-  <section class="section">
+  <section class="room-door door-short">
     <div class="wrap">
 
-      <h1>Every correction, <span class="word-green">in public</span></h1>
+      <div class="room-door-words">
+        <h1>Every correction, <span class="word-green">in public</span></h1>
+        <!-- No name line: not an article (README.md). -->
+        <p class="standfirst">Each fix is recorded here, with the date and what changed. Nothing is quietly edited.</p>
+      </div>
 
-      <!-- No name line: not an article (README.md). -->
-      <p class="standfirst">When something here turns out to be wrong — a
-         figure, a source, the wording of a ruling — it is fixed, and the fix
-         is recorded here with the date and what changed. Nothing is quietly
-         edited.</p>
+      <svg class="art room-scene" viewBox="40 20 266 160" aria-hidden="true">
+        <!-- the notebook that lies open for everyone, and a pencil -->
+<path class="fill-clay" d="M96 150h196v10H96zM112 160h10v20h-10zM266 160h10v20h-10z"/>
+<path class="fill-sky-deep" d="M112 150l12-104q40-10 70 6 30-16 70-6l12 104z"/><path class="fill-white" d="M122 142l10-90q34-8 60 6v90q-30-14-70-6zM266 142l-10-90q-34-8-60 6v90q30-14 70-6z"/>
+<path class="line-bill" d="M144 72q18-3 34 3M141 92q20-3 36 3M139 112q20-3 38 3"/><path class="line-red" d="M140 92q20-3 38 3"/><path class="line-tick-small" d="M208 76l6 7 12-14M208 98l6 7 12-14"/><path class="line-bill" d="M234 78h18M234 100h20M210 120q20-6 42-3"/>
+<g transform="translate(236 66) scale(.95)"><path class="fill-gold" d="M0 0l44-44 14 14-44 44z"/><path class="fill-sun" d="M7 7l44-44 7 7L14 14z"/><path class="fill-ink" d="M0 0l-5 19 19-5z"/></g>
+<g transform="translate(64 180) scale(0.78 0.78)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-white" d="M22 -92L58 -76"/><circle class="fill-skin-2" cx="64" cy="-76" r="8"/></g>
+      </svg>
 
     </div>
   </section>
@@ -236,244 +243,235 @@
 
   <!-- ============================================================
        THE LOG (MAS, 8 Nov 2026, part 4: much shorter). Newest at the
-       top. Each fix is a short card — its date, its page, what changed
-       in one line — with "What was wrong" and "What it says now" under
-       the card's own "Read more". To add one: copy
+       top. Each fix is one folded line: its date as a calendar leaf, what
+       changed, and its page; a tap opens "What was wrong" and "What it says
+       now" (redrawn 23 Dec 2026). To add one: copy
        the example below, take it out of the comment and fill it in. Put
        its links in the Sources part at the bottom, under the same date
        and page. Never name a madrasa, mufti, Shariah board or
        standard-setter (README.md, writing rules).
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section plain-page">
     <div class="wrap">
 
       <h2 id="log">The log</h2>
 
-      <div class="grid fix-list">
+      <div class="fold-list fix-list">
 
         <!-- EXAMPLE — copy this block for each correction:
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-05">5 October 2026</time> ·
-             <a href="/instruments/epf/">EPF page</a></p>
-          <h3>What changed, in one line</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> what the page said, and
-                 why it was wrong.</p>
-              <p><strong>What it says now:</strong> the corrected wording,
-                 and the source it now rests on.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-05"><b>5</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">What changed, in one line</span><span class="fold-answer">EPF page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> what the page said, and why it
+               was wrong.</p>
+            <p><strong>What it says now:</strong> the corrected wording, and
+               the source it now rests on.</p>
+            <p>See the <a href="/instruments/epf/">EPF page</a>.</p>
+          </div>
+        </details>
 
         -->
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-11-06">6 November 2026</time> ·
-             <a href="/halal-stocks/#screen">Halal stocks page</a></p>
-          <h3>NSE's limit on interest income: 2.5% of total income, not 3%</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> "What gets a company through"
-                 gave NSE's limit on interest income as 3% of total income,
-                 counting an assumed 7.5% return on interest-based investments.
-                 That was the limit in NSE's January 2020 methodology for its
-                 Shariah indices; NSE's current methodology sets a lower one. The
-                 methodology page got the same fix on 12 October.</p>
-              <p><strong>What it says now:</strong> interest income plus returns
-                 from interest-based investments up to 2.5% of total income,
-                 resting on NSE Indices' methodology document for equity indices
-                 (September 2026 edition, section 34). The debt limit (25% of
-                 total assets) and the cash limit (90%) are unchanged.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-11-06"><b>6</b> <span>November</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">NSE's limit on interest income: 2.5% of total income, not 3%</span><span class="fold-answer">Halal stocks page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> "What gets a company through"
+               gave NSE's limit on interest income as 3% of total income,
+               counting an assumed 7.5% return on interest-based investments.
+               That was the limit in NSE's January 2020 methodology for its
+               Shariah indices; NSE's current methodology sets a lower one.
+               The methodology page got the same fix on 12 October.</p>
+            <p><strong>What it says now:</strong> interest income plus returns
+               from interest-based investments up to 2.5% of total income,
+               resting on NSE Indices' methodology document for equity indices
+               (September 2026 edition, section 34). The debt limit (25% of
+               total assets) and the cash limit (90%) are unchanged.</p>
+            <p>See the <a href="/halal-stocks/#screen">Halal stocks page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-12">12 October 2026</time> ·
-             <a href="/methodology/#step-2">Methodology page</a></p>
-          <h3>NSE's limit on interest income: 2.5% of total income, not 3%</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> step 2 gave NSE's limit on
-                 interest income as 3% of total income, counting an assumed 7.5%
-                 return on interest-based investments. That was the limit in NSE's
-                 January 2020 methodology for its Shariah indices; NSE's current
-                 methodology sets a lower one.</p>
-              <p><strong>What it says now:</strong> interest income plus returns
-                 from interest-based investments up to 2.5% of total income,
-                 resting on NSE Indices' methodology document for equity indices
-                 (September 2026 edition, section 34). The debt limit (25% of
-                 total assets) and the cash limit (90%) are unchanged, so the
-                 worked example still holds.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-12"><b>12</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">NSE's limit on interest income: 2.5% of total income, not 3%</span><span class="fold-answer">Methodology page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> step 2 gave NSE's limit on
+               interest income as 3% of total income, counting an assumed 7.5%
+               return on interest-based investments. That was the limit in
+               NSE's January 2020 methodology for its Shariah indices; NSE's
+               current methodology sets a lower one.</p>
+            <p><strong>What it says now:</strong> interest income plus returns
+               from interest-based investments up to 2.5% of total income,
+               resting on NSE Indices' methodology document for equity indices
+               (September 2026 edition, section 34). The debt limit (25% of
+               total assets) and the cash limit (90%) are unchanged, so the
+               worked example still holds.</p>
+            <p>See the <a href="/methodology/#step-2">Methodology page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-06">6 October 2026</time> ·
-             <a href="/compare/shariah-mutual-funds/">Compare page</a></p>
-          <h3>Four of the six funds are checked by a Shariah board, not two</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the 2 October correction below
-                 marked Taurus Ethical Fund and Quantum Ethical Fund "None named"
-                 and "Its own screening", and said only two of the six funds are
-                 checked by a Shariah board. Both funds are screened by a Shariah
-                 board.</p>
-              <p><strong>What it says now:</strong> four of the six are checked by
-                 a Shariah board — Tata and UTI by one board, Taurus and Quantum
-                 by another — resting on the second board's own site (Taurus) and a
-                 published list of Shariah mutual funds (Taurus and Quantum).</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-06"><b>6</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">Four of the six funds are checked by a Shariah board, not two</span><span class="fold-answer">Compare page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the 2 October correction below
+               marked Taurus Ethical Fund and Quantum Ethical Fund "None
+               named" and "Its own screening", and said only two of the six
+               funds are checked by a Shariah board. Both funds are screened
+               by a Shariah board.</p>
+            <p><strong>What it says now:</strong> four of the six are checked
+               by a Shariah board — Tata and UTI by one board, Taurus and
+               Quantum by another — resting on the second board's own site
+               (Taurus) and a published list of Shariah mutual funds (Taurus
+               and Quantum).</p>
+            <p>See the <a href="/compare/shariah-mutual-funds/">Compare page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-02">2 October 2026</time> ·
-             <a href="/instruments/digital-gold/">Digital gold page</a></p>
-          <h3>Storage: what the three providers' own terms say</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the storage row said storage is
-                 free for an initial period on most apps, "then a small annual
-                 fee". That came from a comparison by a competing platform, not
-                 from the providers' own terms, and their terms say more: SafeGold
-                 and Augmont take the charge every month, Augmont can sell part of
-                 your gold to cover it, and MMTC-PAMP can buy your gold back.</p>
-              <p><strong>What it says now:</strong> storage is free for 2 years at
-                 SafeGold and 5 at MMTC-PAMP and Augmont; after that it is charged
-                 for, the charge can come out of your gold, and MMTC-PAMP can buy
-                 the gold back at its sell-back price. It rests on the three
-                 providers' own terms.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-02"><b>2</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">Storage: what the three providers' own terms say</span><span class="fold-answer">Digital gold page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the storage row said storage
+               is free for an initial period on most apps, "then a small
+               annual fee". That came from a comparison by a competing
+               platform, not from the providers' own terms, and their terms
+               say more: SafeGold and Augmont take the charge every month,
+               Augmont can sell part of your gold to cover it, and MMTC-PAMP
+               can buy your gold back.</p>
+            <p><strong>What it says now:</strong> storage is free for 2 years
+               at SafeGold and 5 at MMTC-PAMP and Augmont; after that it is
+               charged for, the charge can come out of your gold, and
+               MMTC-PAMP can buy the gold back at its sell-back price. It
+               rests on the three providers' own terms.</p>
+            <p>See the <a href="/instruments/digital-gold/">Digital gold page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-02">2 October 2026</time> ·
-             <a href="/compare/shariah-mutual-funds/">Compare page</a></p>
-          <h3>No reliable source for Taurus and Quantum's Shariah board</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the page said Taurus Ethical Fund
-                 and Quantum Ethical Fund are screened by a particular Shariah
-                 board. Neither fund's own documents name that board or any other,
-                 so the claim had no reliable source.</p>
-              <p><strong>What it says now:</strong> two of the six funds are
-                 certified by a Shariah board, both by the same one; the other four
-                 name none in their own documents. It quotes what Taurus, Quantum
-                 and The Wealth Company say instead.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-02"><b>2</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">No reliable source for Taurus and Quantum's Shariah board</span><span class="fold-answer">Compare page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the page said Taurus Ethical
+               Fund and Quantum Ethical Fund are screened by a particular
+               Shariah board. Neither fund's own documents name that board or
+               any other, so the claim had no reliable source.</p>
+            <p><strong>What it says now:</strong> two of the six funds are
+               certified by a Shariah board, both by the same one; the other
+               four name none in their own documents. It quotes what Taurus,
+               Quantum and The Wealth Company say instead.</p>
+            <p>See the <a href="/compare/shariah-mutual-funds/">Compare page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-01">1 October 2026</time> ·
-             <a href="/instruments/digital-gold/">Digital gold page</a></p>
-          <h3>MMTC-PAMP keeps the gold in its own vaults</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the table said digital gold
-                 providers keep customers' gold in third-party vaults. MMTC-PAMP's
-                 own page describes the vaults as its own.</p>
-              <p><strong>What it says now:</strong> the gold sits "in insured
-                 vaults — its own or a vault company's — with an independent
-                 trustee appointed to act for customers", resting on SafeGold's,
-                 MMTC-PAMP's and Augmont's own pages.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-01"><b>1</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">MMTC-PAMP keeps the gold in its own vaults</span><span class="fold-answer">Digital gold page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the table said digital gold
+               providers keep customers' gold in third-party vaults.
+               MMTC-PAMP's own page describes the vaults as its own.</p>
+            <p><strong>What it says now:</strong> the gold sits "in insured
+               vaults — its own or a vault company's — with an independent
+               trustee appointed to act for customers", resting on SafeGold's,
+               MMTC-PAMP's and Augmont's own pages.</p>
+            <p>See the <a href="/instruments/digital-gold/">Digital gold page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-01">1 October 2026</time> ·
-             <a href="/compare/shariah-mutual-funds/">Compare page</a> and
-             <a href="/">home page</a></p>
-          <h3>Which funds name a Shariah board, why the index trails, and the fund order</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the compare page called all six
-                 funds Shariah-compliant and said all six are screened by a
-                 Shariah board. The Nippon ETF's own product note says it "is not
-                 a Shariah compliant scheme" and has no Shariah board, and The
-                 Wealth Company's board could not be verified. Both pages also
-                 said the Nifty500 Shariah index trails the Nifty 500 mainly
-                 because the screen removes financial services — a cause no source
-                 shows. And the compare page said its rows were in order of fund
-                 size, but the UTI index fund (₹88 crore) sat below two smaller
-                 funds.</p>
-              <p><strong>What it says now:</strong> six funds "built around a
-                 Shariah screen", four of which name a board, with the Nippon
-                 position quoted from its product note. On the index, both pages
-                 now state only what NSE's factsheets show: the Shariah index is
-                 behind over one and five years, and financial services are about
-                 31% of the Nifty 500 and almost none of the Shariah index. The
-                 rows are now in fund-size order, with sizes shown in the page's
-                 new returns table.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-01"><b>1</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">Which funds name a Shariah board, why the index trails, and the fund order</span><span class="fold-answer">Compare page and home page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the compare page called all
+               six funds Shariah-compliant and said all six are screened by a
+               Shariah board. The Nippon ETF's own product note says it "is
+               not a Shariah compliant scheme" and has no Shariah board, and
+               The Wealth Company's board could not be verified. Both pages
+               also said the Nifty500 Shariah index trails the Nifty 500
+               mainly because the screen removes financial services — a cause
+               no source shows. And the compare page said its rows were in
+               order of fund size, but the UTI index fund (₹88 crore) sat
+               below two smaller funds.</p>
+            <p><strong>What it says now:</strong> six funds "built around a
+               Shariah screen", four of which name a board, with the Nippon
+               position quoted from its product note. On the index, both pages
+               now state only what NSE's factsheets show: the Shariah index is
+               behind over one and five years, and financial services are
+               about 31% of the Nifty 500 and almost none of the Shariah
+               index. The rows are now in fund-size order, with sizes shown in
+               the page's new returns table.</p>
+            <p>See the <a href="/compare/shariah-mutual-funds/">Compare page</a> and <a href="/">home page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-01">1 October 2026</time> ·
-             <a href="/instruments/nps/">NPS page</a></p>
-          <h3>Three asset classes, not four, and the newer choices</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> several statements were out of
-                 date or inaccurate. The page said NPS has four asset classes,
-                 including A for alternative assets; that the equity class tracks
-                 broad market indices; that equity is capped at 75% for most
-                 subscribers and 50% for government employees and older
-                 subscribers; and that government staff joined NPS in place of a
-                 scheme they were already in.</p>
-              <p><strong>What it says now:</strong> there are three asset classes,
-                 E, C and G — A was merged into C and E in December 2025. The
-                 equity class buys shares of large companies directly, mostly from
-                 the top 200 of the Nifty 250 index. Since October 2025,
-                 non-government subscribers can also pick pension fund schemes
-                 holding up to 100% equity, and central government staff can now
-                 choose 75% equity while young. The government row now says new
-                 government staff are enrolled in NPS. It rests on PFRDA's
-                 investment guidelines of 10 December 2025, its circulars of
-                 28 August 2026 and 1 December 2025, and the Department of
-                 Financial Services. The exit table, which had two gaps, is now
-                 complete.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-01"><b>1</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">Three asset classes, not four, and the newer choices</span><span class="fold-answer">NPS page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> several statements were out of
+               date or inaccurate. The page said NPS has four asset classes,
+               including A for alternative assets; that the equity class
+               tracks broad market indices; that equity is capped at 75% for
+               most subscribers and 50% for government employees and older
+               subscribers; and that government staff joined NPS in place of a
+               scheme they were already in.</p>
+            <p><strong>What it says now:</strong> there are three asset
+               classes, E, C and G — A was merged into C and E in December
+               2025. The equity class buys shares of large companies directly,
+               mostly from the top 200 of the Nifty 250 index. Since October
+               2025, non-government subscribers can also pick pension fund
+               schemes holding up to 100% equity, and central government staff
+               can now choose 75% equity while young. The government row now
+               says new government staff are enrolled in NPS. It rests on
+               PFRDA's investment guidelines of 10 December 2025, its
+               circulars of 28 August 2026 and 1 December 2025, and the
+               Department of Financial Services. The exit table, which had two
+               gaps, is now complete.</p>
+            <p>See the <a href="/instruments/nps/">NPS page</a>.</p>
+          </div>
+        </details>
 
-        <div class="card fix-card">
-          <p class="meta"><time datetime="2026-10-01">1 October 2026</time> ·
-             <a href="/instruments/epf/">EPF page</a></p>
-          <h3>EPFO's investment pattern is set by the Department of Financial Services</h3>
-          <details class="source">
-            <summary>Read more</summary>
-            <div class="source-body">
-              <p><strong>What was wrong:</strong> the page said EPFO's investment
-                 pattern is notified by the Ministry of Labour and Employment. The
-                 Labour Ministry's own statement says the pattern is notified by
-                 the Department of Financial Services in the Ministry of
-                 Finance.</p>
-              <p><strong>What it says now:</strong> "EPFO follows an investment
-                 pattern notified by the Department of Financial Services in the
-                 Ministry of Finance", resting on the Ministry of Labour and
-                 Employment's statement of 2 December 2024. The bands in the table
-                 did not change.</p>
-            </div>
-          </details>
-        </div>
+        <details class="source fold">
+          <summary>
+            <time class="fix-date" datetime="2026-10-01"><b>1</b> <span>October</span> <span>2026</span></time>
+            <span class="fold-words"><span class="fold-question">EPFO's investment pattern is set by the Department of Financial Services</span><span class="fold-answer">EPF page</span></span>
+          </summary>
+          <div class="source-body">
+            <p><strong>What was wrong:</strong> the page said EPFO's
+               investment pattern is notified by the Ministry of Labour and
+               Employment. The Labour Ministry's own statement says the
+               pattern is notified by the Department of Financial Services in
+               the Ministry of Finance.</p>
+            <p><strong>What it says now:</strong> "EPFO follows an investment
+               pattern notified by the Department of Financial Services in the
+               Ministry of Finance", resting on the Ministry of Labour and
+               Employment's statement of 2 December 2024. The bands in the
+               table did not change.</p>
+            <p>See the <a href="/instruments/epf/">EPF page</a>.</p>
+          </div>
+        </details>
 
       </div>
 
@@ -485,34 +483,30 @@
        WHAT GETS LOGGED, AND HOW TO REPORT A MISTAKE — a blue band.
        ============================================================ -->
 
-  <section class="section band reveal">
+  <section class="section band plain-page">
     <div class="wrap">
 
       <h2 id="what-gets-logged">What gets logged</h2>
 
-      <div class="grid grid-2">
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></svg></span>
-          <h3>Logged</h3>
+      <ul class="do-steps mail-points mail-points-tall logged-pair">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M14 6h50v60H14z"/><path class="fill-sky-deep" d="M14 6h9v60h-9z"/><path class="line-bill" d="M31 20h24M31 32h24M31 44h14"/><path class="fill-sun" d="M79 14l9 7-31 37-9-7z"/><path class="fill-ink" d="M48 51l9 7-14 6z"/></svg>
+          <div><h3>Logged</h3>
           <p>A figure, date or rate that was wrong; a source that doesn't say
              what the page said it says; a fatwa or ruling quoted wrongly; a
-             claim with no reliable source behind it.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg></span>
-          <h3>Not logged</h3>
+             claim with no reliable source behind it.</p></div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="8" width="50" height="58" rx="5"/><path class="line-bill" d="M24 22h28M24 34h18"/><path class="line-go" d="M24 52q6-8 12 0t12 0"/><path class="fill-sun" d="M56 44l22-30 10 8-22 30-12 5z"/><path class="fill-ink" d="M56 44l10 8-12 5z"/></svg>
+          <div><h3>Not logged</h3>
           <p>Typos, rewording that doesn't change the meaning, and design
              changes. Routine updates, such as a new month's figure, change
-             the page's date instead.</p>
-        </div>
+             the page's date instead.</p></div>
+        </li>
+      </ul>
 
-      </div>
-
-      <p class="after-cards" id="report">Every report is checked against its
-         source, and if the page is wrong, the fix goes on the page and in
-         this log. A link to your source helps.</p>
+      <p id="report">Every report is checked against its source. If the page is
+         wrong, the fix goes on the page and in this log.</p>
 
       <p class="ask-line">Spotted a mistake? <a href="/ask/#feedback">Tell me</a></p>
 
@@ -526,7 +520,7 @@
        in the link text.
        ============================================================ -->
 
-  <section class="section">
+  <section class="section page-end sources-end">
     <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>

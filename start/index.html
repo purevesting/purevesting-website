@@ -167,83 +167,105 @@
 
   <!-- ============================================================
        THE START PAGE (step 2.3): the page for MAS's Instagram bio. The
-       logo, one line, big buttons (the three first steps, Ask me, Join),
-       and then his newest video. Nothing else. It is the links page
-       (/links/) with different buttons: the same look, site.css section 35
-       and 43. No JavaScript needed, except to show the video.
-       Shows on: /start/.
-       TO CHANGE A BUTTON: change its address (href), its name (link-name)
-       and its short line (link-line). The newest video comes by itself
+       logo, one line, the three first steps as milestones on a road (the same
+       road as the home page, site.css section 41), Ask me, Join, and then his
+       newest video. Nothing else. The top is the "short door" of section 55.
+       No JavaScript needed, except to show the video.
+       Shows on: /start/ (redrawn 23 Dec 2026).
+       TO CHANGE A STEP: change its address (href), its question
+       (road-question) and its short line (road-name). The newest video comes by itself
        from /videos/list.js: add a video's link at the top of that file.
        ============================================================ -->
 
-  <section class="section links-page start-page">
+  <section class="room-door door-short start-page">
     <div class="wrap">
 
-      <div class="links-head">
-        <span class="links-logo"><img src="/assets/img/logo.svg" width="56" height="56" alt=""></span>
-        <h1>Purevesting</h1>
-        <p class="links-about">New here? Start with these three steps.</p>
+      <div class="room-door-words">
+        <h1><img class="door-logo" src="/assets/img/logo.svg" width="56" height="56" alt="">Purevesting</h1>
+        <p class="standfirst">New here? Start with these three steps.</p>
       </div>
 
-      <ul class="links-list">
+      <svg class="art room-scene" viewBox="20 10 270 170" aria-hidden="true">
+        <!-- someone sets off: a signpost, a plant, a bag on the shoulder -->
+<path class="line-pole" d="M196 74v106"/><path class="fill-sun" d="M150 66h56l14 14-14 14h-56z"/><path class="fill-white" d="M240 102h-52l-13 13 13 13h52z"/>
+<path class="fill-clay" d="M52 100q-20 6-18 26t20 14z"/>
+<g transform="translate(76 180) scale(0.78 0.78)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-green" d="M22 -96L58 -112"/><circle class="fill-skin" cx="64" cy="-112" r="8"/></g>
+<g transform="translate(258 180) scale(1.1)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g>
+<circle class="fill-sun" cx="40" cy="32" r="16"/>
+      </svg>
 
-        <li>
-          <a class="link-button link-main" href="/loan-calculator/">
-            <span class="icon" aria-hidden="true">1</span>
-            <span class="link-words">
-              <span class="link-name">What does my loan really cost?</span>
-              <span class="link-line">Loan and EMI calculator</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="link-button" href="/interest-to-give-away/">
-            <span class="icon icon-gold" aria-hidden="true">2</span>
-            <span class="link-words">
-              <span class="link-name">How much interest did the bank give me?</span>
-              <span class="link-line">Interest to give away</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="link-button" href="/zakat-calculator/">
-            <span class="icon" aria-hidden="true">3</span>
-            <span class="link-words">
-              <span class="link-name">How much zakat do I owe?</span>
-              <span class="link-line">Zakat calculator</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="link-button" href="/ask/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 3 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>
-            <span class="link-words">
-              <span class="link-name">Ask me</span>
-              <span class="link-line">Send me your question</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="link-button" href="/join/">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
-            <span class="link-words">
-              <span class="link-name">Join</span>
-              <span class="link-line">One free email a week</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
+    </div>
+  </section>
 
-      </ul>
 
-      <!-- MY NEWEST VIDEO: the first link in /videos/list.js, drawn by
-           /assets/videos.js. The line inside shows only if the video
-           cannot be drawn (or without JavaScript). -->
+  <!-- ===== THE THREE STEPS, as milestones on the road. ===== -->
+
+  <section class="section home-steps">
+    <div class="wrap">
+
+      <ol class="road">
+        <li>
+          <a class="road-step" href="/loan-calculator/">
+            <span class="milestone" aria-hidden="true">1</span>
+            <span class="road-words">
+              <span class="road-question">What does my loan really cost?</span>
+              <span class="road-name">Loan and EMI calculator</span>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="road-step" href="/interest-to-give-away/">
+            <span class="milestone" aria-hidden="true">2</span>
+            <span class="road-words">
+              <span class="road-question">How much interest did the bank give me?</span>
+              <span class="road-name">Interest to give away</span>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="road-step" href="/zakat-calculator/">
+            <span class="milestone" aria-hidden="true">3</span>
+            <span class="road-words">
+              <span class="road-question">How much zakat do I owe?</span>
+              <span class="road-name">Zakat calculator</span>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+
+  <!-- ===== ASK ME, JOIN, AND MY NEWEST VIDEO. The video is the first link in
+       /videos/list.js, drawn by /assets/videos.js. The line inside shows only
+       if the video cannot be drawn (or without JavaScript). ===== -->
+
+  <section class="section start-more">
+    <div class="wrap">
+
+      <div class="room-asks">
+        <a class="tile" href="/ask/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 8h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H46L32 68V54H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path class="line-white" d="M41 23a8 8 0 1 1 11 8q-3 2-3 6M49 44v.3"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Ask me</span>
+            <span class="tile-name">Send me your question</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/join/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 30l34-22 34 22v36H14z"/><path class="fill-white" d="M22 14h52v38H22z"/><path class="line-bill" d="M30 24h26M30 33h36"/><path class="fill-sky-deep" d="M14 30l34 22 34-22v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Join</span>
+            <span class="tile-name">One free email a week</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
       <div class="start-video">
         <h2>My newest video</h2>
         <div class="video-row" data-videos="1">

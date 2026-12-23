@@ -232,20 +232,45 @@
 
 <main>
 
-  <section class="section">
+  <!-- ============================================================
+       WHO, AND WHAT. Shows on: /about/ (redrawn 23 Dec 2026).
+       THE FIRST LINE OF THIS PAGE is the one Google and its AI answers
+       are most likely to quote about Purevesting. The same words are
+       in the footer and in the structured data on this page and the
+       home page. Change all of them together, or none.
+       ============================================================ -->
+
+  <section class="room-door about-door">
     <div class="wrap">
 
-      <h1>About <span class="word-green">Purevesting</span></h1>
+      <div class="room-door-words">
+        <h1>About <span class="word-green">Purevesting</span></h1>
 
-      <!-- THE FIRST LINE OF THIS PAGE is the one Google and its AI answers
-           are most likely to quote about Purevesting. The same words are
-           in the footer and in the structured data on this page and the
-           home page. Change all of them together, or none. -->
-      <p class="standfirst">Purevesting is a startup building India's
-        one-stop destination for halal finance: investing, saving and
-        borrowing. It answers one question for Muslims in India — what to
-        actually do with your money — across all of it, not just the stock
-        market.</p>
+        <div class="about-face" id="founder">
+          <img src="/assets/img/byline-96.webp"
+               srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x"
+               width="96" height="96" alt="Moin Ali Syed">
+          <p><strong>Moin Ali Syed</strong> Founder, Purevesting</p>
+        </div>
+
+        <p class="standfirst">Purevesting is a startup building India's
+          one-stop destination for halal finance: investing, saving and
+          borrowing. It answers one question for Muslims in India — what to
+          actually do with your money — across all of it, not just the stock
+          market.</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="20 24 480 276" aria-hidden="true">
+        <!-- MAS's room: his desk, a shelf of papers, the street outside -->
+<path class="fill-sky" d="M40 44h440v256H40z"/><rect class="fill-white" x="26" y="28" width="468" height="24" rx="6"/>
+<path class="fill-white" d="M70 84h116v96H70z"/><path class="fill-sky-field" d="M78 92h100v80H78z"/><path class="fill-white" d="M78 146h30v26H78zM112 134h32v38h-32zM148 152h30v20h-30z"/><path class="fill-sun" d="M84 152h8v8h-8zM119 142h8v8h-8zM131 142h8v8h-8zM158 158h8v8h-8z"/><path class="line-tag" d="M128 92v80"/><path class="fill-green" d="M156 104l12-9 5 14-12 8z"/>
+<path class="fill-sky-ink" d="M330 134h126v10H330z"/><path class="fill-red" d="M340 92h14v42h-14z"/><path class="fill-sun" d="M356 84h12v50h-12z"/><path class="fill-white" d="M370 96h16v38h-16z"/><path class="fill-green" d="M388 88h13v46h-13z"/><path class="fill-clay" d="M414 114q0-15 16-15t16 15q0 20-8 20h-16q-8 0-8-20z"/><path class="line-slit" d="M424 107h12"/>
+<g transform="translate(258 300) scale(1.12 1.12)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/></g>
+<path class="fill-white" d="M150 236h250v14H150z"/><path class="fill-sky-ink" d="M164 250h14v50h-14zM372 250h14v50h-14z"/>
+<path class="fill-ink" d="M222 188h80l6 48h-92z"/><g transform="translate(262 214) scale(.8)"><path class="fill-leaf" d="M-1 14q-20-6-13-28 18 6 13 28z"/><path class="fill-gold" d="M2 14q-4-22 14-28 6 20-14 28z"/></g>
+<path class="fill-white" d="M322 214h56v22h-56z"/><path class="fill-sky-deep" d="M318 206h60v9h-60zM322 224h56v6h-56z"/>
+<path class="fill-clay" d="M174 214h26l-4 22h-18z"/><path class="fill-leaf" d="M187 214q-15-2-14-20 14 2 14 20 0-18 14-20 1 18-14 20z"/>
+      </svg>
 
     </div>
   </section>
@@ -270,7 +295,7 @@
        number in --to, the number in the words, the month). TODO.md,
        section 0b, says how.
        Shows on: /about/, under the first part. A blue band, so the
-       page keeps its rhythm: cream, blue, cream, blue, cream.
+       page keeps its rhythm: sky, blue, white, blue, white.
        ============================================================ -->
 
   <!-- MAS: remove the comment marks only when your own words and your own number are in (TODO.md, section 0, item 47).
@@ -297,100 +322,130 @@
 
 
   <!-- ============================================================
-       WHAT IT COVERS, AND WHERE IT STARTED — two short paragraphs.
+       WHAT IT COVERS, AND WHERE IT STARTED: five small drawings, then two
+       dates on a dotted path.
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section plain-page">
     <div class="wrap">
 
-      <h2 id="what">What it covers</h2>
+      <h2 id="what">What it covers: all of your money</h2>
 
-      <p>All of your money: the shares and mutual funds you choose, the EPF
-         and NPS that come with a job, the PPF and Sukanya Samriddhi accounts
-         people open to save tax, the gold in the family, and the interest
-         hidden in loans and EMIs.</p>
+      <ul class="cover-list">
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M8 52h22l-3 14H11zM37 52h22l-3 14H40zM66 52h22l-3 14H69z"/><path class="line-stem" d="M19 52v-8M48 52V36M77 52V24"/><path class="fill-leaf" d="M19 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM77 30Q62 29 63 12q14 1 14 18 0-17 14-18 1 17-14 18z"/></svg><span>The shares and mutual funds you choose</span></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M20 6h56v62H20z"/><path class="fill-white" d="M29 15h11v11H29zM56 15h11v11H56zM29 33h11v11H29zM56 33h11v11H56z"/><path class="fill-sky-ink" d="M40 50h16v18H40z"/></svg><span>The EPF and NPS that come with a job</span></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="18" y="8" width="58" height="60" rx="6"/><rect class="fill-white" x="28" y="20" width="38" height="15" rx="3"/><path class="line-white" d="M30 46h34M30 54h20"/></svg><span>The PPF and Sukanya Samriddhi accounts people open to save tax</span></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-green" d="M14 68l6-32q14-10 28 0l6 32z"/><path class="fill-sky" d="M20 24q0-16 14-16t14 16q0 8 4 18-8 6-18 6t-18-6q4-10 4-18z"/><ellipse class="fill-skin-2" cx="34" cy="26" rx="8" ry="10"/><path class="fill-gold" d="M56 68l6-18h22l6 18z"/><path class="line-shine" d="M66 56h12"/></svg><span>The gold in the family</span></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 8h48v56l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 8h48v13H24z"/><path class="line-red" d="M57 30L40 50"/><circle class="line-red" cx="40" cy="33" r="4"/><circle class="line-red" cx="57" cy="47" r="4"/></svg><span>The interest hidden in loans and EMIs</span></li>
+      </ul>
 
-      <p>It started in July 2024 as a YouTube channel explaining halal
-         investing in Hinglish. This site, which went live in September
-         2026, is where every answer is written down in full, with its
-         sources.</p>
+      <h2>Where it started</h2>
+
+      <ol class="money-walk walk-two">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="10" y="8" width="76" height="46" rx="7"/><rect class="fill-sky-field" x="16" y="14" width="64" height="34" rx="3"/><path class="fill-red" d="M40 21l20 10-20 10z"/><path class="fill-ink" d="M32 62h32v6H32zM45 54h6v10h-6z"/></svg>
+          <div><h3>July 2024</h3><p>A YouTube channel explaining halal investing in Hinglish.</p></div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M22 34h52v34H22z"/><path class="fill-clay" d="M16 24h64v11H16z"/><path class="fill-sun" d="M30 42h12v12H30zM54 42h12v12H54z"/><path class="fill-ink" d="M43 68V56a5 5 0 0 1 10 0v12z"/><path class="fill-leaf" d="M66 24q-9-1-9-12 9 1 9 12 0-11 9-12 0 11-9 12z"/></svg>
+          <div><h3>September 2026</h3><p>This site went live. Every answer is written down in full here, with its sources.</p></div>
+        </li>
+      </ol>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       HOW EVERY PAGE IS MADE — three icon cards on a blue band.
+       HOW EVERY PAGE IS MADE: three steps on a blue band.
        ============================================================ -->
 
-  <section class="section band reveal">
+  <section class="section band plain-page">
     <div class="wrap">
 
       <h2 id="how">How every page is made</h2>
 
-      <div class="grid grid-3">
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
-          <h3>Every figure has a source and a date</h3>
+      <ul class="do-steps mail-points mail-points-tall about-how">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>
+          <div><h3>Every figure has a source and a date</h3>
           <p>From a document you can open, in the Sources at the bottom of
-             each page. Tap a figure to see its source.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
-          <h3>Every Shariah answer comes from scholars</h3>
+             each page. Tap a figure to see its source.</p></div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 18q20-8 38 2v46q-18-10-38-2z"/><path class="fill-white" d="M12 14q18-8 34 4v44q-16-10-34-4z"/><path class="fill-green" d="M88 18q-20-8-38 2v46q18-10 38-2z"/><path class="fill-white" d="M84 14q-18-8-34 4v44q16-10 34-4z"/><path class="line-bill" d="M19 24q10-2 20 2M19 34q10-2 20 2M19 44q10-2 20 2M77 24q-10-2-20 2M77 34q-10-2-20 2M77 44q-10-2-20 2"/></svg>
+          <div><h3>Every Shariah answer comes from scholars</h3>
           <p>Quoted in their own words, with a link to the fatwa itself in
-             the page's Sources.</p>
-        </div>
-
-        <div class="card card-icon">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></svg></span>
-          <h3>Mistakes are fixed in public</h3>
-          <p>Each fix goes in the <a href="/corrections/">corrections log</a>
-             with the date and what changed — nothing is quietly edited.</p>
-        </div>
-
-      </div>
+             the page's Sources.</p></div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M14 6h50v60H14z"/><path class="fill-sky-deep" d="M14 6h9v60h-9z"/><path class="line-bill" d="M31 20h24M31 32h24M31 44h14"/><path class="fill-sun" d="M79 14l9 7-31 37-9-7z"/><path class="fill-ink" d="M48 51l9 7-14 6z"/></svg>
+          <div><h3>Mistakes are fixed in public</h3>
+          <p>Each fix goes in the <a class="fold-link" href="/corrections/">corrections log</a>
+             with the date and what changed — nothing is quietly edited.</p></div>
+        </li>
+      </ul>
 
     </div>
   </section>
 
 
   <!-- ============================================================
-       WHO RUNS IT, AND WHERE ELSE PUREVESTING LIVES. To add a line
-       about yourself (your background, why you started Purevesting),
-       put it in the paragraph below. Keep it to facts a reader could
-       check. The rel="me" links tell Google these are the same
-       Purevesting.
+       WHERE ELSE PUREVESTING LIVES. To add a line about yourself (your
+       background, why you started Purevesting), put it in the paragraph
+       below. Keep it to facts a reader could check. The rel="me" links tell
+       Google these are the same Purevesting.
        ============================================================ -->
 
-  <section class="section reveal">
+  <section class="section plain-page">
     <div class="wrap">
 
-      <h2 id="founder">Who runs it</h2>
-
-      <div class="byline founder">
-        <img src="/assets/img/byline-96.webp"
-             srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x"
-             width="96" height="96" alt="Moin Ali Syed">
-        <div>
-          <div><strong>Moin Ali Syed</strong></div>
-          <div class="meta">Founder, Purevesting</div>
-        </div>
-      </div>
+      <h2>Who runs it, and where to find us</h2>
 
       <p>Moin Ali Syed founded Purevesting. Every article on this site
          carries his name and the date it was last updated. Questions that
          come up often become pages and videos.</p>
 
-      <ul class="route-list">
-        <li><a href="/ask/">Ask a question</a></li>
-        <li><a href="mailto:salam@purevesting.com">salam@purevesting.com</a></li>
-        <li><a href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA" rel="me">YouTube — Purevesting | Halal &amp; Ethical Finance</a></li>
-        <li><a href="https://www.instagram.com/purevesting/" rel="me">Instagram — @purevesting</a></li>
-        <li><a href="https://halaledge.beehiiv.com/" rel="me">HalalEdge on Beehiiv</a></li>
-      </ul>
+      <div class="room-asks room-asks-two">
+        <a class="tile" href="/ask/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 8h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H46L32 68V54H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path class="line-white" d="M41 23a8 8 0 1 1 11 8q-3 2-3 6M49 44v.3"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Ask a question</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="mailto:salam@purevesting.com">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="14" y="16" width="68" height="46" rx="5"/><path class="fill-sky" d="M14 21q0-5 5-5h58q5 0 5 5L48 44z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Email</span>
+            <span class="tile-name">salam@purevesting.com</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA" rel="me">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="10" y="8" width="76" height="46" rx="7"/><rect class="fill-sky-field" x="16" y="14" width="64" height="34" rx="3"/><path class="fill-red" d="M40 21l20 10-20 10z"/><path class="fill-ink" d="M32 62h32v6H32zM45 54h6v10h-6z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">YouTube</span>
+            <span class="tile-name">Purevesting | Halal &amp; Ethical Finance</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://www.instagram.com/purevesting/" rel="me">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-sky-deep" x="14" y="18" width="68" height="46" rx="8"/><path class="fill-sky-ink" d="M34 18l5-9h18l5 9z"/><circle class="fill-white" cx="48" cy="41" r="16"/><circle class="fill-ink" cx="48" cy="41" r="10"/><circle class="fill-sky" cx="48" cy="41" r="5"/><circle class="fill-sun" cx="73" cy="27" r="4"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Instagram</span>
+            <span class="tile-name">@purevesting</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="https://halaledge.beehiiv.com/" rel="me">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M14 30l34-22 34 22v36H14z"/><path class="fill-white" d="M22 14h52v38H22z"/><path class="line-bill" d="M30 24h26M30 33h36"/><path class="fill-sky-deep" d="M14 30l34 22 34-22v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">HalalEdge on Beehiiv</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
     </div>
   </section>

@@ -192,14 +192,29 @@
 
 <main>
 
-  <section class="section">
+  <section class="room-door door-short map-door">
+    <div class="wrap">
+
+      <div class="room-door-words">
+        <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
+        <h1>The halal map of <span class="word-green">India</span></h1>
+        <!-- THE ANSWER: how many places, and when we last looked. -->
+        <p class="standfirst"><span data-count="all">5 places</span> in <span data-city-count>1 city</span>. Last looked up <time datetime="2026-12-22">22 December 2026</time>.</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="38 18 262 162" aria-hidden="true">
+        <!-- someone unfolds a big map of the country, with pins on it -->
+<path class="fill-white" d="M96 40l50-14 50 14 50-14 50 14v126l-50-14-50 14-50-14-50 14z"/><path class="fill-sky-soft" d="M146 26l50 14v126l-50-14zM246 26l50 14v126l-50-14z"/>
+<path class="line-dash" d="M116 132q30-34 62-14t52-20 46 10"/>
+<g transform="translate(140 96) scale(0.8)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(206 122) scale(1.05)"><path class="fill-sky-deep" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(262 92) scale(0.8)"><path class="fill-clay" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g>
+<g transform="translate(66 180) scale(0.78 0.78)"><path class="fill-sun" d="M-40 0l14-112q26-22 52 0l14 112z"/><path class="fill-sky-ink" d="M-32 -166q0-34 32-34t32 34q0 20 9 50-18 16-42 14t-40-12q9-20 9-52z"/><path class="fill-skin" d="M-18 -166q0-20 18-20t18 20-18 23-18-23z"/><path class="line-arm-sun" d="M24 -90L46 -84"/><circle class="fill-skin" cx="52" cy="-84" r="8"/></g>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section plain-page">
     <div class="wrap map-page">
-
-      <p class="eyebrow room-link"><a href="/save/">Save &amp; bank</a></p>
-      <h1>The halal map of <span class="word-green">India</span></h1>
-
-      <!-- THE ANSWER: how many places, and when we last looked. -->
-      <p class="standfirst"><span data-count="all">5 places</span> in <span data-city-count>1 city</span>. Last looked up <time datetime="2026-12-22">22 December 2026</time>.</p>
 
       <!-- INDIA AS SQUARES: the city box, the chips, one square for each
            state, and every state A to Z (templates/map-squares.html). -->
@@ -327,7 +342,7 @@
       </ul>
 
       
-      <div class="india-open card" id="india-open" tabindex="-1" hidden></div>
+      <div class="india-open" id="india-open" tabindex="-1" hidden></div>
     </div>
 
     
@@ -335,196 +350,9 @@
       <h2 id="states">States, A to Z</h2>
       <ul class="state-list">
         
-        <li class="state-line" data-do="" data-state="andaman-and-nicobar-islands" data-name="Andaman and Nicobar Islands">
-          
-          <p id="state-andaman-and-nicobar-islands"><span class="state-name">Andaman and Nicobar Islands</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="andhra-pradesh" data-name="Andhra Pradesh">
-          
-          <p id="state-andhra-pradesh"><span class="state-name">Andhra Pradesh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="arunachal-pradesh" data-name="Arunachal Pradesh">
-          
-          <p id="state-arunachal-pradesh"><span class="state-name">Arunachal Pradesh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="assam" data-name="Assam">
-          
-          <p id="state-assam"><span class="state-name">Assam</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="bihar" data-name="Bihar">
-          
-          <p id="state-bihar"><span class="state-name">Bihar</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="chandigarh" data-name="Chandigarh">
-          
-          <p id="state-chandigarh"><span class="state-name">Chandigarh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="chhattisgarh" data-name="Chhattisgarh">
-          
-          <p id="state-chhattisgarh"><span class="state-name">Chhattisgarh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="dadra-and-nagar-haveli-and-daman-and-diu" data-name="Dadra and Nagar Haveli and Daman and Diu">
-          
-          <p id="state-dadra-and-nagar-haveli-and-daman-and-diu"><span class="state-name">Dadra and Nagar Haveli and Daman and Diu</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="delhi" data-name="Delhi">
-          
-          <p id="state-delhi"><span class="state-name">Delhi</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="goa" data-name="Goa">
-          
-          <p id="state-goa"><span class="state-name">Goa</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="gujarat" data-name="Gujarat">
-          
-          <p id="state-gujarat"><span class="state-name">Gujarat</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="haryana" data-name="Haryana">
-          
-          <p id="state-haryana"><span class="state-name">Haryana</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="himachal-pradesh" data-name="Himachal Pradesh">
-          
-          <p id="state-himachal-pradesh"><span class="state-name">Himachal Pradesh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="jammu-and-kashmir" data-name="Jammu and Kashmir">
-          
-          <p id="state-jammu-and-kashmir"><span class="state-name">Jammu and Kashmir</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="jharkhand" data-name="Jharkhand">
-          
-          <p id="state-jharkhand"><span class="state-name">Jharkhand</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="karnataka" data-name="Karnataka">
-          
-          <p id="state-karnataka"><span class="state-name">Karnataka</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="kerala" data-name="Kerala">
-          
-          <p id="state-kerala"><span class="state-name">Kerala</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="ladakh" data-name="Ladakh">
-          
-          <p id="state-ladakh"><span class="state-name">Ladakh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="lakshadweep" data-name="Lakshadweep">
-          
-          <p id="state-lakshadweep"><span class="state-name">Lakshadweep</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="madhya-pradesh" data-name="Madhya Pradesh">
-          
-          <p id="state-madhya-pradesh"><span class="state-name">Madhya Pradesh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="maharashtra" data-name="Maharashtra">
-          
-          <p id="state-maharashtra"><span class="state-name">Maharashtra</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="manipur" data-name="Manipur">
-          
-          <p id="state-manipur"><span class="state-name">Manipur</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="meghalaya" data-name="Meghalaya">
-          
-          <p id="state-meghalaya"><span class="state-name">Meghalaya</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="mizoram" data-name="Mizoram">
-          
-          <p id="state-mizoram"><span class="state-name">Mizoram</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="nagaland" data-name="Nagaland">
-          
-          <p id="state-nagaland"><span class="state-name">Nagaland</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="odisha" data-name="Odisha">
-          
-          <p id="state-odisha"><span class="state-name">Odisha</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="puducherry" data-name="Puducherry">
-          
-          <p id="state-puducherry"><span class="state-name">Puducherry</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="punjab" data-name="Punjab">
-          
-          <p id="state-punjab"><span class="state-name">Punjab</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="rajasthan" data-name="Rajasthan">
-          
-          <p id="state-rajasthan"><span class="state-name">Rajasthan</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="sikkim" data-name="Sikkim">
-          
-          <p id="state-sikkim"><span class="state-name">Sikkim</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="tamil-nadu" data-name="Tamil Nadu">
-          
-          <p id="state-tamil-nadu"><span class="state-name">Tamil Nadu</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
         <li class="state-line" data-do="save borrow give" data-state="telangana" data-name="Telangana">
-          
-          <details>
-            <summary><span class="state-name">Telangana</span> <span class="state-count"><span class="map-count" data-for="all">5 places</span><span class="map-count" data-for="save">1 place</span><span class="map-count" data-for="borrow">1 place</span><span class="map-count" data-for="give">4 places</span></span></summary>
+          <details class="source fold">
+            <summary><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(48 68) scale(1.1)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g></svg><span class="state-name">Telangana</span> <span class="state-count"><span class="map-count" data-for="all">5 places</span><span class="map-count" data-for="save">1 place</span><span class="map-count" data-for="borrow">1 place</span><span class="map-count" data-for="give">4 places</span></span></summary>
             <div class="state-cities" id="state-telangana">
               
               <div class="state-city" data-do="save borrow give" data-city="Hyderabad">
@@ -546,42 +374,170 @@
               
             </div>
           </details>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="tripura" data-name="Tripura">
-          
-          <p id="state-tripura"><span class="state-name">Tripura</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="uttar-pradesh" data-name="Uttar Pradesh">
-          
-          <p id="state-uttar-pradesh"><span class="state-name">Uttar Pradesh</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="uttarakhand" data-name="Uttarakhand">
-          
-          <p id="state-uttarakhand"><span class="state-name">Uttarakhand</span> <span class="state-count">0 places</span></p>
-          
-        </li>
-        
-        <li class="state-line" data-do="" data-state="west-bengal" data-name="West Bengal">
-          
-          <p id="state-west-bengal"><span class="state-name">West Bengal</span> <span class="state-count">0 places</span></p>
-          
         </li>
         
       </ul>
+
+      
+      <details class="source fold state-none" data-do="">
+        <summary>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="line-dash-big" d="M48 66q-22-26-22-40a22 22 0 0 1 44 0q0 14-22 40z"/><circle class="fill-steel-light" cx="48" cy="27" r="8"/></svg>
+          <span class="fold-words"><span class="fold-question">Nothing listed yet</span><span class="fold-answer">35 states and union territories</span></span>
+        </summary>
+        <div class="source-body">
+          <ul class="state-list">
+            
+            <li class="state-line" data-do="" data-state="andaman-and-nicobar-islands" data-name="Andaman and Nicobar Islands">
+              <p id="state-andaman-and-nicobar-islands"><span class="state-name">Andaman and Nicobar Islands</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="andhra-pradesh" data-name="Andhra Pradesh">
+              <p id="state-andhra-pradesh"><span class="state-name">Andhra Pradesh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="arunachal-pradesh" data-name="Arunachal Pradesh">
+              <p id="state-arunachal-pradesh"><span class="state-name">Arunachal Pradesh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="assam" data-name="Assam">
+              <p id="state-assam"><span class="state-name">Assam</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="bihar" data-name="Bihar">
+              <p id="state-bihar"><span class="state-name">Bihar</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="chandigarh" data-name="Chandigarh">
+              <p id="state-chandigarh"><span class="state-name">Chandigarh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="chhattisgarh" data-name="Chhattisgarh">
+              <p id="state-chhattisgarh"><span class="state-name">Chhattisgarh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="dadra-and-nagar-haveli-and-daman-and-diu" data-name="Dadra and Nagar Haveli and Daman and Diu">
+              <p id="state-dadra-and-nagar-haveli-and-daman-and-diu"><span class="state-name">Dadra and Nagar Haveli and Daman and Diu</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="delhi" data-name="Delhi">
+              <p id="state-delhi"><span class="state-name">Delhi</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="goa" data-name="Goa">
+              <p id="state-goa"><span class="state-name">Goa</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="gujarat" data-name="Gujarat">
+              <p id="state-gujarat"><span class="state-name">Gujarat</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="haryana" data-name="Haryana">
+              <p id="state-haryana"><span class="state-name">Haryana</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="himachal-pradesh" data-name="Himachal Pradesh">
+              <p id="state-himachal-pradesh"><span class="state-name">Himachal Pradesh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="jammu-and-kashmir" data-name="Jammu and Kashmir">
+              <p id="state-jammu-and-kashmir"><span class="state-name">Jammu and Kashmir</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="jharkhand" data-name="Jharkhand">
+              <p id="state-jharkhand"><span class="state-name">Jharkhand</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="karnataka" data-name="Karnataka">
+              <p id="state-karnataka"><span class="state-name">Karnataka</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="kerala" data-name="Kerala">
+              <p id="state-kerala"><span class="state-name">Kerala</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="ladakh" data-name="Ladakh">
+              <p id="state-ladakh"><span class="state-name">Ladakh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="lakshadweep" data-name="Lakshadweep">
+              <p id="state-lakshadweep"><span class="state-name">Lakshadweep</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="madhya-pradesh" data-name="Madhya Pradesh">
+              <p id="state-madhya-pradesh"><span class="state-name">Madhya Pradesh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="maharashtra" data-name="Maharashtra">
+              <p id="state-maharashtra"><span class="state-name">Maharashtra</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="manipur" data-name="Manipur">
+              <p id="state-manipur"><span class="state-name">Manipur</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="meghalaya" data-name="Meghalaya">
+              <p id="state-meghalaya"><span class="state-name">Meghalaya</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="mizoram" data-name="Mizoram">
+              <p id="state-mizoram"><span class="state-name">Mizoram</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="nagaland" data-name="Nagaland">
+              <p id="state-nagaland"><span class="state-name">Nagaland</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="odisha" data-name="Odisha">
+              <p id="state-odisha"><span class="state-name">Odisha</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="puducherry" data-name="Puducherry">
+              <p id="state-puducherry"><span class="state-name">Puducherry</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="punjab" data-name="Punjab">
+              <p id="state-punjab"><span class="state-name">Punjab</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="rajasthan" data-name="Rajasthan">
+              <p id="state-rajasthan"><span class="state-name">Rajasthan</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="sikkim" data-name="Sikkim">
+              <p id="state-sikkim"><span class="state-name">Sikkim</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="tamil-nadu" data-name="Tamil Nadu">
+              <p id="state-tamil-nadu"><span class="state-name">Tamil Nadu</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="tripura" data-name="Tripura">
+              <p id="state-tripura"><span class="state-name">Tripura</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="uttar-pradesh" data-name="Uttar Pradesh">
+              <p id="state-uttar-pradesh"><span class="state-name">Uttar Pradesh</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="uttarakhand" data-name="Uttarakhand">
+              <p id="state-uttarakhand"><span class="state-name">Uttarakhand</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+            <li class="state-line" data-do="" data-state="west-bengal" data-name="West Bengal">
+              <p id="state-west-bengal"><span class="state-name">West Bengal</span> <span class="state-count">0 places</span></p>
+            </li>
+            
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </div>
 
 
       <!-- WHAT IS MISSING: the honest list, /map/missing/. -->
-      <a class="tile next-tool" href="/map/missing/">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3 3"/></svg></span>
+      <a class="tile map-missing-tile" href="/map/missing/">
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M8 26L48 6l40 20v6H8z"/><path class="fill-sky-deep" d="M14 34h10v22H14zM72 34h10v22H72z"/><path class="line-dash-big" d="M33 57V36h30v21"/><path class="line-ask" d="M44 41a4 4 0 1 1 6 3q-2 1-2 3M48 53v.2"/><path class="fill-sky-ink" d="M8 57h80v10H8z"/></svg>
         <span class="tile-text">
           <span class="tile-question">Looking for an Islamic bank or a halal home loan?</span>
           <span class="tile-name">What does not exist in India yet</span>
@@ -593,22 +549,38 @@
   </section>
 
   <!-- HOW WE CHECK A PLACE: the three badges, in plain words. -->
-  <section class="section band" id="how-we-check">
+  <section class="section band plain-page" id="how-we-check">
     <div class="wrap">
-      <div class="card map-badges">
-        <h2>How we check a place</h2>
-        <dl>
-          <dt><span class="chip chip-registered">Registered · checked online</span> <span class="meta"><span data-badge-count="registered">0</span> now</span></dt>
-          <dd>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</dd>
-          <dt><span class="chip chip-visited">Visited by Moin</span> <span class="meta"><span data-badge-count="visited">0</span> now</span></dt>
-          <dd>I went there myself.</dd>
-          <dt><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta"><span data-badge-count="listed">5</span> now</span></dt>
-          <dd>We found it on the web, but no official list we can open shows it yet. These cards are grey, with a dashed edge.</dd>
-        </dl>
-      </div>
+
+      <h2>How we check a place</h2>
+
+      <ul class="do-steps mail-points mail-points-tall map-badges">
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 8h76v50H10z"/><path class="line-gold-ring" d="M15 13h66v40H15z"/><path class="line-bill" d="M30 24h36M36 33h24"/><circle class="fill-sun" cx="66" cy="50" r="10"/><path class="fill-gold" d="M60 58l-3 12 9-4 9 4-3-12z"/></svg>
+          <div>
+            <h3><span class="chip chip-registered">Registered · checked online</span> <span class="meta"><span data-badge-count="registered">0</span> now</span></h3>
+            <p>Its name and registration match an official public list. It means the place is on record. It does not mean your money is safe there.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M10 66V52q0-14 14-14h6q14 0 14 14v14z"/><circle class="fill-skin" cx="27" cy="25" r="11"/><path class="fill-hair" d="M16 25q-1-13 11-13t11 13q-4-6-9-7-6 3-13 7z"/><g transform="translate(68 62) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g></svg>
+          <div>
+            <h3><span class="chip chip-visited">Visited by Moin</span> <span class="meta"><span data-badge-count="visited">0</span> now</span></h3>
+            <p>I went there myself.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/></svg>
+          <div>
+            <h3><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta"><span data-badge-count="listed">5</span> now</span></h3>
+            <p>We found it on the web, but no official list we can open shows it yet.</p>
+          </div>
+        </li>
+      </ul>
 
       
 <div class="map-form" id="suggest">
+  <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
   <h2>Know a place we missed?</h2>
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
 </div>

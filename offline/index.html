@@ -169,14 +169,37 @@
 
 <main>
 
-  <section class="section">
+  <!-- ============================================================
+       THE OFFLINE PAGE. Shows on: /offline/, when a page was never saved and
+       there is no internet (redrawn 23 Dec 2026). The drawing is part of the
+       page, so nothing has to be fetched to show it.
+       ============================================================ -->
+
+  <section class="room-door door-short">
+    <div class="wrap">
+
+      <div class="room-door-words">
+        <h1>You're <span class="word-green">offline</span></h1>
+        <p class="standfirst">This page isn't saved on this phone yet. It
+          reloads by itself when the internet comes back.</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="28 0 262 180" aria-hidden="true">
+        <!-- on the roof with a phone, looking for a signal; the kite is loose -->
+<path class="fill-sky-deep" d="M40 104h176v76H40z"/><rect class="fill-white" x="30" y="92" width="196" height="16" rx="5"/><path class="fill-sky-ink" d="M58 122h32v28H58zM164 122h32v28h-32zM112 180v-44a14 14 0 0 1 28 0v44z"/>
+<g transform="translate(112 92) scale(0.42 0.42)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-white" d="M22 -96L46 -150"/><circle class="fill-skin" cx="52" cy="-150" r="8"/></g>
+<rect class="fill-ink" x="127" y="10" width="15" height="24" rx="3"/><rect class="fill-sky-field" x="129.500" y="13.500" width="10" height="16" rx="1"/>
+<path class="line-ink" d="M196 92V60M184 60h24M188 68h16"/>
+<path class="line-dash-big" d="M150 12q10 8 0 18M161 5q18 16 0 32"/>
+<path class="fill-green" d="M262 34l20 14-10 24-24-10z"/><path class="fill-sun" d="M262 34l-14 28 24 10z"/><path class="line-string" d="M260 67q-14 18 2 30t-6 26"/>
+<g transform="translate(250 180) scale(1.05)"><path class="line-stem" d="M0 -26V-50"/><path class="fill-leaf" d="M0 -46q-24-2-22-34 22 2 22 34 0-32 22-34 2 32-22 34z"/><path class="fill-clay" d="M-17 -28h34l-6 28h-22z"/></g>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section plain-page">
     <div class="wrap" id="offline-page">
-
-      <h1>You're <span class="word-green">offline</span></h1>
-
-      <p class="standfirst">This page isn't saved on this phone yet, so it
-        needs the internet. When the internet comes back, this page reloads
-        by itself.</p>
 
       <h2>Saved on this phone</h2>
 
@@ -184,7 +207,7 @@
 
       <!-- Filled in by the script at the bottom of this page, from the
            pages the app has saved. -->
-      <ul class="route-list" id="saved-pages"></ul>
+      <ul class="route-list saved-pages" id="saved-pages"></ul>
 
       <p class="meta" id="saved-none">None yet. Once you're back online,
         every page you open is saved here for next time.</p>

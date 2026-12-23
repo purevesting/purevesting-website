@@ -273,6 +273,19 @@ Since the new look of the loans and banking guides (23 December 2026):
 - The maths did not change. It still sits in `assets/calc/` and `assets/tools/`,
   or in the page.
 
+Since the new look of the last 27 pages (23 December 2026):
+
+- **A short top with one drawing** (`door-short`), so the first useful thing
+  is on the first screen of a phone.
+- **The legal pages changed only in look.** The words of /privacy/ and
+  /disclaimer/ are the same, word for word. Change them only if MAS says so.
+- **What we did not find sits together.** A place page shows the phone, email
+  and website first. The empty cells of its line are one fold at the end,
+  "What we did not find".
+- **"Not a bank" is dark blue**, on the society's page and on its card. No
+  other box on the map looks like it.
+- **No cheerful drawing on /stop-the-genocide/.** The search comes first.
+
 Added by MAS for step 2.2 (6 December 2026) — the four rooms, the menu and
 the bottom bar:
 
@@ -400,8 +413,8 @@ purevesting.com/ask/.
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. `riba-settings.js`: **the one file of the Riba Check's rates and limits**, the plan link and the coupon: the file you edit. `riba-check.js`: the Riba Check's sums (reads the link, works out the riba paid and received, EMI pressure, the five areas, the saving and the steps). Both since the Riba Check (8 Dec 2026). `map.js`: the map's rules, no money in it (which colour a square gets, which cities match what is typed). Since step 3.3. |
 | `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-filter.js`: keeps your chip from /map/ to a city (step 3.1). `map-page.js`: the squares, the city box and the opened state on /map/ (step 3.3). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer (an answer with `data-no-share` gets no button), and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Its words are in section 0, tested by `tests/share-card.test.js` and `tests/debt.test.js`. |
-| `assets/videos.js` | Turns `videos/list.js` into video cards (home page and /videos/). |
-| `videos/list.js` | **The list of videos — the one file to edit for a new video.** |
+| `assets/videos.js` | Turns `videos/list.js` into video cards (home page, /start/ and /videos/). On /videos/ it shows the newest three, then all of them grouped by room. |
+| `videos/list.js` | **The list of videos — the one file to edit for a new video.** One line each: the link, the title, and the room it belongs to (`riba`, `save`, `invest` or `zakat`). No room word? Then it shows under "More videos". |
 | `assets/fonts/` | The two fonts, plus two tiny files with just the ₹ sign. |
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. `rooftops.svg` (23 Dec 2026) is the street of rooftops on top of every footer, and, in a paler blue, behind the house on the home page. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
@@ -443,7 +456,7 @@ purevesting.com/ask/.
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
 | `data/places.csv` | **The places on the halal map — the one file to edit for the map** (step 3.1). One line for each place. See "The halal map". |
-| `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one card and one answer in the search box. See "India as squares, and the missing list". |
+| `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "India as squares, and the missing list". |
 | `data/state-squares.csv` | **Where each state's square sits on /map/** (step 3.3): `state,short,row,column`. Row 1 is the top, column 1 is the left, and both go up to 7. |
 | `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
@@ -1288,15 +1301,16 @@ on one spot or a state is missing.
 
 | Square | What it means |
 |---|---|
-| pale | Nothing yet |
-| blue | At least one place whose registration was checked |
+| palest blue | Nothing yet |
+| light blue | Only places that are listed but not checked yet. The key shows this one only when it is needed. Today Telangana is like this. |
+| strong blue | At least one place whose registration was checked |
 | green | At least one place MAS has visited |
-| dashed edge | Only places that are listed but not checked yet. The key shows this one only when it is needed. Today Telangana is like this. |
 
 The best place in a state decides its colour. Who does what:
 
 - `templates/map-squares.html` draws the squares and the A-to-Z list. The
-  list holds every city and place, so it works without JavaScript.
+  list holds every city and place, so it works without JavaScript. The
+  states with no place yet sit in one closed line under it.
 - `assets/calc/map.js` holds the rules: which colour, which places fit Save,
   Borrow or Give, which cities match what is typed. Old city names
   ("Bangalore") are at its top; add a line for a new one.
@@ -1307,7 +1321,7 @@ The best place in a state decides its colour. Who does what:
 - `tests/map.test.js` checks the rules and the 36 squares.
 
 **The missing list.** `data/missing.csv` makes /map/missing/ and one answer
-in the search box for each line. To change a card, change its line, then run
+in the search box for each line. To change a line on the page, change it there, then run
 `python3 scripts/build_site.py`.
 
 | Column | What goes in it |
@@ -2346,3 +2360,22 @@ Added on 23 December 2026 — the loans and banking guides in the new look
   keeps its height.
 - **Help, fast** (`your-rights/`): `<div class="help-line">`, a green
   button with one line beside it.
+
+Added on 23 December 2026 — the last 27 pages in the new look (site.css,
+section 55; the map is in sections 47 and 48). They use `do-steps`,
+`fold-list`, `tile` and `story` too:
+
+- **The short top**: `<section class="room-door door-short">`. On a phone the
+  title is on top, the line on the left and the drawing on the right. Add
+  `door-lead` when the line is long (`privacy/`, `disclaimer/`).
+- **A plain part of a page**: `<section class="section plain-page">`; add
+  `band` for pale blue.
+- **A list of sentences, each with a drawing**: `<ul class="do-steps
+  short-list">`. A line with nothing more to read is `fold fold-open`.
+- **A correction** (`corrections/`): copy the EXAMPLE in the page. The date
+  is a calendar leaf (`<time class="fix-date">`).
+- **A step as a phone screen** (`app/`): `<ol class="phone-steps">`, one
+  small drawing and one sentence per `<li>`. Yellow is what to tap.
+- **How to reach a place** (`templates/map-place.html`): `<ul
+  class="place-reach">`, one tile for each phone, email, website and map.
+  `parts.drawing(place)` draws a society, a trust or a charity.

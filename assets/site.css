@@ -69,10 +69,10 @@
          the rule cards (step 2.5)
      46. The install and notification cards — the small card that slides up
          at a good moment, and the Notifications box on /app/ (9 Dec 2026)
-     47. The halal map — the filter chips, the place cards
-         (grey when not checked yet), the badges (step 3.1)
+     47. The halal map — the filter chips, the place cards, the badges,
+         how to reach a place (step 3.1)
      48. India as squares, and the missing list — the state squares, the
-         city box and the opened state on /map/, and the cards on
+         city box and the opened state on /map/, and the lines on
          /map/missing/ (step 3.3)
      49. The zakat pages, drawn — a room page's front door, small drawings,
          the answer as rooms, the fold list, steps, the years, the gold
@@ -88,6 +88,9 @@
          ways in, the cupboard, thick bars, three pots
      54. Loans and banking guides, drawn — a story in drawings, the day as
          24 squares, when a rule starts, help fast
+     55. The other pages, drawn — the short door, the videos by room, the
+         ask sheet, about and how we work, the legal pages, the calendar
+         leaf of a correction, the phone screens on /app/
    ========================================================================== */
 
 
@@ -7745,24 +7748,26 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   margin: 0 0 var(--space-5);
 }
 
-.map-badges h2 { margin-top: 0; }
-.map-badges dl { margin: 0; }
-.map-badges dd { margin: var(--space-2) 0 var(--space-4); }
 
-/* 3. THE PLACE CARDS. A place not checked yet is grey, with a dashed edge;
-   its words stay dark enough to read. */
-.place-card { display: flex; flex-direction: column; align-items: flex-start; }
-.place-card h2 { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: 1.25; }
-.place-card h2 a { display: inline-flex; align-items: center; min-height: var(--tap); color: inherit; text-decoration: none; }
-.place-card h2 a:hover { text-decoration: underline; }
-.place-card p { margin: 0 0 var(--space-3); }
-
-.place-listed {
-  color: var(--ink-2);
-  background: var(--mist);
-  border: 1px dashed var(--ink-3);
-  box-shadow: none;
+/* 3. THE PLACE CARDS (redrawn 23 Dec 2026). Every place has the same pale
+   blue card with a drawing of its kind; the badge says what we checked. */
+.place-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--sky-tint);
+  border-radius: var(--radius);
 }
+.place-card-words { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; }
+.place-card h2 { margin: 0; font-family: var(--font-body); font-size: var(--text-md); line-height: 1.25; letter-spacing: 0; }
+.place-card h2 a { color: inherit; text-decoration: none; }
+.place-card h2 a::after { content: ""; position: absolute; inset: 0; }      /* the whole card can be tapped */
+.place-card h2 a:hover { text-decoration: underline; }
+.place-card p { margin: 0 0 var(--space-2); }
+.place-card .place-actions { margin-bottom: var(--space-2); }
+.place-area { font-size: var(--text-sm); color: var(--ink-2); }
 
 .place-more {
   display: inline-flex;
@@ -7772,7 +7777,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   font-weight: 700;
 }
 
-.place-card .place-more { margin-top: auto; }
+.place-card .place-more { position: relative; margin-top: auto; }
 
 /* What you can do there: small words in a row. They are not links. */
 .place-actions {
@@ -7793,7 +7798,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   background: var(--sky-tint);
   border-radius: var(--radius-sm);
 }
-.answer .place-actions li { background: var(--white); }
+.place-card .place-actions li { background: var(--white); }
 
 /* 4. THE BADGES. */
 .place-badge {
@@ -7803,49 +7808,72 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   gap: var(--space-1) var(--space-2);
 }
 
-.chip-registered { color: var(--sky-ink); background: var(--sky-tint); border: 1px solid var(--sky-deep); }
+.chip-registered { color: var(--white); background: var(--sky-deep); }
 .chip-visited { color: var(--white); background: var(--sky-ink); }
-.chip-listed { color: var(--ink-2); background: var(--white); border: 1px dashed var(--ink-3); }
+.chip-listed { color: var(--ink); background: var(--sky-soft); }
 
 /* 5. A PLACE'S OWN PAGE. */
-.place-warning { font-weight: 700; color: var(--ink); }
+.place-warning {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--sky-ink);
+  border-radius: var(--radius-sm);
+}
 
+/* The note on every place. On a cooperative it is dark blue, so "Not a bank"
+   is the first thing you see. */
 .place-note {
-  max-width: 44rem;
-  margin: 0 0 var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 46rem;
   padding: var(--space-4);
-  background: var(--white);
-  border: 2px solid var(--ink-3);
+  background: var(--sky-tint);
   border-radius: var(--radius);
 }
+.place-note p { margin: 0; font-size: var(--text-base); }
+.place-note-strong { align-items: flex-start; color: var(--white); background: var(--sky-ink); }
+.place-note-strong .place-note-first { margin-bottom: var(--space-2); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.place-note-strong .fill-sky-ink { fill: var(--sky-field); }
+.place-note-strong .art :is(.line-dash-big, .line-ask) { stroke: var(--white); }
 
-.place-note p { margin: 0 0 var(--space-2); }
-.place-note p:last-child { margin-bottom: 0; }
-
-.place-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-4) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.place-links li { max-width: 100%; margin: 0; }
+/* Call, write, open: one tile each, each with its drawing. */
+.place-reach { display: grid; gap: var(--space-2); max-width: 46rem; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.place-reach li { display: flex; min-width: 0; margin: 0; }
+.place-reach .tile, .map-missing-tile.tile { flex: 1; flex-direction: row; align-items: center; gap: var(--space-3); min-width: 0; min-height: 4.5rem; padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3); }
+.place-reach .tile-arrow, .map-missing-tile .tile-arrow { top: calc(50% - 0.625rem); }
+.map-missing-tile .tile-name { margin-top: var(--space-1); }
+.place-reach .tile-question { overflow-wrap: anywhere; }
+.place-page :is(p, ul, div) + h2 { margin-top: var(--space-6); }
+.map-door .place-badge { margin: var(--space-2) 0; }
+.map-door .chip-listed { background: var(--white); }
 .place-page .fact-list { max-width: 44rem; }
-.place-page .fact-list > div { background: var(--white); }
+.place-page .fact-list > div { background: var(--sky-tint); }
 .place-page .fact-list dd { overflow-wrap: anywhere; }
 
 /* 6. THE TWO FORMS: "Suggest a place" (/map/, city pages) and "Report a
    problem" (place pages). While they are off, only a heading and a link show. */
-.map-form { max-width: 38rem; margin: var(--space-6) 0; }
-.map-form h2 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.map-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-3);
+  max-width: 38rem;
+  margin: var(--space-6) 0;
+}
+.map-form .spot { grid-row: 1 / 3; }
+.map-form h2 { margin: 0; font-size: var(--text-lg); }
+.map-form-link { margin: 0; }
 .map-form .place-more { margin: 0; }
+.map-form form { grid-column: 1 / -1; margin-top: var(--space-4); }
 .map-form form[hidden], .map-form-link[hidden] { display: none; }
 .map-form .form-stack { margin-bottom: 0; }
 .map-form .pick span { white-space: normal; }
 
 @media (min-width: 46em) {
+  .place-reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .place-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -7853,61 +7881,29 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 /* ==========================================================================
    48. INDIA AS SQUARES, AND THE MISSING LIST (step 3.3, 22 Dec 2026)
 
-   1. A MISSING CARD: one thing India does not have yet. A small drawing in
-      a dashed square, its name, what is true today, the source, then what
-      people do meanwhile and the "Tell me when it exists" button.
+   1. A MISSING THING: one folded line (section 49) for each thing India
+      does not have yet. Inside: what is true today, the source, what people
+      do meanwhile and the "Tell me when it exists" button.
    2. THE CITY BOX: the round box of section 40, with matching cities under it.
    3. THE SQUARES: a grid 7 wide and 7 high. Where each state sits is in
       data/state-squares.csv. On the smallest phone (360px) a square is
       exactly 44px, the smallest size a thumb can hit.
-      is-none pale · is-registered blue · is-visited green · is-listed a
-      dashed edge (listed, but nobody has checked it yet).
+      is-none palest · is-listed light blue (listed, but nobody has checked
+      it yet) · is-registered blue · is-visited green.
    4. THE KEY: one small square and a word for each colour.
    5. THE OPEN STATE: the white card right under the squares.
    6. STATES, A TO Z: the plain list, which works without JavaScript.
    ========================================================================== */
 
-/* 1. THE MISSING CARDS. Shows on: /map/missing/ */
-.missing-grid { margin-top: var(--space-5); }
-.missing-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-  scroll-margin-top: var(--space-6);     /* room above it when a link jumps here */
-}
-.missing-card > * { margin: 0; }
-.missing-card:target { border-color: var(--sky-deep); }   /* the one the search box opened */
-
-/* The drawing sits in a dashed square: an empty place on the map. */
-.missing-drawing {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 2px dashed var(--ink-3);
-  border-radius: var(--radius);
-}
-.missing-drawing svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  fill: none;
-  stroke: var(--ink-2);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.missing-name { font-size: var(--text-lg); line-height: 1.15; }
-.missing-means, .missing-source { color: var(--ink-2); }
-.missing-source { font-size: var(--text-sm); line-height: 1.45; }
-.missing-today { display: flex; align-items: flex-start; gap: var(--space-2); }
-.missing-today .sign { width: 1.75rem; height: 1.75rem; background-size: 1rem; }
-
-/* What people do meanwhile: at the bottom of the card, so the buttons of
-   two cards side by side line up. */
-.missing-ways { width: 100%; margin-top: auto; }
-.missing-meanwhile { margin: 0 0 var(--space-2); font-weight: 700; }
-.missing-tell { width: 100%; margin-top: var(--space-3); }
+/* 1. THE MISSING THINGS. Shows on: /map/missing/ */
+.missing-card { scroll-margin-top: var(--space-6); }      /* room above it when a link jumps here */
+.missing-list { margin-bottom: var(--space-5); }
+.missing-card .source-body .fold-source { margin-top: var(--space-2); }
+.missing-card .source-body .fold-source a { display: inline; }
+.missing-card .do-card { width: 100%; max-width: none; }
+.fold .source-body .missing-meanwhile { margin: var(--space-4) 0 var(--space-2); font-weight: 700; color: var(--ink); }
+.fold .source-body .do-card { color: var(--ink); text-decoration: none; }
+.fold .source-body .missing-tell { width: 100%; margin-top: var(--space-3); color: var(--green-ink); text-decoration: none; }
 
 /* 2. THE CITY BOX. Shows on: /map/ */
 .india-find { position: relative; max-width: 32rem; margin-bottom: var(--space-4); }
@@ -7963,10 +7959,10 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 /* The four looks. Green here means "visited", as MAS asked for the map; it
    is not a "halal" sign, and the key under the squares says so. The key's little squares use the same four. */
-.is-none:is(.india-square, .india-key-square) { color: var(--ink-2); background: var(--line); }
+.is-none:is(.india-square, .india-key-square) { color: var(--ink-2); background: var(--sky-tint); }
 .is-registered:is(.india-square, .india-key-square) { color: var(--white); background: var(--sky-deep); }
 .is-visited:is(.india-square, .india-key-square) { color: var(--white); background: var(--green-deep); }
-.is-listed:is(.india-square, .india-key-square) { color: var(--ink); background: var(--white); border: 2px dashed var(--ink-3); }
+.is-listed:is(.india-square, .india-key-square) { color: var(--ink); background: var(--sky-field); }
 
 /* The square that is open has a dark ring. */
 .india-square[aria-expanded="true"] { border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--white); }
@@ -7989,6 +7985,9 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .india-open {
   max-width: 27rem;
   margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--sky-tint);
+  border-radius: var(--radius);
   scroll-margin: var(--space-8) 0 calc(var(--bottom-bar) + var(--space-4));   /* clear of the header and the bottom bar */
 }
 .india-open:focus { outline: none; }            /* it is moved to for screen readers; it is not a button */
@@ -8006,25 +8005,21 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 /* 6. STATES, A TO Z. Shows on: /map/ */
 .india-list { margin-top: var(--space-6); }
-.india-list h2 { margin-top: 0; }
+.plain-page .india-list h2 { margin-top: 0; }
 .state-list { margin: 0; padding: 0; list-style: none; }
-.state-line { margin: 0; border-bottom: 1px solid var(--line); }
-.state-line summary, .state-line > p {
+.state-line { margin: 0 0 var(--space-2); }
+.state-line summary { align-items: center; }
+.state-line summary .state-name { flex: 1; font-weight: 700; }
+.state-line > p {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: var(--tap);
   margin: 0;
+  color: var(--ink-2);
   scroll-margin-top: var(--space-8);
 }
-.state-line summary { font-weight: 700; cursor: pointer; }
-.state-name { flex: 1; }
-.state-line summary::after { content: "+"; width: 1rem; text-align: center; color: var(--sky-deep); }
-.state-line details[open] summary::after { content: "\2212"; }          /* a minus sign */
-.state-line > p::after { content: ""; width: 1rem; }                     /* keeps the numbers in one line */
-.state-line > p { color: var(--ink-3); }
-.state-cities { padding-bottom: var(--space-3); scroll-margin-top: calc(var(--space-8) + var(--tap)); }
+.map-missing-tile { max-width: 46rem; margin-top: var(--space-5); }
+.state-cities { padding: 0 var(--space-4) var(--space-3); scroll-margin-top: calc(var(--space-8) + var(--tap)); }
 
 /* On a computer the list sits beside the squares. */
 @media (min-width: 46em) {
@@ -9539,3 +9534,316 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   .help-line .button { flex: none; }
   .help-line p { margin: 0; }
 }
+
+
+/* 55. THE OTHER PAGES, DRAWN ==============================================
+   Shows on: the pages that are not in a room (redrawn 23 Dec 2026): /start/,
+   /links/, /learn/, /search/, /videos/, /ask/, /asked/, /about/,
+   /how-we-work/, /official/, /app/, /corrections/, /disclaimer/, /privacy/,
+   /stop-the-genocide/, /offline/, the 404 page and the halal map. Their
+   drawings use the colour names of sections 41, 49, 51, 52, 53 and 54; the
+   folded lines, the walk, the steps and the story are from there too.
+
+   1. THE SHORT DOOR ("door-short"): the page's top, half as tall as a room's
+      front door. On a phone the drawing stands beside the first words.
+   2. THE START PAGE AND THE LINKS PAGE.
+   3. LEARN: the page to read first, as one big tile.
+   4. SEARCH: the box stands in the sky.
+   5. VIDEOS, by room.
+   6. ASK, AND PEOPLE ASKED: the form as one pale blue sheet; the answers.
+   7. ABOUT, HOW WE WORK, OFFICIAL: MAS's face, what it covers, the
+      promises as drawings, the four real places as boards.
+   8. PRIVACY, DISCLAIMER, CORRECTIONS: the short door with a long line, the
+      list of plain sentences, the date as a calendar leaf.
+   9. THE APP: each step is a small phone screen.
+   10. OFFLINE, 404, STOP THE GENOCIDE.
+   ========================================================================== */
+
+/* 1. THE SHORT DOOR. */
+.door-short h1 { font-size: var(--text-2xl); }
+.door-short .standfirst { font-size: var(--text-base); line-height: 1.5; }
+.door-button { margin: var(--space-4) 0; }
+.room-door .room-chips { margin-bottom: var(--space-4); }
+
+@media (max-width: 45.99em) {
+  .door-short .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 0 var(--space-3);
+  }
+  .door-short .room-door-words { display: contents; }
+  .door-short .room-door-words > * { grid-column: 1 / -1; }
+  .door-short .room-door-words > .standfirst { grid-column: 1; align-self: center; margin: var(--space-2) 0 var(--space-4); }
+}
+
+@media (min-width: 46em) {
+  .door-short { padding-top: var(--space-5); }
+  .door-short h1 { font-size: var(--text-3xl); }
+  .door-short .standfirst { font-size: var(--text-md); }
+  .door-short .room-scene { max-width: 24rem; }
+}
+
+/* 2. THE START PAGE AND THE LINKS PAGE. The logo stands before the name. */
+.room-door h1:has(.door-logo) { display: flex; align-items: center; gap: var(--space-2); }
+.door-logo { flex: none; width: 2.5rem; height: 2.5rem; }
+.room-door.links-page { background: var(--sky-field); }
+.section.start-more { padding: var(--space-6) 0; }
+.start-more .start-video { max-width: 24rem; margin: var(--space-6) 0 0; }
+.start-more .start-video h2 { text-align: left; font-size: var(--text-lg); }
+.start-more .card-video { background: var(--sky-tint); }
+
+.section.links-buttons { padding: var(--space-5) 0; }
+.links-buttons .links-list { max-width: none; margin: 0; gap: var(--space-2); }
+.links-buttons .link-button { min-height: 4.25rem; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); background: var(--sky-tint); border-color: transparent; }
+.links-buttons .link-button:hover { background: var(--sky-soft); box-shadow: none; }
+.links-buttons .link-name { color: var(--ink); }
+.links-buttons .link-line { color: var(--ink-2); }
+.links-buttons .link-arrow { color: var(--green-deep); }
+.links-buttons .link-main { background: var(--green-deep); }
+.links-buttons .link-main:hover { background: var(--green-ink); }
+.links-buttons .link-main .link-name,
+.links-buttons .link-main .link-line,
+.links-buttons .link-main .link-arrow { color: var(--white); }
+.links-buttons .link-new { border-color: var(--green); }
+
+/* 3. LEARN. The first page to read is one big tile: a drawing of the three
+   gates a company walks through, then its name. */
+.section.plain-page { padding: var(--space-6) 0; }
+.plain-page h2 { margin: 0 0 var(--space-3); }
+.plain-page .room-asks + h2 { margin-top: var(--space-6); }
+.read-first { padding: 0 0 var(--space-4); overflow: hidden; margin-bottom: var(--space-3); }
+.read-first .art { display: block; width: 100%; height: auto; background: var(--sky-field); }
+.read-first .tile-text { padding: var(--space-3) var(--space-6) 0 var(--space-4); }
+.read-first .tile-question { font-size: var(--text-md); }
+.read-first .tile-arrow { top: auto; bottom: var(--space-4); }
+.section.learn-zakat { padding: var(--space-6) 0; background: var(--gold-tint); }
+.learn-zakat h2 { margin: 0 0 var(--space-3); }
+.learn-zakat .tile { background: var(--white); }
+
+/* A short list of links that nobody has to read. */
+.quiet-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
+.quiet-links li { margin: 0; }
+.quiet-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* 4. SEARCH. Once there are answers, the drawing and the first questions
+   step aside. A phone too old for this simply keeps showing them. */
+.door-search .search-page { padding-top: 0; }
+.door-search .one-box { margin-bottom: var(--space-4); }
+.section.search-answers { padding: var(--space-5) 0 var(--space-6); }
+.search-answers .search-groups { margin: 0; }
+.search-answers h2 { margin-top: 0; }
+.search-start h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.search-answers:has(.search-heading:not([hidden])) .search-start { display: none; }
+body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none; }
+
+/* 5. VIDEOS, BY ROOM. */
+.video-rooms .fold[hidden] { display: none; }
+.video-rooms { margin-top: var(--space-6); }
+.video-rooms .video-all .card-video { background: var(--white); }
+
+@media (min-width: 46em) {
+  .links-buttons .links-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .links-buttons .links-list li:has(.link-main) { grid-column: 1 / -1; }
+
+  .start-more .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--space-6); }
+  .start-more .room-asks { grid-template-columns: 1fr; }
+  .start-more .start-video { margin: 0; }
+
+  .section.plain-page,
+  .section.learn-zakat { padding: var(--space-7) 0; }
+  .read-first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 0; margin-bottom: var(--space-4); }
+  .read-first .tile-question { font-size: var(--text-xl); }
+  .read-first .tile-arrow { top: calc(50% - 0.625rem); bottom: auto; }
+
+  .video-rooms .fold[open] { grid-column: 1 / -1; }
+  .video-rooms .video-all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 6. ASK, AND PEOPLE ASKED. The form is one pale blue sheet; what is
+   optional waits behind "Tell me more". */
+.ask-sheet { max-width: 46rem; padding: var(--space-4); background: var(--sky-tint); border-radius: var(--radius); }
+.ask-sheet .form-stack { margin: 0; }
+.ask-sheet .form-note { margin: var(--space-4) 0 0; }
+.ask-sheet .field-hint, .ask-sheet .form-note, .ask-sheet .optional { color: var(--ink-2); }
+.ask-more { margin: 0; background: var(--white); border-radius: var(--radius-sm); }
+.ask-more .source-body { display: grid; gap: var(--space-4); margin: 0; background: none; color: var(--ink); }
+.ask-other { max-width: 46rem; margin-top: var(--space-4); }
+.ask-other .tile { flex-direction: row; align-items: center; gap: var(--space-3); min-height: 4.5rem; padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3); }
+.ask-other .tile-arrow { top: calc(50% - 0.625rem); }
+.ask-other .tile-name { margin-top: var(--space-1); }
+.ask-other .fold-list { grid-template-columns: 1fr; }
+
+.asked-list .tile { padding-left: var(--space-4); }
+.asked-list .sign { flex: none; }
+.asked-list .tile .sign-note,
+.asked-list .tile .sign-differ,
+.asked-list .tile .sign-open { background-color: var(--white); }
+.plain-page .asked-list + h2 { margin-top: var(--space-6); }
+
+.asked-answer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+.answer.asked-answer { max-width: 46rem; margin-bottom: var(--space-4); }
+.asked-answer .part-word { margin: 0; font-size: var(--text-xl); }
+.section.page-end { padding: 0 0 var(--space-6); }
+
+/* 7. ABOUT, HOW WE WORK, OFFICIAL. */
+.about-face { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; }
+.about-face img { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px var(--white); }
+.about-face p { margin: 0; font-size: var(--text-sm); line-height: 1.4; }
+.about-face strong { display: block; font-size: var(--text-md); }
+.about-door .standfirst { font-size: var(--text-base); line-height: 1.55; }
+
+.cover-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.cover-list li { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-weight: 600; line-height: 1.35; }
+.cover-list + h2 { margin-top: var(--space-6); }
+.about-how { margin-bottom: 0; }
+
+/* A link under a promise: a line of its own, 44px tall. */
+.story-link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+.story-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.story-four > li { grid-template-rows: auto auto 1fr; }
+.story-four .part-art { grid-row: 1 / 4; }
+
+.wall-white { background: var(--white); }
+.official-boards .tile { padding-right: var(--space-7); }
+.official-boards .sign { position: absolute; right: var(--space-4); top: calc(50% - 0.875rem); width: 1.75rem; height: 1.75rem; background-size: 1.1rem; }
+.official-boards .tile-question { overflow-wrap: anywhere; }
+.plain-page .tool-next { margin-top: var(--space-6); }
+.page-end .tool-next { margin-top: 0; }
+
+@media (min-width: 46em) {
+  .ask-sheet { padding: var(--space-6); }
+  .ask-other { grid-template-columns: 1fr; }
+
+  .about-face img { width: 6rem; height: 6rem; }
+  .about-face p { font-size: var(--text-base); }
+  .about-face strong { font-size: var(--text-lg); }
+  .cover-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); }
+  .cover-list li { flex-direction: column; align-items: flex-start; }
+  .walk-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; }
+  .do-steps.about-how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .story-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .asked-answer { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-5); }
+  .asked-answer .part-word { font-size: var(--text-2xl); }
+}
+
+/* On a wide computer the other two ways to write stand beside the form. */
+@media (min-width: 60em) {
+  .ask-page .wrap { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: start; gap: 0 var(--space-5); }
+  .ask-page h2 { grid-column: 1 / -1; }
+  .ask-page .ask-other { margin: 0; }
+}
+
+/* 8. PRIVACY, DISCLAIMER, CORRECTIONS. A long first line takes the whole
+   width of a phone; the date stands under it, beside the drawing. */
+@media (max-width: 45.99em) {
+  .door-lead .room-door-words > .standfirst { grid-column: 1 / -1; margin-bottom: 0; }
+  .door-lead .room-door-words > .meta { grid-column: 1; align-self: center; margin: 0; }
+}
+.room-door .meta { color: var(--ink); }
+
+/* Plain sentences, each with a small drawing. */
+.do-steps.short-list { margin-bottom: 0; gap: var(--space-4); }
+.short-list li { align-items: center; }
+.do-steps.short-list p { font-size: var(--text-base); color: var(--ink); }
+.full-words li:first-child p { font-size: var(--text-md); font-weight: 700; }
+
+/* A line with nothing more to read: the same block, but it does not open. */
+.fold-open { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3); }
+.fold-open h3 { margin: 0; font-family: var(--font-body); letter-spacing: 0; }
+.fold-open p { margin: var(--space-1) 0 0; }
+.plain-page .fold-answer { font-size: var(--text-sm); }
+.plain-page .fold-list { margin: 0; }
+.plain-page .fold-list + h2 { margin-top: var(--space-6); }
+
+/* The date of a fix, as a leaf of a calendar. */
+.fix-date {
+  flex: none;
+  display: block;
+  width: 5rem;
+  padding: 0.5rem 0 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink-2);
+  background: linear-gradient(var(--sky-deep) 0.45rem, var(--white) 0);
+  border-radius: var(--radius-sm);
+}
+.fix-date b { display: block; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.15; color: var(--ink); }
+.fix-date span { display: block; }
+.logged-pair + p { margin-top: var(--space-5); }
+
+/* 9. THE APP. */
+.app-first .install-box { margin: 0; background: var(--sky-tint); border: 0; box-shadow: none; }
+.section.app-first { padding-bottom: 0; }
+.app-notes .standfirst { margin-top: 0; }
+.do-steps.app-get { margin-bottom: var(--space-5); }
+
+.phone-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.phone-steps li { position: relative; margin: 0; font-size: var(--text-sm); line-height: 1.45; counter-increment: step; }
+.phone-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--sky-ink);
+  border-radius: 50%;
+}
+.phone-step { display: block; width: 100%; height: auto; margin-bottom: var(--space-2); }
+
+.fold-tile { flex-direction: row; align-items: center; gap: var(--space-3); min-height: 4.5rem; padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3); }
+.fold-tile .tile-arrow { top: calc(50% - 0.625rem); }
+.fold-tile .tile-name { margin-top: var(--space-1); }
+
+/* 10. OFFLINE, 404, STOP THE GENOCIDE. */
+.saved-pages { display: grid; gap: var(--space-2); }
+.saved-pages li { border: 0; }
+.saved-pages a { min-height: var(--tap-main); padding: var(--space-3) var(--space-4); color: var(--ink); background: var(--sky-tint); border-radius: var(--radius-sm); text-decoration: none; }
+.screener-box.lost-box { margin: 0 0 var(--space-5); padding: var(--space-4); background: var(--sky-tint); border: 0; box-shadow: none; }
+.lost-box input { background: var(--white); }
+.lost-box input::placeholder { color: var(--ink-2); }
+
+.section.boycott-page { padding: var(--space-5) 0 var(--space-6); }
+.screener-search.boycott-ask { max-width: 46rem; margin: var(--space-4) 0; padding: var(--space-4); background: var(--sky-tint); border-radius: var(--radius); }
+.boycott-page .boycott-answer { max-width: 46rem; border: 2px solid var(--sky); background: var(--sky-tint); box-shadow: none; }
+.boycott-page .short-list { margin: var(--space-5) 0; max-width: 60rem; }
+.boycott-more .tile { min-height: 4.75rem; padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4); background: var(--white); }
+
+@media (min-width: 46em) {
+  .do-steps.mail-points-tall.logged-pair,
+  .do-steps.mail-points-tall.app-get { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phone-list .fold[open] { grid-column: 1 / -1; }
+  .saved-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* White paper on a white page can't be seen: there it is pale blue. The same
+   on the white lines and tiles of a blue band. */
+.plain-page:not(.band) :is(.short-list, .cover-list, .money-walk) .fill-white,
+.boycott-why-list .fill-white { fill: var(--sky-soft); }
+.plain-page.band :is(.fold, .tile) .spot .fill-white { fill: var(--sky-tint); }
+.section.sources-end { padding-top: var(--space-6); }
+.boycott-more + p { margin: var(--space-5) 0 0; }
+.room-door .meta time { white-space: nowrap; }
+
+/* Small words that sit on a stronger blue: one step darker, so they read. */
+.room-door .room-link a { color: var(--sky-ink); }
+.ask-sheet a:not(.button), .fold-answer a, .place-card .place-more { color: var(--green-ink); }
+.ask-page .source-body p a { display: inline; }
+.ask-page .ask-other { margin-top: var(--space-4); }

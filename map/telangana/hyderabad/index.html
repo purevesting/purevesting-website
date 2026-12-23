@@ -194,11 +194,28 @@
 
 <main>
 
-  <section class="section">
-    <div class="wrap map-page">
+  <section class="room-door door-short map-door">
+    <div class="wrap">
 
-      <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
-      <h1>Halal money places in <span class="word-green">Hyderabad</span></h1>
+      <div class="room-door-words">
+        <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
+        <h1>Halal money places in <span class="word-green">Hyderabad</span></h1>
+        <p class="standfirst"><span data-count="all">5 places</span>, from A to Z.</p>
+      </div>
+
+      <svg class="art room-scene" viewBox="46 8 262 172" aria-hidden="true">
+        <!-- a street with three doors, a pin over each -->
+<path class="fill-sky-deep" d="M60 92h72v88H60z"/><path class="fill-sky-ink" d="M52 82h88v13H52zM84 132h24v48H84z"/><path class="fill-white" d="M68 106h14v14H68zM110 106h14v14h-14z"/>
+<path class="fill-clay" d="M146 112h66v68h-66z"/><path class="fill-green" d="M139 102h80v12h-80zM168 138h22v42h-22z"/><path class="fill-white" d="M153 124h11v11h-11zM195 124h11v11h-11z"/>
+<path class="fill-white" d="M226 84h70v96h-70z"/><path class="fill-sky-ink" d="M219 75h84v12h-84z"/><path class="fill-sky" d="M236 98h16v14h-16zM270 98h16v14h-16z"/><path class="fill-ink" d="M250 134h22v46h-22z"/>
+<g transform="translate(96 72) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(179 92) scale(0.95)"><path class="fill-sky-ink" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(261 65) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="section plain-page">
+    <div class="wrap map-page">
 
       
 <fieldset class="map-filter">
@@ -218,15 +235,20 @@
   
 </fieldset>
 
-      <p class="meta" role="status"><span class="map-count" data-for="all">5 places</span><span class="map-count" data-for="save">1 place</span><span class="map-count" data-for="borrow">1 place</span><span class="map-count" data-for="give">4 places</span></p>
+      <p class="visually-hidden" role="status"><span class="map-count" data-for="all">5 places</span><span class="map-count" data-for="save">1 place</span><span class="map-count" data-for="borrow">1 place</span><span class="map-count" data-for="give">4 places</span></p>
 
-      <!-- THE PLACES: one card each. A grey card is not checked yet. -->
+      <!-- THE PLACES: one card each, the same for all: a drawing of its kind,
+           what you can do there, its badge, and the way to reach it. -->
       <div class="place-cards">
         
-        <article class="card place-card place-listed" data-do="give" data-badge="listed" data-place="feed-hyderabad">
-          <h2><a href="/map/place/feed-hyderabad/">FEED</a></h2>
-          <p class="meta">Begumpet</p>
+        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="feed-hyderabad">
           
+<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/></svg>
+
+          <div class="place-card-words">
+            <h2><a href="/map/place/feed-hyderabad/">FEED</a></h2>
+            <p class="place-area">Begumpet</p>
+            
 <ul class="place-actions" aria-label="What you can do there">
   
   <li>Give</li>
@@ -235,17 +257,22 @@
   
 </ul>
 
-          
+            
+            
 <p class="place-badge"><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">Last looked up 22 December 2026</span></p>
 
-          
-          <a class="place-more" href="/map/place/feed-hyderabad/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: FEED</span></a>
+            <a class="place-more" href="/map/place/feed-hyderabad/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: FEED</span></a>
+          </div>
         </article>
         
-        <article class="card place-card place-listed" data-do="give" data-badge="listed" data-place="helping-hand-foundation">
-          <h2><a href="/map/place/helping-hand-foundation/">Helping Hand Foundation</a></h2>
-          <p class="meta">Shivrampally</p>
+        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="helping-hand-foundation">
           
+<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/></svg>
+
+          <div class="place-card-words">
+            <h2><a href="/map/place/helping-hand-foundation/">Helping Hand Foundation</a></h2>
+            <p class="place-area">Shivrampally</p>
+            
 <ul class="place-actions" aria-label="What you can do there">
   
   <li>Give</li>
@@ -254,17 +281,22 @@
   
 </ul>
 
-          
+            
+            
 <p class="place-badge"><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">Last looked up 22 December 2026</span></p>
 
-          
-          <a class="place-more" href="/map/place/helping-hand-foundation/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Helping Hand Foundation</span></a>
+            <a class="place-more" href="/map/place/helping-hand-foundation/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Helping Hand Foundation</span></a>
+          </div>
         </article>
         
-        <article class="card place-card place-listed" data-do="give" data-badge="listed" data-place="hyderabad-zakat-and-charitable-trust">
-          <h2><a href="/map/place/hyderabad-zakat-and-charitable-trust/">Hyderabad Zakat and Charitable Trust</a></h2>
-          <p class="meta">Begumpet</p>
+        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="hyderabad-zakat-and-charitable-trust">
           
+<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/></svg>
+
+          <div class="place-card-words">
+            <h2><a href="/map/place/hyderabad-zakat-and-charitable-trust/">Hyderabad Zakat and Charitable Trust</a></h2>
+            <p class="place-area">Begumpet</p>
+            
 <ul class="place-actions" aria-label="What you can do there">
   
   <li>Give</li>
@@ -273,17 +305,22 @@
   
 </ul>
 
-          
+            
+            
 <p class="place-badge"><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">Last looked up 22 December 2026</span></p>
 
-          
-          <a class="place-more" href="/map/place/hyderabad-zakat-and-charitable-trust/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Hyderabad Zakat and Charitable Trust</span></a>
+            <a class="place-more" href="/map/place/hyderabad-zakat-and-charitable-trust/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Hyderabad Zakat and Charitable Trust</span></a>
+          </div>
         </article>
         
-        <article class="card place-card place-listed" data-do="give" data-badge="listed" data-place="safa-baitul-maal">
-          <h2><a href="/map/place/safa-baitul-maal/">Safa Baitul Maal</a></h2>
-          <p class="meta">Old Malakpet</p>
+        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="safa-baitul-maal">
           
+<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/></svg>
+
+          <div class="place-card-words">
+            <h2><a href="/map/place/safa-baitul-maal/">Safa Baitul Maal</a></h2>
+            <p class="place-area">Old Malakpet</p>
+            
 <ul class="place-actions" aria-label="What you can do there">
   
   <li>Give</li>
@@ -292,17 +329,22 @@
   
 </ul>
 
-          
+            
+            
 <p class="place-badge"><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">Last looked up 22 December 2026</span></p>
 
-          
-          <a class="place-more" href="/map/place/safa-baitul-maal/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Safa Baitul Maal</span></a>
+            <a class="place-more" href="/map/place/safa-baitul-maal/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Safa Baitul Maal</span></a>
+          </div>
         </article>
         
-        <article class="card place-card place-listed" data-do="save borrow" data-badge="listed" data-place="seva-credit-society-hyderabad">
-          <h2><a href="/map/place/seva-credit-society-hyderabad/">Seva Thrift and Credit Society</a></h2>
-          <p class="meta">Tolichowki, Charminar, Falaknuma, MS Maqta</p>
+        <article class="place-card place-listed" data-do="save borrow" data-badge="listed" data-place="seva-credit-society-hyderabad">
           
+<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M12 28h72v40H12z"/><path class="fill-sky-ink" d="M6 18h84v12H6z"/><path class="fill-white" d="M20 38h22v16H20z"/><path class="fill-sky-ink" d="M56 38h18v30H56z"/><circle class="fill-sun" cx="31" cy="46" r="5"/><path class="fill-clay" d="M16 54h30v4H16z"/><path class="fill-white" d="M34 6h28v12H34z"/><path class="line-bill" d="M40 12h16"/></svg>
+
+          <div class="place-card-words">
+            <h2><a href="/map/place/seva-credit-society-hyderabad/">Seva Thrift and Credit Society</a></h2>
+            <p class="place-area">Tolichowki, Charminar, Falaknuma, MS Maqta</p>
+            
 <ul class="place-actions" aria-label="What you can do there">
   
   <li>Save</li>
@@ -311,11 +353,12 @@
   
 </ul>
 
-          
+            <p class="place-warning">Not a bank. Savings here are not insured.</p>
+            
 <p class="place-badge"><span class="chip chip-listed">Listed · not checked yet</span> <span class="meta">Last looked up 22 December 2026</span></p>
 
-          <p class="place-warning">Not a bank. Savings here are not insured.</p>
-          <a class="place-more" href="/map/place/seva-credit-society-hyderabad/#join">How to join <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Seva Thrift and Credit Society</span></a>
+            <a class="place-more" href="/map/place/seva-credit-society-hyderabad/#join">How to join <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Seva Thrift and Credit Society</span></a>
+          </div>
         </article>
         
       </div>
@@ -324,6 +367,7 @@
 
       
 <div class="map-form" id="suggest">
+  <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
   <h2>Know a place we missed?</h2>
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
 </div>

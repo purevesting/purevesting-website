@@ -58,7 +58,7 @@ var IndiaMap = (function () {
   /* 3. THE COLOUR OF A SQUARE ============================================== */
 
   // The best badge in a state decides its square:
-  //   'visited' (green) → 'registered' (blue) → 'listed' (a dashed edge,
+  //   'visited' (green) → 'registered' (blue) → 'listed' (light blue,
   //   because nobody has checked it yet) → 'none' (pale).
   function lookOf(places) {
     var order = ['visited', 'registered', 'listed'];

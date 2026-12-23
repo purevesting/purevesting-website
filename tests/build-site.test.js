@@ -674,7 +674,7 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   const city = read(folder, 'map/telangana/hyderabad/index.html');
   assert.equal(count(city, '<article'), 2);
   assert.ok(city.indexOf('Amal Trust') < city.indexOf('Noor Credit Society'), 'A to Z');
-  assert.equal(count(city, 'place-listed'), 2, 'not checked yet: grey cards');
+  assert.equal(count(city, 'place-listed'), 2, 'not checked yet: the badge says so');
 
   const map = read(folder, 'map/index.html');
   assert.match(map, /2 places<\/span> in <span data-city-count>1 city/);
@@ -721,11 +721,11 @@ test('the halal map: a date Excel turned round (22-12-2026) is still read', () =
 
 /* 10. THE MISSING LIST (step 3.3): data/missing.csv → /map/missing/ ====== */
 
-test('missing list: each line makes a card and an answer in the search box', () => {
+test('missing list: each line makes a folded line and an answer in the search box', () => {
   const folder = makeSite({ 'index.html': EMPTY_PAGE }, ASKED_HEADER, PLACES_HEADER, MISSING_HEADER + MISSING_LINE);
   run(folder);
   const page = read(folder, 'map/missing/index.html');
-  assert.equal(count(page, 'class="card missing-card"'), 1);
+  assert.equal(count(page, 'class="source fold missing-card"'), 1);
   assert.ok(page.includes('id="islamic-bank"'));
   assert.ok(page.includes('<a href="https://example.com/list">The list</a>. Checked <time datetime="2026-12-22">22 December 2026</time>'));
   assert.match(page, /href="\/join\/">Tell me when it exists/);

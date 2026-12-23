@@ -117,7 +117,7 @@
 
 <main>
 
-  <section class="section">
+  <section class="section answer-page stocks-page asked-page">
     <div class="wrap">
 
       {% if room_url %}
@@ -127,8 +127,19 @@
 
       <h1>{{ question }}</h1>
 
-      <!-- THE ANSWER, drawn: the sign, then the short answer in 2 to 5 words. -->
-      <div class="answer">
+      <!-- THE ANSWER, drawn: two people talk it over, then the sign and the
+           short answer in 2 to 5 words. Pale gold when it is about zakat. -->
+      <div class="answer answer-rooms{% if room_url != '/zakat/' %} answer-blue{% endif %} asked-answer">
+        <div class="part-art wall-{% if room_url == '/zakat/' %}gold{% else %}sky{% endif %}">
+          <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+              <path class="fill-floor" d="M0 160h320v20H0z"/>
+              <!-- the question, and the answer, across a small table -->
+              <g transform="translate(78 160) scale(0.74 0.74)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-white" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin-2" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin-2" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="line-arm-white" d="M22 -92L46 -80"/><circle class="fill-skin-2" cx="52" cy="-80" r="8"/></g>
+              <g transform="translate(242 160) scale(0.74 0.74)"><path class="line-leg-ink" d="M-13 -46v46M13 -46v46"/><path class="fill-green" d="M-33 -36v-66q0-30 33-30t33 30v66z"/><path class="fill-skin" d="M-9 -146h18v16q-9 9-18 0z"/><circle class="fill-skin" cx="0" cy="-163" r="23"/><path class="fill-hair" d="M-23 -162q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/><path class="fill-hair" d="M-22 -158q22 14 44 0 1 20-22 20t-22-20z"/><path class="line-arm-green" d="M-22 -92L-46 -80"/><circle class="fill-skin" cx="-52" cy="-80" r="8"/></g>
+              <path class="fill-clay" d="M124 106h72v9h-72zM154 115h12v45h-12z"/><path class="fill-white" d="M136 92h14v14h-14zM170 92h14v14h-14z"/>
+              <g transform="translate(102 14) scale(0.75)"><path class="fill-white" d="M0 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H18L6 52z"/><path class="line-ask" d="M22 14a7 7 0 1 1 10 6q-3 2-3 6M29 32v.3"/></g><path class="fill-white" d="M166 14h40a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5h-6l2 11-13-11h-23a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/><path class="line-bill" d="M170 24h30M170 33h20"/>
+          </svg>
+        </div>
         <p class="part-word"><span class="sign sign-{{ sign }}" aria-hidden="true"></span>{{ short_answer }}</p>
       </div>
 
@@ -184,7 +195,7 @@
 
   <!-- SOURCES, closed: this answer rests on our own pages, and each of them
        lists its own sources. -->
-  <section class="section">
+  <section class="section page-end">
     <div class="wrap">
       <details class="source sources" id="sources">
         <summary>Sources</summary>
