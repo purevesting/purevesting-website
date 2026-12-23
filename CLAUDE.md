@@ -28,6 +28,11 @@ Read README.md first (the writing rules, the look, the guide). Then follow these
 8. Run python3 scripts/check_site.py and fix every ERROR before you hand over.
 9. In the same step, keep these up to date: the menu on every page, sitemap.xml, README.md (the guide), TODO.md (the steps list, what is left for MAS, the repeating jobs) and sw.js (raise VERSION by one if PRECACHE changes).
 10. Simple English when you write to MAS. Short sentences. Explain a hard word the first time.
+11. Keep MAS's pending list in Notion up to date (MAS, 23 Dec 2026). It is the page "Purevesting website — What I must give Claude, and in which chat". MAS has said yes to changes on this one page, so do not ask each time.
+    - **Something new is waiting for MAS** (a thing to send, a decision, a job only he can do): add it under this chat's heading, as one short tick box. No heading yet? Add one, with the chat's name and link.
+    - **MAS did it, sent it or decided it:** remove that line. If the heading is then empty, remove the heading too. Tick it off in TODO.md as well.
+    - Look at the page before you change it. Change only what this chat knows about; leave the other lines alone. Never write a key or a password there.
+    - No Notion in this chat? List the changes at the end of your reply, so MAS can paste them into a chat that has it.
 
 ## How to hand over
 - Do only the step you were given. Do not stop to ask questions unless you are truly blocked; list what you assumed instead.
