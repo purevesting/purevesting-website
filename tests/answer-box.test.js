@@ -189,8 +189,24 @@ test('real file: nisab → nisab today', () => {
 });
 
 test('real file: a word with no answer finds nothing, so the box offers "Ask me"', () => {
-  assert.deepEqual(AnswerBox.search(real, 'bima', 6), []);
   assert.deepEqual(AnswerBox.search(real, 'xyzzyq', 6), []);
+});
+
+// Step 3.3: the things that do not exist in India yet. The map is hidden for
+// now (SHOW_THE_MAP in scripts/build_site.py), so the box must not know them.
+// Once it is shown, each one opens its own card.
+const mapIsShown = /^SHOW_THE_MAP = True$/m.test(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build_site.py'), 'utf8'));
+
+test('real file: the missing things are found only when the map is shown', () => {
+  const cards = {
+    'islamic bank': 'islamic-bank', 'halal home loan': 'halal-home-loan', takaful: 'takaful', bima: 'takaful',
+    'halal pension': 'shariah-pension', sukuk: 'shariah-debt-fund', 'halal credit card': 'halal-credit-card'
+  };
+  Object.keys(cards).forEach((typed) => {
+    const found = AnswerBox.search(real, typed, 6).map((answer) => answer.url);
+    if (mapIsShown) assert.equal(found[0], '/map/missing/#' + cards[typed]);
+    else assert.deepEqual(found.filter((url) => url.startsWith('/map/')), [], typed);
+  });
 });
 
 test('real file: never more than 6 answers in the drop-down', () => {

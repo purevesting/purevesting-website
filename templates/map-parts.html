@@ -1,0 +1,117 @@
+{#
+  THE PARTS THE THREE MAP PAGES SHARE (step 3.1): the top of the page, the
+  filter chips and the badge. Not a page by itself.
+  Shows on: /map/, every city page and every place page.
+  Used by map.html, map-city.html and map-place.html, which ask for a part
+  by its name, like  parts.badge(place).
+#}
+
+{# THE TOP OF THE PAGE: what Google and a shared link show, the fonts and
+   the stylesheet. "crumbs" is the path to the page: [[name, address], …]. #}
+{% macro head(title, description, url, first_day, last_day, crumbs, pv_answer) %}
+{% if not show_the_map %}
+<!-- Hidden for now: not for Google. See SHOW_THE_MAP in scripts/build_site.py. -->
+<meta name="robots" content="noindex">
+{% endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="https://purevesting.com{{ url }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="https://purevesting.com{{ url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/save.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of the page written for Google (JSON-LD). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://purevesting.com{{ url }}#page",
+      "name": {{ title|tojson }},
+      "description": {{ description|tojson }},
+      "url": "https://purevesting.com{{ url }}",
+      "image": "https://purevesting.com/assets/og/save.jpg",
+      "datePublished": "{{ first_day }}",
+      "dateModified": "{{ last_day }}",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://purevesting.com/#website" },
+      "publisher": { "@id": "https://purevesting.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {% for name, address in crumbs %}
+        { "@type": "ListItem", "position": {{ loop.index }}, "name": {{ name|tojson }}, "item": "https://purevesting.com{{ address }}" }{{ "" if loop.last else "," }}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- THE ONE BOX — this page's short answer, so the search box finds it. -->
+<script type="application/json" id="pv-answer">{{ pv_answer|tojson }}</script>
+{% endmacro %}
+
+
+{# THE FILTER CHIPS: All · Save · Borrow · Give. Only one can be on. The
+   stylesheet does the filtering (site.css, section 47), so the chips work
+   without JavaScript. #}
+{% macro filter() %}
+<fieldset class="map-filter">
+  <legend class="visually-hidden">What do you want to do?</legend>
+  {% for key, word in [("all", "All"), ("save", "Save"), ("borrow", "Borrow"), ("give", "Give")] %}
+  <input class="visually-hidden" type="radio" name="do" id="do-{{ key }}" autocomplete="off"{{ " checked" if key == "all" }}>
+  <label class="room-chip" for="do-{{ key }}">{{ word }}</label>
+  {% endfor %}
+</fieldset>
+{% endmacro %}
+
+
+{# HOW MANY PLACES, once for each chip. The stylesheet shows the one that
+   fits the chip that is on. #}
+{% macro count(counts) %}
+{%- for key in ["all", "save", "borrow", "give"] -%}
+<span class="map-count" data-for="{{ key }}">{{ counts[key] }}</span>
+{%- endfor -%}
+{% endmacro %}
+
+
+{# THE BADGE: one of the three, with its date. #}
+{% macro badge(place) %}
+<p class="place-badge"><span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span>{% if place.badge_date %} <span class="meta">{{ place.badge_date }}</span>{% endif %}</p>
+{% endmacro %}
+
+
+{# WHAT YOU CAN DO THERE: Save, Borrow, Give, Get help. #}
+{% macro actions(place) %}
+<ul class="place-actions" aria-label="What you can do there">
+  {% for action in place.actions %}
+  <li>{{ action }}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}

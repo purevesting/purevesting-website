@@ -18,6 +18,8 @@ WHAT IT DOES, IN SIX LINES
      pages. The list is at the top of this file (PAGES_FROM_DATA). Since
      step 2.7 it makes the "People asked" pages from data/asked.csv:
      /asked/ (the list) and /asked/<slug>/ (one page for each question).
+     Since step 3.1 it also makes the halal map from data/places.csv:
+     /map/, one page for each city and one for each place.
   3. It rewrites sitemap.xml from the pages that exist. A page keeps its
      date unless its own words changed (a new header or footer is not
      that); a new page gets today's date. It leaves out pages marked
@@ -48,7 +50,7 @@ nothing. Exit code 0: nothing to change. 1: something would change. 2: the
 page maker cannot work it out (a line "PROBLEM <what is wrong>" says why).
 
 JINJA2. Only pages made from data need it (the "People asked" pages, since
-step 2.7; nothing else does). Install it
+step 2.7, and the halal map, since step 3.1). Install it
 once, on Windows:    py -m pip install -r requirements.txt
 (On Mac or Linux:    python3 -m pip install -r requirements.txt)
 
@@ -62,8 +64,10 @@ import json
 import re
 import subprocess
 import sys
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlencode
 from xml.sax.saxutils import escape as xml_escape
 
 # The checker already knows which pages go live (it reads .assetsignore),
@@ -72,6 +76,7 @@ from xml.sax.saxutils import escape as xml_escape
 # the first line stops that.)
 sys.dont_write_bytecode = True
 import check_site
+import check_places      # the places checker: the three badges have one spelling, kept there
 
 
 # ==========================================================================
@@ -87,6 +92,19 @@ PAGES_FROM_DATA = [
     # from ALL the lines".) The CSV's rules are in README.md, "People asked".
     ("templates/asked.html", "data/asked.csv", "asked/{slug}/index.html"),
     ("templates/asked-index.html", "data/asked.csv", "asked/index.html"),
+
+    # THE HALAL MAP (step 3.1). data/places.csv has one line for each place.
+    # The first line makes one page for each place, the second one page for
+    # each city, the third the map itself, /map/. ("by city" is the same
+    # CSV, grouped: see read_place_cities below.)
+    ("templates/map-place.html", "data/places.csv", "map/place/{slug}/index.html"),
+    ("templates/map-city.html", "data/places.csv, by city", "map/{state_slug}/{city_slug}/index.html"),
+    ("templates/map.html", "data/places.csv, by city", "map/index.html"),
+
+    # WHAT DOES NOT EXIST IN INDIA YET (step 3.3). data/missing.csv has one
+    # line for each missing thing (an Islamic bank, a halal home loan…). All
+    # the lines make one page, /map/missing/. (README.md, "The missing list".)
+    ("templates/map-missing.html", "data/missing.csv", "map/missing/index.html"),
 
     # EXAMPLE of a JSON data file. The line below is a comment, so it does
     # nothing. Take the "#" off to use it:
@@ -175,6 +193,43 @@ ASKED_YOUTUBE = re.compile(
     r"^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/)|youtu\.be/)"
     r"([A-Za-z0-9_-]{11})(?:[&?#/].*)?$")
 
+# SHOW THE MAP? False: the map's pages (everything under /map/) are published,
+# but marked noindex, and left out of sitemap.xml and of the search box. Only
+# somebody who types the address finds them. True: all of that is switched on.
+# The menu, two tiles and the app's saved pages are not here: TODO.md, "Show
+# the map", has every step. (MAS, 23 Dec 2026)
+SHOW_THE_MAP = False
+
+# THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
+PLACES_FILE = "data/places.csv"
+PLACES_BY_CITY = "data/places.csv, by city"     # the same file, one item for each city
+PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "state", "city", "area", "address",
+                  "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
+                  "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge", "checked_on",
+                  "checked_how", "found_on", "sources"]
+PLACES_FIRST_DAY = "2026-12-22"                 # the day the map began (step 3.1)
+PLACE_TYPES = {"cooperative": "Cooperative society", "trust": "Charity trust", "charity": "Charity",
+               "company": "Company", "other": "Other"}
+PLACE_ACTIONS = {"save": "Save", "borrow": "Borrow", "give": "Give", "get help": "Get help"}
+PLACE_FILTERS = ["save", "borrow", "give"]      # the chips that filter the map
+# Each badge: the short key site.css uses, and the words before its date.
+PLACE_BADGES = {check_places.REGISTERED: ("registered", "Checked"),
+                check_places.LISTED: ("listed", "Last looked up"),
+                check_places.VISITED: ("visited", "Visited")}
+# Words that would turn a listing into praise or a promise (CLAUDE.md, "Never" 2 and 4).
+PLACE_WORDS_NOT_ALLOWED = ["best", "recommend", "assured", "top rated", "trusted", "insured", "fixed profit"]
+
+# THE MISSING LIST (step 3.3): the file and its columns.
+MISSING_FILE = "data/missing.csv"
+MISSING_PAGE = "/map/missing/"
+MISSING_COLUMNS = ["slug", "name", "means", "question", "short_answer", "room", "search_words", "true_today",
+                   "meanwhile", "meanwhile_link", "checked_on", "source_1", "source_1_link", "source_2", "source_2_link"]
+
+# INDIA AS SQUARES (step 3.3): where each state's square sits.
+SQUARES_FILE = "data/state-squares.csv"
+SQUARES_COLUMNS = ["state", "short", "row", "column"]
+STATES_AND_TERRITORIES = 36        # 28 states and 8 union territories
+
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
               "(on Windows):  py -m pip install -r requirements.txt   "
@@ -188,6 +243,7 @@ JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it
 
 problems = []   # each one: a sentence saying what is wrong and where
 notes = []      # things to know, that stop nothing
+records_read = {}   # each data file's lines, once read: {file: lines}
 
 
 class Stop(Exception):
@@ -288,9 +344,9 @@ def put_partials_in(text, partials, rel_path):
 
 # ==========================================================================
 # PAGES MADE FROM DATA — one template + one data file -> many pages.
-# Shows on: the pages in the list at the top: /asked/ and /asked/<slug>/.
+# Shows on: the pages in the list at the top: /asked/, /map/ and the pages under them.
 # A data file is a JSON list, or a CSV that has its own reader (DATA_READERS,
-# below: today only data/asked.csv). An address with {slug} in it makes one
+# below: data/asked.csv and data/places.csv). An address with {slug} in it makes one
 # page for each item; an address without makes ONE page out of all of them.
 # ==========================================================================
 
@@ -321,12 +377,14 @@ def jinja_environment():
         import jinja2
     except ImportError:
         raise Stop(JINJA_HELP)
-    return jinja2.Environment(
+    environment = jinja2.Environment(
         loader=jinja2.FileSystemLoader(str(SITE)),
         autoescape=jinja2.select_autoescape(),     # a "&" in the data becomes &amp;
         undefined=jinja2.StrictUndefined,          # a name missing in the data is an error, not a blank
         keep_trailing_newline=True,
-    ), jinja2
+    )
+    environment.globals["show_the_map"] = SHOW_THE_MAP      # the map's templates ask for it
+    return environment, jinja2
 
 
 def make_pages_from_data(partials):
@@ -335,7 +393,7 @@ def make_pages_from_data(partials):
     if not PAGES_FROM_DATA:
         return made
     environment, jinja2 = jinja_environment()
-    records_of = {}                      # each data file is read once, even if two lines use it
+    records_of = records_read            # each data file is read once, even if two lines use it
     for template_file, data_file, where in PAGES_FROM_DATA:
         if data_file not in records_of:
             records_of[data_file] = read_records(data_file)
@@ -589,10 +647,380 @@ def asked_rooms(rows):
             "last_date": dates[-1] if dates else ASKED_FIRST_DAY}
 
 
+# ==========================================================================
+# THE HALAL MAP — data/places.csv -> /map/, /map/<state>/<city>/ and
+# /map/place/<name>/ (step 3.1).
+# Shows on: those pages. The templates are templates/map.html,
+# templates/map-city.html, templates/map-place.html, and the parts they
+# share, templates/map-parts.html.
+#
+# What each column means is in README.md, "How to add a place". A "|" in a
+# cell starts a new paragraph. The badge is set by scripts/check_places.py.
+# ==========================================================================
+
+def split_cell(text, mark="|"):
+    """"one | two" -> ["one", "two"]."""
+    return [part.strip() for part in text.split(mark) if part.strip()]
+
+
+def make_slug(text):
+    """"Andhra Pradesh" -> "andhra-pradesh"."""
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def read_day(text):
+    """A date written 2026-12-22, or 22-12-2026 the way Excel in India saves
+    it. None if it is neither."""
+    text = re.sub(r"^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$",
+                  lambda m: f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}", text)
+    try:
+        return datetime.date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
+def day_in_words(day):
+    return f"{day.day} {day.strftime('%B')} {day.year}"
+
+
+def maps_link(row):
+    """The "Open in Google Maps" link: the exact spot if the sheet has it,
+    else a search for the address (or the name) and the city."""
+    if row["latitude"]:
+        query = f"{row['latitude']},{row['longitude']}"
+    else:
+        query = f"{row['name']}, {row['address'] or row['area']}, {row['city']}, {row['state']}"
+    return "https://www.google.com/maps/search/?" + urlencode({"api": "1", "query": query})
+
+
+def read_place_sources(cell):
+    """"The branches https://… | News report https://…" -> [{label, href}],
+    or None when a piece has no words or no link at its end."""
+    found = []
+    for piece in split_cell(cell):
+        match = re.match(r"^(\S.*?)\s+(https?://\S+)$", piece)
+        if not match:
+            return None
+        found.append({"label": match.group(1), "href": match.group(2)})
+    return found
+
+
+@lru_cache(maxsize=1)      # read once, though two lines of PAGES_FROM_DATA need it
+def read_places():
+    """The rows of data/places.csv, checked and made ready for the
+    templates, in A to Z order. Anything wrong is added to `problems`."""
+    places, seen = [], set()
+    today = datetime.date.today()
+    for line, row in read_csv_table(PLACES_FILE, PLACES_COLUMNS):
+        wrong = []
+
+        for column in ("slug", "name", "type", "can_do", "state", "city", "badge", "found_on", "sources"):
+            if not row[column]:
+                wrong.append(f"{column} is empty.")
+        if row["slug"] and not ASKED_SLUG.match(row["slug"]):
+            wrong.append(f'slug "{row["slug"]}" must be small letters, numbers and "-" only.')
+        if row["slug"] in seen:
+            wrong.append(f'slug "{row["slug"]}" is there twice. Each place needs its own.')
+        seen.add(row["slug"])
+        if row["type"] not in PLACE_TYPES:
+            wrong.append(f'type must be one of {", ".join(PLACE_TYPES)} (it is "{row["type"]}").')
+        actions = split_cell(row["can_do"].lower(), ";")
+        for action in actions:
+            if action not in PLACE_ACTIONS:
+                wrong.append(f'can_do may hold {", ".join(PLACE_ACTIONS)}, with ";" between them (it has "{action}").')
+
+        # The badge and its dates.
+        if row["badge"] not in PLACE_BADGES:
+            wrong.append(f'badge must be one of: {" / ".join(PLACE_BADGES)} (it is "{row["badge"]}").')
+        days = {}
+        for column in ("checked_on", "found_on"):
+            days[column] = read_day(row[column]) if row[column] else None
+            if row[column] and not days[column]:
+                wrong.append(f'{column} must be like 2026-12-22 (it is "{row[column]}").')
+            elif days[column] and days[column] > today + datetime.timedelta(days=1):
+                wrong.append(f"{column} {row[column]} is in the future.")
+        if row["badge"] in (check_places.REGISTERED, check_places.VISITED) and not row["checked_on"]:
+            wrong.append(f'the badge "{row["badge"]}" needs its date in checked_on.')
+
+        # The links and the spot on the map.
+        if row["website"] and not re.match(r"^https?://\S+$", row["website"]):
+            wrong.append("website must start with https:// (or be empty).")
+        if bool(row["latitude"]) != bool(row["longitude"]):
+            wrong.append("latitude and longitude go together: fill both, or neither.")
+        for column in ("latitude", "longitude"):
+            if row[column] and not re.match(r"^\d{1,2}\.\d+$", row[column]):
+                wrong.append(f'{column} must be a number like 17.3850 (it is "{row[column]}").')
+        sources = read_place_sources(row["sources"])
+        if sources is None:
+            wrong.append('sources must be like: The branches https://… | News report, 18 July 2017 https://…')
+
+        # The house rules, for every word a visitor will read.
+        shown = " ".join([row[c] for c in PLACES_COLUMNS if c not in ("sources", "website", "slug", "email")]
+                         + [source["label"] for source in sources or []])
+        for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES):
+            wrong.append(f'it names "{match.group(0)}". Say "scholars" instead.')
+        for _, match in check_site.find_phrases(shown, check_site.ADVICE_WORDS + PLACE_WORDS_NOT_ALLOWED):
+            wrong.append(f'it says "{match.group(0)}". The map lists facts: no praise and no promise.')
+        if row["type"] == "cooperative" and re.search(r"\bbank", shown, re.I):
+            wrong.append('it says "bank". Never call a cooperative a bank.')
+
+        if wrong:
+            problems.extend(f"{PLACES_FILE}, line {line}: {sentence}" for sentence in wrong)
+            continue
+
+        badge_key, date_words = PLACE_BADGES[row["badge"]]
+        cooperative = row["type"] == "cooperative"
+        city_page = f"/map/{make_slug(row['state'])}/{make_slug(row['city'])}/"
+        in_words = f"{row['name']}, {row['city']}"
+        other_name = row["official_name"] if row["official_name"] != row["name"] else ""
+        places.append({
+            "slug": row["slug"], "url": f"/map/place/{row['slug']}/", "name": row["name"],
+            "official_name": row["official_name"] or row["name"], "kind": PLACE_TYPES[row["type"]],
+            "cooperative": cooperative,
+            "actions": [PLACE_ACTIONS[action] for action in PLACE_ACTIONS if action in actions],
+            "action_keys": [key for key in PLACE_FILTERS if key in actions],
+            "about": split_cell(row["about"]),
+            "state": row["state"], "city": row["city"], "city_url": city_page, "area": row["area"],
+            "address": row["address"], "maps_url": maps_link(row),
+            "phones": [{"text": phone, "href": "tel:" + re.sub(r"[^\d+]", "", phone)} for phone in split_cell(row["phone"], ";")],
+            "email": row["email"], "website": row["website"],
+            "website_name": re.sub(r"^https?://(?:www\.)?|/$", "", row["website"]),
+            "registration_law": row["registration_law"], "registration_number": row["registration_number"],
+            # A society is joined; a charity is reached.
+            "join_words": "How to join" if cooperative else "How to reach them",
+            "how_to_join": split_cell(row["how_to_join"]), "cost": split_cell(row["cost_in_their_words"]),
+            "shariah_check": split_cell(row["shariah_check_as_they_say"]),
+            "badge": row["badge"], "badge_key": badge_key,
+            "badge_date": f"{date_words} {day_in_words(days['checked_on'])}" if days["checked_on"] else "",
+            "checked_how": row["checked_how"],
+            "checked_iso": days["checked_on"].isoformat() if days["checked_on"] else "",
+            "found_iso": days["found_on"].isoformat(), "found_text": day_in_words(days["found_on"]),
+            "changed_iso": max(day for day in days.values() if day).isoformat(),
+            "sources": sources,
+            # The search box: never the sign of a "yes", because a badge is not a ruling.
+            "pv_answer": {"q": shorten_words(in_words, ANSWER_QUESTION_MAX),
+                          "a": row["badge"].replace(" ·", ","), "sign": "none",
+                          "room": "save" if cooperative else "zakat",
+                          "words": ["halal map"] + ([other_name.lower()] if other_name else [])},
+            "title": shorten_words(in_words, check_site.TITLE_MAX),
+            "description": shorten_words(f"{row['name']} in {row['city']}: what you can do there, the cost in their "
+                                         f"words, and what the public registers show.", check_site.DESCRIPTION_MAX),
+        })
+    return sorted(places, key=lambda place: place["name"].lower())
+
+
+def count_places(places):
+    """How many places there are for each filter chip, in words:
+    {"all": "5 places", "save": "1 place", …}."""
+    def in_words(number):
+        return f"{number} place{'' if number == 1 else 's'}"
+    counts = {"all": in_words(len(places))}
+    for key in PLACE_FILTERS:
+        counts[key] = in_words(sum(1 for place in places if key in place["action_keys"]))
+    return counts
+
+
+def read_place_cities():
+    """One item for each city in data/places.csv, with its places."""
+    groups = {}
+    for place in read_places():
+        groups.setdefault((place["state"], place["city"]), []).append(place)
+    cities = []
+    for (state, city), places in sorted(groups.items()):
+        cities.append({
+            "state": state, "city": city, "state_slug": make_slug(state), "city_slug": make_slug(city),
+            "url": places[0]["city_url"], "places": places, "counts": count_places(places),
+            "action_keys": [key for key in PLACE_FILTERS if any(key in place["action_keys"] for place in places)],
+            "changed_iso": max(place["changed_iso"] for place in places),
+            "pv_answer": {"q": f"Halal money places in {city}", "a": count_places(places)["all"] + " listed", "sign": "none",
+                          "room": "save", "words": [city.lower(), state.lower(), "near me", "halal map"]},
+        })
+    return cities
+
+
+def map_states(cities):
+    """What /map/ needs on top of its cities: every state with its square
+    (step 3.3), the counts, and the day of the newest look in the registers."""
+    places = [place for city in cities for place in city["places"]]
+    checked_days = [place["checked_iso"] for place in places if place["checked_iso"]]
+    newest = max(checked_days) if checked_days else ""
+    city_count = f"{len(cities)} cit{'y' if len(cities) == 1 else 'ies'}"
+    return {
+        "india": states_for_map(cities), "counts": count_places(places), "city_count": city_count,
+        "badge_counts": {key: sum(1 for place in places if place["badge_key"] == key) for key, _ in PLACE_BADGES.values()},
+        "newest_iso": newest,
+        "newest_text": day_in_words(datetime.date.fromisoformat(newest)) if newest else "",
+        "changed_iso": max([place["changed_iso"] for place in places] or [PLACES_FIRST_DAY]),
+        "first_day": PLACES_FIRST_DAY,
+        "pv_answer": {"q": "Where is halal money help near me?", "a": f"{count_places(places)['all']}, {city_count}",
+                      "sign": "none", "room": "save",
+                      "words": ["halal map", "map", "near me", "cooperative", "interest-free loan"]},
+    }
+
+
+# ==========================================================================
+# THE MISSING LIST — data/missing.csv -> /map/missing/ (step 3.3).
+# Shows on: /map/missing/ (one card for each line), and the one search box
+# (one answer for each line, which opens that card).
+#
+# Each line of data/missing.csv is one thing India does not have yet:
+#   slug            the card's own address: /map/missing/#slug
+#   name, means     what it is, and what that means in simple words
+#   question        the question the search box shows (80 letters at most)
+#   short_answer    the answer in 2 to 5 words
+#   room            riba, save, invest, zakat or help
+#   search_words    words people type, with ";" between them
+#   true_today      what is true today, in one or two short sentences
+#   meanwhile       what the link says, and meanwhile_link, one of our pages
+#   checked_on      the day somebody looked, like 2026-12-22
+#   source_1, source_1_link      where that is written (needed)
+#   source_2, source_2_link      a second one (may stay empty)
+# When a thing starts to exist: delete its line, and run the page maker.
+# ==========================================================================
+
+def read_missing_rows():
+    """The lines of data/missing.csv, checked and made ready for the
+    template and for the search box. Anything wrong is added to `problems`,
+    with the line it is on."""
+    own_pages = {check_site.page_address(page) for page in check_site.published_pages()}
+    latest_day = datetime.date.today() + datetime.timedelta(days=1)   # India is ahead of GitHub's clock
+    rows, seen = [], set()
+
+    for line, row in read_csv_table(MISSING_FILE, MISSING_COLUMNS):
+        where = f"{MISSING_FILE}, line {line}"
+        before = len(problems)
+
+        # Nothing may be empty, except the second source.
+        for column in MISSING_COLUMNS:
+            if not row[column] and not column.startswith("source_2"):
+                problems.append(f"{where}: {column} is empty.")
+        if len(problems) > before:
+            continue
+
+        if not ASKED_SLUG.match(row["slug"]) or row["slug"] in seen:
+            problems.append(f'{where}: slug "{row["slug"]}" must be small letters, numbers and "-", and used once.')
+        seen.add(row["slug"])
+        if len(row["question"]) > ANSWER_QUESTION_MAX:
+            problems.append(f"{where}: the question is over {ANSWER_QUESTION_MAX} letters.")
+        if not ANSWER_WORDS_MIN <= len(row["short_answer"].split()) <= ANSWER_WORDS_MAX:
+            problems.append(f"{where}: short_answer must be {ANSWER_WORDS_MIN} to {ANSWER_WORDS_MAX} words.")
+        if row["room"] not in ANSWER_ROOMS:
+            problems.append(f'{where}: room must be one of {", ".join(ANSWER_ROOMS)}.')
+        if row["meanwhile_link"] not in own_pages:
+            problems.append(f'{where}: {row["meanwhile_link"]} is not a page of this site.')
+
+        # Each source needs both its words and its link.
+        sources = []
+        for number in ("1", "2"):
+            words, link = row["source_" + number], row["source_" + number + "_link"]
+            if bool(words) != bool(link) or (link and not link.startswith("https://")):
+                problems.append(f"{where}: source_{number} needs its words and a link that starts with https://.")
+            elif words:
+                sources.append({"words": words, "link": link})
+
+        # The house rules for the words (CLAUDE.md "Never" 1 and 2).
+        shown = " ".join(row[c] for c in MISSING_COLUMNS if not c.endswith("_link"))
+        for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES + check_site.ADVICE_WORDS):
+            problems.append(f'{where}: it says "{match.group(0)}", which the house rules (CLAUDE.md) do not allow.')
+
+        try:
+            checked = datetime.date.fromisoformat(row["checked_on"])
+            if checked > latest_day:
+                problems.append(f"{where}: checked_on is in the future.")
+        except ValueError:
+            problems.append(f'{where}: checked_on must be like 2026-12-22 (year-month-day).')
+
+        if len(problems) == before:
+            rows.append({**row, "sources": sources, "checked_text": day_in_words(checked)})
+    return rows
+
+
+def missing_extras(rows):
+    """What the page's template is given on top of the lines: the newest and
+    the oldest day anything was checked, and the number of things in words."""
+    numbers = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+    days = sorted(row["checked_on"] for row in rows) or [datetime.date.today().isoformat()]
+    return {"how_many": numbers[len(rows)] if len(rows) < len(numbers) else str(len(rows)),
+            "oldest_iso": days[0], "newest_iso": days[-1],
+            "oldest_text": day_in_words(datetime.date.fromisoformat(days[0]))}
+
+
+def missing_answers():
+    """One answer for the search box from each line of data/missing.csv, in
+    the same shape as a page's own pv-answer block. (If a line is wrong, the
+    page's own reading of the file has already said so.)"""
+    return [{"url": f"{MISSING_PAGE}#{row['slug']}", "q": row["question"], "a": row["short_answer"], "sign": "no",
+             "room": row["room"], "words": [w.strip().lower() for w in row["search_words"].split(";") if w.strip()]}
+            for row in records_read.get(MISSING_FILE, [])]
+
+
+# ==========================================================================
+# INDIA AS SQUARES — data/state-squares.csv and the places (step 3.3).
+# Shows on: /map/ (templates/map-squares.html draws it).
+#
+# data/state-squares.csv has one line for each of the 28 states and 8 union
+# territories: its name, its short letters, and where its square sits
+# (row 1 is the top, column 1 is the left). To move a square, change its
+# row or column, and run the page maker.
+# ==========================================================================
+
+def read_state_squares():
+    """The lines of data/state-squares.csv, checked: all 36, no name or
+    letters twice, and no two squares on the same spot."""
+    squares, names, letters, spots = [], set(), set(), {}
+    for line, row in read_csv_table(SQUARES_FILE, SQUARES_COLUMNS):
+        where = f"{SQUARES_FILE}, line {line}"
+        if not row["state"] or not re.fullmatch(r"[A-Z]{2}", row["short"]):
+            problems.append(f"{where}: it needs a state and two capital letters.")
+            continue
+        if not all(re.fullmatch(r"[1-7]", row[c]) for c in ("row", "column")):
+            problems.append(f"{where}: row and column must each be a number from 1 to 7.")
+            continue
+        spot = (int(row["row"]), int(row["column"]))
+        if spot in spots:
+            problems.append(f"{where}: {row['state']} sits on the same spot as {spots[spot]}.")
+        if row["state"] in names or row["short"] in letters:
+            problems.append(f"{where}: {row['state']} ({row['short']}) is there twice.")
+        spots[spot] = row["state"]
+        names.add(row["state"])
+        letters.add(row["short"])
+        squares.append({"name": row["state"], "short": row["short"], "row": spot[0], "column": spot[1]})
+    if len(squares) != STATES_AND_TERRITORIES and not problems:
+        problems.append(f"{SQUARES_FILE}: it has {len(squares)} lines; India has {STATES_AND_TERRITORIES} "
+                        f"states and union territories.")
+    return squares
+
+
+def states_for_map(cities):
+    """What templates/map-squares.html needs: every state, A to Z, with its
+    square, its cities (from read_place_cities above) and its counts."""
+    states = {square["name"]: {**square, "slug": make_slug(square["name"]), "cities": [], "places": []}
+              for square in read_state_squares()}
+    for city in cities:
+        if city["state"] not in states:
+            problems.append(f'{PLACES_FILE}: the state "{city["state"]}" ({city["city"]}) is not in {SQUARES_FILE}. '
+                            f"Check the spelling.")
+            continue
+        states[city["state"]]["cities"].append(city)
+        states[city["state"]]["places"].extend(city["places"])
+
+    for state in states.values():
+        # The best badge in the state decides the square's colour (the same
+        # rule as lookOf in assets/calc/map.js, for a phone without JavaScript).
+        badges = {place["badge_key"] for place in state["places"]}
+        state["look"] = next((key for key in ("visited", "registered", "listed") if key in badges), "none")
+        state["count"] = len(state["places"])
+        state["counts"] = count_places(state["places"])
+        state["count_words"] = state["counts"]["all"] if state["count"] else "Nothing yet"
+        state["action_keys"] = [key for key in PLACE_FILTERS if any(key in place["action_keys"] for place in state["places"])]
+    return [states[name] for name in sorted(states)]
+
+
 # The readers for data files that are not JSON, and what a list page (an
 # address with no {slug}) is given on top of `items`.
-DATA_READERS = {ASKED_FILE: read_asked_rows}
-LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms}
+DATA_READERS = {ASKED_FILE: read_asked_rows, PLACES_FILE: read_places, PLACES_BY_CITY: read_place_cities,
+                MISSING_FILE: read_missing_rows}
+LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_states, MISSING_FILE: missing_extras}
 
 
 # ==========================================================================
@@ -814,6 +1242,8 @@ def work_out_answers(new_pages):
     for rel_path in sorted(new_pages):
         if rel_path == "_template.html":
             continue                       # the template is not a page
+        if rel_path.startswith("map/") and not SHOW_THE_MAP:
+            continue                       # the map is hidden for now
         found = read_answer_block(rel_path, new_pages[rel_path])
         if not found:
             continue
@@ -825,6 +1255,10 @@ def work_out_answers(new_pages):
         found["url"] = check_site.page_address(rel_path)
         pages.append({"url": found["url"], "q": found["q"], "a": found["a"], "sign": found["sign"],
                       "room": found["room"], "words": found["words"]})
+
+    #    Then one answer for each thing on the missing list (step 3.3).
+    if SHOW_THE_MAP:
+        pages.extend(missing_answers())
 
     # 2. The old names of companies (data/stock-names.csv): {symbol: [[old name, note]]}.
     symbols = {symbol for _, symbol, _ in companies}

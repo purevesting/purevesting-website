@@ -68,6 +68,11 @@
          the rule cards (step 2.5)
      46. The install and notification cards — the small card that slides up
          at a good moment, and the Notifications box on /app/ (9 Dec 2026)
+     47. The halal map — the filter chips, the place cards
+         (grey when not checked yet), the badges (step 3.1)
+     48. India as squares, and the missing list — the state squares, the
+         city box and the opened state on /map/, and the cards on
+         /map/missing/ (step 3.3)
    ========================================================================== */
 
 
@@ -7861,6 +7866,341 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
    Shows on: the home page. */
 .home-rck { margin: var(--space-3) 0 0; }
 .home-rck a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+
+/* 47. THE HALAL MAP =======================================================
+   Shows on: /map/, the city pages and the place pages (step 3.1). They are
+   made by the page maker from templates/map*.html.
+     1. The filter chips   2. The grid of cards   3. The place cards
+     4. The badges         5. A place's own page
+   Green is not used for a badge: on this site green means "Halal", and a
+   badge only says what a public register shows.
+   ========================================================================== */
+
+/* 1. THE FILTER CHIPS. Each chip is a label for a hidden round button, so
+   a finger, a keyboard and a screen reader can all use it. */
+.map-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: var(--space-4) 0;
+  padding: 0;
+  border: 0;
+}
+
+.map-filter .room-chip { cursor: pointer; }
+
+.map-filter input:checked + .room-chip {
+  color: var(--white);
+  background: var(--sky-ink);
+  border-color: var(--sky-ink);
+}
+
+.map-filter input:focus-visible + .room-chip {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* The filtering itself: when "Save" is on, hide what has no "save" in its
+   data-do. An old phone that does not know :has() shows everything. */
+.map-page:has(#do-save:checked) [data-do]:not([data-do~="save"]),
+.map-page:has(#do-borrow:checked) [data-do]:not([data-do~="borrow"]),
+.map-page:has(#do-give:checked) [data-do]:not([data-do~="give"]) { display: none; }
+
+/* The counts: only the one that fits the chip that is on. */
+.map-count:not([data-for="all"]) { display: none; }
+.map-page:has(#do-save:checked) .map-count[data-for="save"],
+.map-page:has(#do-borrow:checked) .map-count[data-for="borrow"],
+.map-page:has(#do-give:checked) .map-count[data-for="give"] { display: inline; }
+.map-page:has(.map-filter input:checked:not(#do-all)) .map-count[data-for="all"] { display: none; }
+
+/* 2. THE GRID OF CARDS on a city page. (The states are squares since step
+   3.3: section 48.) */
+.place-cards {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+
+.map-badges h2 { margin-top: 0; }
+.map-badges dl { margin: 0; }
+.map-badges dd { margin: var(--space-2) 0 var(--space-4); }
+
+/* 3. THE PLACE CARDS. A place not checked yet is grey, with a dashed edge;
+   its words stay dark enough to read. */
+.place-card { display: flex; flex-direction: column; align-items: flex-start; }
+.place-card h2 { margin: 0 0 var(--space-1); font-size: 1.2rem; line-height: 1.25; }
+.place-card h2 a { display: inline-flex; align-items: center; min-height: var(--tap); color: inherit; text-decoration: none; }
+.place-card h2 a:hover { text-decoration: underline; }
+.place-card p { margin: 0 0 var(--space-3); }
+
+.place-listed {
+  color: var(--ink-2);
+  background: var(--bone);
+  border: 1px dashed var(--ink-3);
+  box-shadow: none;
+}
+
+.place-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+.place-card .place-more { margin-top: auto; }
+
+/* What you can do there: small words in a row. They are not links. */
+.place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.place-actions li {
+  margin: 0;
+  padding: 0.2em 0.7em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sky-ink);
+  background: var(--sky-tint);
+  border-radius: var(--radius-sm);
+}
+
+/* 4. THE BADGES. */
+.place-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.chip-registered { color: var(--sky-ink); background: var(--sky-tint); border: 1px solid var(--sky-deep); }
+.chip-visited { color: var(--white); background: var(--sky-ink); }
+.chip-listed { color: var(--ink-2); background: var(--white); border: 1px dashed var(--ink-3); }
+
+/* 5. A PLACE'S OWN PAGE. */
+.place-warning { font-weight: 700; color: var(--ink); }
+
+.place-note {
+  max-width: 44rem;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  background: var(--white);
+  border: 2px solid var(--ink-3);
+  border-radius: var(--radius);
+}
+
+.place-note p { margin: 0 0 var(--space-2); }
+.place-note p:last-child { margin-bottom: 0; }
+
+.place-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-links li { max-width: 100%; margin: 0; }
+.place-page .fact-list { max-width: 44rem; }
+.place-page .fact-list > div { background: var(--white); }
+.place-page .fact-list dd { overflow-wrap: anywhere; }
+
+@media (min-width: 46em) {
+  .place-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* ==========================================================================
+   48. INDIA AS SQUARES, AND THE MISSING LIST (step 3.3, 22 Dec 2026)
+
+   1. A MISSING CARD: one thing India does not have yet. A small drawing in
+      a dashed square, its name, what is true today, the source, then what
+      people do meanwhile and the "Tell me when it exists" button.
+   2. THE CITY BOX: the round box of section 40, with matching cities under it.
+   3. THE SQUARES: a grid 7 wide and 7 high. Where each state sits is in
+      data/state-squares.csv. On the smallest phone (360px) a square is
+      exactly 44px, the smallest size a thumb can hit.
+      is-none pale · is-registered blue · is-visited green · is-listed a
+      dashed edge (listed, but nobody has checked it yet).
+   4. THE KEY: one small square and a word for each colour.
+   5. THE OPEN STATE: the white card right under the squares.
+   6. STATES, A TO Z: the plain list, which works without JavaScript.
+   ========================================================================== */
+
+/* 1. THE MISSING CARDS. Shows on: /map/missing/ */
+.missing-grid { margin-top: var(--space-5); }
+.missing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  scroll-margin-top: var(--space-6);     /* room above it when a link jumps here */
+}
+.missing-card > * { margin: 0; }
+.missing-card:target { border-color: var(--sky-deep); }   /* the one the search box opened */
+
+/* The drawing sits in a dashed square: an empty place on the map. */
+.missing-drawing {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px dashed var(--ink-3);
+  border-radius: var(--radius);
+}
+.missing-drawing svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.missing-name { font-size: 1.4rem; line-height: 1.15; }
+.missing-means, .missing-source { color: var(--ink-2); }
+.missing-source { font-size: 0.875rem; line-height: 1.45; }
+.missing-today { display: flex; align-items: flex-start; gap: var(--space-2); }
+.missing-today .sign { width: 1.75rem; height: 1.75rem; background-size: 1rem; }
+
+/* What people do meanwhile: at the bottom of the card, so the buttons of
+   two cards side by side line up. */
+.missing-ways { width: 100%; margin-top: auto; }
+.missing-meanwhile { margin: 0 0 var(--space-2); font-weight: 700; }
+.missing-tell { width: 100%; margin-top: var(--space-3); }
+
+/* 2. THE CITY BOX. Shows on: /map/ */
+.india-find { position: relative; max-width: 32rem; margin-bottom: var(--space-4); }
+.india-find-label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
+.city-matches {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.city-matches li { margin: 0; }
+.city-match {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: var(--tap-main);
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.city-match:hover { background: var(--sky-tint); }
+.city-match span { font-size: 0.875rem; color: var(--ink-2); }
+.city-note { margin: var(--space-2) 0 0; color: var(--ink-2); }
+.city-note:empty { display: none; }
+
+/* 3. THE SQUARES. Shows on: /map/ */
+.india-squares {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  max-width: 27rem;
+}
+.india-square {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  aspect-ratio: 1;
+  font: 700 0.875rem/1.15 var(--font-body);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: transform 120ms var(--ease), background-color 200ms ease, color 200ms ease;
+}
+.india-square:active { transform: scale(0.94); }
+.india-square-count { font-size: 0.75rem; }
+.india-square-count:empty { display: none; }
+
+/* The four looks. Green here means "visited", as MAS asked for the map; it
+   is not a "halal" sign, and the key under the squares says so. The key's little squares use the same four. */
+.is-none:is(.india-square, .india-key-square) { color: var(--ink-2); background: var(--line); }
+.is-registered:is(.india-square, .india-key-square) { color: var(--white); background: var(--sky-deep); }
+.is-visited:is(.india-square, .india-key-square) { color: var(--white); background: var(--green-deep); }
+.is-listed:is(.india-square, .india-key-square) { color: var(--ink); background: var(--white); border: 2px dashed var(--ink-3); }
+
+/* The square that is open has a dark ring. */
+.india-square[aria-expanded="true"] { border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--white); }
+
+/* 4. THE KEY. Shows on: /map/ */
+.india-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  list-style: none;
+}
+.india-key li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.india-key-square { width: 1.1rem; height: 1.1rem; border-radius: 0.35rem; }
+
+/* 5. THE OPEN STATE. Shows on: /map/, after a tap on a square. */
+.india-open {
+  max-width: 27rem;
+  margin-top: var(--space-4);
+  scroll-margin: var(--space-8) 0 calc(var(--bottom-bar) + var(--space-4));   /* clear of the header and the bottom bar */
+}
+.india-open:focus { outline: none; }            /* it is moved to for screen readers; it is not a button */
+.india-open-name { margin: 0; font-size: 1.4rem; }
+.india-open-count { font: 500 0.9rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.india-open-empty { margin: var(--space-2) 0 0; }
+
+/* A city and its places: in the open state, and in the list. */
+.state-city { margin-top: var(--space-3); }
+.state-city h3 { margin: 0; font-size: 1.05rem; }
+.state-city ul { margin: 0; padding: 0; list-style: none; }
+.state-city li { margin: 0; border-top: 1px solid var(--line); padding-bottom: var(--space-2); }
+.state-city h3 a, .state-city li a { display: flex; align-items: center; min-height: var(--tap); }
+.state-place-kind { display: block; font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); }
+
+/* 6. STATES, A TO Z. Shows on: /map/ */
+.india-list { margin-top: var(--space-6); }
+.india-list h2 { margin-top: 0; }
+.state-list { margin: 0; padding: 0; list-style: none; }
+.state-line { margin: 0; border-bottom: 1px solid var(--line); }
+.state-line summary, .state-line > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  margin: 0;
+  scroll-margin-top: var(--space-8);
+}
+.state-line summary { font-weight: 700; cursor: pointer; }
+.state-name { flex: 1; }
+.state-line summary::after { content: "+"; width: 1rem; text-align: center; color: var(--sky-deep); }
+.state-line details[open] summary::after { content: "\2212"; }          /* a minus sign */
+.state-line > p::after { content: ""; width: 1rem; }                     /* keeps the numbers in one line */
+.state-line > p { color: var(--ink-3); }
+.state-cities { padding-bottom: var(--space-3); scroll-margin-top: calc(var(--space-8) + var(--tap)); }
+
+/* On a computer the list sits beside the squares. */
+@media (min-width: 46em) {
+  .india-squares { gap: 4px; }
+  .india-side-by-side { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .india-list { margin-top: 0; }
+}
 
 
 /* ==========================================================================

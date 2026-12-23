@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F0">
+{#
+  WHAT DOES NOT EXIST IN INDIA YET (step 3.3). Made by scripts/build_site.py
+  from data/missing.csv: one card for each line. Never edit
+  map/missing/index.html by hand: change the CSV (or this template), then
+  run the page maker.
+  Shows on: /map/missing/
+#}
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — these six lines change on every page.
+     ================================================================== -->
+
+{% if not show_the_map %}
+<!-- Hidden for now: not for Google. See SHOW_THE_MAP in scripts/build_site.py. -->
+<meta name="robots" content="noindex">
+{% endif %}
+<title>What does not exist in halal finance in India yet</title>
+<meta name="description" content="An Islamic bank, a halal home loan, takaful, a Shariah pension: what is true in India today, with sources, and what people do meanwhile.">
+<link rel="canonical" href="https://purevesting.com/map/missing/">
+<meta property="og:title" content="What does not exist in India yet">
+<meta property="og:description" content="An Islamic bank, a halal home loan, takaful, a Shariah pension: what is true in India today, with sources, and what people do meanwhile.">
+<meta property="og:url" content="https://purevesting.com/map/missing/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/map-missing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of the page written for Google (JSON-LD). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://purevesting.com/map/missing/#page",
+      "name": "What does not exist in India yet",
+      "description": "An Islamic bank, a halal home loan, takaful, a Shariah pension: what is true in India today, with sources, and what people do meanwhile.",
+      "url": "https://purevesting.com/map/missing/",
+      "image": "https://purevesting.com/assets/og/map-missing.png",
+      "datePublished": "2026-12-22",
+      "dateModified": "{{ newest_iso }}",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://purevesting.com/#website" },
+      "publisher": { "@id": "https://purevesting.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://purevesting.com/" },
+        { "@type": "ListItem", "position": 2, "name": "The halal map", "item": "https://purevesting.com/map/" },
+        { "@type": "ListItem", "position": 3, "name": "What does not exist in India yet" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- THE ONE BOX — this page's own short answer, so the search box finds it. -->
+<script type="application/json" id="pv-answer">{"q":"What does not exist in India yet?","a":"{{ how_many }} things, with proof","sign":"note","room":"help","words":["missing","not available","does not exist","coming soon"]}</script>
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <!-- ============================================================
+       THE CARDS. One for each thing India does not have yet
+       (site.css, section 47, part 1): a small drawing, what it is, what
+       is true today with its source and date, what people do meanwhile,
+       and a button to hear from me when it starts.
+       ============================================================ -->
+
+  {# The small line drawing on each card, by the line's slug. A new line in
+     the CSV gets the dashed circle until a drawing is added here. #}
+  {% set drawings = {
+    "islamic-bank": '<path d="M3.5 9.5 12 4l8.5 5.5z"/><path d="M6 9.5V17M10 9.5V17M14 9.5V17M18 9.5V17"/><path d="M3.5 20h17"/>',
+    "halal-home-loan": '<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/>',
+    "takaful": '<path d="M12 4a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 4z"/><path d="M12 12.5V18a2 2 0 0 0 4 0"/>',
+    "shariah-pension": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+    "shariah-debt-fund": '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.9A8.5 8.5 0 0 1 20.1 9H15z"/>',
+    "halal-credit-card": '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/><path d="M7 14.5h3"/>'
+  } %}
+
+  <section class="section">
+    <div class="wrap">
+
+      <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
+      <h1>What does not exist <span class="word-green">in India yet</span></h1>
+      <p class="standfirst">{{ how_many }} things we looked for and did not find. Last checked <time datetime="{{ oldest_iso }}">{{ oldest_text }}</time>.</p>
+
+      <div class="grid grid-2 missing-grid">
+        {% for row in items %}
+
+        <article class="card missing-card" id="{{ row.slug }}" data-src="src-{{ row.slug }}">
+          <span class="missing-drawing" aria-hidden="true"><svg viewBox="0 0 24 24">{{ drawings.get(row.slug, '<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/>') | safe }}</svg></span>
+          <h2 class="missing-name">{{ row.name }}</h2>
+          <p class="missing-means">{{ row.means }}</p>
+          <p class="missing-today"><span class="sign sign-no" aria-hidden="true"></span><span><strong>Today:</strong> {{ row.true_today }}</span></p>
+          <p class="missing-source">Source: <a href="{{ row.sources[0].link }}">{{ row.sources[0].words }}</a>. Checked <time datetime="{{ row.checked_on }}">{{ row.checked_text }}</time>.</p>
+          <div class="missing-ways">
+            <p class="missing-meanwhile">Meanwhile</p>
+            <a class="do-card" href="{{ row.meanwhile_link }}">
+              <span class="do-card-words">{{ row.meanwhile }}</span>
+              <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button-quiet missing-tell" href="/join/">Tell me when it exists<span class="visually-hidden">: {{ row.name }}</span></a>
+          </div>
+        </article>
+        {% endfor %}
+
+      </div>
+
+      <p class="ask-line">Did one of these start? <a href="/ask/">Tell me</a></p>
+
+    </div>
+  </section>
+
+
+  <!-- SOURCES — closed. One line for each card, from the same sheet. -->
+  <section class="section">
+    <div class="wrap">
+      <details class="source sources" id="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            {% for row in items %}
+            <li id="src-{{ row.slug }}">{{ row.name }}:
+              {% for source in row.sources %}<a href="{{ source.link }}">{{ source.words }}</a>{{ "; " if not loop.last else "." }}{% endfor %}
+
+              Checked <time datetime="{{ row.checked_on }}">{{ row.checked_text }}</time>.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

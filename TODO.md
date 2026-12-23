@@ -596,19 +596,36 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       real-browser push test passes. **Not tested here:** real delivery
       through Google, Apple and Mozilla (item 48). What is left for MAS:
       item 48.
+- [x] **3.1 The halal map** — built 22 Dec 2026, on branch
+      claude/gifted-hawking-2chpoe; live since 23 Dec 2026, but HIDDEN
+      (see "Show the map", section 0a):
+      `data/places.csv` (five places in Hyderabad),
+      `scripts/check_places.py` (sets the badges), and /map/, a page for
+      each city and one for each place, made by the page maker. README.md, "The halal map". All five places are
+      "Listed · not checked yet": the lists of trusts and cooperatives do
+      not open for a program. Open points: section 0, item 49.
+- [x] **3.3 India as squares, and the missing list** — built 22 Dec 2026,
+      on branch claude/great-lamport-t7apn4, live since 23 Dec 2026, but HIDDEN
+      (see "Show the map", section 0a). /map/ shows one square for each state, a
+      "Type your city" box, the chips and every state A to Z (it works
+      without JavaScript). /map/missing/ is made from `data/missing.csv`,
+      with six answers for the search box, off for now. README.md, "India
+      as squares, and the missing list". No square is blue or green yet:
+      all five places are "Listed · not checked yet", so Telangana has a
+      dashed edge. Open points: section 0, item 50.
 
 - [x] **3.4 Three answer pages that make the map safe to use** — done 22
       Dec 2026, on branch claude/serene-maxwell-qy44hv (the branch this
-      session was given; waits for MAS's "go live"). New: /halal-bank-india/
+      session was given), live since 23 Dec 2026. New: /halal-bank-india/
       ("No. Not yet."), /save/how-a-cooperative-works/ (a drawing, five
       questions, two views on the service charge) and /is-it-registered/
       (seven warning signs, how to check, 1930 if you already paid). All
       three are in the search box, on /save/ and in the Save & bank menu
-      list, with a link picture each. **Not done, because the pages do not
-      exist yet:** the links to /map/ and /map/missing/, and the links from
-      every place page (steps 3.1 to 3.3 are not on main or on any branch).
-      They are ready and waiting: item 49. What is left for MAS: section 0,
-      item 49.
+      list, with a link picture each. Every place page has "Before you
+      join": two tiles, to how a cooperative works and to "Is it real?"
+      (`templates/map-place.html`). The links to /map/ and /map/missing/
+      are switched off while the map is hidden: they wait in "Show the
+      map", section 0a, step 6. What is left for MAS: section 0, item 51.
 
 ---
 
@@ -623,9 +640,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 22 December 2026, step 3.4 of the plan above: the three
+Last updated: 23 December 2026, step 3.4 of the plan above: the three
 answer pages /halal-bank-india/, /save/how-a-cooperative-works/ and
-/is-it-registered/ (what is left for MAS: section 0, item 49). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
+/is-it-registered/ (what is left for MAS: section 0, item 51). Before that, 8 December 2026, step 2.8 of the plan above: the trust page
 /how-we-work/, "My own road" built (switched off) on /about/, and "How we
 work" in every footer (what is left for MAS: section 0, item 47). Before that, 8 December 2026, an extra step after 2.5: the Riba Check
 result page at /result/ (not live until MAS says "go live"), with its sums
@@ -2196,25 +2213,143 @@ decision only he can make.
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
+- [ ] **49. Look at the hidden map on your phone (added 23 Dec 2026).**
+      Type purevesting.com/map/ and purevesting.com/map/missing/ in the
+      browser. Also open one city and one place. When you like it, say
+      "show the map" (section 0a). Good to know: a charity's card says "How
+      to reach them", not "How to join"; "Get help" is on the cards but is
+      not a chip, because you asked for three.
+- [ ] **50. The missing list: three things to know (added 22 Dec).** None of
+      the six missing things was confirmed to exist.
+      (a) One life insurer's ULIP uses a Shariah-certified fund, but its own
+      note says the insurance part is ordinary insurance. So it is not
+      takaful, and the page still says there is none.
+      (b) An old pension fund was called Shariah-certified around 2009. I
+      found no certificate for today. So the pension card speaks only
+      about NPS.
+      (c) Two cards (the home loan and the credit card) rest on guides
+      written by others and on my own search, because no official list
+      exists. That is why they say "We searched and found…".
 
-- [ ] **49. Step 3.4: look, test three links, then say "go live" (added 22
-      Dec, step 3.4).**
-      1. Read the three pages on your phone: /halal-bank-india/,
-         /save/how-a-cooperative-works/ and /is-it-registered/.
-      2. On /is-it-registered/, tap these three and see that each opens
+- [ ] **51. Step 3.4: test three links on your phone (added 22 Dec, step
+      3.4).**
+      1. On /is-it-registered/, tap these three and see that each opens
          (they did not answer the website chat's computer): **National
          Cooperative Database** (cooperatives.gov.in), **RBI's Sachet
          website** (sachet.rbi.org.in) and **Open the website**
          (cybercrime.gov.in). Tell the chat if one does not.
-      3. Tap **Call 1930 now**: your phone should show 1930, ready to
+      2. Tap **Call 1930 now**: your phone should show 1930, ready to
          dial. Do not press call.
-      4. **When /map/ and /map/missing/ are live**, say "do item 49, part
-         4". The chat then: (a) on /halal-bank-india/ changes the
-         "Interest-free cooperatives" card to /map/ and removes the comment
-         marks around the /map/missing/ tile; (b) on
-         /save/how-a-cooperative-works/ removes the comment marks around
-         the /map/ tile; (c) puts the "Before you join" block from
-         `_template.html` on every place page.
+
+---
+
+## 0a. Show the map — how to switch it on
+
+Hidden by MAS on 23 Dec 2026. The pages are live, but only somebody who
+types the address finds them. When MAS says **"show the map"**, do all of
+these steps, in this order, then hand over and wait for "go live".
+
+**1. The switch.** In `scripts/build_site.py`, change
+`SHOW_THE_MAP = False` to `SHOW_THE_MAP = True`. This takes off noindex and
+puts every map page in `sitemap.xml` and in the search box, with the six
+answers of the missing list.
+
+**2. The menu.** In `partials/header.html`, add two lines.
+Under `<a href="/instruments/">All of them, checked</a>`:
+
+```html
+          <a href="/map/">The halal map: places near you</a>
+```
+
+Under `<a href="/debt-planner/">Debt planner</a>` in the **Tools** list
+(just above "Install the app"):
+
+```html
+          <a href="/map/">The halal map</a>
+```
+
+**3. The two tiles.** The same tile goes on two pages. On
+`save/index.html`: the last tile, right after "How does an interest-free
+cooperative work?". On
+`tools/index.html`: right before the tile "Purevesting on my phone".
+
+```html
+        <a class="tile" href="/map/">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="tile-question">Is there a halal place near me?</span>
+          <span class="tile-name">The halal map: save, borrow, give</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+```
+
+**4. Google's list on the same two pages** (the block near the top with
+`"@type": "ListItem"`). Add this item. On `save/index.html` it is the last
+one, position 10. On `tools/index.html` it is position 9, before "Install the
+app", which becomes 10. Put a comma between two items.
+
+```json
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "The halal map of India",
+            "url": "https://purevesting.com/map/"
+          }
+```
+
+**5. The app, so the map opens in flight mode.** In `sw.js`: raise VERSION by
+one (v9 becomes v10). Under the line that starts `var DEBT_URL`, add
+`var MAP_URL = '/map/';`. Add `MAP_URL,` after `DEBT_URL,` in **both** lists
+(PRECACHE and PRECACHE_PAGES). In PRECACHE, above
+`'/assets/tools/answer-box.js',`, add:
+
+```js
+  '/assets/tools/map-filter.js',
+  '/assets/calc/map.js',
+  '/assets/tools/map-page.js',
+```
+
+In the last test of `tests/sw-push.test.js`, change `v9` to the new number
+(two places).
+
+**6. The three safety pages (step 3.4).** Their links to the map are kept
+here, not in the pages. Add all three:
+
+(a) `halal-bank-india/index.html`, "What exists instead": on the card
+"Interest-free cooperatives", change the address
+`/save/how-a-cooperative-works/` to `/map/`.
+
+(b) The same page: right under the comment "WHAT IS STILL MISSING", add:
+
+```html
+      <a class="tile next-tool" href="/map/missing/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M12 8v4.5M12 16h.01"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">What is still missing in India?</span>
+          <span class="tile-name">The halal options that do not exist yet</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+(c) `save/how-a-cooperative-works/index.html`, near the end: right above the
+tile "Is it real? Check in three minutes", add:
+
+```html
+      <a class="tile next-tool" href="/map/">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+        <span class="tile-text">
+          <span class="tile-question">Find one near you</span>
+          <span class="tile-name">The halal map: save, borrow, give</span>
+        </span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+```
+
+**7. Finish.** Run `python3 scripts/build_site.py`, then
+`node --test tests/`, then `python3 scripts/check_site.py`. The tests know
+the switch: no other test needs a change. Then take "Hidden for now" out of
+README.md (two places; the `sw.js` row there also gets the new version
+number), and tick this section off.
 
 ---
 
@@ -2411,6 +2546,16 @@ Each one says what to send or change, and where.
       in .assetsignore.
 
 ### Every quarter
+
+- [ ] **The halal map's check (since step 3.1).** Run
+      `python3 scripts/check_places.py`, then `python3 scripts/build_site.py`
+      (or tell the website chat: "run the places check"). It looks every
+      place up again and prints which official lists opened.
+
+- [ ] **The missing list** (since step 3.3). Look again for the six things in
+      `data/missing.csv`: open each source, search the web once, and change
+      `checked_on`. If one now exists, delete its line and tell people on
+      the email list. Next: end of March 2027.
 
 - [ ] **The compare page's returns — six fund cards since part 3.** After
       each quarter-end, redo them the same way: one end date for every
@@ -2672,7 +2817,8 @@ Each one says what to send or change, and where.
       record. The site's screener then grows from NSE's 500 to every company
       MAS has screened. Claude can write the Python; the open question is
       where the company accounts come from (free exports or a paid feed).
-- [ ] **Halal finance near you, by city** — merges with section 3's
+- [ ] **Halal finance near you, by city** — (started: step 3.1, the halal map,
+      Hyderabad) merges with section 3's
       "loans, cooperatives, by city" item. A reader picks a city and sees
       halal options near them: Islamic cooperatives and interest-free
       credit societies, local halal products and services. **Needs deep
@@ -3630,6 +3776,7 @@ In the order they matter, from the original plan.
       lets people send messages to that inbox. Still to do after the push:
       the test in section 0, and the shorter retention setting.
 - [ ] **Halal finance near you: loans, cooperatives, by city (MAS, 30 Sep).**
+      (Started: step 3.1, the halal map, Hyderabad.)
       The site so far covers investing. This adds borrowing and saving
       without interest:
       - **Loans and credit without interest** — Islamic cooperative credit
