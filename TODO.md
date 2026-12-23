@@ -2307,6 +2307,10 @@ decision only he can make.
          open, an issue (and so an email) names the places it could not look
          up.* A red cross: tell the website chat.
       4. The two forms wait for item 46, job 7.
+- [ ] **The redesign list (23 Dec 2026).** `REDESIGN.md` has the problems that
+      repeat on many pages, and all 63 pages with a tick box. A job for
+      Claude, page by page, once MAS says "Design the home page". No page has
+      been changed yet.
 - [ ] **53. Send the real proof for the new design (added 23 Dec 2026).**
       You said these exist. The design leaves them out until you send them
       in the website chat:

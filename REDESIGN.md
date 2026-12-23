@@ -1,0 +1,149 @@
+# REDESIGN.md — what to fix, and where
+
+Made on 23 Dec 2026. No page was changed to make this list.
+
+**How it was checked.** Impeccable's checker (`detect`) opened all 63 pages in a real browser, at phone size (390px) and computer size (1280px), and read the page files too. It is a machine: it finds colours, sizes and gaps, but it cannot tell if a page is boring or has too many words. So every page was also measured on a small phone (360px) and looked at. Each problem below says who found it: **checker** or **eye**.
+
+**How to use it.** Fix list 1 first: one fix there repairs many pages. Then go down list 2 and tick a page when its new look is live.
+
+**Must stay the same:** facts, numbers, words of fatwas, page addresses, the four rooms, the menu and the bottom bar.
+
+---
+
+## List 1. Problems that repeat: fix once
+
+"Pages" means how many of the 63 pages have it.
+
+### The look
+
+- [ ] **1. Dark green.** Pages: 63. The footer is dark green everywhere, and so are big blocks on the home page, the Riba Check and its result. MAS wants no dark green. *Fix once:* the colour `--forest` in `assets/site.css`, section 2, and the places that use it. *(eye)*
+- [ ] **2. Grey-green small text on that dark green.** Pages: 63. It looks washed out. *Fix once:* goes away with number 1. *(checker)*
+- [ ] **3. Cream page background.** Pages: 63. The checker calls this a very common look today. It also makes the green and blue look less fresh. *Fix once:* the colour `--bone`. *(checker)*
+- [ ] **4. Hardly any drawings.** Pages: about 50 have no real picture or drawing, only small icons, boxes, arrows, bars and words. *Fix once:* make one family of drawings, then use it everywhere. *(eye)*
+- [ ] **5. Everything is a white rounded box.** Nearly every page is a stack of the same white boxes, so nothing stands out. *Fix once:* two or three different block styles, with boxes only where they help. *(eye; the checker also found a box inside a box on 2 pages)*
+- [ ] **6. Coloured stripe on the left of boxes.** Pages: 28, on answer boxes and "Do this instead" boxes. The checker calls it a sign of a ready-made design. *Fix once:* `.answer`, `.answer-card` and `.do-card` in `assets/site.css`. *(checker)*
+- [ ] **7. Tiny capital-letter label above the title.** Pages: 29 ("ZAKAT & GIVING", "INVEST"). It is useful, because it says which room you are in, but it looks like every other site. *Fix once:* give each room its own small sign. *(checker)*
+- [ ] **8. One plain font for almost all text.** Pages: 63. The checker says Plus Jakarta Sans is used on too many sites. Not a fault, a choice: decide it with the new home page. *(checker)*
+
+### Easy to use
+
+- [ ] **9. Numbers you can tap are too small.** Pages: 19. The dotted numbers that open a source are mostly 18 to 29px tall. Our rule is 44px. *Fix once:* `button.figure-button` in `assets/site.css`, section 21. *(eye)*
+- [ ] **10. Some calculator boxes and buttons are a little short.** Pages: 4 (loan, SIP, purification, stock check). They are 38 to 42px. Our rule is 44px. *(eye)*
+- [ ] **11. The footer is very long on a phone.** Pages: 63. It is about one and a quarter phone screens. On 8 short pages it is longer than the page itself. *Fix once:* `partials/footer.html`. *(eye)*
+- [ ] **12. Very long pages.** Pages: 12 are more than 6 phone screens long. The longest are "How to check a stock" and "Your rights" (10 each). *Fix once:* one short guide layout: answer, drawing, what to do, then the rest closed. *(eye)*
+- [ ] **13. The same links twice on one page.** Pages: 4, the room pages. "Start with these 3" shows links that come again just below, in "Everything in this room". *Fix once:* one room layout. *(eye)*
+
+### Small finishing
+
+- [ ] **14. One word alone on the last line.** Pages: 63, from two lines in the footer. Big titles break badly on 16 pages. *Fix once:* the footer text, and one line-break rule for text and titles. *(checker)*
+- [ ] **15. Text that is too small.** Pages: 7. The five place pages (11.5px), the fund labels (10.9px) and the "Short" label on videos (10.4px). *Fix once:* no text under 12px. *(checker)*
+- [ ] **16. Green or grey text that is slightly too pale.** Pages: 4 (home, cooperative, your rights, page not found). It misses the reading rule by a hair. *Fix once:* check each new colour pair before using it. *(checker)*
+
+**False alarm, nothing to fix:** the checker says the title on the Riba Check page cannot be read. It guessed the wrong background. The title is light on dark, and is easy to read.
+
+---
+
+## List 2. All 63 pages
+
+The line after each page is its **main** problem. The problems in list 1 are there too.
+
+### 1. Homepage (1)
+
+- [ ] **Home** `/` — Too many things shout at once, and the big dark green Riba Check box comes before the three free first steps.
+
+### 2. Zakat (7)
+
+- [ ] **Zakat calculator** `/zakat-calculator/` — Starts like a form: small boxes and small notes, no drawing, and "₹0" before you type.
+- [ ] **Zakat & giving (room)** `/zakat/` — The same tools are shown twice, in two lists.
+- [ ] **Nisab today** `/zakat/nisab-today/` — The answer is quick, but silver and gold are only numbers, with no picture of either.
+- [ ] **Zakat on gold** `/zakat/gold/` — 9 phone screens of boxes, and not one drawing of gold or jewellery.
+- [ ] **Zakat on PF, PPF and NPS** `/zakat/pf-ppf-nps/` — Three answers in a tall box of words; a simple picture could show them at a glance.
+- [ ] **Zakat on shares and SIP** `/zakat/shares-mutual-funds/` — Two views explained only in words, with nothing to see.
+- [ ] **Zakat checklist** `/zakat/checklist/` — One long grey list of tick boxes that feels like homework.
+
+### 3. Riba Check and sign-up pages (5)
+
+- [ ] **Riba Check, ₹49** `/riba-check/` — The top is all dark green, and the page is long for one simple offer.
+- [ ] **Riba Check result** `/result/` — 9 phone screens of boxes that look alike, with a dark green box for the paid plan in the middle.
+- [ ] **Loan & Riba Free Plan** `/plan/` — Without a link it is only a plain box asking to paste one. *(The filled-in plan was not checked.)*
+- [ ] **Join** `/join/` — Almost empty: no face, no picture of the guide, no reason to trust. *(The sign-up box did not load in this check.)*
+- [ ] **Newsletter** `/newsletter/` — Tells you about the email but never shows one. *(The sign-up box did not load in this check.)*
+
+### 4. Calculators (6)
+
+- [ ] **Tools (list)** `/tools/` — Nine small boxes that look the same, so it is hard to pick one.
+- [ ] **Loan calculator** `/loan-calculator/` — Good drawing, but about a third of the text is very small, and many numbers fight for attention.
+- [ ] **Debt planner** `/debt-planner/` — Shows an empty form first; you see no example of the plan you will get.
+- [ ] **Interest to give away** `/interest-to-give-away/` — The sum is simple, but a long page of reading follows it.
+- [ ] **SIP calculator** `/sip-calculator/` — Controls are crowded at the top, and some buttons are too small.
+- [ ] **Purification calculator** `/purification-calculator/` — Asks a beginner for six hard numbers (in crores) before giving any help.
+
+### 5. Stocks and funds (5)
+
+- [ ] **Stock check** `/screener/` — The most asked question gets a bare search box, with no example of an answer.
+- [ ] **How many stocks are halal** `/halal-stocks/` — The good dot picture is hidden under a box of words.
+- [ ] **How to check a stock** `/methodology/` — The longest page (10 screens), and it opens with a heavy paragraph.
+- [ ] **Shariah funds compared** `/compare/shariah-mutual-funds/` — Six boxes one under another, so you cannot see two funds side by side; labels are too small.
+- [ ] **Invest (room)** `/invest/` — The same links are shown twice, in two lists.
+
+### 6. Savings guides (7)
+
+- [ ] **Save & bank (room)** `/save/` — Three links are shown twice, and there are nine more boxes that look the same.
+- [ ] **All savings checked** `/instruments/` — Five answers in five wordy boxes; a small picture table would show them at once.
+- [ ] **Is EPF halal?** `/instruments/epf/` — 7 screens; where the money goes is shown with thin bars and small words.
+- [ ] **Is PPF halal?** `/instruments/ppf/` — 7 screens, and the money's journey is three boxes of text.
+- [ ] **Is NPS halal?** `/instruments/nps/` — Three different answers in one tall box, hard to take in quickly.
+- [ ] **Is Sukanya Samriddhi halal?** `/instruments/sukanya-samriddhi/` — Looks the same as the PPF page, with nothing about a daughter's savings to see.
+- [ ] **Is digital gold halal?** `/instruments/digital-gold/` — 9 screens, and no drawing of the main idea: is the gold really yours?
+
+### 7. Loans and banking guides (5)
+
+- [ ] **Loans & riba (room)** `/riba/` — The same tools are shown twice, and the Riba Check comes up twice too.
+- [ ] **What a recovery agent may do** `/your-rights/` — The most words of all (about 1,400), for someone who is scared and needs help fast.
+- [ ] **Is there a halal bank?** `/halal-bank-india/` — The clear "No" is good, but the three other ways sit below a box of rules.
+- [ ] **Is this "halal" scheme real?** `/is-it-registered/` — 7 screens; the three-minute check comes after seven boxes of warnings.
+- [ ] **How a cooperative works** `/save/how-a-cooperative-works/` — A story about people sharing money, told with boxes and arrows and no people.
+
+### 8. Everything else (27)
+
+**Start and find**
+
+- [ ] **Start here** `/start/` — A plain list of buttons, and only the first one stands out.
+- [ ] **Learn** `/learn/` — Many small boxes, with no "read this first".
+- [ ] **Search** `/search/` — Shows only the four rooms until you type; it could show popular questions.
+- [ ] **Videos** `/videos/` — 24 small videos in one long list, with no groups by topic.
+
+**Ask**
+
+- [ ] **Ask a question** `/ask/` — A long form for one question.
+- [ ] **People asked** `/asked/` — Shows only two test questions marked "EXAMPLE — delete".
+- [ ] **Example: EPF** `/asked/example-epf/` — A test page; delete it when real questions come.
+- [ ] **Example: gold coins** `/asked/example-gold-coins/` — A test page; delete it when real questions come.
+
+**About Purevesting**
+
+- [ ] **About** `/about/` — Opens with paragraphs, and MAS's face comes only in the second half.
+- [ ] **How we work** `/how-we-work/` — Four promises in four plain boxes; it should be the page that builds trust.
+- [ ] **Is it really us?** `/official/` — The real links are thin text lines and do not look official.
+- [ ] **Links** `/links/` — Clean, but a plain button list with no character.
+- [ ] **Install the app** `/app/` — Explains the steps in words, with no picture of the phone screen.
+
+**The halal map** (hidden from Google for now)
+
+- [ ] **Map of India** `/map/` — A grey map, then a long list where almost every state says "0 places".
+- [ ] **What does not exist yet** `/map/missing/` — Six tall boxes with the same shape, one after another.
+- [ ] **Hyderabad** `/map/telangana/hyderabad/` — Dashed grey boxes make real places look unfinished.
+- [ ] **FEED** `/map/place/feed-hyderabad/` — "We did not find this" takes as much space as the phone number.
+- [ ] **Helping Hand Foundation** `/map/place/helping-hand-foundation/` — Same as FEED: how to reach them is not first.
+- [ ] **Hyderabad Zakat and Charitable Trust** `/map/place/hyderabad-zakat-and-charitable-trust/` — Same as FEED: how to reach them is not first.
+- [ ] **Safa Baitul Maal** `/map/place/safa-baitul-maal/` — Same as FEED: how to reach them is not first.
+- [ ] **Seva Credit Society** `/map/place/seva-credit-society-hyderabad/` — Same as FEED, and the "Not a bank" warning looks like any other box.
+
+**The rest**
+
+- [ ] **Stop the genocide** `/stop-the-genocide/` — The brand search comes after two paragraphs.
+- [ ] **Corrections** `/corrections/` — A plain log; fine as it is, it only needs the new look.
+- [ ] **Disclaimer** `/disclaimer/` — Opens with one heavy paragraph.
+- [ ] **Privacy** `/privacy/` — 6 screens, when the "In short" part says most of it.
+- [ ] **Offline** `/offline/` — Plain, with no friendly drawing.
+- [ ] **Page not found** `/404.html` — Plain, with no friendly drawing, and the hint in the search box is slightly pale.
