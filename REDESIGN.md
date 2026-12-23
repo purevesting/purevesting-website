@@ -55,13 +55,13 @@ The line after each page is its **main** problem. The problems in list 1 are the
 
 ### 2. Zakat (7)
 
-- [ ] **Zakat calculator** `/zakat-calculator/` — Starts like a form: small boxes and small notes, no drawing, and "₹0" before you type.
-- [ ] **Zakat & giving (room)** `/zakat/` — The same tools are shown twice, in two lists.
-- [ ] **Nisab today** `/zakat/nisab-today/` — The answer is quick, but silver and gold are only numbers, with no picture of either.
-- [ ] **Zakat on gold** `/zakat/gold/` — 9 phone screens of boxes, and not one drawing of gold or jewellery.
-- [ ] **Zakat on PF, PPF and NPS** `/zakat/pf-ppf-nps/` — Three answers in a tall box of words; a simple picture could show them at a glance.
-- [ ] **Zakat on shares and SIP** `/zakat/shares-mutual-funds/` — Two views explained only in words, with nothing to see.
-- [ ] **Zakat checklist** `/zakat/checklist/` — One long grey list of tick boxes that feels like homework.
+- [x] **Zakat calculator** `/zakat-calculator/` — Starts like a form: small boxes and small notes, no drawing, and "₹0" before you type. **Done: 40 tins with one given away, instead of "₹0". Live since 23 Dec 2026.**
+- [x] **Zakat & giving (room)** `/zakat/` — The same tools are shown twice, in two lists. **Done: a drawing of the door, and no link comes twice. Live since 23 Dec 2026.**
+- [x] **Nisab today** `/zakat/nisab-today/` — The answer is quick, but silver and gold are only numbers, with no picture of either. **Done: silver and gold bars on two shelves. Live since 23 Dec 2026.**
+- [x] **Zakat on gold** `/zakat/gold/` — 9 phone screens of boxes, and not one drawing of gold or jewellery. **Done: gold kept, gold worn, and 24K to 9K as rings. Live since 23 Dec 2026.**
+- [x] **Zakat on PF, PPF and NPS** `/zakat/pf-ppf-nps/` — Three answers in a tall box of words; a simple picture could show them at a glance. **Done: a locked cage, and the years as squares. Live since 23 Dec 2026.**
+- [x] **Zakat on shares and SIP** `/zakat/shares-mutual-funds/` — Two views explained only in words, with nothing to see. **Done: plants for both views. Live since 23 Dec 2026.**
+- [x] **Zakat checklist** `/zakat/checklist/` — One long grey list of tick boxes that feels like homework. **Done: lines you tap, and the 9 questions folded. Live since 23 Dec 2026.**
 
 ### 3. Riba Check and sign-up pages (5)
 
