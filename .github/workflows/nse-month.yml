@@ -39,7 +39,12 @@ jobs:
       - name: Get the site
         uses: actions/checkout@v5
       - name: Run the job
+        id: job
         uses: ./.github/actions/autopilot-job
         with:
           job: nse
           token: ${{ secrets.GITHUB_TOKEN }}
+      # The watchman looks for this step.
+      - name: It worked
+        if: steps.job.outputs.worked == 'true'
+        run: echo "The job worked."

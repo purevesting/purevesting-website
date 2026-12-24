@@ -55,7 +55,12 @@ jobs:
         uses: actions/checkout@v5
       # The steps every job shares: run, check, test, save, tell MAS.
       - name: Run the job
+        id: job
         uses: ./.github/actions/autopilot-job
         with:
           job: gold
           token: ${{ secrets.GITHUB_TOKEN }}
+      # The watchman looks for this step.
+      - name: It worked
+        if: steps.job.outputs.worked == 'true'
+        run: echo "The job worked."

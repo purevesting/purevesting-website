@@ -30,6 +30,9 @@ from common import (date_words, github, open_issue, prompt_box, put, read, read_
 from jobs import JOBS  # noqa: E402
 from nse_files import saved_months  # noqa: E402
 
+# The autopilot's first day: before it, no run had a step "It worked".
+START = datetime.date(2026, 12, 24)
+
 # How old the newest numbers may be, in days.
 GOLD_DAYS, NSE_DAYS, FUND_DAYS = 7, 45, 140
 
@@ -55,7 +58,7 @@ def last_worked(workflow):
     for one in runs["workflow_runs"]:
         steps = [step for job in github("GET", f"actions/runs/{one['id']}/jobs")["jobs"] for step in job["steps"]]
         mark = [step for step in steps if step["name"] == "It worked"]
-        if not mark or mark[0]["conclusion"] == "success":       # no such step: a run from before step 1.6
+        if mark and mark[0]["conclusion"] == "success":
             return india_day(one["run_started_at"])
     return None
 
@@ -74,7 +77,7 @@ def look_at(name):
     job = JOBS[name]
     timer = github("GET", f"actions/workflows/{job['workflow']}")
     worked = last_worked(job["workflow"])
-    quiet_since = worked or india_day(timer["created_at"])
+    quiet_since = worked or max(india_day(timer["created_at"]), START)
     days = (today() - quiet_since).days
     if timer["state"] != "active":
         tell(job, f"GitHub has switched off the timer of this job: {job['name']}. To switch it on: open "

@@ -11,6 +11,8 @@
      5. The watch on facts: a changed rate tells MAS and changes no page.
      6. The next notifications: enough planned = nothing to do.
      7. The SIP calculator's written-out answer comes out the same again.
+     8. The watchman only counts runs that really worked.
+     9. The words around each number the jobs change are still on the pages.
    Not published (tests/ is in .assetsignore).
    ========================================================================== */
 
@@ -44,7 +46,8 @@ test('autopilot: every job has its timer, and every timer is on the list', () =>
     const timer = fs.readFileSync(path.join(SITE, '.github', 'workflows', job.workflow), 'utf8');
     assert.match(timer, /\n {4}- cron: "[1-9]\d? /, job.workflow + ' has a time, and not on the full hour');
     if (job.command) assert.match(timer, new RegExp('\\n {10}job: ' + name + '\\n'), job.workflow + ' runs the job ' + name);
-    else assert.match(timer, /\n {6}- name: It worked\n/, job.workflow + ' says when it worked');
+    // In the timer's own file: GitHub does not list the steps of a shared action.
+    assert.match(timer, /\n {6}- name: It worked\n/, job.workflow + ' says when it worked');
     if (job.command) assert.ok(fs.existsSync(path.join(SITE, job.command[1])), job.command[1]);
   }
 });
@@ -268,7 +271,32 @@ print(json.dumps(again == page))`);
   assert.equal(got, true);
 });
 
-// ---------- 8. The landmarks on the pages ----------
+// ---------- 8. The watchman ----------
+
+test('watchman: a run that did not really work does not count, and a quiet job is told', () => {
+  const got = python(`
+import watchman as w
+runs = [{"id": 3, "run_started_at": "2027-02-20T10:00:00Z"}, {"id": 2, "run_started_at": "2027-02-19T10:00:00Z"}, {"id": 1, "run_started_at": "2027-02-10T20:00:00Z"}]
+steps = {3: [{"name": "Run the job", "conclusion": "success"}], 2: [{"name": "It worked", "conclusion": "skipped"}], 1: [{"name": "It worked", "conclusion": "success"}]}
+def github(method, address, data=None):
+    if address.endswith("/jobs"): return {"jobs": [{"steps": steps[int(address.split("/")[-2])]}]}
+    if "/runs?" in address: return {"workflow_runs": runs}
+    return {"state": state, "created_at": "2026-12-24T00:00:00Z", "html_url": "https://github.example/timer"}
+told = []
+w.github, w.open_issue = github, lambda title, words: told.append([title, words])
+state = "active"
+day = w.look_at("videos").isoformat()
+quiet = len(told)
+state = "disabled_inactivity"
+w.look_at("videos")
+print(json.dumps([day, quiet, told]))`, { AUTOPILOT_TODAY: '2027-02-20' });
+  assert.equal(got[0], '2027-02-11');                    // 20:00 UTC is already the next day in India
+  assert.equal(got[1], 1);
+  assert.match(got[2][0][1], /has not worked for 9 days: New YouTube videos\. The last time was 11 February 2027/);
+  assert.match(got[2][1][1], /switched off the timer[\s\S]*Enable workflow/);
+});
+
+// ---------- 9. The landmarks on the pages ----------
 // The monthly and quarterly jobs find each number by the words around it.
 // Change those words and the job would stop, weeks later. This test says so
 // the same minute: the pretend numbers must fit into today's pages.

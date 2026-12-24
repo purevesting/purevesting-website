@@ -734,7 +734,7 @@ name → **Run workflow**. On a computer, run the job's own file, like
 2. Add it to `JOBS` in `jobs.py`: its name, how often, what it may save, and
    after how many quiet days MAS is told.
 3. Copy a file in `.github/workflows/`, and change its name, its time and the
-   job. Pick a minute that is not 0.
+   job. Keep its last step, "It worked": the watchman looks for it. Pick a minute that is not 0.
 4. Add a test to `tests/autopilot.test.js`. The table in `TODO.md` gets its
    line by itself.
 
