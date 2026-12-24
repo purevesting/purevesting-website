@@ -92,7 +92,7 @@ def read_feed(text):
 
 def main():
     saved = sys.argv[sys.argv.index("--feed") + 1] if "--feed" in sys.argv else None
-    videos = read_feed(Path(saved).read_text(encoding="utf-8") if saved else download(FEED))
+    videos = read_feed(Path(saved).read_text(encoding="utf-8") if saved else download(FEED, tries=4, wait=20))
     if not videos:
         raise NotToday("YouTube's feed came back empty.")
 

@@ -100,7 +100,7 @@ test('safety net: a good new number is saved, and the old message closes', () =>
   const run = pretendSite('write("number.txt", "new\\n")', 0);
   assert.equal(run.online, 'new\n', run.log);
   assert.equal(run.worked, 'worked=true\n');
-  assert.equal(run.messages, 'CLOSE The test job did not update\n');
+  assert.equal(run.messages, 'CLOSE The test job did not update\nCLOSE The autopilot broke while running a job: test\n');
 });
 
 test('safety net: a strange number keeps the old one, and MAS gets a message with a prompt', () => {

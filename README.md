@@ -1036,8 +1036,9 @@ while the card "The map's forms" on /privacy/ is still inside comment marks.
 **The 3-month check** is `.github/workflows/check-places.yml`. On 5 January,
 April, July and October, GitHub runs `scripts/check_places.py --recheck`, the
 page maker, the checker and the tests, and saves the result to main. If a
-place was hidden, a badge changed or a list did not open, it opens an issue,
-which reaches MAS as an email. A list that did not open changes nothing.
+place was hidden or a badge changed, it opens an issue, which reaches MAS as
+an email. A list that did not open changes nothing: it tries again until the
+9th, and tells MAS only if the list stayed shut on all five days.
 
 **The helper's half** is `worker/places.js`:
 

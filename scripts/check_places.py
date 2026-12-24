@@ -157,11 +157,16 @@ def is_same_place(place, record):
 def open_page(address):
     """The text of a page, or ListDidNotOpen."""
     request = urllib.request.Request(address, headers={"User-Agent": "Mozilla/5.0 (places checker)"})
-    try:
-        with urllib.request.urlopen(request, timeout=SECONDS_TO_WAIT) as answer:
-            return answer.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, OSError) as problem:
-        raise ListDidNotOpen(str(getattr(problem, "reason", problem)) or "no answer")
+    for wait in (20, 60, None):
+        try:
+            with urllib.request.urlopen(request, timeout=SECONDS_TO_WAIT) as answer:
+                return answer.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as problem:
+            if problem.code != 429 or wait is None:
+                raise ListDidNotOpen(problem.reason or "no answer")
+            time.sleep(wait)                   # "too many questions": wait, then ask again
+        except (urllib.error.URLError, OSError) as problem:
+            raise ListDidNotOpen(str(getattr(problem, "reason", problem)) or "no answer")
 
 
 # ==========================================================================
@@ -333,16 +338,18 @@ def put_result_in(row, result, today):
     return None
 
 
-def make_report(news, left_alone, today):
+def make_report(news, left_alone, today, last_try=True):
     """What GitHub needs: "news" for the monthly email, and the title and the
-    words of the note to MAS. No title means there is nothing to tell him."""
+    words of the note to MAS. No title means there is nothing to tell him.
+    A list that did not open is told only on the last of the five days."""
+    left_alone = left_alone if last_try else []
     hidden = [item["place"] for item in news if item["what"] == "hidden"]
     badges = [f'{item["place"]}: {item["detail"]}' for item in news if item["what"] == "badge"]
     parts = []
     if hidden:
         parts.append("**Hidden from the map.** The official list no longer shows them:\n"
                      + "\n".join(f"- {place}" for place in hidden)
-                     + "\n\nTo show one again, ask the website chat to look at it (README.md, \"A place that is hidden\").")
+                     )
     if badges:
         parts.append("**The badge changed:**\n" + "\n".join(f"- {line}" for line in badges))
     if left_alone:
@@ -350,6 +357,12 @@ def make_report(news, left_alone, today):
                      + "\n".join(f"- {place}" for place in left_alone))
     title = ""
     if parts:
+        listed = ", ".join(hidden + left_alone)
+        if listed:
+            parts.append("**What to do.** Open a new Claude Code chat for purevesting-website, copy this, paste it and send it:\n\n"
+                         "```text\nLook these places of the halal map up in the official lists yourself: " + listed + ".\n"
+                         "The 3-month check could not find or open them. README.md, \"A place that is hidden\", says how to show one "
+                         "again. Put changes on a branch and wait for my \"go live\".\n```")
         title = f"The map's 3-month check, {today}: {len(hidden)} hidden, {len(badges)} changed badge, {len(left_alone)} not looked up"
     return {"news": news, "title": title, "words": "\n\n".join(parts)}
 
@@ -392,6 +405,7 @@ def main():
         sys.stdout.reconfigure(errors="replace")     # Windows: never stop on a letter it can't show
     parser = argparse.ArgumentParser(description="Looks up each place in the official public lists and sets its badge.")
     parser.add_argument("--check", action="store_true", help="look, but change nothing")
+    parser.add_argument("--last-try", action="store_true", help="the last of the five days: also tell MAS which lists stayed shut")
     parser.add_argument("--recheck", metavar="REPORT", help="the 3-month run: also write what changed to this file")
     args = parser.parse_args()
 
@@ -415,6 +429,9 @@ def main():
     news, left_alone = [], []
     print()
     for row in rows:
+        if args.recheck and today[:7] + "-05" <= row["checked_on"] < today:
+            print(f"{row['name']}: already looked up this month.")
+            continue
         result = check_one_place(row, lists_for(row, companies, cooperatives), today, keep_if_shut=bool(args.recheck))
         if result is None:
             print(f"{row['name']}: {row['badge']}. Left as it is.")
@@ -444,7 +461,7 @@ def main():
         return 0
     write_sheet(PLACES_FILE, columns, rows, line_break)
     if args.recheck:
-        Path(args.recheck).write_text(json.dumps(make_report(news, left_alone, today), ensure_ascii=False), encoding="utf-8")
+        Path(args.recheck).write_text(json.dumps(make_report(news, left_alone, today, args.last_try), ensure_ascii=False), encoding="utf-8")
     print("Written: data/places.csv. Now run the page maker: python3 scripts/build_site.py")
     return 0
 

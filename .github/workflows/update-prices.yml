@@ -39,6 +39,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read               # to see when the watchman last ran
 
 # Never two runs at once.
 concurrency:

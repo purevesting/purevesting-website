@@ -106,7 +106,8 @@ def save(job):
         return False, "GitHub did not accept the save."
     # Another save may have landed in the meantime: put ours on top of it.
     for _ in range(4):
-        code, words = shell(["git", *BOT, "pull", "--rebase"])
+        code, words = shell(["git", *BOT, "pull", "--rebase", "--quiet", "origin",
+                              os.environ.get("GITHUB_REF_NAME", "main")])
         if code:
             shell(["git", "rebase", "--abort"])
             return False, "Somebody changed the same lines at the same time, so the save did not fit."
@@ -147,10 +148,16 @@ def main():
             else:
                 open_issue(news["title"], news["words"])
         close_issue(job["problem"], f"It works again since {date_words(today())}. Nothing to do.")
+        # The same for the message of a run that broke halfway
+        # (.github/actions/autopilot-job/action.yml writes it).
+        close_issue(f"The autopilot broke while running a job: {name}", f"It works again since {date_words(today())}. Nothing to do.")
     # The gold rate's job looks at the watchman, who looks at all the others.
     if worked and name == "gold":
         from watchman import look_at
-        look_at("watchman")
+        try:
+            look_at("watchman")
+        except OSError as problem:             # GitHub did not answer: the rate itself is fine
+            print(f"The watchman could not be looked at today: {problem}")
     news_file.unlink()
 
     if os.environ.get("GITHUB_OUTPUT"):

@@ -51,10 +51,12 @@ def main():
         print(f"Enough planned: the last message goes out on {date_words(last)}.")
         return
 
-    pool = [block for block in pool
-            if (SITE / block["open"].strip("/") / "index.html").is_file()]
+    # Only pages everybody may find: a hidden page (like the map, until MAS
+    # says "show the map") is not in the sitemap, so its message waits. (/search/ is left out of the sitemap for Google only.)
+    public = read("sitemap.xml")
+    pool = [block for block in pool if block["open"] == "/search/" or f"<loc>https://purevesting.com{block['open']}</loc>" in public]
     if len(pool) < HOW_MANY:
-        raise LooksWrong(f"Only {len(pool)} messages in data/notification-pool.txt open a page that exists.")
+        raise LooksWrong(f"Only {len(pool)} messages in data/notification-pool.txt open a public page.")
     # Longest ago first; Python keeps the pool's order among equals.
     pool.sort(key=lambda block: last_out.get(block["title"], datetime.date.min))
 

@@ -125,7 +125,7 @@ JOBS = {
     },
     "map": {
         "name": "The halal map: is every place still registered?",
-        "often": "5 January, April, July, October",
+        "often": "every 3 months: January, April, July, October",
         "workflow": "check-places.yml",
         "command": "",
         "saves": [],

@@ -138,7 +138,9 @@ out = [run(c.REGISTERED, c.LISTED), run(c.LISTED, c.REGISTERED), run(c.LISTED, c
 });
 
 test('re-check: the note to MAS names the places, and there is no note when nothing changed', () => {
-  const out = python(`out = [c.make_report([{"place": "noor-society", "what": "hidden", "detail": "d"}], ["amal-trust"], "2027-01-05"), c.make_report([], [], "2027-01-05")]`);
+  const out = python(`out = [c.make_report([{"place": "noor-society", "what": "hidden", "detail": "d"}], ["amal-trust"], "2027-01-05"), c.make_report([], [], "2027-01-05"),
+      c.make_report([], ["amal-trust"], "2027-01-05", False)]`);
+  assert.equal(out[2].title, '', 'a list that did not open is only told on the last of the five days');
   assert.match(out[0].title, /1 hidden, 0 changed badge, 1 not looked up/);
   assert.match(out[0].words, /- noor-society[\s\S]*did not open[\s\S]*- amal-trust/);
   assert.equal(out[1].title, '');

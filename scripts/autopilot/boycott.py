@@ -46,7 +46,7 @@ def main():
                          f"That is a bigger change than usual.")
 
     before = text
-    update_boycott.write(update_boycott.render(entries), len(entries), companies, brands)
+    update_boycott.write(update_boycott.render(update_boycott.keep_names(entries, text)), len(entries), companies, brands)
     text = read(PAGE)
     now = today()
     if text != before:                       # the list itself changed

@@ -59,8 +59,8 @@ def source_links(urls):
 
 def build(d):
     companies = {os.path.basename(f)[:-5]: yaml.safe_load(open(f, encoding='utf-8'))
-                 for f in glob.glob(os.path.join(d, 'data/companies/*.yaml'))}
-    brands = [yaml.safe_load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(d, 'data/brands/*.yaml'))]
+                 for f in sorted(glob.glob(os.path.join(d, 'data/companies/*.yaml')))}
+    brands = [yaml.safe_load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(d, 'data/brands/*.yaml')))]
     avoid = [b for b in brands if b and b.get('status') == 'avoid']
     groups = collections.OrderedDict()
 
@@ -110,6 +110,21 @@ def build(d):
     entries = sorted(merged.values(), key=lambda e: e['title'].lower())
     return entries, len(companies), len(avoid)
 
+def keep_names(entries, page):
+    """A group of brands with no owner is called after one of its brands. The
+    page keeps the name it already has, so the list only changes when the
+    dataset does."""
+    on_page = {}
+    for name, body in re.findall(r'<span class="boycott-name">(.*?)</span>(.*?)</details>', page, flags=re.S):
+        listed = re.search(r'Brands listed:</strong> (.*?)</p>', body)
+        on_page[tuple(sorted(html.unescape(name + (', ' + listed.group(1) if listed else '')).split(', ')))] = html.unescape(name)
+    for e in entries:
+        everyone = set(e['brands']) | {e['title']}
+        name = on_page.get(tuple(sorted(', '.join(everyone).split(', '))))
+        if name in everyone:
+            e['title'], e['brands'] = name, sorted(everyone - {name}, key=str.lower)
+    return sorted(entries, key=lambda e: e['title'].lower())
+
 def render(entries):
     out = []
     for e in entries:
@@ -148,4 +163,5 @@ def write(rows, n_entries, n_companies, n_brands):
 if __name__ == '__main__':
     local = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == '--from' else None
     entries, n_co, n_br = build(get_dataset(local))
-    write(render(entries), len(entries), n_co, n_br)
+    page = open(os.path.join(ROOT, 'stop-the-genocide', 'index.html'), encoding='utf-8').read()
+    write(render(keep_names(entries, page)), len(entries), n_co, n_br)

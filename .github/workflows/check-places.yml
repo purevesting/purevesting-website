@@ -3,14 +3,16 @@
 # Shows on: /map/ and the pages under it, when a badge changes or a place
 # is hidden.
 #
-# On the 5th of January, April, July and October, at 7:47 in India, GitHub:
+# In January, April, July and October, at 7:47 in India on the 5th, GitHub:
 #   1. looks up every place of data/places.csv in the official lists it can
 #      open (scripts/check_places.py --recheck). A place that was registered
 #      and is no longer on its list is hidden;
 #   2. runs the page maker, the checker and the tests;
 #   3. saves the changes to main, which puts them live;
-#   4. if a place was hidden, a badge changed or a list did not open, opens an
-#      issue that says so. GitHub sends you that issue as an email.
+#   4. if a place was hidden or a badge changed, opens an issue that says so.
+#      GitHub sends you that issue as an email.
+# A list did not open? It tries again on the 6th, 7th, 8th and 9th. Only if it
+# stays shut on all five days does the issue say so (since step 1.6).
 # It never adds a place, and it never shows a hidden place again.
 #
 # If a step before the saving goes wrong, nothing is saved, and the issue "The map's 3-month
@@ -24,7 +26,7 @@ name: The halal map's 3-month check
 
 on:
   schedule:
-    - cron: "17 2 5 1,4,7,10 *"   # 02:17 UTC = 7:47 in India, 5 Jan, Apr, Jul, Oct
+    - cron: "17 2 5-9 1,4,7,10 *" # 02:17 UTC = 7:47 in India, 5 to 9 Jan, Apr, Jul, Oct
   push:                        # TEMPORARY: the first real run, from the branch
     branches: [claude/admiring-gauss-f7913z]
     paths: ['.github/workflows/check-places.yml']
@@ -61,7 +63,10 @@ jobs:
           node-version: 22
 
       - name: Look every place up again
-        run: python3 scripts/check_places.py --recheck "$RUNNER_TEMP/report.json"
+        run: |
+          LAST=""
+          if [ "$(date -u +%-d)" -ge 9 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then LAST="--last-try"; fi
+          python3 scripts/check_places.py --recheck "$RUNNER_TEMP/report.json" $LAST
 
       - name: Make the map's pages again (the checker runs at the end)
         run: python3 scripts/build_site.py
