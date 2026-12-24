@@ -16,6 +16,9 @@ name: Next notifications
 on:
   schedule:
     - cron: "53 14 * * 2"     # 14:53 UTC = 20:23 in India, Tuesday
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/next-notifications.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

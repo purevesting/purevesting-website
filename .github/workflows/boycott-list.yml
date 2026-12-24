@@ -16,6 +16,9 @@ name: Stop the genocide list
 on:
   schedule:
     - cron: "19 15 * * 1"     # 15:19 UTC = 20:49 in India, Monday
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/boycott-list.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

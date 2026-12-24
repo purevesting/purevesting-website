@@ -17,6 +17,9 @@ name: Broken links
 on:
   schedule:
     - cron: "29 15 * * 6"     # 15:29 UTC = 20:59 in India, Saturday
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/check-links.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

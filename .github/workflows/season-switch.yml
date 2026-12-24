@@ -25,6 +25,9 @@ name: Ramadan switch
 on:
   schedule:
     - cron: "7 4 * * *"        # 04:07 UTC = 9:37 in India, every day
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/season-switch.yml']
   workflow_dispatch:           # the "Run workflow" button, for a test
 
 # What the run may do: save files to the repo, and open an issue.

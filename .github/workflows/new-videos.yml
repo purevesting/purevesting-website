@@ -16,6 +16,9 @@ name: New videos
 on:
   schedule:
     - cron: "23 2,14 * * *"     # 02:23 and 14:23 UTC = 7:53 and 19:53 in India
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/new-videos.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

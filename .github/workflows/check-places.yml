@@ -25,6 +25,9 @@ name: The halal map's 3-month check
 on:
   schedule:
     - cron: "17 2 5 1,4,7,10 *"   # 02:17 UTC = 7:47 in India, 5 Jan, Apr, Jul, Oct
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/check-places.yml']
   workflow_dispatch:              # the "Run workflow" button, for a test
 
 # What the run may do: save files to the repo, and open an issue.
