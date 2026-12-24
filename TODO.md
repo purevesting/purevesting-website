@@ -663,8 +663,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       are switched on since 24 Dec 2026. What is left for MAS: section 0, item 51.
 
 - [x] **3.5 The researched places on the map** — built 24 Dec 2026, on
-      branch claude/happy-bell-zmrsfi. **Not live: waits for MAS's "go
-      live".** `scripts/import_places.py` copies the ready places from the
+      branch claude/happy-bell-zmrsfi, live since 24 Dec 2026.
+      `scripts/import_places.py` copies the ready places from the
       private database, never the private parts (`tests/import-places.test.js`
       proves it). Place pages now show who can join, the fee, the papers, the
       steps, the hours and when each source was seen. Only Kerala is ready
@@ -697,7 +697,7 @@ Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
 Last updated: 24 December 2026, step 3.5 of the plan above: the researched
-places on the map (not live yet; section 0, item 61). Before that, the same
+places on the map (live; section 0, item 61). Before that, the same
 day: the halal map is shown (section 0a). Before that, the same day, step 3.6 of the plan above: a new look for the map.
 Before that, 23 December 2026, step 2.9: bare minimum
 caution (live; section 0, item 54). Before that, the same day, the
@@ -2394,7 +2394,7 @@ decision only he can make.
 ---
 
 - [ ] **61. Step 3.5: the Kerala places (added 24 Dec 2026).**
-      1. Look at the pictures in the chat, then say **"go live"**.
+      1. ~~Say "go live".~~ DONE by MAS, 24 Dec 2026.
       2. The small line on a place says "Found online 24 Dec 2026" (your
          design of step 3.6). Your prompt for this step had the older words,
          "From public pages, as of". Say **"use the older words"** if you
