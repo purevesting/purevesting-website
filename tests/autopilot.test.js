@@ -27,9 +27,9 @@ const PYTHON = process.platform === 'win32' ? 'py' : 'python3';
 
 // Runs a few lines of Python that can use the autopilot's files, and gives
 // back what they print, read as JSON.
-function python(lines, extra) {
+function python(lines, extra, words) {
   const code = 'import sys, json\nsys.path.insert(0, ' + JSON.stringify(JOBS_FOLDER) + ')\n' + lines;
-  const out = execFileSync(PYTHON, ['-B', '-c', code], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ...extra } });
+  const out = execFileSync(PYTHON, ['-B', '-c', code, ...(words || [])], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ...extra } });
   return JSON.parse(out.trim().split('\n').pop());
 }
 
@@ -147,6 +147,28 @@ print(json.dumps([ask("12500", "12400", None), ask("14200", "12400", "12300"), a
 });
 
 // ---------- 4. New videos ----------
+
+test("new videos: read from the channel's page, only those above the newest one we have", () => {
+  const long = (id, title, ago) => ({ lockupViewModel: { contentId: id, contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', metadata: { lockupMetadataViewModel: { title: { content: title }, rows: [{ content: '99 views' }, { content: ago }] } } } });
+  const short = (id, title) => ({ shortsLockupViewModel: { entityId: 'shorts-shelf-item-' + id, overlayMetadata: { primaryText: { content: title } } } });
+  const page = (cards) => '<script>var ytInitialData = ' + JSON.stringify({ a: [{ b: cards }] }) + ';</script>';
+  const got = python(`
+import videos as v
+long, short = json.loads(sys.argv[1])
+found = v.read_channel_page(long)
+v.download = lambda link, tries: '"publishDate":{"simpleText":"27 Nov 2026"}'
+other = v.posted_on("ccccccccccc", "").isoformat()
+v.download = lambda link, tries: '"publishDate":{"simpleText":"Nov 27, 2026"}'
+try: v.newer_than_ours(found, {"zzzzzzzzzzz"}); lost = "no"
+except v.LooksWrong: lost = "stopped"
+print(json.dumps({"new": v.newer_than_ours(found, {"bbbbbbbbbbb"}), "shorts": v.read_channel_page(short), "lost": lost,
+                  "days": [v.posted_on("a", "4d ago").isoformat(), v.posted_on("ccccccccccc", "").isoformat(), other]}))`,
+  { AUTOPILOT_TODAY: '2026-12-24' }, [JSON.stringify([page([long('aaaaaaaaaaa', 'New one', '4d ago'), long('bbbbbbbbbbb', 'Old one', '3w ago')]), page([short('ccccccccccc', 'A Short')])])]);
+  assert.deepEqual(got.new, [['aaaaaaaaaaa', 'New one', '4d ago']]);
+  assert.deepEqual(got.shorts, [['ccccccccccc', 'A Short', '']]);
+  assert.equal(got.lost, 'stopped');
+  assert.deepEqual(got.days, ['2026-12-20', '2026-11-27', '2026-11-27']);
+});
 
 test('new videos: the right room, and a title that breaks a rule is held back', () => {
   const got = python(`

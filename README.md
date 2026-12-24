@@ -679,6 +679,9 @@ Since step 1.6 (24 Dec 2026). MAS does no repeating work. Every job that
 repeats runs by itself, on GitHub's free timers ("GitHub Actions"). The list,
 with the last day each one worked, is in `TODO.md`, section 0b.
 
+**What it costs.** Nothing. If the repo becomes private, GitHub gives 2,000
+free minutes a month; all the jobs together use about 300.
+
 **Two kinds of jobs**
 
 | Kind | What it does | Examples |

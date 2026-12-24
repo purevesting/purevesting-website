@@ -2341,12 +2341,8 @@ decision only he can make.
          we missed?". Tap **Tell me about it**: /ask/ opens.
       2. Open one place, scroll to "Is something wrong here?" and tap **Tell
          me what is wrong**: /ask/ opens.
-      3. Run the 3-month check once by hand, because it has never run on
-         GitHub: github.com → **purevesting-website** → **Actions** → **The
-         halal map's 3-month check** → **Run workflow** → **Run workflow**.
-         *After about 3 minutes you see a green tick. If a list did not
-         open, an issue (and so an email) names the places it could not look
-         up.* A red cross: tell the website chat.
+      3. ~~Run the 3-month check once by hand.~~ DONE by the website chat,
+         24 Dec 2026 (step 1.6): it ran on GitHub.
       4. The two forms wait for item 46, job 7.
 
 - [x] ~~**53. The new look: say yes or no (added 23 Dec).**~~ DONE by MAS,

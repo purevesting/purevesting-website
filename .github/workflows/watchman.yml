@@ -16,6 +16,9 @@ name: Watchman
 on:
   schedule:
     - cron: "43 16 * * *"     # 16:43 UTC = 22:13 in India, after the others
+  push:                        # TEMPORARY: the first real run, from the branch
+    branches: [claude/admiring-gauss-f7913z]
+    paths: ['.github/workflows/watchman.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.
