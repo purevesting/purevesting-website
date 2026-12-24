@@ -267,3 +267,33 @@ again = f.sip_page(page, {"shariah": {"five_years": rates[0]}, "n500": {"five_ye
 print(json.dumps(again == page))`);
   assert.equal(got, true);
 });
+
+// ---------- 8. The landmarks on the pages ----------
+// The monthly and quarterly jobs find each number by the words around it.
+// Change those words and the job would stop, weeks later. This test says so
+// the same minute: the pretend numbers must fit into today's pages.
+
+test('landmarks: the monthly and quarterly jobs still find every number on the pages', () => {
+  const got = python(`
+import datetime
+import fund_quarter as f, nse_month as n
+from common import read
+
+month = {"day": datetime.date(2031, 5, 30), "count": 199, "companies": 502, "by_count": "39.6", "by_value": "28.8", "infy_all": "1.11",
+         "infy_shariah": "3.33", "fin_all": "31.11", "fin_shariah": "0.22", "power": "0.33", "squares": 145,
+         "bars": [("Sector " + letter, share) for letter, share in zip("ABCDEFGH", (20, 15, 12, 9, 8, 32, 0.22, 0.33))],
+         "total": "99.99", "it_names": ["Infosys", "TCS", "Wipro"], "it_share": "14.44"}
+pages = {page: change(read(page), month) for page, change in n.PAGES.items()}
+
+end = datetime.date(2031, 3, 31)
+funds = {name: {"returns": {"1": -4.44, "3": 5.55, "5": 6.66}, "size": 100 * place, "fee": 0.5 + place / 10}
+         for place, (name, *_) in enumerate(f.FUNDS, start=1)}
+navs = {name: [(end, "12.3400"), (end, "11.0000")] for name in funds}
+facts = {"as_of": "2031-03-31", "n500": {"one_year": 3.0, "five_years": 9.0, "financial_services": 31},
+         "shariah": {"one_year": 1.0, "five_years": 7.0, "financial_services": 0.2}}
+compare = f.compare_page(read(f.COMPARE), {"funds": funds}, end, facts, navs)
+sip = f.sip_page(read(f.SIP), facts)
+print(json.dumps([all("2031" in pages[page] for page in ("halal-stocks/index.html", "methodology/index.html", "index.html")),
+                  "12.34 | 11 (31-03-2031)" in compare, "31 March 2031" in compare, 'data-rate="7.00"' in sip]))`);
+  assert.deepEqual(got, [true, true, true, true]);
+});

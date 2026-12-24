@@ -277,7 +277,7 @@ def compare_page(text, new, end, facts, navs):
         lines.append(f"           {short} ({code}): " + " | ".join(shown) + (f" — {launched}" if launched else ""))
     text = put(text, r"Return = \(NAV on (\d+ \w+ \d{4}) / NAV on the start date\)",
                f"{end.day} {end:%b %Y}", "the note on the returns")
-    text = put(text, r"NAVs used \(Direct Growth; AMFI scheme code in brackets\):\n(.*?)\n           Update every quarter",
+    text = put(text, r"NAVs used \(Direct Growth; AMFI scheme code in brackets\):\n(.*?)\n           The autopilot updates",
                "\n".join(lines), "the NAVs in the note")
 
     # The fees.
