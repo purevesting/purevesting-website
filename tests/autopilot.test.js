@@ -83,7 +83,7 @@ function pretendSite(jobLines, checkerCode) {
   execFileSync('git', ['init', '--quiet', '-b', 'main', site]);
   git('add', '-A'); git('commit', '-qm', 'start'); git('remote', 'add', 'origin', online); git('push', '-qu', 'origin', 'main');
 
-  const env = { ...process.env, MESSAGES: path.join(folder, 'messages.txt'), GITHUB_OUTPUT: path.join(folder, 'output.txt'), GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '7' };
+  const env = { ...process.env, MESSAGES: path.join(folder, 'messages.txt'), GITHUB_OUTPUT: path.join(folder, 'output.txt'), GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '7', GITHUB_REF_NAME: 'main' };
   delete env.NODE_TEST_CONTEXT;
   const run = spawnSync(PYTHON, ['-B', 'scripts/autopilot/run.py', 'test'], { cwd: site, encoding: 'utf8', env });
   const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
