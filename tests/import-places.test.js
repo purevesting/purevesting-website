@@ -220,9 +220,13 @@ test('"No Shariah claim" never turns into a Shariah check on the page', () => {
   const place = makeFolders([
     organisation('kerala-none', { org: { shariah_side: 'No Shariah claim. A minister said the loans are interest-free.' } }),
     organisation('kerala-says', { city: 'Aluva', org: { shariah_side: 'They say it is interest-free. No outside check is named.' } }),
+    organisation('kerala-grant', { city: 'Kollam', org: { shariah_side: 'Government grants. No Shariah claim.' } }),
+    organisation('kerala-silent', { city: 'Thrissur', org: { shariah_side: 'They do not say halal or Shariah. They say it is interest-free.' } }),
+    organisation('kerala-half', { city: 'Kannur', org: { shariah_side: 'They keep zakat in its own account; no Shariah board is named.' } }),
   ]);
   importPlaces(place);
-  assert.deepEqual(lines(place, 'places.csv').map((line) => line.shariah_check_as_they_say), ['', 'They say it is interest-free.']);
+  assert.deepEqual(lines(place, 'places.csv').map((line) => line.shariah_check_as_they_say),
+    ['', 'They say it is interest-free.', '', '', 'They keep zakat in its own account.']);
 });
 
 test('what MAS took off a page stays off: an address, a PDF in Sources', () => {
@@ -247,6 +251,38 @@ test('one service that is closed now is left out, and its note is never shown', 
   const run = importPlaces(folders);
   assert.deepEqual(lines(folders, 'place-services.csv').map((line) => line.name), ['Small loan']);
   assert.ok(!run.out.includes('SECRET'));
+});
+
+
+test('"CLOSED" also counts in the name of a service, and in the note about a place with one service', () => {
+  const inName = organisation('kerala-name', { service: { service_name: 'Money for girls (2026-27 forms CLOSED)' } });
+  const inNote = organisation('kerala-note', { city: 'Aluva', org: { notes: 'CLOSED NOW: the next forms come later. SECRET' } });
+  // The note may be about the other service, so a place with two keeps both.
+  const two = organisation('kerala-two', { city: 'Kollam', org: { notes: 'The study loan is CLOSED. SECRET' } });
+  two.services.push({ ...two.services[0], service_id: 'kerala-two--gift', service_name: 'Gift' });
+  // A reminder for the researcher does not close anything today.
+  const reminder = organisation('kerala-reminder', { city: 'Thrissur', org: { notes: 'After that date change OPEN to CLOSED. SECRET' } });
+  const folders = makeFolders([inName, inNote, two, reminder]);
+  const run = importPlaces(folders);
+  assert.deepEqual(ids(folders).sort(), ['kerala-reminder', 'kerala-two']);
+  assert.equal(lines(folders, 'place-services.csv').length, 3);
+  assert.ok(!run.out.includes('SECRET'));
+});
+
+test('a place whose own name the house rules do not allow stays off, and MAS is told', () => {
+  const folders = makeFolders([organisation('kerala-good'), organisation('kerala-named', { org: { name: 'Darul Example Fund' } })]);
+  const run = importPlaces(folders);
+  assert.deepEqual(ids(folders), ['kerala-good']);
+  assert.match(run.out, /because of its name[^]*Darul Example Fund/);
+});
+
+test('a place that waits for MAS is not copied', () => {
+  const waits = organisation('jharkhand-state-livelihood-promotion-society', { state: 'Jharkhand', city: 'Ranchi' });
+  const folders = makeFolders([waits, organisation('jharkhand-other', { state: 'Jharkhand', city: 'Dhanbad' })],
+    { batches: [['0', 'National lists (all India)', 'checked'], ['15', 'Jharkhand', 'researched']] });
+  const run = importPlaces(folders);
+  assert.deepEqual(ids(folders), ['jharkhand-other']);
+  assert.match(run.out, /WAITS FOR A YES FROM MAS/);
 });
 
 

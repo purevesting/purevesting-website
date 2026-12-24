@@ -722,6 +722,25 @@ test('a place page shows who can join, the fee, the papers, the steps, the hours
   assert.doesNotMatch(page, CAREFUL_WORDS);
 });
 
+test('a place page: one link for each email, and "their website" only for their own or a government one', () => {
+  const links = ['https://www.example.org/loan', 'https://scheme.goa.gov.in/loan', 'https://news.example.com/loan'];
+  const folder = servicesSite([placeLine({ database_id: 'noor', website: 'https://example.org', email: 'a@example.org; b@example.org' })],
+    links.map((link, number) => serviceLine({ service: 'loan-' + number, link })));
+  const result = run(folder);
+  const page = read(folder, 'map/place/noor-society/index.html');
+  assert.ok(page.includes('href="mailto:a@example.org"') && page.includes('href="mailto:b@example.org"'), result.out);
+  assert.equal(count(page, 'See it on their website'), 2);
+  assert.match(page, /news\.example\.com\/loan"[^>]*>Read more about it/);
+});
+
+test('a government scheme with no office gets no Google Maps link, and no empty "How to reach them"', () => {
+  const folder = servicesSite([placeLine({ type: 'government', can_do: 'get help', about: '', area: '', database_id: 'noor' })], [serviceLine({ need: 'help' })]);
+  const result = run(folder);
+  const page = read(folder, 'map/place/noor-society/index.html');
+  assert.ok(!page.includes('google.com/maps') && !page.includes('How to reach them'), result.out);
+  assert.match(page, /class="place-facts" id="join"/, 'the button on its card still leads somewhere');
+});
+
 test('a place that works all over India gets the page /map/all-india/ and the big tile, and no city page', () => {
   const folder = servicesSite([placeLine(), placeLine({ slug: 'far-loans', name: 'Far Loans', official_name: 'Far Loans', type: 'charity', can_do: 'borrow',
     works_in: 'all India', state: 'Goa', city: 'Panaji', about: '', database_id: 'far' })], [serviceLine({ database_id: 'far' })]);

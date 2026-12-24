@@ -70,6 +70,9 @@
 
       <!-- HOW TO REACH IT, FIRST: what to do, then the phone, the website, the
            email and the way there. Plain links; the map opens on Google's site. -->
+      {#- A scheme with none of these has no such card. #}
+      {%- set can_reach = phones or website or emails or maps_url or join_steps or how_to_join -%}
+      {%- if can_reach %}
       <div class="place-card place-reach" id="join">
         <h2>{{ join_words }}</h2>
         {% if cooperative %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
@@ -83,12 +86,13 @@
           {{ parts.row(phone.href, phone.text, "Another number") }}
           {% endfor %}
           {% if website %}{{ parts.row(website, website_name, "Its website", true) }}{% endif %}
-          {% if email %}{{ parts.row("mailto:" ~ email, email|break_after_at, "Email") }}{% endif %}
+          {% for email in emails %}{{ parts.row("mailto:" ~ email, email|break_after_at, "Email") }}{% endfor %}
           {% if maps_url %}{{ parts.row(maps_url, "Open in Google Maps", address, true) }}{% endif %}
         </ul>
       </div>
+      {%- endif %}
 
-      <div class="place-facts">
+      <div class="place-facts"{% if not can_reach %} id="join"{% endif %}>
         <h2>What you can do there</h2>
         {% for paragraph in about %}
         <p>{{ paragraph }}</p>

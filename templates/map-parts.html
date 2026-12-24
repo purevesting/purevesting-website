@@ -249,7 +249,7 @@
             {% if one.papers_needed %}<div><dt>Papers needed</dt><dd>{{ one.papers_needed }}</dd></div>{% endif %}
             {% if one.how_steps or one.how %}<div><dt>How to {{ "join" if joined else "give" if one.need == "give" else "apply" }}</dt><dd>{{ how(one.how_steps, one.how) }}</dd></div>{% endif %}
           </dl>
-          {% if one.link %}<p><a class="place-more" href="{{ one.link }}" rel="noopener nofollow">See it on their website <span aria-hidden="true">&rarr;</span></a></p>{% endif %}
+          {% if one.link %}<p><a class="place-more" href="{{ one.link }}" rel="noopener nofollow">{{ "See it on their website" if one.their_site else "Read more about it" }} <span aria-hidden="true">&rarr;</span></a></p>{% endif %}
 {% endmacro %}
 
 

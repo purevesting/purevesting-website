@@ -1407,6 +1407,13 @@ asked for none (24 Dec 2026).
   the script): only the national list found them, for example Al-Khair, Patna.
 - **What MAS took off a page stays off:** `NO_ADDRESS` and `NO_PDF_SOURCES`, at
   the top of the script.
+- **What waits for MAS:** `WAITS_FOR_MAS`, at the top of the script. A place
+  named there is not copied. He says yes? Take the name out and run it again.
+- **A name the house rules do not allow** ("Never" rule 1) keeps the place off
+  the map: its page could not say its own name. The script lists it.
+- **Closed forms:** a scheme that takes nobody now is not copied. The script
+  looks for "CLOSED" in the service's name, steps and note, and in the
+  organisation's note when it offers only one thing.
 - **"No Shariah claim"** in the research means the page shows no Shariah box.
 - **It never copies** the private contacts (it cannot even open that file),
   notes, trouble findings or low-confidence entries. This repo is public.
@@ -1422,6 +1429,9 @@ asked for none (24 Dec 2026).
   allows gets words in `hidden`. It is never deleted.
 - **The badge:** "Registered" only when an official record in the research has
   the same name and the same number. Every other place is "Listed".
+- **On the page:** a link says "See it on their website" only when it is their
+  own site or a government one; else "Read more about it". A government scheme
+  with no office gets no Google Maps link.
 
 **/map/all-india/** and the big tile at the top of /map/ are made when the
 first place with `works_in` = `all India` comes in. Until then there is no

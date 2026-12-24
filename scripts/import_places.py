@@ -81,6 +81,10 @@ FOUND_BY_NATIONAL = ("bihar-al-khair", "madhya-pradesh-sahulat-bhopal", "delhi-h
 NO_ADDRESS = ("gujarat-wbvf-bharuch",)                  # the page shows no address
 NO_PDF_SOURCES = ("gujarat-al-ameen-lokhit-trust",)     # its Sources part has no PDF
 
+# These may be published, but MAS decides first if they belong on the map. They
+# are not copied until the name is taken out here (he says yes).
+WAITS_FOR_MAS = ("jharkhand-state-livelihood-promotion-society",)
+
 # What a service is called in the database -> which of the map's needs it is.
 NEED_OF_SERVICE = {
     "save": "save", "borrow": "borrow", "business loan": "borrow", "gold-backed loan": "borrow", "home": "borrow",
@@ -109,6 +113,8 @@ INVEST_WORDS = check_site.NOTIFY_ADVICE_WORDS
 
 NOT_PUBLISHED = "Not published, ask them."
 HIDDEN_WORDS = "the database no longer lists it"
+NAME_NOT_ALLOWED = "its own name has a word the house rules do not allow"
+MAS_DECIDES = "waits for a yes from MAS"
 OFFICIAL_MATCH = check_places.FROM_THE_RESEARCH     # how "checked_how" begins when the badge comes from here
 
 SERVICES_FILE = build_site.PLACE_SERVICES_FILE
@@ -180,6 +186,7 @@ def clean(text, organisation, investing=False):
     a cooperative, and the researcher's own remarks. What is cut is told at
     the end of the run. Nothing is ever put in its place."""
     text = re.sub(r"\s*\([^()]*see notes[^()]*\)", "", text)          # a remark in brackets
+    text = re.sub(r"[;,] no (Shariah board|outside check) is named\b[^.;]*", "", text)     # the same, after a ";"
     text = " ".join(text.replace("|", ",").split())                   # "|" has its own meaning in our sheets
     not_allowed = (check_site.BANNED_NAMES + check_site.ADVICE_WORDS + check_site.CAREFUL_WORDS
                    + build_site.PLACE_WORDS_NOT_ALLOWED + (INVEST_WORDS if investing else []))
@@ -233,13 +240,22 @@ def why_not(organisation):
         return "do not publish"
     if may_be_closed(organisation, ("newest_sign_of_life", "why", "publish", "notes")):
         return "may be closed"
+    if any(check_site.find_phrases(organisation["name"], check_site.BANNED_NAMES)):
+        return NAME_NOT_ALLOWED  # CLAUDE.md, "Never" rule 1: its page could not even say its name
+    if organisation["id"] in WAITS_FOR_MAS:
+        return MAS_DECIDES
     return ""
 
 
-def is_closed_now(service):
+def is_closed_now(service, organisation, services):
     """True if the research says that this one service takes nobody now. The
-    note itself is never copied: the service is only left out."""
-    return bool(re.search(r"\bCLOSED\b", service["notes"] + " " + service["how_to_join"])) or may_be_closed(service)
+    note itself is never copied: the service is only left out. The note about
+    the organisation counts only when this is the one thing it offers: else
+    nobody can tell which of its services the note means."""
+    words = " ".join([service["service_name"], service["how_to_join"], service["notes"]])
+    about_the_place = organisation["notes"] if len(services) == 1 else ""
+    return (bool(re.search(r"\bCLOSED\b", words)) or may_be_closed(service)
+            or bool(re.search(r"\bCLOSED (now|for now)\b|\b(is|are) CLOSED\b", about_the_place, re.I)))
 
 
 def has_official_record(organisation, sources):
@@ -380,9 +396,9 @@ def lines_of(organisation, services, branches, sources):
     })
     # Their own words about Shariah. If the only money service was left out as
     # closed, those words speak of something that is not on the page.
-    # "No Shariah claim" means there is no Shariah check to show: the sentences
-    # after it speak of something else, so the box stays empty.
-    no_claim = re.match(r"No Shariah (or halal )?claim\b", organisation["shariah_side"], re.I)
+    # "No Shariah claim" means there is no Shariah check to show: the other
+    # sentences speak of something else, so the box stays empty.
+    no_claim = re.search(r"\bno Shariah (or halal )?claim\b|\bdo not say (halal|Shariah)\b", organisation["shariah_side"], re.I)
     if not no_claim and (organisation["money_service_left_out"] is False or set(needs) & {"save", "borrow", "invest"}):
         place["shariah_check_as_they_say"] = clean(organisation["shariah_side"], organisation)
     for key in needs:
@@ -446,8 +462,8 @@ def read_database(database):
         unknown = [service["service"] for service in rows["services"] if service["service"] not in NEED_OF_SERVICE]
         if unknown:
             raise Stop(f'{organisation["id"]}: "{unknown[0]}" is a new kind of service. Add it to NEED_OF_SERVICE in this script.')
-        open_now = [service for service in rows["services"] if not is_closed_now(service)]
-        closed = [service for service in rows["services"] if is_closed_now(service)]
+        closed = [service for service in rows["services"] if is_closed_now(service, organisation, rows["services"])]
+        open_now = [service for service in rows["services"] if service not in closed]
         result["closed"] += [(organisation["name"], service["service_name"]) for service in closed]
         # Investing has no building on a city's page: it is only for "all over India".
         if not any(is_all_india(service) for service in open_now):
@@ -555,6 +571,9 @@ def print_report(found, places, news):
 
     reasons = collections.Counter(found["refused"].values())
     print_list("LEFT OUT, from the ready batches:", [f"{number} × {reason}" for reason, number in reasons.items()])
+    print_list("LEFT OUT, because of its name (house rule 1):",
+               [found["names"][key] for key, reason in found["refused"].items() if reason == NAME_NOT_ALLOWED])
+    print_list("WAITS FOR A YES FROM MAS:", [found["names"][key] for key, reason in found["refused"].items() if reason == MAS_DECIDES])
     print_list("LEFT OUT, because this one service is closed now:", [f"{service} ({name})" for name, service in found["closed"]])
     print_list("LEFT OUT, because no city is known:", found["no_city"])
     print_list("NOT YET, because the national list found them:", found["waiting"])

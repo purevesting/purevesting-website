@@ -67,7 +67,7 @@ import sys
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
 # The checker already knows which pages go live (it reads .assetsignore),
@@ -771,7 +771,10 @@ def short_area(area):
 
 def maps_link(row):
     """The "Open in Google Maps" link: the exact spot if the sheet has it,
-    else a search for the address (or the name) and the city."""
+    else a search for the address (or the name) and the city. A government
+    scheme with no address is not a spot on a map, so it gets no link."""
+    if not row["address"] and not row["latitude"] and (row["type"] == "government" or row["works_in"]):
+        return ""
     if row["latitude"]:
         query = f"{row['latitude']},{row['longitude']}"
     else:
@@ -823,6 +826,13 @@ def read_place_services():
         how_steps, how = read_steps(row["how_to_join"])
         services.setdefault(row["database_id"], []).append({**row, "how_steps": how_steps, "how": how})
     return services
+
+
+def is_their_site(link, website):
+    """Is this link on the place's own website, or a government one? If not
+    (a newspaper, a guide), the page may not call it "their website"."""
+    host, own = (urlsplit(address).netloc.lower().removeprefix("www.") for address in (link, website))
+    return host.endswith((".gov.in", ".nic.in")) or bool(own) and (host == own or host.endswith("." + own))
 
 
 def wrong_words(shown):
@@ -925,6 +935,7 @@ def read_places():
         in_words = f"{row['name']}, {city}"
         # What it offers, one by one, and how to join when it is the same for all.
         services = read_place_services().get(row["database_id"], []) if row["database_id"] else []
+        services = [{**one, "their_site": is_their_site(one["link"], row["website"])} for one in services]
         join_steps, how_to_join = read_steps(row["how_to_join"])
         joined = row["type"] in ("cooperative", "network")
         other_name = row["official_name"] if row["official_name"] != row["name"] else ""
@@ -937,10 +948,10 @@ def read_places():
             "needs": needs, "need_keys": [need["key"] for need in needs], "about": about,
             "letters": two_letters(row["name"]), "short_area": short_area(row["area"]),
             "state": row["state"], "city": city, "city_url": city_page, "area": row["area"], "everywhere": everywhere,
-            "address": row["address"], "maps_url": maps_link(row) if row["address"] or not everywhere else "",
+            "address": row["address"], "maps_url": maps_link(row),
             "timings": row["timings"], "other_offices": split_cell(row["other_offices"]), "services": services,
             "phones": [{"text": phone, "href": "tel:" + re.sub(r"[^\d+]", "", phone)} for phone in split_cell(row["phone"], ";")],
-            "email": row["email"], "website": row["website"],
+            "emails": split_cell(row["email"], ";"), "website": row["website"],
             "website_name": re.sub(r"^https?://(?:www\.)?|/$", "", row["website"]),
             "registration_law": row["registration_law"], "registration_number": row["registration_number"],
             # A society is joined; a charity is reached.

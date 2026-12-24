@@ -696,8 +696,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 24 December 2026, step 3.5 of the plan above: the researched
-places on the map (live; section 0, item 61). Before that, the same
+Last updated: 24 December 2026, step 3.5 again: 11 new places (not live yet;
+section 0, item 61). Before that, the same day, step 3.5 of the plan above:
+the researched places on the map (live). Before that, the same
 day: the halal map is shown (section 0a). Before that, the same day, step 3.6 of the plan above: a new look for the map.
 Before that, 23 December 2026, step 2.9: bare minimum
 caution (live; section 0, item 54). Before that, the same day, the
@@ -2405,7 +2406,11 @@ decision only he can make.
          Notion, under the chat "3.5D 2 Halal map data pipeline" (never here:
          this repo is public, and the research is private). Al-Khair, Patna
          waits until the national list is checked.
-      4. More states ready in the database? Paste the same prompt again (no
+      4. **Third run, 24 Dec 2026: 11 new places** (Delhi 5, Madhya Pradesh 3,
+         Rajasthan 2, Assam 1), on branch claude/vibrant-newton-hpbp68. Say
+         "go live". One loan scheme in Jharkhand waits for a yes or no from
+         MAS (`WAITS_FOR_MAS` in the script); the question is in Notion.
+      5. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala
          scholarships on the pages are 31 December, 5, 14 and 15 January.
 
