@@ -1,0 +1,70 @@
+# ==========================================================================
+# THE STEPS EVERY AUTOPILOT TIMER SHARES (step 1.6, 24 Dec 2026)
+# Shows on: nothing you can see. The files in .github/workflows/ use it.
+#
+#   1. Gets what the scripts need (Python, Node, two small helpers).
+#   2. Runs one job through scripts/autopilot/run.py, which checks, tests,
+#      saves and tells MAS (its own notes say how).
+#   3. "It worked" runs only when the job really worked. The watchman reads it.
+#   4. If run.py itself broke, a plain message still goes out.
+# ==========================================================================
+
+name: Run one autopilot job
+description: Runs one job of scripts/autopilot/jobs.py, safely.
+
+inputs:
+  job:
+    description: The job's name in scripts/autopilot/jobs.py
+    required: true
+  token:
+    description: The run's own GitHub key
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Get Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Get Node 22, for the tests
+      uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - name: Get the small helpers (Jinja2, PyYAML, and pdftotext to read PDFs)
+      shell: bash
+      run: |
+        python3 -m pip install --quiet -r requirements.txt -r scripts/autopilot/requirements.txt
+        command -v pdftotext > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+
+    - name: Run the job
+      id: job
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: python3 scripts/autopilot/run.py "${{ inputs.job }}"
+
+    - name: It worked
+      if: steps.job.outputs.worked == 'true'
+      shell: bash
+      run: echo "The job worked."
+
+    - name: If the runner itself broke, open an issue
+      if: failure()
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        JOB: ${{ inputs.job }}
+        RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        TITLE="The autopilot broke while running a job: $JOB"
+        OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
+        if [ "$OPEN" = "0" ]; then
+          gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "**What happened.** The job \"$JOB\" stopped halfway on $(date -u +%Y-%m-%d). The site keeps what it had.
+
+        **What to do.** Open a new Claude Code chat for purevesting-website, copy this line, paste it and send it:
+
+        \`\`\`text
+        The autopilot job \"$JOB\" broke. The run: $RUN_LINK. Read README.md (\"The autopilot\"), fix it on a branch, run the job, show me the result, and wait for my \"go live\". Then close the issue.
+        \`\`\`"
+        fi

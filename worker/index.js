@@ -55,6 +55,8 @@ import { sendDueNotifications, pushIsReady, ourKeys } from "./sender.js";
 import notificationsFile from "./notifications.txt";
 
 // The halal map (step 3.2): suggestions, reports, and the monthly email.
+// The second watchman (step 1.6): is the autopilot on GitHub still running?
+import { checkAutopilot, sendMissedQuestions } from "./watch.js";
 import { handleSuggest, handleReport, handleHidden, handleWork, sendMonthlySummary, cleanUpPlaces } from "./places.js";
 
 
@@ -127,6 +129,10 @@ const SAY = {
 // "crons"). This is the text of that timer, so the helper can tell it from
 // the monthly clean-up's timer. Change it in both places or in neither.
 const SEND_CRON = "* * * * *";
+
+// The timer of the second watchman (worker/watch.js), once a day. The same
+// text is in wrangler.jsonc: change it in both places or in neither.
+const WATCH_CRON = "47 5 * * *";
 
 // The note a person gets the moment they turn notifications on. It proves
 // to them (and to you) that it works. It is sent once per phone.
@@ -688,11 +694,19 @@ export default {
   },
 
   // Cloudflare calls this on the schedules in wrangler.jsonc: every minute
-  // for the notification sender, once a month for the clean-up and the map's email.
+  // for the notification sender, once a day for the second watchman, once a
+  // month for the clean-up and the map's email.
   async scheduled(controller, env, ctx) {
     if (controller && controller.cron === SEND_CRON) {
       ctx.waitUntil(sendDueNotifications(env, Date.now(), notificationsFile).catch(function (problem) {
         console.error("The notification sender stopped on a problem");
+      }));
+    } else if (controller && controller.cron === WATCH_CRON) {
+      ctx.waitUntil(checkAutopilot(env, TOOLS, Date.now()).catch(function (problem) {
+        console.error("The watchman stopped on a problem");
+      }));
+      ctx.waitUntil(sendMissedQuestions(env, TOOLS).catch(function (problem) {
+        console.error("The missed questions could not be sent");
       }));
     } else {
       ctx.waitUntil(cleanUp(env));

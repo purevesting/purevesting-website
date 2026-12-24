@@ -1,0 +1,2 @@
+# What the autopilot needs on GitHub, besides requirements.txt.
+PyYAML==6.0.2

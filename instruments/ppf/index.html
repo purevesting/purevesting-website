@@ -342,7 +342,7 @@
        HOW PPF WORKS, DRAWN: your money, where it goes, what you get; then
        the years it is locked, one square for each (site.css, section 53).
        data-src: tapping a figure shows its line in Sources.
-       EVERY QUARTER: the rate in "7.1% a year" (TODO.md, 0b).
+       The rate in "7.1% a year" is watched by the autopilot (watch_facts.py).
        ============================================================ -->
 
   <section class="section band reveal">
@@ -649,14 +649,16 @@
         <summary>Sources</summary>
         <div class="source-body">
           <ul>
-            <!-- EVERY QUARTER (around 31 March, 30 June, 30 September and
-                 31 December): open the link below, read the newest office
-                 memorandum, and update the rate here and in "What you get"
-                 above. -->
+            <!-- THE AUTOPILOT compares this page's rate with India Post's
+                 list every day (scripts/autopilot/watch_facts.py). Same
+                 rate: once a quarter it moves the date below. A new rate:
+                 it tells MAS, and the rate changes here and in "How PPF
+                 works" above. -->
             <li id="src-ppf-rate">The rate:
-              <a href="https://dea.gov.in/budget-division/475">Ministry of Finance, Department of Economic Affairs — small savings interest rates</a>
-              (office memorandum of 30 September 2026), as notified for
-              <time datetime="2026-10-01">October–December 2026</time>.</li>
+              <a href="https://www.indiapost.gov.in/banking-services/savings">India Post, savings schemes and their interest rates</a>,
+              as of <time datetime="2026-12-24" data-rate-checked>24 December 2026</time>.
+              The government sets it every quarter:
+              <a href="https://dea.gov.in/budget-division/475">Ministry of Finance, small savings interest rates</a>.</li>
             <li id="src-ppf-rules">The deposit limits and the lock-in:
               <a href="https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf">Public Provident Fund Scheme, 2019</a>,
               the scheme's rules as published by India Post, as of

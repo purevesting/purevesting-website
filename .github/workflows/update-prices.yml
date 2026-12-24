@@ -15,9 +15,11 @@
 # days nothing changes and nothing is saved.
 #
 # If anything goes wrong, nothing is saved: the page keeps the last rates,
-# with their date. GitHub then opens an issue, "The gold and silver rate
-# did not update", with a link to what happened. Ask the website chat to
-# fix it.
+# with their date, and it tries again the next day. GitHub then opens an
+# issue, "The gold and silver rate did not update", with a prompt to paste.
+# A rate that jumped more than 15% is held back until the next closing rate
+# agrees with it. The steps are the same for every job:
+# scripts/autopilot/run.py (step 1.6).
 #
 # It only runs from the main branch. "Run workflow" on the Actions tab of
 # GitHub runs it once by hand.
@@ -47,60 +49,9 @@ jobs:
     steps:
       - name: Get the site
         uses: actions/checkout@v5
-
-      # Step 2.7: the checker asks the page maker (scripts/build_site.py)
-      # whether anything is waiting, and the page maker needs Jinja2 to
-      # make the "People asked" pages. Python 3.12 from actions/setup-python
-      # is one where "pip install" works.
-      - name: Get Python and Jinja2, for the page maker
-        uses: actions/setup-python@v5
+      # The steps every job shares: run, check, test, save, tell MAS.
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
         with:
-          python-version: "3.12"
-      - name: Install Jinja2
-        run: python3 -m pip install -r requirements.txt
-
-      - name: Get Node 22, for the tests
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Read IBJA's newest rates and rewrite the nisab figures
-        run: python3 scripts/update_prices.py --from-ibja
-
-      - name: Run the checker (0 ERROR needed)
-        run: python3 scripts/check_site.py
-
-      - name: Run the tests
-        run: node --test tests/
-
-      - name: Save and publish, if the rates changed
-        run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No new rates: nothing to save."
-            exit 0
-          fi
-          AS_OF=$(python3 -c "import json; print(json.load(open('assets/data/prices.json'))['as_of'])")
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- assets/data/prices.json sitemap.xml '*.html'
-          git commit -m "Gold and silver rate: IBJA's closing rates of $AS_OF"
-          git pull --rebase
-          git push
-
-      - name: If anything went wrong, open an issue
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          TITLE="The gold and silver rate did not update"
-          OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
-          if [ "$OPEN" = "0" ]; then
-            gh issue create --title "$TITLE" --body "The automatic update of the gold and silver rate stopped on $(date -u +%Y-%m-%d). Nothing was saved: the nisab page keeps showing the last rates, with their date.
-
-          What happened: $RUN_LINK
-
-          Ask the website chat to fix the rate update. Close this issue once it runs again."
-          else
-            echo "An issue is already open; not opening another."
-          fi
+          job: gold
+          token: ${{ secrets.GITHUB_TOKEN }}

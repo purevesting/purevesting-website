@@ -211,13 +211,53 @@ check('map: the monthly email holds last month only, and an open report is never
   await firstOfTheMonth(env);
   assert.equal(emails.length, 1);
   assert.deepEqual(emails[0].to, ['salam@purevesting.com']);
-  assert.match(emails[0].text, /New suggestions: 1\n- Last Month Trust, Hyderabad \(waiting to be checked\)/);
+  assert.match(emails[0].text, /New suggestions: 2\n- Last Month Trust, Hyderabad, contact: x\n- This Month Trust, Hyderabad, contact: x/);
+  assert.match(emails[0].text, /^WHAT TO DO: open a new Claude Code chat/);
+  assert.match(emails[0].text, /hidden from the map because people reported them.*: example-society/);
   assert.match(emails[0].text, /Reports: 1\n- other-trust: Asked for money upfront/);
   assert.match(emails[0].text, /Places that changed badge: 1\n- other-trust \(now Registered\)/);
   assert.match(emails[0].text, /Hidden by reports right now: 1\n- example-society/);
-  assert.doesNotMatch(emails[0].text, /This Month|Old Trust/);
+  assert.doesNotMatch(emails[0].text, /Old Trust/);
   assert.equal(env.DB.rows('SELECT * FROM place_suggestions').length, 2);
   assert.equal(env.DB.rows('SELECT * FROM place_reports').length, 3);
+  // Once sent, a suggestion does not come back in the next email.
+  assert.equal(env.DB.rows('SELECT * FROM place_suggestions WHERE done = 0').length, 0);
+}));
+
+check('map: a month with nothing to say sends no email', () => withServices(async (emails) => {
+  await firstOfTheMonth(newEnv());
+  assert.equal(emails.length, 0);
+}));
+
+check('second watchman: an old gold rate sends one email a week, a fresh one none', () => withServices(async (emails) => {
+  const daysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const wake = async (days) => {
+    const waiting = [];
+    const env = newEnv({ ASSETS: { fetch: async () => new Response(JSON.stringify({ as_of: daysAgo(days) })) } });
+    await (await loadHelper()).scheduled({ cron: '47 5 * * *' }, env, { waitUntil: (promise) => waiting.push(promise) });
+    await Promise.all(waiting);
+  };
+  for (const days of [1, 4, 7, 9, 14]) await wake(days);
+  assert.equal(emails.length, 0);
+  await wake(8);
+  await wake(15);
+  assert.equal(emails.length, 2);
+  assert.match(emails[0].subject, /It has stopped: the gold rate is 8 days old/);
+  assert.match(emails[0].text, /paste this and send it/);
+}));
+
+check('second watchman: a question whose email never went out is sent once', () => withServices(async (emails) => {
+  const env = newEnv({ ASSETS: { fetch: async () => new Response('{"as_of":"' + new Date().toISOString().slice(0, 10) + '"}') } });
+  env.DB.exec(`INSERT INTO questions (asked_at, topic, question, email, notified) VALUES
+    (datetime('now', '-1 day'), 'Zakat', 'Missed one', 'a@example.com', 0), (datetime('now', '-1 day'), 'Zakat', 'Seen one', 'b@example.com', 1),
+    (datetime('now'), 'Zakat', 'Being saved now', 'c@example.com', 0)`);
+  for (let i = 0; i < 2; i++) {
+    const waiting = [];
+    await (await loadHelper()).scheduled({ cron: '47 5 * * *' }, env, { waitUntil: (promise) => waiting.push(promise) });
+    await Promise.all(waiting);
+  }
+  assert.equal(emails.length, 1);
+  assert.match(emails[0].text, /Missed one/);
 }));
 
 // ---------- 5. Not set up yet ----------

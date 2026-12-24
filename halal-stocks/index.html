@@ -238,7 +238,7 @@
            the squares. "Market value" weighs each company by the value of
            its freely traded shares (the Sources line says how).
            data-share-text is the sentence "Download as image" writes.
-           EVERY MONTH (TODO.md, "Monthly to-do"): the date, the two
+           EVERY MONTH, by the autopilot (nse_month.py): the date, the two
            shares, data-share-text, and VALUE_SQUARES in the script at the
            bottom of this page. scripts/update_screener.py redraws the
            squares and the 204 / 501. -->
@@ -554,7 +554,7 @@
 
   <!-- ============================================================
        SOURCES — one closed list (README.md, rule 5). The ids are what
-       the figures above point at (data-src). EVERY MONTH: the date, and
+       the figures above point at (data-src). EVERY MONTH, by the autopilot: the date, and
        the two weights behind the 31.1%.
        ============================================================ -->
 
@@ -682,7 +682,7 @@
    Nifty 500's value (Infosys is 2.20% of the Nifty 500 and 7.07% of the
    Shariah index, 30 Oct 2026; 2.20 / 7.07 = 0.311). 31.1% of 501 squares
    is 156, so the switch greys out 48 of the 204 filled squares, spread
-   evenly. EVERY MONTH: update VALUE_SQUARES and the two figures above the
+   evenly. EVERY MONTH, by the autopilot: update VALUE_SQUARES and the two figures above the
    squares with the new factsheets — and the line in the Sources part at
    the bottom of the page. */
 (function () {

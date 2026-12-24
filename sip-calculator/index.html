@@ -258,11 +258,11 @@
             <!-- THE RETURN TO START FROM (MAS, 12 Oct). The two index figures
                  are the ones in the compare page's index chart
                  (/compare/shariah-mutual-funds/#index-returns), with the
-                 same source and date. When those change, change both
-                 buttons, the starting value of the "Return a year" box and
+                 same source and date. The autopilot changes them together
+                 (scripts/autopilot/fund_quarter.py): both buttons, the starting value of the "Return a year" box and
                  its slider, the answer, its chart and the table written out
                  below, and the index line in Sources at the bottom of the
-                 page (TODO.md, 0b).
+                 page.
                  The box and its slider show only after a tap on "Your own
                  guess" (23 Dec 2026): until then the button says the number. -->
             <div class="rate-picks">
@@ -403,9 +403,9 @@
   </section>
 
 
-  <!-- SOURCES — one closed list (README.md, rule 5). When the compare
-       page's index rows change, change this line and the two buttons
-       (TODO.md, 0b). -->
+  <!-- SOURCES — one closed list (README.md, rule 5). The index line
+       and the two buttons are changed by the autopilot
+       (scripts/autopilot/fund_quarter.py). -->
   <section class="section">
     <div class="wrap">
       <details class="source sources" id="sources">

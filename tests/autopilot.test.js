@@ -1,0 +1,247 @@
+/* ==========================================================================
+   TESTS FOR THE AUTOPILOT — scripts/autopilot/ (step 1.6)
+   Run every test with:   node --test tests/
+
+   No website is opened and nothing is saved: the jobs get pretend pages.
+   What is checked:
+     1. The list of jobs: each has its timer, and each timer its job.
+     2. The safety net: what goes live, what is held back, what MAS reads.
+     3. The gold rate: a jump waits for a second closing rate.
+     4. New videos: the right room, and a title that breaks a rule waits.
+     5. The watch on facts: a changed rate tells MAS and changes no page.
+     6. The next notifications: enough planned = nothing to do.
+     7. The SIP calculator's written-out answer comes out the same again.
+   Not published (tests/ is in .assetsignore).
+   ========================================================================== */
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync, spawnSync } = require('node:child_process');
+
+const SITE = path.join(__dirname, '..');
+const JOBS_FOLDER = path.join(SITE, 'scripts', 'autopilot');
+const PYTHON = process.platform === 'win32' ? 'py' : 'python3';
+
+// Runs a few lines of Python that can use the autopilot's files, and gives
+// back what they print, read as JSON.
+function python(lines, extra) {
+  const code = 'import sys, json\nsys.path.insert(0, ' + JSON.stringify(JOBS_FOLDER) + ')\n' + lines;
+  const out = execFileSync(PYTHON, ['-B', '-c', code], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ...extra } });
+  return JSON.parse(out.trim().split('\n').pop());
+}
+
+// ---------- 1. The list of jobs ----------
+
+test('autopilot: every job has its timer, and every timer is on the list', () => {
+  const jobs = python('from jobs import JOBS\nprint(json.dumps(JOBS))');
+  const timers = fs.readdirSync(path.join(SITE, '.github', 'workflows')).filter((name) => name.endsWith('.yml'))
+    .filter((name) => /\n {2}schedule:/.test(fs.readFileSync(path.join(SITE, '.github', 'workflows', name), 'utf8'))).sort();
+  assert.deepEqual(Object.values(jobs).map((job) => job.workflow).sort(), timers);
+  for (const [name, job] of Object.entries(jobs)) {
+    const timer = fs.readFileSync(path.join(SITE, '.github', 'workflows', job.workflow), 'utf8');
+    assert.match(timer, /\n {4}- cron: "[1-9]\d? /, job.workflow + ' has a time, and not on the full hour');
+    if (job.command) assert.match(timer, new RegExp('\\n {10}job: ' + name + '\\n'), job.workflow + ' runs the job ' + name);
+    else assert.match(timer, /\n {6}- name: It worked\n/, job.workflow + ' says when it worked');
+    if (job.command) assert.ok(fs.existsSync(path.join(SITE, job.command[1])), job.command[1]);
+  }
+});
+
+test("autopilot: TODO.md's table has its two marks, and CLAUDE.md the rule", () => {
+  const todo = fs.readFileSync(path.join(SITE, 'TODO.md'), 'utf8');
+  assert.match(todo, /<!-- AUTOPILOT TABLE START -->\n\| Job \|[\s\S]*<!-- AUTOPILOT TABLE END -->/);
+  assert.match(fs.readFileSync(path.join(SITE, 'CLAUDE.md'), 'utf8'), /MAS does no repeating work/);
+});
+
+// ---------- 2. The safety net (run.py), in a pretend copy of the site ----------
+
+// A tiny repo with run.py, one job, a pretend checker and a pretend GitHub.
+function pretendSite(jobLines, checkerCode) {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'autopilot-'));
+  const online = path.join(folder, 'online.git');
+  const site = path.join(folder, 'site');
+  const git = (...words) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...words], { cwd: site, stdio: 'pipe', encoding: 'utf8' });
+  fs.mkdirSync(path.join(site, 'scripts', 'autopilot'), { recursive: true });
+  fs.mkdirSync(path.join(site, 'tests'));
+  for (const name of ['common.py', 'run.py']) fs.copyFileSync(path.join(JOBS_FOLDER, name), path.join(site, 'scripts', 'autopilot', name));
+  fs.writeFileSync(path.join(site, 'scripts', 'autopilot', 'jobs.py'),
+    'JOBS = {"test": {"name": "The test job", "command": ["python3", "job.py"], "saves": ["number.txt"], "message": "a new number",\n' +
+    ' "shows": "The page keeps the old number.", "problem": "The test job did not update", "days": 7}}\n');
+  fs.writeFileSync(path.join(site, 'scripts', 'check_site.py'), 'import sys\nprint("ERROR a bad word")\nsys.exit(' + checkerCode + ')\n');
+  fs.writeFileSync(path.join(site, 'tests', 'a.test.js'), "require('node:test')('fine', () => {});\n");
+  fs.writeFileSync(path.join(site, 'tests', 'index.js'), "require('./a.test.js');\n");
+  fs.writeFileSync(path.join(site, 'job.py'), 'import sys\nsys.path.insert(0, "scripts/autopilot")\nfrom common import *\ndef main():\n    ' + jobLines + '\nrun(main)\n');
+  fs.writeFileSync(path.join(site, 'number.txt'), 'old\n');
+  fs.writeFileSync(path.join(site, '.gitignore'), '__pycache__/\n');
+  // Instead of GitHub: write each message into a file.
+  fs.appendFileSync(path.join(site, 'scripts', 'autopilot', 'common.py'),
+    '\n\ndef open_issue(title, words):\n    open(os.environ["MESSAGES"], "a").write("OPEN " + title + "\\n" + words)\n' +
+    '\n\ndef close_issue(title, words, starts_with=False):\n    open(os.environ["MESSAGES"], "a").write("CLOSE " + title + "\\n")\n');
+  execFileSync('git', ['init', '--quiet', '--bare', '-b', 'main', online]);
+  execFileSync('git', ['init', '--quiet', '-b', 'main', site]);
+  git('add', '-A'); git('commit', '-qm', 'start'); git('remote', 'add', 'origin', online); git('push', '-qu', 'origin', 'main');
+
+  const env = { ...process.env, MESSAGES: path.join(folder, 'messages.txt'), GITHUB_OUTPUT: path.join(folder, 'output.txt'), GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '7' };
+  delete env.NODE_TEST_CONTEXT;
+  const run = spawnSync(PYTHON, ['-B', 'scripts/autopilot/run.py', 'test'], { cwd: site, encoding: 'utf8', env });
+  const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
+  const result = {
+    code: run.status, log: run.stdout + run.stderr, worked: read(env.GITHUB_OUTPUT), messages: read(env.MESSAGES),
+    here: read(path.join(site, 'number.txt')),
+    online: execFileSync('git', ['--git-dir', online, 'show', 'main:number.txt'], { encoding: 'utf8' }),
+  };
+  fs.rmSync(folder, { recursive: true, force: true });
+  return result;
+}
+
+test('safety net: a good new number is saved, and the old message closes', () => {
+  const run = pretendSite('write("number.txt", "new\\n")', 0);
+  assert.equal(run.online, 'new\n', run.log);
+  assert.equal(run.worked, 'worked=true\n');
+  assert.equal(run.messages, 'CLOSE The test job did not update\n');
+});
+
+test('safety net: a strange number keeps the old one, and MAS gets a message with a prompt', () => {
+  const run = pretendSite('write("number.txt", "strange\\n")\n    raise LooksWrong("The rate jumped from 100 to 900.")', 0);
+  assert.equal(run.online, 'old\n');
+  assert.equal(run.here, 'old\n');
+  assert.equal(run.worked, 'worked=false\n');
+  assert.match(run.messages, /^OPEN The test job did not update\n/);
+  assert.match(run.messages, /The rate jumped from 100 to 900\./);
+  assert.match(run.messages, /The page keeps the old number\. Nothing wrong went live\./);
+  assert.match(run.messages, /```text\n[\s\S]*wait for my "go live"/);
+});
+
+test('safety net: a website that is down changes nothing and sends no message', () => {
+  const run = pretendSite('write("number.txt", "half\\n")\n    raise NotToday("The page did not open.")', 0);
+  assert.equal(run.online, 'old\n');
+  assert.equal(run.here, 'old\n');
+  assert.equal(run.worked, 'worked=false\n');
+  assert.equal(run.messages, '');
+});
+
+test('safety net: an ERROR from the checker, or a file the job may not change, stops the save', () => {
+  const checker = pretendSite('write("number.txt", "new\\n")', 1);
+  assert.equal(checker.online, 'old\n');
+  assert.match(checker.messages, /The checker found a mistake in the new pages: ERROR a bad word/);
+  const stray = pretendSite('write("number.txt", "new\\n")\n    write("other.txt", "x")', 0);
+  assert.equal(stray.online, 'old\n');
+  assert.match(stray.messages, /files it may not change: other\.txt/);
+});
+
+// ---------- 3. The gold rate ----------
+
+test('gold rate: 15% is the limit, and a bigger jump needs two closing rates in a row', () => {
+  const answers = python(`
+sys.path.insert(0, "scripts")
+from decimal import Decimal as D
+import update_prices as u
+def ask(new, last, before):
+    try: u.check_normal(D(new), D(last), before and D(before), "Gold"); return "live"
+    except SystemExit: return "held back"
+print(json.dumps([ask("12500", "12400", None), ask("14200", "12400", "12300"), ask("15000", "12400", "12300"),
+                  ask("15000", "12400", "14900"), ask("1240", "12400", "12400")]))`);
+  assert.deepEqual(answers, ['live', 'live', 'held back', 'live', 'held back']);
+});
+
+// ---------- 4. New videos ----------
+
+test('new videos: the right room, and a title that breaks a rule is held back', () => {
+  const got = python(`
+import videos as v
+print(json.dumps({"rooms": [v.room_of(t) for t in ["Loan se kaise niklein", "Zakat kaise nikale", "SIP halal hai?"]],
+                  "id": v.video_id("https://www.youtube.com/shorts/CtHuvaZdYRs"),
+                  "bad": bool(v.words_not_ours("5 best stocks to buy")), "good": bool(v.words_not_ours("Is EPF halal?"))}))`);
+  assert.deepEqual(got.rooms, ['riba', 'zakat', 'invest']);
+  assert.equal(got.id, 'CtHuvaZdYRs');
+  assert.deepEqual([got.bad, got.good], [true, false]);
+});
+
+// ---------- 5. The watch on facts ----------
+
+test('facts: a new PPF rate tells MAS once, with old and new, and changes no page', () => {
+  const got = python(`
+import watch_facts as w
+told, wrote = [], []
+w.tell = lambda title, what, prompt: told.append([title, what, prompt])
+w.write = lambda page, text: wrote.append(page)
+ours = w.site_rates()
+same = {"ppf": ours["ppf"], "sukanya": ours["sukanya"], "nsc": ours["nsc"], "recurring_deposit": ours["recurring_deposit"]}
+state = {}
+w.compare_savings(same, state)
+quiet, wrote[:] = len(told), []
+new = {**same, "ppf": 6.4}
+w.compare_savings(new, state)
+w.compare_savings(new, state)
+print(json.dumps({"quiet": quiet, "told": told, "wrote": wrote, "old": ours["ppf"]}))`);
+  assert.equal(got.quiet, 0);
+  assert.equal(got.told.length, 1);
+  assert.match(got.told[0][1], new RegExp('PPF: 6\\.4% now, /instruments/ppf/ says ' + String(got.old).replace('.', '\\.') + '%'));
+  assert.match(got.told[0][2], /wait for my "go live"/);
+  assert.deepEqual(got.wrote, []);
+});
+
+test("facts: a list that has a takaful company, a new RBI rule and a changed rule book each tell MAS; the first look doesn't", () => {
+  const got = python(`
+import watch_facts as w
+told = []
+w.tell = lambda title, what, prompt: told.append(title)
+w.write = lambda page, text: None
+w.compare_products({"takaful": []}, p := {})
+w.compare_rbi({"https://rbi.example/1": "Recovery agents, old"}, r := {})
+w.compare_rule_book({"limits": ["25"], "fingerprint": "a"}, b := {})
+first = len(told)
+w.compare_products({"takaful": ["Example Takaful Ltd"]}, p)
+w.compare_rbi({"https://rbi.example/2": "Recovery of loans by banks"}, r)
+w.compare_rule_book({"limits": ["33"], "fingerprint": "b"}, b)
+print(json.dumps({"first": first, "told": told, "names": w.halal_names("1 Axis Bank 2 Example Islamic Bank 3 Yes Bank")}))`);
+  assert.equal(got.first, 0);
+  assert.equal(got.told.length, 3);
+  assert.match(got.told[0], /^Does this exist now\?/);
+  assert.match(got.told[1], /^RBI published something/);
+  assert.match(got.told[2], /^NSE changed its Shariah rules/);
+  assert.equal(got.names.length, 1);
+});
+
+test('facts: on 1 January 2027 MAS gets the prompt for /your-rights/, once', () => {
+  const lines = `
+import watch_facts as w
+told = []
+w.tell = lambda title, what, prompt: told.append(title)
+state = {}
+w.tell_dates(state); w.tell_dates(state)
+print(json.dumps(told))`;
+  assert.deepEqual(python(lines, { AUTOPILOT_TODAY: '2026-12-31' }), []);
+  assert.deepEqual(python(lines, { AUTOPILOT_TODAY: '2027-01-01' }), ["Today RBI's new loan recovery rules start"]);
+});
+
+// ---------- 6. The next notifications ----------
+
+test('notifications: only planned when fewer than ten days are left; every waiting message fits the rules', () => {
+  const got = python(`
+import re, next_notifications as n
+wrote = []
+n.write = lambda page, text: wrote.append(text)
+n.main()
+print(json.dumps(wrote))`, { AUTOPILOT_TODAY: '2030-01-01' });
+  assert.equal(got.length, 1);
+  const added = got[0].match(/When:\s+2030-01-\d\d 21:30/g);
+  assert.equal(added.length, 12);
+  assert.equal(new Set(added).size, 12);
+});
+
+// ---------- 7. The SIP calculator's written-out answer ----------
+
+test('funds: the SIP page is rewritten by the same maths it shows today', () => {
+  const got = python(`
+import re, fund_quarter as f
+from common import read
+page = read(f.SIP)
+rates = [float(re.search(r'data-rate="([\\d.]+)"[^>]*><span class="num">[\\d.]+%</span> ' + name, page).group(1)) for name in ("Nifty500 Shariah", "Nifty 500<")]
+as_of = re.search(r'<li id="src-sip-rates">.*?as of <time datetime="([\\d-]+)">', page, re.S).group(1)
+again = f.sip_page(page, {"shariah": {"five_years": rates[0]}, "n500": {"five_years": rates[1]}, "as_of": as_of})
+print(json.dumps(again == page))`);
+  assert.equal(got, true);
+});

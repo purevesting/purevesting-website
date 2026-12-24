@@ -1,0 +1,155 @@
+# ==========================================================================
+# THE POOL OF NOTIFICATIONS (step 1.6, 24 Dec 2026)
+# Shows on: phones with notifications on, one at a time.
+#
+# The autopilot (scripts/autopilot/next_notifications.py) takes messages
+# from here, top to bottom, and plans a month at a time in
+# worker/notifications.txt: Monday, Wednesday and Saturday, 21:30 in India.
+# When every message has gone out once, it starts again from the one that
+# went out longest ago.
+#
+# A NEW PAGE ON THE SITE? Add its message here in the same step (three
+# lines and an empty line). The rules for the words are at the top of
+# worker/notifications.txt; a note only says what its page already says.
+# To stop a message from coming back, delete it here.
+# ==========================================================================
+
+Title: Is there a halal bank in India?
+Text:  The short answer, and what exists instead.
+Open:  /halal-bank-india/
+
+Title: Is this halal scheme real?
+Text:  Seven warning signs. Check it in 3 minutes.
+Open:  /is-it-registered/
+
+Title: Which loan should you close first?
+Text:  Type your loans. See the order and the month.
+Open:  /debt-planner/
+
+Title: Is Sukanya Samriddhi halal?
+Text:  What scholars in India say, and what to do about it.
+Open:  /instruments/sukanya-samriddhi/
+
+Title: Do you pay zakat on your PF?
+Text:  The compulsory part and the extra part differ.
+Open:  /zakat/pf-ppf-nps/
+
+Title: How many Indian stocks are halal?
+Text:  See the Nifty 500 as squares. Then look up yours.
+Open:  /halal-stocks/
+
+Title: How does an interest-free cooperative work?
+Text:  One drawing. And five questions to ask before you join.
+Open:  /save/how-a-cooperative-works/
+
+Title: Zakat on jewellery you wear?
+Text:  Scholars differ. See both views.
+Open:  /zakat/gold/
+
+Title: What could your SIP grow to?
+Text:  Year by year. Starting from a real past return.
+Open:  /sip-calculator/
+
+Title: Six halal mutual funds, side by side.
+Text:  Which ones a Shariah board checks. And what each costs.
+Open:  /compare/shariah-mutual-funds/
+
+Title: Zakat on shares and SIPs?
+Text:  Kept for years or sold soon? The answer changes.
+Open:  /zakat/shares-mutual-funds/
+
+Title: Own halal shares?
+Text:  See how much to give away to purify the income.
+Open:  /purification-calculator/
+
+Title: How is a stock checked?
+Text:  Two questions: its business, and its debt.
+Open:  /methodology/
+
+Title: An interest-free society near you?
+Text:  Open the halal map. City by city.
+Open:  /map/
+
+Title: New here? Start with three steps.
+Text:  Your loan, your bank interest, your zakat.
+Open:  /start/
+
+Title: Keep Purevesting on your phone.
+Text:  Free. No app store. A few taps.
+Open:  /app/
+
+Title: Have a money question?
+Text:  Search it. Or ask me.
+Open:  /search/
+
+Title: Which zakat trust is in your city?
+Text:  See the map, and what each place does.
+Open:  /map/
+
+Title: What does a home loan really cost?
+Text:  See how much of every rupee you repay is interest.
+Open:  /loan-calculator/
+
+Title: Halal money, explained in Hinglish.
+Text:  Every Purevesting video, newest first.
+Open:  /videos/
+
+Title: Is it halal? EPF, PPF, NPS, gold.
+Text:  Short answers, one by one.
+Open:  /instruments/
+
+Title: Getting ready for zakat?
+Text:  One sheet per person: what to gather. Print it.
+Open:  /zakat/checklist/
+
+Title: Is it really Purevesting?
+Text:  Our only official places, and how to spot a fake.
+Open:  /official/
+
+Title: Is your EPF halal?
+Text:  Compulsory and voluntary get different answers. See why.
+Open:  /instruments/epf/
+
+Title: What is the nisab today?
+Text:  In rupees, at the latest rates. With their date.
+Open:  /zakat/nisab-today/
+
+Title: What does your loan really cost?
+Text:  See the total interest. Rupee by rupee.
+Open:  /loan-calculator/
+
+Title: Bank paid you interest?
+Text:  See how much to give away.
+Open:  /interest-to-give-away/
+
+Title: Is your stock halal?
+Text:  Type its name. See the answer.
+Open:  /screener/
+
+Title: Is PPF halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/ppf/
+
+Title: When will you be debt-free?
+Text:  Add your loans. See the month.
+Open:  /debt-planner/
+
+Title: How much zakat do you owe?
+Text:  Cash, gold, shares, PF. Count only what is yours.
+Open:  /zakat-calculator/
+
+Title: Is NPS halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/nps/
+
+Title: What may a loan recovery agent do?
+Text:  Calling hours, threats, phone locking. And how to complain.
+Open:  /your-rights/
+
+Title: Is digital gold halal?
+Text:  The short answer, and what to do about it.
+Open:  /instruments/digital-gold/
+
+Title: One halal finance question a week.
+Text:  HalalEdge. One free email, with sources.
+Open:  /newsletter/

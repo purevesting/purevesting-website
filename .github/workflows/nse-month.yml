@@ -1,0 +1,42 @@
+# ==========================================================================
+# NSE'S SHARIAH LIST, EVERY MONTH (step 1.6, 24 Dec 2026)
+# Shows on: /screener/, /halal-stocks/, /methodology/, the home page.
+#
+# Every day it looks whether NSE has put up a new month. When it has, the
+# screener and every figure from it change together.
+# How: scripts/autopilot/nse_month.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: NSE's Shariah list
+
+on:
+  schedule:
+    - cron: "41 14 * * *"     # 14:41 UTC = 20:11 in India
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-nse
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: nse
+          token: ${{ secrets.GITHUB_TOKEN }}

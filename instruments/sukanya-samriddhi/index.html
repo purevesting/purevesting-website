@@ -347,7 +347,8 @@
        the daughter at both ends. The upper row: the years you can pay in. The
        lower row: the years interest is added. Then your money, where it
        goes, what you get. data-src: tapping a figure shows its line in
-       Sources. EVERY QUARTER: the rate in "8.2% a year" (TODO.md, 0b).
+       Sources. The rate in "8.2% a year" is watched by the
+       autopilot (watch_facts.py).
        ============================================================ -->
 
   <section class="section band reveal">
@@ -653,13 +654,14 @@
         <summary>Sources</summary>
         <div class="source-body">
           <ul>
-            <!-- EVERY QUARTER: check the rate at the Ministry of Finance link
-                 and update the quarter, the same day as the PPF page. -->
-            <li id="src-ssy-rate">The rate, as notified for
-              <time datetime="2026-10-01">October–December 2026</time>
-              and unchanged from the previous quarter:
-              <a href="https://dea.gov.in/budget-division/475">Ministry of Finance, Department of Economic Affairs — small savings interest rates</a>
-              (office memorandum of 30 September 2026).</li>
+            <!-- THE AUTOPILOT compares this page's rate with India Post's
+                 list every day and moves the date once a quarter, as on
+                 the PPF page (scripts/autopilot/watch_facts.py). -->
+            <li id="src-ssy-rate">The rate:
+              <a href="https://www.indiapost.gov.in/banking-services/savings">India Post, savings schemes and their interest rates</a>,
+              as of <time datetime="2026-12-24" data-rate-checked>24 December 2026</time>.
+              The government sets it every quarter:
+              <a href="https://dea.gov.in/budget-division/475">Ministry of Finance, small savings interest rates</a>.</li>
             <li id="src-ssy-rules">The scheme's rules:
               <a href="https://www.nsiindia.gov.in/writereaddata/SchemeRules/SukanyaSamriddhiAccountSchemeRule.pdf">Sukanya Samriddhi Account Scheme, 2019</a>,
               which replaced the 2016 rules, as published by the National

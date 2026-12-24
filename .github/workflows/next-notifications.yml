@@ -1,0 +1,42 @@
+# ==========================================================================
+# THE NEXT NOTIFICATIONS (step 1.6, 24 Dec 2026)
+# Shows on: phones with notifications on.
+#
+# Every Tuesday it looks how many are planned. Less than ten days left: it
+# plans the next four weeks from data/notification-pool.txt.
+# How: scripts/autopilot/next_notifications.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: Next notifications
+
+on:
+  schedule:
+    - cron: "53 14 * * 2"     # 14:53 UTC = 20:23 in India, Tuesday
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-notifications
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: notifications
+          token: ${{ secrets.GITHUB_TOKEN }}

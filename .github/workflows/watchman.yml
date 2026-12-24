@@ -1,0 +1,43 @@
+# ==========================================================================
+# THE WATCHMAN (step 1.6, 24 Dec 2026)
+# Shows on: the table in TODO.md, section 0b.
+#
+# Every day it asks when each job last worked, and tells MAS if one has
+# been quiet for too long.
+# How: scripts/autopilot/watchman.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: Watchman
+
+on:
+  schedule:
+    - cron: "43 16 * * *"     # 16:43 UTC = 22:13 in India, after the others
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+  actions: read               # to see when each job last ran
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-watchman
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: watchman
+          token: ${{ secrets.GITHUB_TOKEN }}

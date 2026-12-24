@@ -1,5 +1,6 @@
 """
-UPDATE THE SCREENER — run once a month, after NSE's month-end update.
+UPDATE THE SCREENER. The autopilot runs it once a month, after NSE's
+month-end update (scripts/autopilot/nse_month.py, since 24 Dec 2026).
 
     python3 scripts/update_screener.py
 

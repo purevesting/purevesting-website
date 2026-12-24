@@ -233,6 +233,16 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       comments; it now says "intl" (visitors never saw it). sitemap:
       Nisab today dated 30 Nov. What is left for MAS: section 0, item 39.
       **Phase 1 finished on 30 November 2026.**
+- [ ] **1.6 The autopilot** — built 24 Dec 2026, on branch
+      claude/admiring-gauss-f7913z; waits for MAS's "go live". Every job
+      that repeats now runs by itself: the gold and silver rate, the
+      Ramadan banner, new videos, NSE's Shariah list with every figure from
+      it, fund returns, sizes and fees, the SIP calculator's two rates, the
+      Stop the genocide list, the next notifications, the map's check,
+      broken links and changed quotes, and a daily look at the official
+      pages behind our facts. A watchman tells MAS when one stops, and a
+      second one at Cloudflare watches GitHub. The list: section 0b. How it
+      works: README.md, "The autopilot".
 - [x] **2.1 The page maker** — done 6 Dec 2026, on branch
       claude/friendly-galileo-q553f8 (the branch this session was given,
       not step-2-1); live once MAS says "go live". The header and the
@@ -605,10 +615,9 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       place page); 2 reports hide a place at once; the column `hidden` in
       `data/places.csv` hides one for good; the 3-month check on a GitHub
       timer (`.github/workflows/check-places.yml`); the monthly email; the
-      words for /privacy/ (they wait with the forms). **Not built:** the
-      autopilot (step 1.6). Until then the research of suggestions is a
-      repeating job (section 0b, "Every month"). README.md, "Suggestions, reports
-      and hidden places".
+      words for /privacy/ (they wait with the forms). Since step 1.6 the
+      monthly email holds the suggestions with a prompt to paste (section 0b).
+      README.md, "Suggestions, reports and hidden places".
 
 - [x] **Extra, 9 Dec 2026: install popup and notifications** — done 9 Dec
       2026, on branch claude/pwa-install-notifications-qbiglk (not merged:
@@ -732,7 +741,7 @@ with its tests, and the shared tool blocks in site.css section 34 (what
 is left for MAS: section 0, items 33 to 35). Earlier the same day, step
 1.1 of the plan above: the gold and
 silver rates in `assets/data/prices.json`, updated by themselves every
-morning after a working day (section 0b, "By itself"), the nisab maths in
+morning after a working day (section 0b), the nisab maths in
 `assets/calc/nisab.js` with its tests, and the new page
 /zakat/nisab-today/ (what is left for MAS: section 0, items 28 to 32).
 Before that, 19 November 2026, an extra step after 0.4: the screener's
@@ -2389,341 +2398,34 @@ decision only he can make.
 
 ---
 
-## 0b. Monthly to-do — and the other jobs that repeat
+## 0b. The autopilot — every job that repeats
 
-Jobs that never finish, because the data or the videos keep changing.
-Each one says what to send or change, and where.
+**MAS does none of these.** They run by themselves, free, since step 1.6. You
+hear from them only when something breaks or something really changed: as an
+email from GitHub, with a prompt to paste. How it works: README.md, "The
+autopilot". (The old step-by-step lists for doing it by hand are in git,
+before 24 December 2026.)
 
-### By itself — nothing to do
+The last column is written by the watchman, every day.
 
-- [ ] **The halal map's 3-month check: automatic (since step 3.2).** GitHub
-      runs `.github/workflows/check-places.yml` on 5 January, April, July
-      and October. It looks every place up again and hides a place that has
-      left its official list. If something changed, or a list did not open,
-      it opens an issue on GitHub, and you get an email. It never adds a
-      place and never shows a hidden one again. **Only if** the issue "The
-      map's 3-month check did not run" appears: ask the website chat to fix
-      it. By hand: "run the places check".
+<!-- AUTOPILOT TABLE START -->
+| Job | How often | Who does it | Last time it worked |
+|---|---|---|---|
+<!-- AUTOPILOT TABLE END -->
 
-- [ ] **Ramadan: banner on about two weeks before, rates daily, banner off
-      after Eid — automatic (since step 1.4; MAS: "I don't want to come
-      again").** GitHub runs `.github/workflows/season-switch.yml` every
-      morning at 9:37 in India. It runs `scripts/season_switch.py`,
-      which switches the season banner (home page, /tools/, /learn/) and
-      the home page's zakat tile ON about two weeks before Ramadan and
-      OFF two days after the expected Eid: for Ramadan 2027, on 25
-      January 2027 and off 12 March 2027; the dates up to 2031 are at the
-      top of the script. **Rates daily:** the gold and silver rates
-      already update by themselves (the next item). The exact lines it
-      changes: in `index.html`, `tools/index.html` and
-      `learn/index.html`, the line `<!--` just under
-      `<!-- SEASON BANNER START -->` and the line `-->` just above
-      `<!-- SEASON BANNER END -->` (removed = on, put back = off); in
-      `index.html` the same two lines around the SEASON TILE block. It
-      then runs the checker and the tests and publishes. **Only if** an
-      issue "The Ramadan switch did not run" appears on GitHub (you get an
-      email): ask the website chat to fix it. **Before the end of 2031:**
-      ask the website chat to add the next years' dates. **The /join/
-      line** "Join and get the zakat checklist." is not switched yet: it
-      needs the checklist link in the Beehiiv welcome email first
-      (section 0, item 38); then ask the website chat to add it to the
-      switch (one `#` in the script).
+**A new job that repeats** is added to the autopilot in the same step
+(README.md, "How to add a job to the autopilot"), never here as a to-do.
 
-- [ ] **The gold and silver rate: automatic, every morning after a
-      working day (since 21 Nov 2026, step 1.1; MAS: "I don't want to run
-      anything").** GitHub runs `.github/workflows/update-prices.yml`
-      Tuesday to Saturday at 8:47 in India: it reads IBJA's newest PM
-      rates (gold 999, 916, 750, 585; silver 999), rewrites
-      `assets/data/prices.json` and every nisab figure (on
-      /zakat/nisab-today/ and, since step 1.2, /zakat-calculator/), runs
-      the checker and the tests, and publishes if anything changed. That
-      also covers
-      Ramadan (no separate daily job needed). **Only if** an issue "The
-      gold and silver rate did not update" appears on GitHub (you get an
-      email): ask the website chat to fix it; the page keeps the last
-      rates and their date meanwhile. How it works, and the by-hand
-      command for the website chat: README.md, "The gold and silver rate
-      updates itself". First run: see section 0, item 32.
+**Four things are not jobs of the autopilot, because only MAS can do them,
+and none has a date:** answering a question that comes in (it arrives as an
+email); the bar "My loans" on /about/ (say "update my loan bar to 45%" when
+you want to); putting purevesting.com/join under a new video (section 0,
+item 23); looking at the counts, if you are curious (`/api/export`, README.md,
+"The helper").
 
-### Every month
-
-- [ ] **The halal map: look into the suggestions and the reports (since step
-      3.2; starts when the forms are on).** The email "[Map] Last month on
-      the halal map" comes on the 1st. If it has a new suggestion or a
-      hidden place: in Cloudflare → **D1** → **purevesting-helper** →
-      **Console**, run
-      `SELECT id, name, city, contact, reg_no FROM place_suggestions WHERE done = 0;`
-      Send the rows to the website chat: "research these places". The chat
-      checks each one, puts the good ones on a branch, and waits for your
-      "go live". Then mark them as done:
-      `UPDATE place_suggestions SET done = 1 WHERE id IN (1, 2);` with the
-      ids you sent. A hidden place: README.md, "A place that is hidden".
-      Once the autopilot exists (step 1.6), it does this job.
-
-- [ ] **Write next month's notifications (since 9 Dec 2026).** MAS does
-      not write them: ask the chat ("write next month's notifications") and
-      it adds them to `worker/notifications.txt` (four lines each: When,
-      Title, Text, Open; the file explains itself at the top). The first 12
-      (12 Dec 2026 to 6 Jan 2027) are written; ask again around 1 January. My suggestion: three a week at 21:30, never more
-      than one a day. Run `python3 scripts/check_site.py` first if you can.
-      Then look at `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY&table=push`:
-      how many phones are on the list and how many each message reached; and
-      `&table=counts`: `notify_off` going up on the days you sent more is
-      the sign to send fewer.
-- [ ] **Look at the questions and the counts (since step 2.7).** Open
-      `https://purevesting.com/api/export?key=YOUR-EXPORT-KEY` (and add
-      `&table=counts`), paste both into your own sheet. Check the column
-      `notified`: a "NO" means an email to you did not go, so look in
-      Resend (**Emails**) for why. A "NO" in `replied` means the person got
-      no automatic reply: write to them yourself. The monthly clean-up
-      deletes questions older than 11 months by itself on the 1st.
-- [ ] **Answer every question within 48 hours (since step 2.7).** It is the
-      promise in the automatic reply. Add the good ones, rewritten with no
-      names, to `data/asked.csv` (README.md, "People asked").
-- [ ] **First week of the month: update the bar on /about/ (since step
-      2.8, 8 Dec 2026).** The bar "My loans: [..]% paid" under "My own
-      road". Only after you have switched that part on (section 0, item
-      47, C1); until then there is nothing to update. Open
-      **about/index.html** → pencil → Ctrl+F **My loans**. Change three
-      things: the number in `--to: 40`, the same number in the words ("40%
-      paid"), and the month in the "Updated" line (the words and the
-      `datetime`, like 2026-12). Because a number changed, also change
-      `"dateModified"` near the top and the /about/ date in `sitemap.xml`
-      to the same day (README.md, "How to change a number", step 4). No
-      rupee amounts, unless you decide to add them. Easiest: tell the
-      website chat "update my loan bar to 45%". (README.md, "How
-      /how-we-work/ and "My own road" are kept true".)
-
-- [ ] **New video? One line in `videos/list.js` (since 24 Oct).** Every
-      time a video goes up, add a line at the TOP of that file: the link,
-      a `|`, the title, a `|`, then its room: riba, save, invest or zakat
-      (the top of the file shows an example). The
-      home page shows the newest three, and /videos/ shows every one —
-      nothing else to change. To feature an older video on the home page,
-      move its line to the top. The list was filled on 24 Oct with the 15
-      newest uploads from the channel's feed plus two older ones; videos
-      older than that can be added at the bottom. DONE up to 17 Nov 2026
-      (step 0.4): seven Shorts added, the newest from 17 Nov ("Pakistan
-      khatam ho gya…"). The channel's public feed lists its 15 newest
-      uploads: youtube.com/feeds/videos.xml?channel_id=UCY_rjMlDGOAXyhC-aC_aQCA.
-      **Next due:** the first video after 17 Nov. If a new
-      video fits a page's topic, ask the website chat to put it near the
-      top of that page too (as on NPS and digital gold). **Since 17 Nov
-      (step 0.3):** put purevesting.com/join in its pinned comment and in
-      the first line of its description (section 0, item 23).
-- [ ] **NSE factsheet figures.** NSE replaces its factsheets at the same web
-      address at the start of each month. DONE for 30 October 2026 (17 Nov
-      2026, step 0.4): 204 of the 501 companies pass, the same count as on
-      30 September, but six companies left the Shariah index and six
-      joined, and the weights changed. **Next due:** the November
-      factsheets (dated the last trading day of November 2026), once NSE
-      puts them up in early December. Each month,
-      from the two factsheets (Nifty500 Shariah at
-      niftyindices.com/Factsheet/Factsheet_Nifty500_Shariah.pdf, and Nifty
-      500 at niftyindices.com/Factsheet/ind_nifty_500.pdf), update (changed
-      6 Nov, part 2):
-      - home page: the og:description (it quotes the count), and the date
-        in the Sources part at the bottom.
-        The big 204, the 501, the squares and the date in the search box
-        are rewritten by the screener update (last item);
-      - /halal-stocks/ (the "by market value" switch lives here since
-        6 Nov): the date in the blue answer box and the sentence in its
-        `data-share-text` ("Download as image" writes it), the two big
-        figures in the same box (40.7% = count ÷ companies; 31.1% = Infosys's weight in the Nifty 500 ÷ its weight in
-        the Shariah index), VALUE_SQUARES in the script at the bottom of the
-        page (31.1% × number of squares, rounded: 156 for 30 Oct 2026) and
-        the comment above it, the financial services figures
-        (two streets: change each number and the `--to` in its style), every
-        "as of" date (the Sources part at the bottom has them), the meta and
-        og:title, and the page's "Last updated" date and dateModified;
-      - methodology page: the "204" mentions and the month beside them
-        ("at the end of October 2026"), the sector chart (each
-        bar: its figure, and `--to` = its share ÷ the biggest share × 100,
-        as the comment above the chart says; the five biggest sectors stay
-        biggest first, and "the other eleven sectors combined" is the other
-        eleven added up), the three folded lines under the chart (financial
-        services, power, and the four IT companies in the index's top ten
-        added up: 15.84% for 30 Oct 2026), and in the Sources part, the
-        date and what the printed weights add up to (100.02% for 30 Oct
-        2026), then the page's "Last updated" date and dateModified (since
-        17 Nov 2026, step 0.4: the cards and the total were missing from
-        this list);
-      - the preview images don't show the count, so they never need
-        remaking for this.
-      - **the screener**: in the website chat, say "run the screener
-        update". It runs `python3 scripts/update_screener.py`, which
-        downloads NSE's three lists and rewrites /screener/ and the home
-        page's search box with the new date (including the date in the
-        screener's Sources part) and, since 6 Nov, redraws the squares —
-        one per company, A to Z — on the home page and /halal-stocks/,
-        with their two counts. Since part 3 the screener's list has two
-        columns (the company and the answer; the NSE symbol rides on each
-        row for the search), and the script also writes the "not on the
-        list" count — "not halal". Since 17 Nov 2026 the "✗ Not halal"
-        chips are red (class chip-not-halal), and the date it rewrites
-        on the home page sits in the search box's line
-        "Source: NSE's Nifty500 Shariah index, [date]". Then set the
-        screener page's dateModified
-        to the day of the update. The counts it prints must match the
-        factsheets (204 of 501 for 30 Oct 2026). Since 19 Nov 2026 it
-        also writes `screener/outside-nifty500.js`, every other company on
-        NSE, for the search: check its line ("Outside list: 2135 other
-        NSE companies…") and push it with the pages. **If NSE's site
-        blocks the script** (since 17 Nov 2026, step 0.4): open the three
-        web addresses at the top of the script in a browser (phone or
-        computer), then on github.com open `data/nse/`, tap "Add file" →
-        "Upload files" and upload all three into a new folder named after
-        the month-end date (type `2026-11-28/` in front of the file name).
-        Then run
-        `python3 scripts/update_screener.py --from-folder data/nse/2026-11-28/`.
-        It prints the three files it needs and their web addresses.
-        If NSE renames a company
-        (as Zomato became Eternal, and ICICI Prudential Life Insurance
-        became ICICI Life Insurance, found on 17 Nov 2026), add the old
-        name to the `ALSO` list in
-        the script at the bottom of screener/index.html so people searching
-        the old name still find it, and to `OLD_NAMES` just below it so the
-        answer says "(Zomato is now Eternal)". To spot a rename, compare
-        the old list with the new one: the same ISIN under a new name or
-        symbol is a rename.
-- [ ] **NSE's raw files are kept in git (since 18 Nov 2026).** Every
-      screener update saves a copy of NSE's three files in
-      `data/nse/<date of the data>/` (the first: `data/nse/2026-10-30/`;
-      the third file, EQUITY_L.csv, since 19 Nov 2026). Commit that
-      folder with the pages. Nothing lives only on your computer. Not
-      published: `data/` is in .assetsignore.
-- [ ] **The history file grows by itself (since 17 Nov 2026, step 0.4).**
-      Every screener update also writes `data/shariah-history.csv`: one
-      row per Nifty 500 company for the month of NSE's data, with five
-      columns — month (YYYY-MM), date_of_data, symbol, company, on_list
-      (1 = in the Shariah index, 0 = not). A new month adds about 500
-      rows; running the update twice for the same month replaces that
-      month's rows instead of adding them again. Nothing to type by hand:
-      check the line the script prints ("History: … 501 rows for
-      2026-10 …") and commit the file with the pages. It starts with
-      October 2026 (section 0, item 26). It is not published: `data/` is
-      in .assetsignore.
-
-### Every quarter
-
-- [ ] **The missing list** (since step 3.3). Look again for the six things in
-      `data/missing.csv`: open each source, search the web once, and change
-      `checked_on`. If one now exists, delete its line and tell people on
-      the email list. Next: end of March 2027.
-
-- [ ] **The compare page's returns — one list of six funds since 23 Dec.** After
-      each quarter-end, redo them the same way: one end date for every
-      fund, the same date one, three and five years before, Direct plan
-      Growth. In each line change the figure and its bar: the bar's
-      `--from` and `--to` are 50 ± (return ÷ 15 × 50), so a loss goes left
-      of the middle (the comment above the list says the same). If any
-      return goes beyond ±15%, widen the scale for every fund, never one.
-      A fund with no 1-year return yet says "Too new". Update fund sizes
-      (in the list) and expense ratios (in the folded line "What does each
-      fund cost?", and its "0.50% to 0.90%") at the same time, re-check the
-      order (largest fund
-      first), and change the "Returns to …" line above the list and the
-      dates in the page's Sources part. (The "nearly nine times" sentence
-      went with "How to read this table" on 6 Nov.)
-- [ ] **When the compare page's index figures change, change the SIP
-      calculator's too (added 12 Oct).** The two quick-pick buttons on
-      /sip-calculator/ use the compare page's index chart (#index-returns,
-      a chart since part 3: each bar's `--from` and `--to` are
-      50 ± (return ÷ 10 × 50)): Nifty500 Shariah 5.52% and Nifty 500
-      9.04% a year over the last 5 years, as of 30 Sep 2026. Whenever
-      those change, change these too, in `sip-calculator/index.html`: both
-      buttons, the starting value of the "Return a year" box and its
-      slider, the answer written out for the starting numbers (the value,
-      its chart's ten columns and the year-by-year table under "Read
-      more"), and the index line in the Sources part at the bottom (the
-      comment above the buttons lists them). Ask the website chat to
-      recompute the written-out answer.
-- [ ] **Small savings rates.** Around 31 Mar, 30 Jun, 30 Sep and 31 Dec the
-      Ministry of Finance announces the next quarter's rates. Open the
-      Department of Economic Affairs link (in the PPF page's Sources part),
-      then update the rate in the third drawing of "How PPF works" and of
-      "How Sukanya Samriddhi works" (since 23 Dec), the
-      quarter in the Sources part, and the "Last updated" date and
-      dateModified on the PPF and Sukanya pages (and their dates in
-      `sitemap.xml`).
-
-- [ ] **The Riba Check's small-savings rates (since 8 Dec 2026).** When you
-      do the small savings rates above, say to the website chat "update the
-      Riba Check rates: PPF …, Sukanya …, post office …" with the new
-      numbers. It changes `ppf`, `sukanyaSamriddhi` and `postOffice` and
-      `ratesAsOf` in `assets/calc/riba-settings.js`, works out the test
-      link's figures again (README.md, "The test link", and
-      `tests/riba-check.test.js`), and runs the tests.
-
-### Every few months
-
-- [ ] **The three safety pages (since step 3.4).** Search for anything new
-      from RBI, Parliament or the government on interest-free or Islamic
-      banking. If there is, /halal-bank-india/ changes the same day; if
-      not, only its "as of" date changes. Then open every link on
-      /is-it-registered/ and in the Sources of all three pages, and check
-      that the helpline is still 1930. Tell the website chat what changed.
-- [ ] **The Riba Check's other typical rates (since 8 Dec 2026).** Once or
-      twice a year, look at the rest of the list in
-      `assets/calc/riba-settings.js`: the loan rates (home, personal, car or
-      bike, education, business), the loan app and credit card rates, pay
-      later, savings account, fixed and recurring deposits and debt funds.
-      Do they still look typical? The EPF rate changes once a year, when
-      EPFO announces it (usually February or March): say "update the Riba
-      Check's EPF rate" then. Always change `ratesAsOf` with a rate: the page
-      and the PDF show that date. Tell the website chat; it does the
-      rest.
-- [ ] **/your-rights/ against RBI's own pages (since step 2.5).** Open
-      each link in the Sources part of /your-rights/. If one no longer
-      opens, or RBI has published a newer direction on how lenders
-      recover loans, tell the website chat: a rule goes on the page only
-      if it can be read on RBI's own pages, and each card keeps its RBI
-      date. **On or after 1 January 2027** (when RBI's amendment
-      directions of 6 August 2026 start) say "rewrite /your-rights/ in
-      the present tense": it drops the "In force now" and "Starts 1 Jan
-      2027" markers, says "from 1 January 2027" only where it still
-      helps, and changes the "Last updated" date, `dateModified` and the
-      sitemap date together.
-- [ ] **The zakat pages' rulings still open (since step 1.3).** Open each
-      link in the Sources part of /zakat/gold/, /zakat/shares-mutual-funds/,
-      /zakat/pf-ppf-nps/ and /interest-to-give-away/. If one no longer
-      opens, or has moved, tell the website chat: the quote must stay
-      word for word, so a moved ruling gets its new link, and a lost one
-      is taken off the page.
-- [ ] **The four room pages (since step 2.2).** Open /riba/, /save/,
-      /invest/ and /zakat/. Do its tiles together show
-      every page of the room? Are the "Start with" tiles still the
-      questions people ask most? A page added or taken away is changed on
-      its room page the same day (README.md, "How to add a page"); this is
-      the check that nothing was forgotten.
-- [ ] **Digital gold storage terms.** Providers change these without
-      notice. Re-open the three terms pages linked in the gold page's
-      Sources part and check the free periods (2 / 5 / 5 years) and the
-      10-year delivery rule (both under "Read more: storage, delivery and
-      who regulates it", since 8 Nov).
-- [ ] **The "Stop the genocide" list.** Check
-      github.com/TechForPalestine/boycott-israeli-consumer-goods-dataset for
-      new changes (last changed 19 Feb 2024 when copied on 6 Oct 2026;
-      checked again 12 Oct 2026, unchanged). If it changed, say "run the
-      boycott update" in the website chat: it runs
-      `python3 scripts/update_boycott.py` and updates the page's counts, the
-      "copied on" date and the "Last updated" date. Since 12 Oct the script
-      writes only names, reason tags and source links — never the dataset's
-      paragraphs (the top of the script says why).
-- [ ] **Typical loan rates on the loan calculator.** The five quick-pick
-      buttons (home 8.5%, car 9.5%, education 10.5%, personal 13%, credit
-      card 42% a year) are rough typical rates, labelled as such, not quotes.
-      Once or twice a year, check they still look typical; change them in
-      the `TYPICAL` list in the script at the bottom of
-      loan-calculator/index.html, and in the closed "Read more: the typical
-      rates, and what is left out" under the answer (the comment above the
-      calculator says the same).
-- [ ] **"No halal option exists yet" (since step 2.4).** The NPS page's
-      first card says no Shariah-screened NPS scheme was found, with "Tell
-      me when it exists" leading to /join/. Every few months, look
-      whether one exists now. If it does, tell the website chat: the
-      NPS page's answer and its cards change. Say so in HalalEdge too,
-      because the card tells people they will hear.
+**One thing no free script can watch:** the storage terms of SafeGold and
+MMTC-PAMP on /instruments/digital-gold/. Both sites refuse scripts, and we
+respect that. The page shows the date they were last read.
 
 ### Whenever you change a shared part (since step 2.1)
 

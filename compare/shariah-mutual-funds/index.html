@@ -411,7 +411,7 @@
            UTI Nifty500 Shariah (154197): 9.6017 — launched 23 Feb 2026
            Nippon ETF (140094): 421.5110 | 481.3529 | 438.7598 | 448.6845
            Wealth Company Ethical (153895): 9.4591 — first NAV 17 Oct 2025
-           Update every quarter: same method, new date. -->
+           The autopilot updates it every quarter (scripts/autopilot/fund_quarter.py): same method, new date. -->
 
       <div class="fold-list">
         <details class="source fold" data-src="src-size">
@@ -454,8 +454,8 @@
        THE SHARIAH INDEX AND THE WIDER MARKET, as one small chart: two
        colours, because it compares two things (README.md, "Charts").
        The id "index-returns" is linked from the SIP calculator — keep it.
-       When these figures change, change the SIP calculator's buttons
-       too (TODO.md, 0b). Scale: −10% to +10%; a bar's --from and --to
+       The autopilot changes these figures and the SIP calculator's
+       buttons together (scripts/autopilot/fund_quarter.py). Scale: −10% to +10%; a bar's --from and --to
        are 50 ± (return ÷ 10 × 50).
        ============================================================ -->
   <section class="section reveal">
@@ -564,10 +564,14 @@
               fund's NAV on 30 September 2026 is compared with its NAV on
               30 September 2025, 2023 and 2021 (or the last working day
               before).</li>
-            <li id="src-size">Fund size and expense ratio (Direct plan):
-              <a href="https://www.valueresearchonline.com/">Value Research</a>
-              fund pages, checked
-              <time datetime="2026-10-01">1 October 2026</time>.</li>
+            <li id="src-size">Fund size: the average for
+              <time datetime="2026-09-30">July–September 2026</time>, all
+              plans together,
+              <a href="https://www.amfiindia.com/aum-data/average-aum">AMFI</a>.
+              Expense ratio (Direct plan):
+              <a href="https://www.amfiindia.com/ter-of-mf-schemes">AMFI</a>,
+              as of
+              <time datetime="2026-09-30">30 September 2026</time>.</li>
             <li id="src-index">The two indices (total return, which counts
               dividends) and financial services' share — 30.58% of the Nifty
               500 and 0.18% of the Shariah index:

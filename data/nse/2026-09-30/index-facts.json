@@ -1,0 +1,18 @@
+{
+ "as_of": "2026-09-30",
+ "source": "NSE Indices, the two factsheets (total return), as printed on /compare/shariah-mutual-funds/",
+ "shariah": {
+  "as_of": "2026-09-30",
+  "companies": 204,
+  "one_year": "-3.87",
+  "five_years": "5.52",
+  "financial_services": "0.18"
+ },
+ "n500": {
+  "as_of": "2026-09-30",
+  "companies": 501,
+  "one_year": "-2.03",
+  "five_years": "9.04",
+  "financial_services": "30.58"
+ }
+}

@@ -16,8 +16,9 @@
      3. GET  /api/place/work     For the autopilot only (needs the secret
         POST /api/place/work     MAP_KEY): what is waiting to be checked, and
                                  a way to say "done".
-     4. The monthly email, on the 1st: new suggestions, reports, places
-                                 hidden, places that changed badge.
+     4. The monthly email, on the 1st, only when there is something to say:
+                                 suggestions to check (with a prompt to paste),
+                                 reports, places hidden, badges changed.
 
    ONE MORE SECRET: MAP_KEY, a long password (at least 16 letters). It opens
    only the map's tables, never the questions people asked.
@@ -308,11 +309,34 @@ function emailPart(heading, lines) {
   return [heading + ": " + lines.length].concat(lines.map(function (line) { return "- " + line; }), "");
 }
 
+// One suggestion, on one line.
+function suggestionLine(s) {
+  return s.name + ", " + s.city + ", contact: " + s.contact + (s.reg_no ? ", registration: " + s.reg_no : "");
+}
+
+// The text to paste into a new chat, when there is something to do.
+function promptFor(suggestions, hiddenNow) {
+  if (!suggestions.length && !hiddenNow.length) return [];
+  const lines = ["WHAT TO DO: open a new Claude Code chat for purevesting-website, paste the lines between the two marks and send them.", "", "-----"];
+  if (suggestions.length) {
+    lines.push("People suggested these places for the halal map. Research each one (README.md, \"The halal map\"), put the good " +
+      "ones on a branch, tell me in one line why the others are left out, and wait for my \"go live\":");
+    suggestions.forEach(function (s) { lines.push("- " + suggestionLine(s)); });
+  }
+  if (hiddenNow.length) {
+    lines.push("These places are hidden from the map because people reported them. Look into each one (README.md, \"A place that " +
+      "is hidden\"): " + hiddenNow.join(", "));
+  }
+  return lines.concat("-----", "");
+}
+
 export async function sendMonthlySummary(env, tools) {
   if (!env.DB || !env.RESEND_API_KEY) return;
   const during = function (column) { return column + " " + LAST_MONTH + column + " " + THIS_MONTH; };
+  // Every suggestion that nobody has looked at yet, with all its details:
+  // they are only in this email, never on GitHub (step 1.6).
   const suggestions = (await env.DB.prepare(
-    "SELECT name, city, done FROM place_suggestions WHERE " + during("sent_at") + " ORDER BY id").all()).results;
+    "SELECT id, name, city, contact, reg_no FROM place_suggestions WHERE done = 0 ORDER BY id LIMIT 40").all()).results;
   const reports = (await env.DB.prepare(
     "SELECT place, reason FROM place_reports WHERE " + during("sent_at") + " ORDER BY place, id").all()).results;
   const news = (await env.DB.prepare(
@@ -323,15 +347,24 @@ export async function sendMonthlySummary(env, tools) {
     return news.filter(function (item) { return item.what === what; })
       .map(function (item) { return item.place + (item.detail ? " (" + item.detail + ")" : ""); });
   };
+  if (!suggestions.length && !reports.length && !news.length && !hiddenNow.length) return;   // nothing to say: no email
+
   const lines = [].concat(
-    emailPart("New suggestions", suggestions.map(function (s) { return s.name + ", " + s.city + (s.done ? "" : " (waiting to be checked)"); })),
+    promptFor(suggestions, hiddenNow),
+    emailPart("New suggestions", suggestions.map(suggestionLine)),
     emailPart("Reports", reports.map(function (r) { return r.place + ": " + (REASONS[r.reason] || r.reason); })),
     emailPart("Places hidden", newsLines("hidden")),
     emailPart("Places shown again", newsLines("shown")),
     emailPart("Places that changed badge", newsLines("badge")),
     emailPart("Places added", newsLines("added")),
     emailPart("Hidden by reports right now", hiddenNow));
-  await tools.sendEmail({ from: MAP_FROM, to: [OUR_EMAIL], subject: "[Map] Last month on the halal map", text: lines.join("\n").trim() }, env);
+  const sent = await tools.sendEmail({ from: MAP_FROM, to: [OUR_EMAIL], subject: "[Map] Last month on the halal map", text: lines.join("\n").trim() }, env);
+  // Sent to MAS: they don't come in next month's email again.
+  if (sent && suggestions.length) {
+    await env.DB.batch(suggestions.map(function (s) {
+      return env.DB.prepare("UPDATE place_suggestions SET done = 1 WHERE id = ?1").bind(s.id);
+    }));
+  }
 }
 
 // Deletes finished suggestions and closed reports after KEEP_MONTHS. An OPEN

@@ -443,7 +443,7 @@ purevesting.com/ask/.
 | `.impeccable/design.json` | The same look, in a form the Impeccable skill reads. Not made by hand: run "Impeccable document" again after DESIGN.md changes. Never published. |
 | `REDESIGN.md` | The redesign list (23 Dec 2026): the problems that repeat on many pages, then all 63 pages with a tick box and the main problem of each. Tick a page when its new look is live. Never published. |
 | `fable-website-new-version-check.md` | A short list of everything still left to do (19 Nov 2026), pointing into TODO.md. |
-| `TODO.md` | The plan's steps, what is left to do, the jobs that repeat (monthly, quarterly), and what MAS has to do himself. |
+| `TODO.md` | The plan's steps, what is left to do, the table of the autopilot's jobs (section 0b), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`, and since step 3.1 the halal map from `data/places.csv`. |
@@ -460,6 +460,10 @@ purevesting.com/ask/.
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
 | `.github/workflows/check-places.yml` | Tells GitHub to look up every place on the halal map again every 3 months, hide one that has left its official list, and tell MAS with an issue. Since step 3.2. |
+| `.github/workflows/` (the other timers) | One small file for each job of the autopilot: `new-videos.yml`, `nse-month.yml`, `fund-quarter.yml`, `boycott-list.yml`, `watch-facts.yml`, `check-links.yml`, `next-notifications.yml` and `watchman.yml`. The steps they all share are in `.github/actions/autopilot-job/`. See "The autopilot". Since step 1.6. |
+| `scripts/autopilot/` | **The autopilot** (step 1.6): `jobs.py` (the list of every repeating job), `run.py` (runs one job safely, and tells MAS when it is stuck), `common.py` (the small tools they share) and one file for each job. See "The autopilot". |
+| `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
+| `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
@@ -661,14 +665,79 @@ Sources part at the bottom, with its date.
    page's date in `sitemap.xml` (the page maker keeps a date you change
    there by hand).
 
-The numbers that change on a timetable — the monthly NSE figures, the
-quarterly fund returns and small savings rates — have their own
-step-by-step list in `TODO.md`, section 0b, saying which page and which
-part each one lives in. A calculator's starting numbers are written out
+The numbers that change on a timetable (NSE's figures, fund returns, the
+gold rate) are changed by the autopilot: don't type them by hand, the next
+run would write over them. See "The autopilot". A calculator's starting numbers are written out
 in full (the answer, its chart and the year-by-year table), so ask the
 website chat to work them out again. The Riba Check's rates are the one
 exception: they all live in one small file, `assets/calc/riba-settings.js`
 (see "How the Riba Check result page works", below).
+
+### The autopilot
+
+Since step 1.6 (24 Dec 2026). MAS does no repeating work. Every job that
+repeats runs by itself, on GitHub's free timers ("GitHub Actions"). The list,
+with the last day each one worked, is in `TODO.md`, section 0b.
+
+**Two kinds of jobs**
+
+| Kind | What it does | Examples |
+| --- | --- | --- |
+| It changes numbers, dates, lists, videos | Reads the official page, checks the number, changes the site, and puts it live | The gold rate, NSE's list, fund returns, new videos |
+| It only watches | Opens the official pages. Nothing changed: silence. Something changed: a message to MAS with a prompt to paste. It never changes a rule, a rate in a sentence or anything religious | PPF and EPF rates, RBI's rules, NSE's rule book, broken links, a quote that changed |
+
+**What happens on each run** (`scripts/autopilot/run.py`)
+
+1. The job runs. The website is down? Nothing changes, and it tries again
+   the next time.
+2. Something looks wrong (a rate that jumped, a page with a new shape)? The
+   site keeps the last good number with its old date, and MAS gets a message.
+3. Something changed? Only the files named in the job's `saves` may change.
+   Then the checker and all the tests run. One ERROR: nothing is saved, and
+   MAS gets a message.
+4. All good: it saves to `main`, which puts it live. An old message about
+   this job closes by itself.
+
+**A message** is an issue on GitHub (github.com → **purevesting-website** →
+**Issues**), and GitHub sends it to MAS as an email. It says what happened,
+what the site shows now, and holds a prompt to paste into a new chat. The same
+message is never opened twice.
+
+**Who notices when a job stops?** The watchman (`watchman.py`) looks every day
+at when each job last really worked, and at how old the numbers on the site
+are: more than 7 days for the gold rate, 45 for NSE's list. GitHub also
+switches timers off when nothing is saved for 60 days; the watchman's own
+daily save prevents that. And if GitHub stops altogether, Cloudflare's helper
+sees that the gold rate is old and emails MAS (`worker/watch.js`).
+
+**What counts as "normal"**
+
+| Number | Held back when |
+| --- | --- |
+| Gold and silver | It moved more than 15% since the last one, until a second closing rate in a row agrees |
+| NSE's list | The number that pass moved by more than 12% in a month, more than 60 companies changed, or it does not match NSE's own factsheet |
+| Fund returns, sizes, fees | A fund is missing, a return moved by more than 30 points, a size by more than half, or a fee by more than 0.4 points |
+| Videos | The title breaks a house rule (CLAUDE.md, "Never"): the video waits, and MAS is told |
+
+**Run one now:** github.com → **purevesting-website** → **Actions** → the job's
+name → **Run workflow**. On a computer, run the job's own file, like
+`python3 scripts/autopilot/videos.py`: it changes the files but saves nothing.
+
+**How to add a job to the autopilot**
+
+1. Write `scripts/autopilot/<job>.py`. End with `run(main)`. Raise `NotToday`
+   when a website does not open, `LooksWrong` when something looks wrong, and
+   use `add_news(title, words)` to tell MAS something.
+2. Add it to `JOBS` in `jobs.py`: its name, how often, what it may save, and
+   after how many quiet days MAS is told.
+3. Copy a file in `.github/workflows/`, and change its name, its time and the
+   job. Pick a minute that is not 0.
+4. Add a test to `tests/autopilot.test.js`. The table in `TODO.md` gets its
+   line by itself.
+
+**The dates known in advance** are in `DATES` in `watch_facts.py`: on that day
+MAS gets a message with a prompt (the first: 1 January 2027, when RBI's new
+rules start and /your-rights/ needs the present tense).
 
 ### The gold and silver rate updates itself
 
@@ -689,10 +758,10 @@ working day (Tuesday to Saturday, 8:47 in India), GitHub runs
 
 **If it goes wrong**, nothing is saved: the page keeps the last rates,
 with their date. GitHub opens an issue, "The gold and silver rate did not
-update" (you get an email), with a link to what happened. Ask the website
-chat to "fix the rate update". The script stops by itself, changing
-nothing, if a rate is more than five times or less than a fifth of the
-last one, or if IBJA's page has changed shape.
+update" (you get an email), with a prompt to paste. The script stops by
+itself, changing nothing, if IBJA's page has changed shape, or if a rate
+moved more than 15% since the last one. A real jump goes live as soon as
+IBJA's next closing rate agrees with it.
 
 **To see it work**: on github.com, open the repo → **Actions** → "Gold and
 silver rate". Each run is listed, green or red. "Run workflow" there runs
@@ -977,13 +1046,15 @@ which reaches MAS as an email. A list that did not open changes nothing.
 | `POST /api/place/suggest` | "Suggest a place". Saves name, city, phone or website, and registration number. Nothing goes on the map from here. |
 | `POST /api/place/report` | "Report a problem". Saves which place and one of four reasons: closed, wrong, money, other. |
 | `GET /api/place/hidden` | The places hidden by reports. The map's pages read it. |
-| `/api/place/work` | Needs the secret `MAP_KEY`. The 3-month check sends its news here; the autopilot (step 1.6, not built yet) will read what waits to be checked. |
+| `/api/place/work` | Needs the secret `MAP_KEY`. The 3-month check sends its news here; it can also list what waits to be checked, for a later step. |
 
 **The rule of 2.** The same person twice counts once. The number is
 `REPORTS_TO_HIDE` at the top of `worker/places.js`.
 
-**The monthly email** goes to salam@ on the 1st, about the month before: new
-suggestions, reports, places hidden, places that changed badge.
+**The monthly email** goes to salam@ on the 1st, only when there is something
+to say: the suggestions nobody has looked at yet, reports, places hidden,
+places that changed badge. It starts with a prompt to paste into a new chat.
+A suggestion comes in one email only.
 
 **Privacy.** The forms ask for no name and no email. A report keeps a one-way
 code, never the internet address, and the code is wiped when the report is
@@ -1092,6 +1163,11 @@ in the standard itself, byte for byte.
 phones are used, not a measurement of your readers; the numbers below let
 you check it.
 
+- **Who plans them:** the autopilot (`next_notifications.py`). When fewer than
+  ten days are planned, it takes the next twelve from
+  `data/notification-pool.txt` and gives them a day: Monday, Wednesday and
+  Saturday at 21:30. When all of them have gone out, it starts again with the
+  oldest. A new page? Add a note about it to that file.
 - **How many: at most one a day. Start with three a week**, for example
   Tuesday, Thursday and Sunday. Two a day is the quickest way to make people
   switch notifications off (and once off, they are gone for good, because
@@ -1347,8 +1423,8 @@ in the search box for each line. To change a line on the page, change it there, 
 | `source_1`, `source_1_link`, `source_2`, `source_2_link` | Where it is written. The second may stay empty. |
 
 **When one starts to exist:** delete its line and run the page maker. The
-card and the search answer both go. Check the whole list again every three
-months (TODO.md, "Every quarter").
+card and the search answer both go. The autopilot looks every day whether one
+exists now (`watch_facts.py`), and moves `checked_on` every three months.
 
 ### How the debt planner works
 
@@ -1710,9 +1786,9 @@ sentence, change it in `assets/tools/riba-words.js` (not in the page).
 | Any sentence | `assets/tools/riba-words.js` |
 | A colour, a gap | `assets/site.css`, section 2 (never a colour code in the page) |
 
-The rates are typical rates, not the visitor's own. Check them every quarter
-(the small savings rates change each quarter) and the EPF rate every year;
-TODO.md, section 0b, has the list. After you change a rate, change
+The rates are typical rates, not the visitor's own. The autopilot watches the
+official ones (small savings, EPF, RBI's repo rate, SBI's deposit rate) and
+tells MAS when one moves. After you change a rate, change
 `ratesAsOf` to that day: the page and the PDF show it.
 
 
@@ -1838,8 +1914,9 @@ lender "co-operative banks"; the site never calls a co-operative a bank
 
 **After 1 January 2027** the new rules are in force. Then: rewrite the
 page in the present tense, take off the "In force now" and "Starts 1 Jan
-2027" markers, and read RBI's pages again for changes (TODO.md, the
-repeating jobs). Change the "Last updated" date, `dateModified` and the
+2027" markers, and read RBI's pages again for changes. The autopilot sends MAS
+a message with the prompt for this on that day, and one whenever RBI
+publishes something new about recovery. Change the "Last updated" date, `dateModified` and the
 date in `sitemap.xml` together.
 
 **Where it is linked.** The "Loans & riba" list of the menu, /riba/ (under
@@ -1927,8 +2004,7 @@ percentage (0 to 100) and must equal the number in the words. It carries
 rupee amount, ever, unless MAS adds one.** Nothing in it was made up: the
 lines are blanks until MAS writes them.
 
-**Every month, in the first week** (TODO.md, section 0b): MAS changes three
-things in `about/index.html`: the number in `--to`, the same number in the
+**When MAS says so:** three things change in `about/index.html`: the number in `--to`, the same number in the
 words, and the month (in the "Updated" line and in its `datetime`, like
 `2026-12`). Because the number changed, README's "How to change a number"
 (step 4) also applies: change `dateModified` and the page's date in
@@ -1949,8 +2025,8 @@ about two weeks before Ramadan and OFF two days after the expected Eid,
 by the dates at the top of the script (Ramadan 2027 to 2031; the first:
 on 25 January 2027, off 12 March 2027), then runs the checker and the
 tests and publishes. If it goes wrong, nothing is saved and GitHub opens
-an issue, "The Ramadan switch did not run". Before 2031 ends, ask the
-website chat to add the next years' dates. To switch by hand:
+an issue, "The Ramadan switch did not run". In October 2030 the autopilot
+asks for the next years' dates. To switch by hand:
 `python3 scripts/season_switch.py --on` (or `--off`), then push; the next
 morning's run puts it back to what the dates say.
 

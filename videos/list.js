@@ -1,5 +1,7 @@
 /* ==========================================================================
-   THE VIDEO LIST — the only file to edit when you post a new video.
+   THE VIDEO LIST. The autopilot adds each new video of the channel at the
+   top by itself, twice a day (scripts/autopilot/videos.py, since 24 Dec
+   2026). You only edit this file to change a title or a room.
    Save at:  /videos/list.js
 
    The home page shows the top three videos in this list; the /videos/

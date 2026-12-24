@@ -53,7 +53,7 @@
     }
   ],
 
-  // THE TWO TIMERS, run by Cloudflare (always in UTC):
+  // THE THREE TIMERS, run by Cloudflare (always in UTC):
   //   "17 3 1 * *"  at 03:17 on the 1st of every month, the clean-up: it
   //                 deletes questions older than 11 months, so that a
   //                 question is never kept longer than the 12 months the
@@ -63,11 +63,15 @@
   //                 due. When none is due it does nothing and uses no
   //                 database, so the 1,440 wake-ups a day cost nothing.
   //                 (A free Cloudflare account may have 5 timers; this is
-  //                 the second.) The helper tells the two apart by this very
+  //                 the second.) The helper tells the timers apart by this very
   //                 text: if you change it here, change SEND_CRON at the top
   //                 of worker/index.js to the same text.
+  //   "47 5 * * *"  once a day, the second watchman (step 1.6,
+  //                 worker/watch.js): is the autopilot on GitHub still
+  //                 running, and did every question reach MAS? Its text is
+  //                 WATCH_CRON in worker/index.js.
   "triggers": {
-    "crons": ["17 3 1 * *", "* * * * *"]
+    "crons": ["17 3 1 * *", "* * * * *", "47 5 * * *"]
   }
 
   // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY, and for the

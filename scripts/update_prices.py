@@ -32,7 +32,10 @@ WHAT IT DOES
      five times (or less than a fifth of) the last one: a rate for 10
      grams or 1 kg read or typed by mistake. It also stops on more than
      three decimals, or a date that is wrong or in the future. In the
-     automatic run, rates no newer than the site's change nothing.
+     automatic run, rates no newer than the site's change nothing, and a
+     rate must sit within 15% of the last one (NORMAL_MOVE, step 1.6). A
+     bigger jump waits one day: if IBJA's next closing rate agrees with
+     it, the jump was real and goes live.
   2. Rewrites assets/data/prices.json: the one file the pages read the
      rates from.
   3. On every page, between the markers <!-- NISAB START --> and
@@ -109,6 +112,14 @@ GOLD_NISAB_GRAMS = Decimal("87.48")
 # rate for 10 grams typed by mistake is ten times too big; a real week
 # moves a few per cent.
 BIGGEST_MOVE = Decimal(5)
+
+# The automatic run is stricter (step 1.6): 0.15 is 15%. A bigger jump
+# must show in two closing rates in a row before it goes live.
+NORMAL_MOVE = Decimal("0.15")
+
+# How the script ends when IBJA's page did not open: nothing is wrong, try
+# again tomorrow (scripts/autopilot/run.py knows this number).
+NOT_TODAY = 75
 
 # The markers around the figures, on any page.
 START = "<!-- NISAB START -->"
@@ -254,34 +265,65 @@ def download_ibja():
                 return answer.read().decode("utf-8", errors="replace")
         except OSError as problem:
             if attempt == 3:
-                stop(f"IBJA's page ({SOURCE_URL}) did not open: {problem}")
+                print(f"NOT TODAY: IBJA's page ({SOURCE_URL}) did not open: {problem}")
+                sys.exit(NOT_TODAY)
             time.sleep(10 * attempt)
 
 
 def read_ibja(page_text):
     """IBJA's newest closing (PM) rates: (their date, {prices.json name:
-    the rate for 1 gram}). Stops if the page doesn't look as expected."""
+    the rate for 1 gram}, the rates of the closing day before). Stops if
+    the page doesn't look as expected."""
     table = IbjaTable()
     table.feed(page_text)
-    newest = None
+    days = {}                                # every closing day on the page
     for row in table.pm_rows:
         try:
             day = datetime.datetime.strptime(row.get("PM", ""), "%d/%m/%Y").date()
         except ValueError:
             continue
-        if all(column in row for column in IBJA_COLUMNS) and (newest is None or day > newest[0]):
-            newest = (day, row)
-    if newest is None:
+        if all(column in row for column in IBJA_COLUMNS):
+            days.setdefault(day, row)
+    if not days:
         stop("IBJA's page has changed: its PM table, with the columns "
              f"{', '.join(IBJA_COLUMNS)}, was not found. The website chat can fix this script.")
-    day, row = newest
-    rates = {}
-    for column, (unit, field) in IBJA_COLUMNS.items():
-        written = row[column].replace(",", "")
-        if not re.fullmatch(r"\d+(\.\d+)?", written):
-            stop(f'IBJA\'s "{column}" for {row["PM"]} is not a number: "{row[column]}".')
-        rates[field] = Decimal(written) / unit
-    return day, rates
+    newest_first = sorted(days, reverse=True)
+    day = newest_first[0]
+
+    def rates_of(row, must_be_numbers):
+        """One closing day's rates for 1 gram, or None if one is missing."""
+        rates = {}
+        for column, (unit, field) in IBJA_COLUMNS.items():
+            written = row[column].replace(",", "")
+            if not re.fullmatch(r"\d+(\.\d+)?", written):
+                if must_be_numbers:
+                    stop(f'IBJA\'s "{column}" for {row["PM"]} is not a number: "{row[column]}".')
+                return None
+            rates[field] = Decimal(written) / unit
+        return rates
+
+    before = rates_of(days[newest_first[1]], False) if len(newest_first) > 1 else None
+    return day, rates_of(days[day], True), before
+
+
+def near(new, old):
+    """Whether a rate is within NORMAL_MOVE of another one."""
+    return abs(new - old) <= old * NORMAL_MOVE
+
+
+def check_normal(new, last, before, name):
+    """The automatic run's own check (step 1.6): a rate far from the last
+    one on the site goes live only if the closing rate of the day before
+    says the same."""
+    if last is None or last <= 0 or near(new, last):
+        return
+    if before is not None and not near(before, last) and near(new, before):
+        print(f"Note: {name} moved more than 15% ({last} to {new}), and two closing rates in a row "
+              f"say so. It is real.")
+        return
+    stop(f"{name} jumped from {rate_words(last)} to {rate_words(new)} a gram in one go, which is more than "
+         f"15%. It may be a typing mistake on IBJA's page. If tomorrow's rate says the same, it goes "
+         f"live by itself.")
 
 
 # ==========================================================================
@@ -522,7 +564,7 @@ def main():
         if args.gold or args.silver or args.date:
             stop("use either --from-ibja, or --gold, --silver and --date, not both.")
         page_text = download_ibja() if args.from_ibja == "download" else read_text(Path(args.from_ibja))
-        day, ibja = read_ibja(page_text)
+        day, ibja, day_before = read_ibja(page_text)
         if day > datetime.date.today():
             stop(f"IBJA's newest rates are dated {day.isoformat()}, in the future. Not used.")
         if last and day < last["as_of"]:
@@ -532,6 +574,9 @@ def main():
         gold, silver = ibja["gold_24k_per_gram"], ibja["silver_999_per_gram"]
         karat_rates = {field: ibja[field] for field in KARAT_FIELDS}
         print(f"Read from {SOURCE_URL}: the PM rates of {date_words(day)}.")
+        for rate, name, field, old in ((gold, "Gold", "gold_24k_per_gram", last and last["gold"]),
+                                       (silver, "Silver", "silver_999_per_gram", last and last["silver"])):
+            check_normal(rate, old, day_before and day_before[field], name)
     else:
         if not (args.gold and args.silver and args.date):
             stop("give --from-ibja, or all three of --gold, --silver and --date.")

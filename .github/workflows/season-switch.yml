@@ -13,8 +13,9 @@
 # On every other day nothing changes and nothing is saved.
 #
 # If anything goes wrong, nothing is saved, and GitHub opens an issue,
-# "The Ramadan switch did not run" (you get an email). Ask the website
-# chat to fix it.
+# "The Ramadan switch did not run", with a prompt to paste (you get an
+# email). The steps are the same for every job: scripts/autopilot/run.py
+# (step 1.6).
 #
 # "Run workflow" on the Actions tab of GitHub runs it once by hand.
 # ==========================================================================
@@ -43,55 +44,9 @@ jobs:
     steps:
       - name: Get the site
         uses: actions/checkout@v5
-
-      # Step 2.7: the checker asks the page maker (scripts/build_site.py)
-      # whether anything is waiting, and the page maker needs Jinja2 to
-      # make the "People asked" pages. Python 3.12 from actions/setup-python
-      # is one where "pip install" works.
-      - name: Get Python and Jinja2, for the page maker
-        uses: actions/setup-python@v5
+      # The steps every job shares: run, check, test, save, tell MAS.
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
         with:
-          python-version: "3.12"
-      - name: Install Jinja2
-        run: python3 -m pip install -r requirements.txt
-
-      - name: Get Node 22, for the tests
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Switch on or off, by today's date
-        run: python3 scripts/season_switch.py | tee "$RUNNER_TEMP/switch.txt"
-
-      - name: Check, test and publish, if anything changed
-        run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "Nothing to switch today."
-            exit 0
-          fi
-          python3 scripts/check_site.py
-          node --test tests/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html'
-          git commit -m "$(cat "$RUNNER_TEMP/switch.txt")"
-          git pull --rebase
-          git push
-
-      - name: If anything went wrong, open an issue
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          TITLE="The Ramadan switch did not run"
-          OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
-          if [ "$OPEN" = "0" ]; then
-            gh issue create --title "$TITLE" --body "The automatic Ramadan switch stopped on $(date -u +%Y-%m-%d). Nothing was saved: the banner stays as it was.
-
-          What happened: $RUN_LINK
-
-          Ask the website chat to fix the Ramadan switch. Close this issue once it runs again."
-          else
-            echo "An issue is already open; not opening another."
-          fi
+          job: ramadan
+          token: ${{ secrets.GITHUB_TOKEN }}

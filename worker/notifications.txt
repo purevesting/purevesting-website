@@ -2,6 +2,10 @@
 # YOUR NOTIFICATIONS — the one file where you write them and say when
 # they go out.
 #
+# THE AUTOPILOT PLANS THEM (since 24 Dec 2026): when fewer than ten days are
+# left, it adds the next twelve at the bottom, from data/notification-pool.txt.
+# You can still add one yourself:
+#
 # HOW TO ADD ONE (about two minutes, no code)
 #   1. On github.com open this file (folder "worker", file
 #      "notifications.txt") and press the pencil (Edit).

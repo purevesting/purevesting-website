@@ -1,0 +1,42 @@
+# ==========================================================================
+# THE "STOP THE GENOCIDE" LIST, EVERY WEEK (step 1.6, 24 Dec 2026)
+# Shows on: /stop-the-genocide/.
+#
+# Every Monday it copies the open dataset the page is made from. Changed:
+# it writes the list again.
+# How: scripts/autopilot/boycott.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: Stop the genocide list
+
+on:
+  schedule:
+    - cron: "19 15 * * 1"     # 15:19 UTC = 20:49 in India, Monday
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-boycott
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: boycott
+          token: ${{ secrets.GITHUB_TOKEN }}

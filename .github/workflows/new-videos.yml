@@ -1,0 +1,42 @@
+# ==========================================================================
+# NEW YOUTUBE VIDEOS (step 1.6, 24 Dec 2026)
+# Shows on: /videos/ and the home page's "My videos".
+#
+# Twice a day it adds the channel's new videos to the top of
+# videos/list.js.
+# How: scripts/autopilot/videos.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: New videos
+
+on:
+  schedule:
+    - cron: "23 2,14 * * *"     # 02:23 and 14:23 UTC = 7:53 and 19:53 in India
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-videos
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: videos
+          token: ${{ secrets.GITHUB_TOKEN }}

@@ -106,7 +106,17 @@ jobs:
             echo "All places are as they were."
             exit 0
           fi
-          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/words.md"
+          gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/words.md"
+
+      # The watchman (step 1.6) looks for this step. It also closes an old
+      # message about this check, now that it works again.
+      - name: It worked
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for NUMBER in $(gh issue list --state open --search "in:title \"The map's 3-month check did not run\"" --json number --jq '.[].number'); do
+            gh issue close "$NUMBER" --comment "It works again. Nothing to do."
+          done
 
       - name: If anything went wrong, open an issue
         if: failure()
@@ -117,11 +127,13 @@ jobs:
           TITLE="The map's 3-month check did not run"
           OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
           if [ "$OPEN" = "0" ]; then
-            gh issue create --title "$TITLE" --body "The check of the halal map stopped on $(date -u +%Y-%m-%d).
+            gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "**What happened.** The check of the halal map stopped on $(date -u +%Y-%m-%d). The map stays as it was.
 
-          What happened: $RUN_LINK
+          **What to do.** Open a new Claude Code chat for purevesting-website, copy this, paste it and send it:
 
-          Ask the website chat to look at it. Close this issue once it runs again."
+          \`\`\`text
+          The halal map's 3-month check stopped. The run: $RUN_LINK. Read README.md (\"The autopilot\" and \"The halal map\"), fix it on a branch, run the check, show me the result, and wait for my \"go live\". Then close the issue.
+          \`\`\`"
           else
             echo "An issue is already open; not opening another."
           fi
