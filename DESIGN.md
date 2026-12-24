@@ -409,8 +409,9 @@ on a phone, and across on a computer.
 ### Signature: the four buildings (the map only)
 
 A blue bank, a green shop with an awning, a white clinic and a gold donation
-stall stand on the edge of a pale blue band, side by side (two by two on a
-phone). Each stands on a white name plate and is one tap area. The one that is
+stall stand on the edge of a pale blue band, in one row. On a computer they are
+big. On a phone they are small, with the number under the name, so the first
+place shows without scrolling. Each stands on a white name plate and is one tap area. The one that is
 on has gold windows and a `sky-ink` plate with white words. A tap makes it
 stretch once, and its windows light one after another.
 

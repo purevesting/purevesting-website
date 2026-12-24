@@ -7700,7 +7700,7 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .place-card.is-more { display: none; }
 
 /* 2. THE TOP AND THE CITY BOX. The blue ends right under the buildings. */
-.near-top { padding: var(--space-6) 0 var(--space-4); background: var(--sky-tint); }
+.near-top { padding: var(--space-5) 0 var(--space-4); background: var(--sky-tint); }
 .near-top h1 {
   max-width: 15em;
   margin: 0;
@@ -7710,7 +7710,7 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
   overflow-wrap: break-word;
 }
 
-.near-find { position: relative; max-width: 34rem; margin: var(--space-5) 0 0; }
+.near-find { position: relative; max-width: 34rem; margin: var(--space-4) 0 0; }
 .near-box {
   display: flex;
   align-items: center;
@@ -7774,13 +7774,15 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .near-city span, .near-city-none { font-size: var(--text-sm); color: var(--ink-2); }
 
 /* 3. THE FOUR BUILDINGS. Each is a round button (hidden) with a drawing and
-   a name plate as its label. On: gold windows and a dark plate. */
-.needs { min-width: 0; margin: var(--space-6) 0 0; padding: 0; border: 0; }
+   a name plate as its label. On: gold windows and a dark plate. On a phone
+   they stand small in one row, so the places show on the first screen (MAS,
+   24 Dec 2026); on a computer they are big (the part for 46em, below). */
+.needs { min-width: 0; margin: var(--space-5) 0 0; padding: 0; border: 0; }
 .needs legend { padding: 0; font-size: var(--text-md); font-weight: 700; color: var(--sky-ink); }
 .needs-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4) var(--space-2);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
   margin: var(--space-2) 0 0;
   padding: 0;
   list-style: none;
@@ -7791,24 +7793,19 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .need-name {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-1);
-  min-height: 3.5rem;
-  padding: 0.875rem var(--space-3);
-  line-height: 1.5;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;          /* the same height with and without a number */
+  padding: var(--space-2) 0;
+  line-height: 1.35;
   color: var(--sky-ink);
   background: var(--white);
-  border-radius: 0 0 var(--radius) var(--radius);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   transition: background-color 260ms ease, color 260ms ease;
 }
-.need-name b { font-size: var(--text-md); }
-.need-count { font-size: var(--text-sm); white-space: nowrap; }
-@media (max-width: 23.75em) {   /* small phones: "Get help" and "55 places" stay on one line */
-  .need-name { padding-inline: var(--space-2); }
-  .need-count { font-size: var(--text-xs); }
-}
+.need-name b { font-size: var(--text-base); white-space: nowrap; }
+.need-count { font-size: var(--text-xs); white-space: nowrap; }
 
 .need input:checked ~ .need-name, .need-on .need-name { color: var(--white); background: var(--sky-ink); }
 .need input:checked ~ .need-art .need-window, .need-on .need-window { fill: var(--sun); }
@@ -7828,14 +7825,14 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .line-sign  { fill: none; stroke: var(--green-tint); stroke-width: 5; stroke-linecap: round; }
 
 /* 4. THE HEADING AND THE CARDS. */
-.section.near-page { padding: var(--space-6) 0 var(--space-7); }
+.section.near-page { padding: var(--space-5) 0 var(--space-7); }
 .near-page h2 { font-weight: 700; letter-spacing: -0.025em; }
 .near-heading { margin: 0; scroll-margin-top: var(--space-5); overflow-wrap: break-word; }
 .near-empty { margin-top: var(--space-3); }
 .near-empty p { max-width: 36em; margin: 0 0 var(--space-4); color: var(--ink-2); }
 .near-empty[data-for=""] { display: none; }
 
-.place-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-5) 0 0; }
+.place-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-4) 0 0; }
 .place-card {
   display: flex;
   flex-direction: column;
@@ -8012,11 +8009,21 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 
 @media (min-width: 46em) {
   .near-top { padding-top: 3.5rem; }
+  .near-find { margin-top: var(--space-5); }
   .needs { margin-top: var(--space-7); }
-  .needs-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
-  .need-name { padding: 0.875rem var(--space-4); }
+  .need-name {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-1);
+    padding: 0.875rem var(--space-4);
+    line-height: 1.5;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .need-name b { font-size: var(--text-md); }
+  .need-count { font-size: var(--text-sm); }
   .section.near-page { padding: 3.25rem 0 var(--space-8); }
-  .place-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+  .place-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); margin-top: var(--space-5); }
   .near-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .near-page .near-any { margin-top: 4rem; }
 
