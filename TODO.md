@@ -2524,21 +2524,21 @@ The last column is written by the watchman, every day.
 <!-- AUTOPILOT TABLE START -->
 | Job | How often | Who does it | Last time it worked |
 |---|---|---|---|
-| The gold and silver rate | Tuesday to Saturday | GitHub, `update-prices.yml` | not yet |
-| The Ramadan banner, on and off | every day | GitHub, `season-switch.yml` | not yet |
-| New YouTube videos | every day | GitHub, `new-videos.yml` | not yet |
-| NSE's Shariah list and every figure from it | looks every day; NSE changes it once a month | GitHub, `nse-month.yml` | not yet |
-| Fund returns, sizes and fees, and the SIP calculator's two rates | looks twice a week; changes every 3 months, 30 days after the quarter | GitHub, `fund-quarter.yml` | not yet |
-| The Stop the genocide list | every week | GitHub, `boycott-list.yml` | not yet |
-| Facts that change: PPF, EPF, post office and RBI rates, RBI's and NSE's rules, new halal products | every day | GitHub, `watch-facts.yml` | not yet |
-| Broken links, and quotes that changed on their page | every week | GitHub, `check-links.yml` | not yet |
-| The next phone notifications | looks every week; adds a month at a time | GitHub, `next-notifications.yml` | not yet |
+| The gold and silver rate | Tuesday to Saturday | GitHub, `update-prices.yml` | 24 December 2026 |
+| The Ramadan banner, on and off | every day | GitHub, `season-switch.yml` | 24 December 2026 |
+| New YouTube videos | every day | GitHub, `new-videos.yml` | 24 December 2026 |
+| NSE's Shariah list and every figure from it | looks every day; NSE changes it once a month | GitHub, `nse-month.yml` | 24 December 2026 |
+| Fund returns, sizes and fees, and the SIP calculator's two rates | looks twice a week; changes every 3 months, 30 days after the quarter | GitHub, `fund-quarter.yml` | 24 December 2026 |
+| The Stop the genocide list | every week | GitHub, `boycott-list.yml` | 24 December 2026 |
+| Facts that change: PPF, EPF, post office and RBI rates, RBI's and NSE's rules, new halal products | every day | GitHub, `watch-facts.yml` | 24 December 2026 |
+| Broken links, and quotes that changed on their page | every week | GitHub, `check-links.yml` | 24 December 2026 |
+| The next phone notifications | looks every week; adds a month at a time | GitHub, `next-notifications.yml` | 24 December 2026 |
 | The halal map: is every place still registered? | every 3 months: January, April, July, October | GitHub, `check-places.yml` | 24 December 2026 |
 | The watchman: did every job above work? | every day | GitHub, `watchman.yml` | 24 December 2026 |
-| Sending the notifications | every minute it looks for one that is due | Cloudflare's helper, `worker/` | emails MAS when needed |
-| Map suggestions and reports, as one email | the 1st of the month, only if there are any | Cloudflare's helper, `worker/` | emails MAS when needed |
-| Deleting old questions | the 1st of the month | Cloudflare's helper, `worker/` | emails MAS when needed |
-| Is the autopilot itself alive? Did every question reach MAS? | every day | Cloudflare's helper, `worker/` | emails MAS when needed |
+| Sending the notifications | every minute it looks for one that is due | Cloudflare's helper, `worker/` | the helper answered on 24 December 2026 |
+| Map suggestions and reports, as one email | the 1st of the month, only if there are any | Cloudflare's helper, `worker/` | the helper answered on 24 December 2026 |
+| Deleting old questions | the 1st of the month | Cloudflare's helper, `worker/` | the helper answered on 24 December 2026 |
+| Is the autopilot alive? Did every question and notification go out? | every day | Cloudflare's helper, `worker/` | the helper answered on 24 December 2026 |
 <!-- AUTOPILOT TABLE END -->
 
 **A new job that repeats** is added to the autopilot in the same step
