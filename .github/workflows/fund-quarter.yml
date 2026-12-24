@@ -17,9 +17,6 @@ name: Fund returns
 on:
   schedule:
     - cron: "11 15 * * 0,3"     # 15:11 UTC = 20:41 in India, Sunday and Wednesday
-  push:                        # TEMPORARY: the first real run, from the branch
-    branches: [claude/admiring-gauss-f7913z]
-    paths: ['.github/workflows/fund-quarter.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.
@@ -49,4 +46,3 @@ jobs:
       - name: It worked
         if: steps.job.outputs.worked == 'true'
         run: echo "The job worked."
-# TEMPORARY: again 4

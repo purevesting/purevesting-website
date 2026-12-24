@@ -16,9 +16,6 @@ name: NSE's Shariah list
 on:
   schedule:
     - cron: "41 14 * * *"     # 14:41 UTC = 20:11 in India
-  push:                        # TEMPORARY: the first real run, from the branch
-    branches: [claude/admiring-gauss-f7913z]
-    paths: ['.github/workflows/nse-month.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

@@ -17,9 +17,6 @@ name: Facts that change
 on:
   schedule:
     - cron: "37 15 * * *"     # 15:37 UTC = 21:07 in India
-  push:                        # TEMPORARY: the first real run, from the branch
-    branches: [claude/admiring-gauss-f7913z]
-    paths: ['.github/workflows/watch-facts.yml']
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.

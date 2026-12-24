@@ -711,7 +711,10 @@ at when each job last really worked, and at how old the numbers on the site
 are: more than 7 days for the gold rate, 45 for NSE's list. GitHub also
 switches timers off when nothing is saved for 60 days; the watchman's own
 daily save prevents that. And if GitHub stops altogether, Cloudflare's helper
-sees that the gold rate is old and emails MAS (`worker/watch.js`).
+sees that the gold rate is old and emails MAS (`worker/watch.js`). The two
+watch each other: the watchman tells MAS when the helper does not answer, and
+the helper tells him when a planned notification did not go out. The helper's
+emails need the Resend key (TODO.md, item 46).
 
 **What counts as "normal"**
 
