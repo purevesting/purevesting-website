@@ -683,8 +683,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       MAS:** the buildings took too much of a phone's screen. They now stand
       small in one row there.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
-      — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live once MAS
-      says "go live". "What do you want to find?" has four buttons: EMI,
+      — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
+      24 Dec 2026. "What do you want to find?" has four buttons: EMI,
       Interest, Amount, Years. The other three boxes give the answer. The
       time can now be typed in months too. Numbers that can't be right get
       one short line that says why. The sums moved to `assets/calc/loan.js`,
