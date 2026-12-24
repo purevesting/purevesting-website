@@ -1,0 +1,16 @@
+# TEMPORARY (step 1.6): asks which official pages GitHub's computers can open. Deleted before go-live.
+name: Probe (temporary)
+on:
+  push:
+    branches: ["claude/admiring-gauss-f7913z"]
+    paths: ["scripts/probe_tmp.*", ".github/workflows/probe-tmp.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/probe_tmp.py
+      - run: which pdftotext node python3; python3 --version

@@ -6,3 +6,7 @@ node_modules/
 .dev.vars
 .dev.vars.*
 .wrangler/
+
+# Python's leftovers: made each time a script runs, never saved.
+__pycache__/
+*.pyc
