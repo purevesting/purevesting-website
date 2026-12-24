@@ -1,0 +1,922 @@
+{
+ "links": {
+  "http://tasis.in/faqquestion/14/15/0/65": {
+   "last_opened": "2026-12-24"
+  },
+  "https://academy.musaffa.com/zakat-on-gold-etfs-and-commodities/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://aliftaa.jo/research-fatwa-english/4448": {
+   "last_opened": "2026-12-24"
+  },
+  "https://archive.org/details/JuristicDecisionOnSomeContemporaryIssues_201510": {
+   "last_opened": "2026-12-24"
+  },
+  "https://arxiv.org/html/2512.22858v1": {
+   "last_opened": "2026-12-24"
+  },
+  "https://augmont.com/digital-gold": {
+   "last_opened": "2026-12-24"
+  },
+  "https://augmont.com/terms-conditions": {
+   "last_opened": "2026-12-24"
+  },
+  "https://business-standard.com/article/economy-policy/rbi-cautions-people-against-unincorporated-loan-providers-109081103059_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://cms.rbi.org.in": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://cooperatives.gov.in": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://crcs.gov.in/allsocietyreports": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://crcs.gov.in/state_registrar": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://cybercrime.gov.in": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://cybercrime.gov.in/": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://dar-alifta.org/en/fatwa/details/7739/paying-zakat-on-pieces-of-land-whose-price-is-paid-in-installments": {
+   "last_opened": "2026-12-24"
+  },
+  "https://darulifta-deoband.com/home/en/halal-haram/21143": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://darulifta-deoband.com/home/en/halal-haram/32798": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://darulifta-deoband.com/home/en/shares-investments/66062": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://daruliftabirmingham.co.uk/?p=27889": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://daruliftabirmingham.co.uk/?p=37257": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://daruliftabirmingham.co.uk/is-a-voluntary-provident-fund-vpf-allowed-in-the-shariah/": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://data.rbi.org.in/BOE/OpenDocument/opendoc/custom.jsp?sIDType=CUID&iDocID=ARfEgy.WNSVIvFfvSIVmBCw": {
+   "last_opened": "2026-12-24"
+  },
+  "https://dea.gov.in/budget-division/475": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://en.islamonweb.net/Alignment-of-Indias-Gold-Trading-Frameworks-with-AAOIFI-shariah-standards": {
+   "last_opened": "2026-12-24"
+  },
+  "https://feed-hyd.org/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://feed-hyd.org/contact/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://feed-hyd.org/permissions-html/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://feed-hyd.org/scholarship-project-html/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://financialservices.gov.in/national-pension-system": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://halaledge.beehiiv.com/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://halaledge.beehiiv.com/subscribe": {
+   "last_opened": "2026-12-24"
+  },
+  "https://helpinghandf.org/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hwfap.org/mutually-aided-cooperative-credit-society-ltd-maccs/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hwfap.org/seva-tolichowki/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hzct.in/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hzct.in/about-us/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hzct.in/contact-us/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hzct.in/other-schemes-projects/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://hzct.in/scholarship-program/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://ibjarates.com/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://ies.gov.in/arthapedia/concept/national-small-savings-fund": {
+   "last_opened": "2026-12-24"
+  },
+  "https://iifa-aifi.org/en/32294.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://iifa-aifi.org/en/32897.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://investor.sebi.gov.in/cautiontoinvestor.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://irdai.gov.in/en/list-of-life-insurers1": {
+   "last_opened": "2026-12-24"
+  },
+  "https://irdai.gov.in/list-of-general-insurers": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamiccreditcard.com/india.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamicportal.co.uk/deduction-of-full-house-bank-loan-or-what-is-due-in-the-next-12-months-for-zakat/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.info/en/answers/2795": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=109663": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=109690": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=110298": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=110680": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=110742": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=110805": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=120926": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=136976": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=137652": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=138112": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=138121": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=138132": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=156583": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=175831": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=178881": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=178962": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=18964": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=228671": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=24640": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=25602": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=27250": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=27769": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=44626": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=76411": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=78559": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=78561": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=78605": {
+   "last_opened": "2026-12-24"
+  },
+  "https://islamqa.org/?p=85558": {
+   "last_opened": "2026-12-24"
+  },
+  "https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-Shariah-BeES-Feb-2026.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://npstrust.org.in/msf-asset-allocation": {
+   "last_opened": "2026-12-24"
+  },
+  "https://nzf.org.uk/?p=8056": {
+   "last_opened": "2026-12-24"
+  },
+  "https://nzf.org.uk/knowledge/zakat-and-committee-money/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://nzf.org.uk/knowledge/zakat-on-rsus": {
+   "last_opened": "2026-12-24"
+  },
+  "https://nzf.org.uk/knowledge/zakat-on-shares/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://pib.gov.in/PressReleasePage.aspx?PRID=2290377": {
+   "last_opened": "2026-12-24"
+  },
+  "https://policies.google.com/privacy": {
+   "last_opened": "2026-12-24"
+  },
+  "https://portal.amfiindia.com/spages/NAVAll.txt": {
+   "last_opened": "2026-12-24"
+  },
+  "https://propakistani.pk/2026/07/09/pakistans-top-mufti-declares-crypto-trading-haram/amp/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://qcharity.org/en/global/zakat/fatwa/details?Sid=12216": {
+   "last_opened": "2026-12-24"
+  },
+  "https://rbi.org.in/Scripts/Complaints.aspx": {
+   "last_opened": "2026-12-24"
+  },
+  "https://rbi.org.in/scripts/FAQView.aspx?Id=109": {
+   "last_opened": "2026-12-24"
+  },
+  "https://resend.com/legal/privacy-policy": {
+   "last_opened": "2026-12-24"
+  },
+  "https://sachet.rbi.org.in": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://safabaitulmaal.org/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://safabaitulmaal.org/contact-us": {
+   "last_opened": null,
+   "now": "gone",
+   "told": true
+  },
+  "https://sahulat.org/category/seva-hyderabad": {
+   "last_opened": "2026-12-24"
+  },
+  "https://scroll.in/latest/857581/rbi-will-not-pursue-proposal-to-introduce-islamic-banking-in-india": {
+   "last_opened": "2026-12-24"
+  },
+  "https://seekersguidance.org/answers/halal-and-haram/is-it-permissible-to-invest-in-digital-gold/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://seekersguidance.org/answers/shafii-fiqh/do-rsus-require-purification/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://seekersguidance.org/answers/zakat-hanafi-answers/is-zakat-due-on-gold-alloys-and-mixed-karat-jewelry/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://seekersguidance.org/uncategorized/is-it-permissible-to-invest-in-digital-gold/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://shariahcap.in/": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://shariahsecurities.com/2025/04/08/shariah-compliant-mutual-funds-india/": {
+   "last_opened": null,
+   "now": "gone",
+   "told": true
+  },
+  "https://siportal.sebi.gov.in/intermediary/sebi-check": {
+   "last_opened": "2026-12-24"
+  },
+  "https://tasis.in/knowledgecentre/islamicfinance/topic/2/19/33": {
+   "last_opened": "2026-12-24"
+  },
+  "https://taxguru.in/corporate-law/pfrda-merges-scheme-a-larger-asset-classes-due-limited-corpus.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://topmate.io/purevesting/2462333": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://vikaspedia.in/social-welfare/financial-inclusion/swarnabharath": {
+   "last_opened": "2026-12-24"
+  },
+  "https://web3forms.com/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.acju.lk/etf/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.adityabirlacapital.com/abc-of-money/gst-on-digital-gold-gold-etfs": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.airtel.in/blog/?p=30302": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.airtel.in/blog/gold-loan/1-tola-to-gram/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ajmanbank.ae/site/files/136Zakat%20Calculation%20-%202025.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.amfiindia.com/aum-data/average-aum": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.amfiindia.com/net-asset-value/nav-download": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.amfiindia.com/ter-of-mf-schemes": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.beehiiv.com/privacy": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/article/economy-policy/rbi-says-won-t-pursue-proposal-to-introduce-islamic-banking-in-india-117111200134_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/article/pti-stories/islamic-banking-not-relevant-in-view-of-fin-inclusion-prg-mos-116120900777_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/article/pti-stories/sukanya-samriddhi-yojna-illegal-as-per-sharia-islamic-jurists-119033000391_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/economy/news/trillions-under-its-watch-epfo-begins-upskilling-officials-on-investments-126072001581_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/finance/personal-finance/pfrda-launches-new-retirement-income-scheme-and-drawdown-options-under-nps-126051501748_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.business-standard.com/industry/news/gst-rate-for-jewellery-unchanged-at-3-pc-but-industry-sees-indirect-gains-125090401225_1.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.businesstoday.in/personal-finance/investment/story/why-no-new-sovereign-gold-bonds-govt-breaks-silence-on-pause-amid-soaring-gold-prices-485991-2025-07-23": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.cloudflare.com/privacypolicy/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.dar-alifta.org/en/fatwa/details/7725/how-can-i-calculate-the-zakat-on-money-invested-in-the-stock-market": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.gold.org/download/file/18645/The-Shariah-Standard-on-Gold-English.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.google.com/maps/search/?api=1&query=FEED%2C+1-8-353+to+355%2C+near+Passport+Office%2C+lane+opposite+Begumpet+Police+Station%2C+Begumpet%2C+Secunderabad+500003%2C+Hyderabad%2C+Telangana": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.google.com/maps/search/?api=1&query=Helping+Hand+Foundation%2C+6-9-14%2F3%2F6%2F200%2FA%2C+opposite+Pillar+No.+270%2C+PVNR+Expressway%2C+Indira+Nagar+Colony%2C+Shivrampally%2C+Rajendranagar%2C+Hyderabad+500052%2C+Hyderabad%2C+Telangana": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.google.com/maps/search/?api=1&query=Hyderabad+Zakat+and+Charitable+Trust%2C+1-8-353+to+355%2C+near+Passport+Office%2C+lane+opposite+Begumpet+Police+Station%2C+Begumpet%2C+Secunderabad+500003%2C+Hyderabad%2C+Telangana": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.google.com/maps/search/?api=1&query=Safa+Baitul+Maal%2C+16-9-408%2FP%2F57%2C+Wahed+Nagar%2C+Old+Malakpet%2C+Hyderabad+500036%2C+Hyderabad%2C+Telangana": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.google.com/maps/search/?api=1&query=Seva+Thrift+and+Credit+Society%2C+9-4-29%2F10c%2C+MCH+Colony%2C+Tolichowki%2C+Hyderabad%2C+Hyderabad%2C+Telangana": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.halalwallet.in/home-financing": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210410122948.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210410123007.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210410123030.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210602061606.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210602061630.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.ifa-india.org/pdfs/pdf-20210602061931.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.iifl.com/blogs/gold-loan/how-many-grams-is-1-tola-of-gold": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.iifl.com/index.php/blogs/gold-loan/how-many-grams-is-1-tola-of-gold": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/verify-your-pan/verify-pan-UM": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.incometax.gov.in/iec/foportal/help/statutory-forms/popular-form/form10bd-10be": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.indiapost.gov.in/banking-services/savings": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.instagram.com/purevesting/": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.islamweb.net/en/fatwa/352687/ruling-on-money-from-indias-nps-retirement-pension": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.islamweb.net/en/fatwa/49483/how-to-give-zakah-on-ones-salary": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.islamweb.net/en/fatwa/85198/building-a-mosque-with-riba": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.islamweb.net/en/fatwa/99539/zakat-on-mortgaged-gold": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.islamweb.net/en/fatwa/print/352687": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.khalidzaheer.com/interest-on-provident-fund/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.kwsp.gov.my/en/member/account-centre/simpanan-shariah": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.legalauthority.in/amp/bare-act/multi-state-co-operative-societies-act-2002": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.mfapi.in/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.mmtcpamp.com/digital-gold": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.mmtcpamp.com/terms-and-conditions": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.muis.gov.sg/officeofthemufti/Fatwa/Zakat-On-Gold-Jewellery": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.muis.gov.sg/resources/khutbah-and-religious-advice/fatwa/zakat-on-gold-jewellery--english/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/Factsheet/Factsheet_Nifty500_Shariah.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/Factsheet/ind_nifty_500.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.niftyindices.com/indices/equity/thematic-indices/nifty500-shariah": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.npscra.proteantech.in/download/Enhancement%20of%20Investment%20Choice%20Options%20under%20NPS%20&%20UPS%20for%20Central%20Government%20Subscribers.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.npscra.proteantech.in/download/Master%20Circular%20on%20Investment%20Guidelines%20under%20NPS%20in%20NonGovernment%20Sector.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.npscra.proteantech.in/download/Standardised%20framework%20for%20classification%20and%20presentation%20of%20Schemes%20under%20the%20NPS%20-%20PFRDA.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.nsiindia.gov.in/writereaddata/SchemeRules/SukanyaSamriddhiAccountSchemeRule.pdf": {
+   "last_opened": null,
+   "now": "silent",
+   "told": false
+  },
+  "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2079852": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2080082": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206763&reg=3&lang=1": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=121457": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.quantumamc.com/equity-funds/quantum-ethical-fund": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/BS_NBFCList.aspx": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=37689": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=40925": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52595": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13157": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=109": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12939&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12942&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12957&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12968&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12981&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12987&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13002&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13013&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13028&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13039&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13053&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13063&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13078&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13108&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13124&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13140&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13156&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13666&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13667&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13668&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13669&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13670&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13671&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13672&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13673&Mode=0": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3407": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=32908": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=50846": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=56909": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=60403": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62677": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/banklinks.aspx": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.safegold.com/faq": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.safegold.com/terms-and-conditions": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.sakshipost.com/telangana/2018/11/12/muslim-trust-in-hyderabad-takes-charity-to-a-new-level": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.sciedupress.com/journal/index.php/jms/article/view/19678": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.sebi.gov.in/media-and-notifications/press-releases/feb-2024/sebi-cautions-public-against-dealing-with-unregistered-entities_81395.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2025/caution-to-public-regarding-dealing-in-digital-gold-_97676.html": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1759322811695.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-dj-islamic-market-indices.pdf": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-shariah-indices.pdf": {
+   "last_opened": null,
+   "now": "robots",
+   "told": false
+  },
+  "https://www.tasis.in/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.thehansindia.com/posts/index/telangana/2017-07-18/concept-of-islamic-financing-makes-its-mark-in-telangana/313032": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.wealthcompanyamc.in/our-funds/fund/the-wealth-company-ethical-fund/153895/": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/@purevesting": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA?sub_confirmation=1": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/shorts/Nm3-cBL3fys": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/shorts/dk3aXayWY9Y": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/shorts/fFQd_-wK3wQ": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/shorts/fNwefBr3kcA": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/shorts/pwPK3-5w0fo": {
+   "last_opened": "2026-12-24"
+  },
+  "https://www.youtube.com/watch?v=slddWZuMqew": {
+   "last_opened": "2026-12-24"
+  }
+ },
+ "looked_on": "2026-12-24",
+ "quotes": {
+  "corrections/index.html | is not a shariah compliant scheme": {
+   "link": "https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-Shariah-BeES-Feb-2026.pdf",
+   "missed": 0
+  },
+  "instruments/digital-gold/index.html | in case of sale of gold for gold, or silver or currencies, the two counter-values must be delivered during the contracting session, physically or constructively": {
+   "link": "https://www.gold.org/download/file/18645/The-Shariah-Standard-on-Gold-English.pdf",
+   "missed": 0
+  },
+  "instruments/digital-gold/index.html | ingots stored in a warehouse and not distinguishable by serial numbers are considered unallocated and are thus subject to the shari'ah rulings for joint ownership": {
+   "link": "https://www.gold.org/download/file/18645/The-Shariah-Standard-on-Gold-English.pdf",
+   "missed": 0
+  },
+  "instruments/digital-gold/index.html | involve fixed interest payments and cash settlement, rendering them non-compliant with sharīʿah principles": {
+   "link": "https://en.islamonweb.net/Alignment-of-Indias-Gold-Trading-Frameworks-with-AAOIFI-shariah-standards",
+   "missed": 0
+  },
+  "instruments/sukanya-samriddhi/index.html | investment in sukanya samridhi yojana is shariah non-compliant": {
+   "link": "http://tasis.in/faqquestion/14/15/0/65",
+   "missed": 0
+  },
+  "instruments/sukanya-samriddhi/index.html | sukanya samridhi yojna is halal or haram and why?": {
+   "link": "http://tasis.in/faqquestion/14/15/0/65",
+   "missed": 0
+  },
+  "interest-to-give-away/index.html | it is more appropriate to spend this money in other public interests such as: constructing bridges, roads, public toilets": {
+   "link": "https://www.islamweb.net/en/fatwa/85198/building-a-mosque-with-riba",
+   "missed": 0
+  },
+  "interest-to-give-away/index.html | such interest money can only be given to those poor people who are eligible to receive zakaat. it is necessary that the recipients are granted ownership and possession of the wealth": {
+   "link": "https://islamqa.org/?p=76411",
+   "missed": 0
+  },
+  "interest-to-give-away/index.html | the ruling pertaining to interest money is that it should be given in charity to the poor and needy ones without the intention of reward. it is not lawful to derive personal benefit from it": {
+   "link": "https://islamqa.org/?p=110298",
+   "missed": 0
+  },
+  "is-it-registered/index.html | a website from which the members of public would be able to obtain information regarding entities that are allowed to accept deposits, lodge complaints": {
+   "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=37689",
+   "missed": 0
+  },
+  "is-it-registered/index.html | cheating the public by charging processing fees upfront and disappearing thereafter": {
+   "link": "https://business-standard.com/article/economy-policy/rbi-cautions-people-against-unincorporated-loan-providers-109081103059_1.html",
+   "missed": 0
+  },
+  "is-it-registered/index.html | most ponzi schemes involve unlicensed individuals or unregistered firms": {
+   "link": "https://investor.sebi.gov.in/cautiontoinvestor.html",
+   "missed": 0
+  },
+  "is-it-registered/index.html | to stop siphoning off funds by the fraudsters": {
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290377",
+   "missed": 0
+  },
+  "map/place/seva-credit-society-hyderabad/index.html | a nominal service charges will be collected": {
+   "link": "https://hwfap.org/mutually-aided-cooperative-credit-society-ltd-maccs/",
+   "missed": 0
+  },
+  "map/place/seva-credit-society-hyderabad/index.html | adheres to islamic doctrine, which prohibits both paying and taking of interest over transactions": {
+   "link": "https://www.thehansindia.com/posts/index/telangana/2017-07-18/concept-of-islamic-financing-makes-its-mark-in-telangana/313032",
+   "missed": 0
+  },
+  "map/place/seva-credit-society-hyderabad/index.html | no interest as such shall be levied on such loans and advances to members": {
+   "link": "https://hwfap.org/mutually-aided-cooperative-credit-society-ltd-maccs/",
+   "missed": 0
+  },
+  "methodology/index.html | for full compliance with shariah law, investors are required to purge the pro rata portion of interest income accrued on their holding of shares in a company": {
+   "link": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "missed": 0
+  },
+  "methodology/index.html | interest-bearing debt and interest-bearing deposits must each not exceed 30% of the firm's market capitalisation, and income from non-permissible activities must remain below 5% of total income": {
+   "link": "https://arxiv.org/html/2512.22858v1",
+   "missed": 0
+  },
+  "methodology/index.html | where vulgarity, promiscuity is a part and parcel of the business": {
+   "link": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "missed": 0
+  },
+  "purification-calculator/index.html | methodology of purging interest income": {
+   "link": "https://tasis.in/knowledgecentre/islamicfinance/topic/2/19/33",
+   "missed": 0
+  },
+  "purification-calculator/index.html | the pro rata portion of interest income accrued on their holding of shares": {
+   "link": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "missed": 0
+  },
+  "purification-calculator/index.html | there appears to be a tenuous justification for laying the responsibility of purging the interest for the entire year solely and entirely on the person who is found to be holding the shares at the time of closing of the financial year": {
+   "link": "https://tasis.in/knowledgecentre/islamicfinance/topic/2/19/33",
+   "missed": 0
+  },
+  "save/how-a-cooperative-works/index.html | is not available for deposits placed with these entities": {
+   "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=40925",
+   "missed": 0
+  },
+  "zakat/gold/index.html | if your sister pays the zakah as precaution then surely she shall get reward": {
+   "link": "https://islamqa.org/?p=109663",
+   "missed": 0
+  },
+  "zakat/gold/index.html | in case no cash or silver is available except gold then if it is equal to nisab then zakah would be wajib and in that case the nisab of gold should be taken into consideration": {
+   "link": "https://islamqa.org/?p=110742",
+   "missed": 0
+  },
+  "zakat/gold/index.html | the rationale supporting the validity of purchasing shares in shari'a-compliant etfs and mutual funds applies here as well, as there is fundamentally no difference between the two": {
+   "link": "https://seekersguidance.org/answers/halal-and-haram/is-it-permissible-to-invest-in-digital-gold/",
+   "missed": 0
+  },
+  "zakat/gold/index.html | yes, you would have to pay zakat on such gold": {
+   "link": "https://islamqa.org/?p=85558",
+   "missed": 0
+  },
+  "zakat/gold/index.html | zakat is obligatory on gold items in which gold constitutes more than 50% of the total composition. if the proportion of gold is less than half, zakat is not obligatory": {
+   "link": "https://seekersguidance.org/answers/zakat-hanafi-answers/is-zakat-due-on-gold-alloys-and-mixed-karat-jewelry/",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | if it is deposited in a special account in the name of the employee or worker so that he can decide the types of investment to which the amount is to be channelled, he should add these funds to his zakāh-liable assets and pay zakāh on it": {
+   "link": "https://iifa-aifi.org/en/32897.html",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | in case the accumulated amount thus voluntarily contributed reaches the level of nisaab, then zakāt will become obligatory every year on that amount": {
+   "link": "https://www.ifa-india.org/pdfs/pdf-20210602061630.pdf",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | one option to pay its zakah is that you pay its zakah every year from your money and the second option is that when you get the amount then pay the zakah of all the years": {
+   "link": "https://islamqa.org/?p=110742",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | zakah shall be wajib on the capital amount of fixed deposit as per the condition of zakah not on its interest amount. it shall be necessary to give the interest money in charity": {
+   "link": "https://islamqa.org/?p=110680",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | zakāt will not be due on the provident fund unless it is finally received by the employee": {
+   "link": "https://www.ifa-india.org/pdfs/pdf-20210602061630.pdf",
+   "missed": 0
+  },
+  "zakat/pf-ppf-nps/index.html | zakāt will not be due on the provident fund unless it is finally received by the employee. if it amounts to the nisaab, zakāt will be due on it after one year of its receipt by the employee": {
+   "link": "https://www.ifa-india.org/pdfs/pdf-20210602061630.pdf",
+   "missed": 0
+  },
+  "zakat/shares-mutual-funds/index.html | if you bought shares with the sole intention to sell, zakat is payable at the current market value": {
+   "link": "https://nzf.org.uk/knowledge/zakat-on-shares/",
+   "missed": 0
+  },
+  "zakat/shares-mutual-funds/index.html | until the shares vest, they remain a promise, and no zakat is due. once the rsus vest and the shares are transferred to the employee, zakat becomes applicable": {
+   "link": "https://nzf.org.uk/knowledge/zakat-on-rsus",
+   "missed": 0
+  },
+  "zakat/shares-mutual-funds/index.html | you should know the amount of share and profit on the date on which zakah becomes wajib on you and then pay the zakah": {
+   "link": "https://islamqa.org/?p=109690",
+   "missed": 0
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
 "madeBy": "scripts/build_site.py (the page maker). Change a page's pv-answer block or a file in data/, then run it. Never edit this file.",
-"asOf": "2026-10-30",
+"asOf": "2026-11-30",
 "pages": [
 {"url":"/about/","q":"What is Purevesting?","a":"Halal finance for India","sign":"none","room":"help","words":["about","about us","who runs this","kaun hai","founder","mas"]},
 {"url":"/app/","q":"How do I install the app?","a":"Free, no app store","sign":"none","room":"help","words":["app","install","download","add to home screen","pwa","apk","notifications","notification","alerts"]},
@@ -201,7 +201,6 @@
 ["DOMS Industries","DOMS",1],
 ["Dr. Lal Path Labs","LALPATHLAB",0],
 ["Dr. Reddy's Laboratories","DRREDDY",1],
-["Dummy HEG","DUMMYHEG",1],
 ["E.I.D. Parry (India)","EIDPARRY",0],
 ["eClerx Services","ECLERX",1],
 ["Eicher Motors","EICHERMOT",0],
@@ -258,6 +257,7 @@
 ["HDFC Bank","HDFCBANK",0],
 ["HDFC Life Insurance Company","HDFCLIFE",0],
 ["HEG Advanced Materials","HEGAM",1],
+["HEG","HEGRAPHITE",1],
 ["Hero MotoCorp","HEROMOTOCO",1],
 ["Hexaware Technologies","HEXT",1],
 ["HFCL","HFCL",1],
