@@ -29,6 +29,12 @@
    ========================================================================== */
 
 window.PV_VIDEOS = `
+https://youtu.be/6R83U_BV1gc | Stock Market Halal or Haram? Investing, Intraday, F&O | invest
+https://www.youtube.com/shorts/wqVoBGKqaUA | Zerodha Free Me Service Deta Hai, Fir Kamata Kaise Hai? Halal Angle | invest
+https://youtu.be/NG-s6Pq06G4 | SIP in Halal Mutual Fund's: Beginners Guide | invest
+https://youtu.be/sU3Fn0Trc_M | Gold Kharidne Ke 8 Ways, Ranked: Halal Se HARAM | save
+https://www.youtube.com/shorts/aMlZihIPPtQ | Muslim Students: Your Halal Investing Guide for life | invest
+https://www.youtube.com/shorts/uCr86FTT1M0 | Post Office Schemes Halal or Haram? | save
 https://www.youtube.com/shorts/CtHuvaZdYRs | Pakistan khatam ho gya lekin interest khatam nhi ho paya! | riba
 https://www.youtube.com/shorts/PUUAGU96JsQ | Banking Islam ne di, FD me paisa kyun? | save
 https://www.youtube.com/shorts/Xf6cC5_eb9s | Halal investing me returns kam milte hai? Nifty Shariah vs Nifty 50 | invest
