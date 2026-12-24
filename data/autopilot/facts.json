@@ -1,0 +1,98 @@
+{
+ "EPF rate": {
+  "opened": "2026-12-24",
+  "value": [
+   "2025-26",
+   8.25
+  ]
+ },
+ "NSE's rule book": {
+  "opened": "2026-12-24",
+  "told": {
+   "fingerprint": "9bd09565093faf6e",
+   "limits": [
+    "25",
+    "2.5",
+    "90"
+   ]
+  },
+  "value": {
+   "fingerprint": "9bd09565093faf6e",
+   "limits": [
+    "25",
+    "2.5",
+    "90"
+   ]
+  }
+ },
+ "RBI's rules": {
+  "opened": "2026-12-24",
+  "seen": [],
+  "value": {}
+ },
+ "bank rates": {
+  "opened": "2026-12-24",
+  "told": {
+   "repo": 6.0,
+   "sbi_one_year": 6.5
+  },
+  "value": {
+   "repo": 6.0,
+   "sbi_one_year": 6.5
+  }
+ },
+ "dates": {
+  "told": []
+ },
+ "new halal products": {
+  "opened": "2026-12-24",
+  "told": {
+   "halal-credit-card": [
+    "still none"
+   ],
+   "halal-home-loan": [
+    "still none"
+   ],
+   "islamic-bank": [],
+   "shariah-debt-fund": [
+    "Nippon India Etf Nifty 50 Shariah Bees",
+    "Quantum Ethical Fund",
+    "Tata Ethical Fund",
+    "Taurus Ethical Fund",
+    "The Wealth Company Ethical Fund",
+    "Uti Nifty500 Shariah Index Fund"
+   ],
+   "shariah-pension": [],
+   "takaful": []
+  },
+  "value": {
+   "halal-credit-card": [
+    "still none"
+   ],
+   "halal-home-loan": [
+    "still none"
+   ],
+   "islamic-bank": [],
+   "shariah-debt-fund": [
+    "Nippon India Etf Nifty 50 Shariah Bees",
+    "Quantum Ethical Fund",
+    "Tata Ethical Fund",
+    "Taurus Ethical Fund",
+    "The Wealth Company Ethical Fund",
+    "Uti Nifty500 Shariah Index Fund"
+   ],
+   "shariah-pension": [],
+   "takaful": []
+  }
+ },
+ "savings rates": {
+  "opened": "2026-12-24",
+  "value": {
+   "nsc": 7.7,
+   "ppf": 7.1,
+   "recurring_deposit": 6.7,
+   "savings_account": 4.0,
+   "sukanya": 8.2
+  }
+ }
+}
