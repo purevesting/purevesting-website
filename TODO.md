@@ -664,8 +664,9 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       stays hidden (section 0a). `data/places.csv` has four new columns, the
       short lines on the cards. README.md, "The look of the map". Left out of
       the design on purpose: the cream page (DESIGN.md: white), "Not checked
-      yet" and "Check a place yourself" (CLAUDE.md, rule 10). What is left
-      for MAS: section 0, item 49.
+      yet" and "Check a place yourself" (CLAUDE.md, rule 10). **Same day,
+      MAS:** the buildings took too much of a phone's screen. They now stand
+      small in one row there. What is left for MAS: section 0, item 49.
 
 ---
 

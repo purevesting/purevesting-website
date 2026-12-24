@@ -1308,6 +1308,8 @@ MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
 - **The four buildings** are the four needs. The one that is on has gold
   windows and a dark plate. Each plate shows how many places the city has.
   When there are none it shows no number: **the site never says "0 places"**.
+  On a phone they stand small in one row, so the places show on the first
+  screen (MAS, 24 Dec 2026).
 - **The cards**: two letters, the name, the area, one short line for the
   need that is on, one green button and a call button. After 12 cards comes
   "Show all 55 places".
