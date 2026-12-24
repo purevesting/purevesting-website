@@ -366,3 +366,17 @@ test('sentences the house rules do not allow are cut, and a cooperative is never
   assert.equal(service.who_can_join, 'Any member.');
   assert.equal(service.papers_needed, 'Bank cheque and photo');
 });
+
+test('the fee and the steps are written for a visitor', () => {
+  // (A trust keeps its steps beside each service; a cooperative says them once, at the top.)
+  const service = (change) => {
+    const folders = makeFolders([organisation('kerala-good', { org: { type: 'trust' }, service: change })]);
+    assert.equal(importPlaces(folders).status, 0);
+    return lines(folders, 'place-services.csv')[0];
+  };
+  assert.equal(service({ fee: 'not published (it is a gift, not a loan)' }).fee, 'Not published, ask them.');
+  assert.equal(service({ fee: 'They say interest-free. WARNING: after one year there is interest.' }).fee,
+    'They say interest-free. After one year there is interest.');
+  assert.equal(service({ how_to_join: 'OPEN until 15 January 2027. Apply online.' }).how_to_join, 'OPEN until 15 January 2027. Apply online.');
+  assert.equal(service({ how_to_join: 'Visit the office. Fill in the form.' }).how_to_join, '1) Visit the office.|2) Fill in the form.');
+});

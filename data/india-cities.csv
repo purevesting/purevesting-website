@@ -276,6 +276,7 @@ Amli,Dadra and Nagar Haveli and Daman and Diu,,20.283,73.017
 Dabhel,Dadra and Nagar Haveli and Daman and Diu,,20.41,72.883
 Daman,Dadra and Nagar Haveli and Daman and Diu,,20.414,72.832
 Silvassa,Dadra and Nagar Haveli and Daman and Diu,,20.274,72.997
+Diu,Dadra and Nagar Haveli and Daman and Diu,,20.714,70.982
 Aya Nagar,Delhi,,28.472,77.133
 Babarpur,Delhi,,28.687,77.286
 Baprola,Delhi,,28.641,77.014
@@ -442,6 +443,8 @@ Narnaul,Haryana,,28.044,76.108
 Narwana,Haryana,,29.599,76.119
 Palwal,Haryana,,28.145,77.325
 Panchkula,Haryana,,30.695,76.85
+Nuh,Haryana,,28.103,77.001
+Chandigarh,Haryana,,30.736,76.788
 Panipat,Haryana,,29.387,76.968
 Panipat Taraf Ansar,Haryana,,29.412,76.955
 Panipat Taraf Makhdum Zadgan,Haryana,,29.416,76.988
@@ -754,6 +757,7 @@ Vilappil,Kerala,,8.522,77.04
 Vilavoorkkal,Kerala,,8.481,77.022
 Villiappally,Kerala,,11.625,75.629
 Leh,Ladakh,,34.165,77.584
+Kavaratti,Lakshadweep,,10.567,72.642
 Agar,Madhya Pradesh,,23.712,76.016
 Ambah,Madhya Pradesh,,26.704,78.227
 Amla,Madhya Pradesh,,21.925,78.128
@@ -1134,6 +1138,7 @@ Mansa,Punjab,,29.988,75.402
 Maur,Punjab,,30.083,75.25
 Moga,Punjab,,30.814,75.169
 Mohali,Punjab,,30.68,76.722
+Chandigarh,Punjab,,30.736,76.788
 Muktsar,Punjab,,30.474,74.517
 Nabha,Punjab,,30.376,76.153
 Nakodar,Punjab,,31.126,75.475

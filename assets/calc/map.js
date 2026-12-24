@@ -35,6 +35,7 @@ var HalalMap = (function () {
     banaras: 'varanasi',
     gurgaon: 'gurugram',
     vizag: 'visakhapatnam',
+    pondicherry: 'puducherry',
     aurangabad: 'chhatrapati sambhajinagar',
     tiruchirappalli: 'trichy',
     ernakulam: 'kochi',

@@ -83,7 +83,7 @@ NO_PDF_SOURCES = ("gujarat-al-ameen-lokhit-trust",)     # its Sources part has n
 
 # These may be published, but MAS decides first if they belong on the map. They
 # are not copied until the name is taken out here (he says yes).
-WAITS_FOR_MAS = ("jharkhand-state-livelihood-promotion-society",)
+WAITS_FOR_MAS = ("jharkhand-state-livelihood-promotion-society", "goa-education-development-corporation")
 
 # What a service is called in the database -> which of the map's needs it is.
 NEED_OF_SERVICE = {
@@ -103,7 +103,11 @@ KIND_OF_TYPE = [
 # rule 10: no lists of what we did not find).
 RESEARCHER_TALK = re.compile(
     r"\bwe (read|found|could|did not|have not)\b|\bnot clear\b|\bcould not be read\b|\bconfirm\b|\bsee notes\b"
-    r"|^No Shariah (board is named|or halal claim|claim)\b|^No outside check is named\b|\bno Shariah claim on\b", re.I)
+    r"|^No Shariah (board is named|or halal claim|claim)\b|^No outside check is named\b|\bno Shariah claim on\b"
+    r"|\b(was|were) not found\b", re.I)
+# "OPEN until 15 January." is good to know, but it is not a step, so a text
+# with it gets no numbers.
+NOT_A_STEP = re.compile(r"^(NOT )?OPEN\b")
 # One city, one page: the name the map uses for a city that has two.
 CITY_TODAY = {"Bangalore": "Bengaluru", "Bombay": "Mumbai", "Calcutta": "Kolkata", "Madras": "Chennai", "Calicut": "Kozhikode",
               "Cochin": "Kochi", "Trivandrum": "Thiruvananthapuram", "Mysore": "Mysuru", "Mangalore": "Mangaluru",
@@ -197,7 +201,8 @@ def clean(text, organisation, investing=False):
             left_out_words.append((organisation["name"], sentence))
         else:
             kept.append(sentence)
-    return re.sub(r"^WARNING: (\w)", lambda first: first.group(1).upper(), " ".join(kept))
+    # The researcher's label in front of a sentence goes, the sentence stays.
+    return re.sub(r"(^|(?<=\. ))(?:WARNING|Does not match): (\w)", lambda first: first.group(2).upper(), " ".join(kept))
 
 
 def steps(text):
@@ -206,6 +211,8 @@ def steps(text):
     parts = [part.strip() for part in re.split(r"(?:^|\s)\d\)\s", text) if part.strip()]
     if len(parts) < 2:
         parts = sentences(text)
+        if any(NOT_A_STEP.search(part) for part in parts):
+            return text
     return parts[0] if len(parts) == 1 else "|".join(f"{number}) {part}" for number, part in enumerate(parts, start=1))
 
 
@@ -366,7 +373,7 @@ def lines_of(organisation, services, branches, sources):
             "who_can_join": text("who_can_use"),
             "where": "" if is_all_india(service) else text("area"),
             "smallest_amount": "" if same else text("smallest_amount"), "largest_amount": text("largest_amount"),
-            "fee": NOT_PUBLISHED if fee.lower().rstrip(".") == "not published" else fee,
+            "fee": NOT_PUBLISHED if fee.lower().startswith("not published") else fee,
             "papers_needed": text("papers_needed"), "how_to_join": steps(text("how_to_join")) if text("how_to_join") else "",
             "link": service["link"] if service["link"].startswith("http") else "",
         })
@@ -398,7 +405,7 @@ def lines_of(organisation, services, branches, sources):
     # closed, those words speak of something that is not on the page.
     # "No Shariah claim" means there is no Shariah check to show: the other
     # sentences speak of something else, so the box stays empty.
-    no_claim = re.search(r"\bno Shariah (or halal )?claim\b|\bdo not say (halal|Shariah)\b", organisation["shariah_side"], re.I)
+    no_claim = re.search(r"\bno Shariah (or halal )?claim\b|\bdo not say (halal|Shariah)\b|\bno statement about Shariah\b", organisation["shariah_side"], re.I)
     if not no_claim and (organisation["money_service_left_out"] is False or set(needs) & {"save", "borrow", "invest"}):
         place["shariah_check_as_they_say"] = clean(organisation["shariah_side"], organisation)
     for key in needs:

@@ -472,7 +472,7 @@ purevesting.com/ask/.
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
 | `data/places.csv` | **The places on the halal map — the one file to edit for the map** (step 3.1). One line for each place. See "The halal map". |
 | `data/place-services.csv` | What each researched place offers, one line each (step 3.5). Written by the import; never edit it. |
-| `data/india-cities.csv` | About 1,800 towns of India and where they are, for the map's location and its city box (24 Dec 2026). From GeoNames (CC BY 4.0), each compared with Wikidata. |
+| `data/india-cities.csv` | About 1,800 towns of India and where they are, for the map's location and its city box (24 Dec 2026). From GeoNames (CC BY 4.0), each compared with Wikidata (not yet Nuh, Diu and Kavaratti: Wikidata did not answer that day). |
 | `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "The missing list". |
 | `assets/data/map-cities.json` | The list of cities for the "Your city" box on the map (step 3.6). **Made by the page maker; never edit it.** |
 | `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
@@ -1415,6 +1415,8 @@ asked for none (24 Dec 2026).
 - **Closed forms:** a scheme that takes nobody now is not copied. The script
   looks for "CLOSED" in the service's name, steps and note, and in the
   organisation's note when it offers only one thing.
+- **Written for a visitor:** every fee that begins "not published" becomes "Not
+  published, ask them." A text with "OPEN until" a date gets no step numbers.
 - **"No Shariah claim"** in the research means the page shows no Shariah box.
 - **It never copies** the private contacts (it cannot even open that file),
   notes, trouble findings or low-confidence entries. This repo is public.
