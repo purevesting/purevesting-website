@@ -2410,7 +2410,11 @@ decision only he can make.
          Rajasthan 2, Assam 1), on branch claude/vibrant-newton-hpbp68. Say
          "go live". One loan scheme in Jharkhand waits for a yes or no from
          MAS (`WAITS_FOR_MAS` in the script); the question is in Notion.
-      5. More states ready in the database? Paste the same prompt again (no
+      5. **The map finds your city (24 Dec 2026).** MAS saw that /map/ showed a
+         city by itself. Now it asks the phone for its location, and the city
+         box knows about 1,800 towns. Same branch; the same "go live" covers
+         it. Test it once on your own phone after that.
+      6. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala
          scholarships on the pages are 31 December, 5, 14 and 15 January.
 

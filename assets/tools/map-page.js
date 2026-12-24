@@ -3,12 +3,14 @@
    Save at:  /assets/tools/map-page.js
    Shows on: /map/ and every city page, like /map/telangana/hyderabad/.
 
-   What it does, in five lines:
+   What it does, in five parts:
      1. A tap on a building (Save, Borrow, Get help, Give) shows the cards
         that fit. The stylesheet does the showing (site.css, section 47,
         part 1); this file moves the cards softly to their new spot.
-     2. "Your city" shows matching cities while you type. The list of cities
-        is /assets/data/map-cities.json, fetched when the box is tapped.
+     2. /map/ asks the phone where it is, and opens the city there. It never
+        picks a city by itself (MAS, 24 Dec 2026). "Your city" shows matching
+        cities while you type. The list of cities, with where each one is, is
+        /assets/data/map-cities.json.
      3. Choosing a city fetches that city's own page, and takes its cards. So
         each place is written on one page only, and /map/ stays small.
      4. The address keeps the city and the building, so "back" from a place
@@ -17,7 +19,8 @@
         /map/ shows the cities as links.
 
    The small sums (which cities match, the words of the heading) are in
-   /assets/calc/map.js. Nothing typed here leaves the phone.
+   /assets/calc/map.js. Nothing typed here leaves the phone, and nor does the
+   phone's location: the nearest city is worked out here, on the phone.
    ========================================================================== */
 
 (function () {
@@ -40,7 +43,12 @@
   var CARDS_AT_FIRST = 12;                      // more than this wait behind one button
   var CITIES_FILE = '/assets/data/map-cities.json';
 
-  var city = cards.dataset.city;                // the city on the screen
+  var locate = main.querySelector('[data-near-locate]');            // "Use my location", on /map/ only
+  var locateWords = main.querySelector('[data-near-locate-words]');
+  var nearestLink = main.querySelector('[data-near-nearest]');
+
+  var city = cards.dataset.city;                // the city on the screen; empty: none chosen yet
+  var nearest = null;                           // { city, km }: for a town with nothing, the nearest city that has places
   var cityUrl = '';                             // its page; empty while it is not known
   var need = main.dataset.need;                 // the building that is on
   var tapped = false;                           // true once the visitor has chosen a building
@@ -73,7 +81,14 @@
     });
 
     // "See what works all over India, or suggest a place" shows for a building with nothing.
-    empty.dataset.for = HalalMap.NEEDS.filter(function (key) { return !counts[key]; }).join(' ');
+    // Before a city is chosen there is nothing to say yet.
+    empty.dataset.for = city ? HalalMap.NEEDS.filter(function (key) { return !counts[key]; }).join(' ') : '';
+    main.toggleAttribute('data-near-start', !city);
+    nearestLink.hidden = !nearest || everyCard.length > 0;
+    if (nearest) {
+      nearestLink.href = nearest.city.url;
+      nearestLink.textContent = 'See ' + nearest.city.name + ', about ' + HalalMap.kmInWords(nearest.km);
+    }
 
     // The first 12 cards, and one button for the others.
     var fitting = everyCard.filter(fits);
@@ -188,9 +203,11 @@
   }
 
   // Puts a city's cards on the page. url is empty for a city we do not have.
-  function putCity(name, url, newCards, wantedNeed) {
+  function putCity(name, url, newCards, wantedNeed, nearestCity) {
     moveSoftly(function () {
       city = name;
+      nearest = nearestCity || null;
+      if (locate) locate.hidden = true;
       cityUrl = url;
       showAll = false;
       cards.textContent = '';
@@ -232,6 +249,8 @@
 
   // A city from the list: open it, and remember it in the address.
   function chooseCity(chosen) {
+    if (chosen.here) { closeList(); box.blur(); askWhere(true); return; }
+    if (!chosen.url) { noSuchCity(chosen.name, chosen); return; }
     closeList();
     box.value = chosen.name;
     box.blur();
@@ -243,15 +262,22 @@
     });
   }
 
-  // A city we do not have: say so, and offer what works from any city.
-  function noSuchCity(typed) {
+  // A city we do not have: say so, and offer the nearest city that has places
+  // (spot: where the town is, if we know) and what works from any city.
+  // quiet: the page found it by itself, so it does not scroll.
+  function noSuchCity(typed, spot, quiet) {
     closeList();
     box.blur();
     newest += 1;
-    putCity(typed, '', []);
+    putCity(typed, '', [], '', spot && HalalMap.nearestTo(spot, cities.filter(function (one) { return one.places; })));
     keepInAddress();
-    bringIntoView();
+    if (!quiet) bringIntoView();
   }
+
+  nearestLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    chooseCity(nearest.city);
+  });
 
 
   /* 5. THE CITY BOX ======================================================== */
@@ -266,7 +292,14 @@
       if (!response.ok) throw new Error('no list');
       return response.json();
     }).then(function (file) {
-      cities = file.cities.map(function (one) { return { name: one[0], state: one[1], url: one[2], places: one[3] }; });
+      cities = file.cities.map(function (one) {
+        return { name: one[0], state: one[1], url: one[2], places: one[3], lat: one[4], lon: one[5] };
+      });
+      Object.keys(file.towns || {}).forEach(function (state) {
+        file.towns[state].forEach(function (one) {
+          cities.push({ name: one[0], state: state, url: '', places: 0, lat: one[1], lon: one[2], otherName: one[3] });
+        });
+      });
     });
     asking.catch(function () { asking = null; });
     return asking;
@@ -307,13 +340,14 @@
     status.textContent = list.textContent;
   }
 
-  // The drop-down: the cities that match; before anything is typed, the
-  // cities with the most places.
+  // The drop-down: the cities that match; before anything is typed, "Use my
+  // location" and the cities with the most places.
   function showMatches() {
     if (!cities) return;
     var typed = box.value.trim();
     var untouched = !typed || typed === city;
     matches = untouched ? HalalMap.biggestCities(cities, 6) : HalalMap.findCities(cities, typed, 6);
+    if (untouched && navigator.geolocation) matches.unshift({ name: 'Use my location', state: '', here: true });
     active = -1;
     box.removeAttribute('aria-activedescendant');
     if (!matches.length) { showNothingHere(); return; }
@@ -328,14 +362,16 @@
       var name = document.createElement('b');
       name.textContent = found.name;
       var state = document.createElement('span');
-      state.textContent = found.state;
+      state.textContent = found.state + (found.places ? ', ' + HalalMap.placesInWords(found.places) : '');
       row.appendChild(name);
       row.appendChild(state);
       list.appendChild(row);
     });
     list.hidden = false;
     box.setAttribute('aria-expanded', 'true');
-    if (!untouched && matches.length < 3) matches.forEach(function (found) { fetchCity(found.url).catch(function () {}); });
+    if (!untouched && matches.length < 3) {
+      matches.filter(function (found) { return found.url; }).forEach(function (found) { fetchCity(found.url).catch(function () {}); });
+    }
   }
 
   function openList() {
@@ -387,6 +423,11 @@
     }, function () { showNote('The list of cities did not open. Please try again.'); });
   });
 
+  // A tap anywhere else closes the list too, when the box itself is not open.
+  document.addEventListener('click', function (event) {
+    if (!list.hidden && !form.contains(event.target)) closeList();
+  });
+
   // Leaving the box closes the list and puts the city's name back.
   box.addEventListener('blur', function () {
     setTimeout(function () {
@@ -408,7 +449,55 @@
   });
 
 
-  /* 7. START: open what the address names ================================== */
+  /* 7. WHERE ARE YOU? ======================================================
+     The phone asks its owner; we only get an answer after a "yes". Without
+     one, no city is opened: the visitor types it. */
+
+  function sayWhere(words) {
+    if (!locate) { showNote(words); return; }
+    locateWords.textContent = words;
+    locateWords.hidden = false;
+    if (city) showNote(words); else status.textContent = words;
+  }
+
+  // byTap: the visitor tapped "Use my location" (else the page has just opened).
+  function askWhere(byTap) {
+    var button = locate && locate.querySelector('button');
+    var mine = newest += 1;           // a city chosen meanwhile wins
+    function busy(on) {
+      if (!button) return;
+      button.disabled = on;
+      button.textContent = on ? 'Finding your city…' : 'Use my location';
+    }
+    if (!navigator.geolocation) { sayWhere('This phone does not share its location here. Type your city above.'); return; }
+    busy(true);
+    if (locateWords) locateWords.hidden = true;
+    var list = fetchCities();
+    navigator.geolocation.getCurrentPosition(function (position) {
+      list.then(function () {
+        busy(false);
+        if (mine !== newest || (!byTap && document.activeElement === box)) return;   // they chose, or are typing
+        var found = HalalMap.cityAt({ lat: position.coords.latitude, lon: position.coords.longitude }, cities);
+        if (!found) { sayWhere('No Indian city was found near you. Type your city above.'); return; }
+        if (byTap) { chooseCity(found); return; }
+        if (!found.url) { noSuchCity(found.name, found, true); return; }
+        openCity(found.url).then(function (shown) { if (shown) keepInAddress(); });
+      }, function () {
+        busy(false);
+        sayWhere('The list of cities did not open. Please try again.');
+      });
+    }, function (problem) {
+      busy(false);
+      if (mine !== newest) return;
+      sayWhere(problem.code === 1 ? 'Your location is switched off for this site. Type your city above.'
+        : 'Your phone did not find its location. Type your city above.');
+    }, { timeout: 10000, maximumAge: 600000 });
+  }
+
+  if (locate) locate.querySelector('button').addEventListener('click', function () { askWhere(true); });
+
+
+  /* 8. START: open what the address names; else ask where the phone is ===== */
 
   function readAddress() {
     var parts = /^#(?:([a-z0-9-]+\/[a-z0-9-]+\/))?(save|borrow|help|give)$/.exec(window.location.hash) || [];
@@ -416,6 +505,9 @@
     if (url && url !== cityUrl) { openCity(url, parts[2]); return; }
     if (parts[2] && parts[2] !== need) need = parts[2];
     draw();
+    if (city || !locate) return;
+    locate.hidden = false;
+    if (parts[2] || !window.location.hash) askWhere(false);     // a link to another part of the page asks nothing
   }
 
   if (onCityPage) {

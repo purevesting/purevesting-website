@@ -7832,7 +7832,11 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .near-heading { margin: 0; scroll-margin-top: var(--space-5); overflow-wrap: break-word; }
 .near-empty { margin-top: var(--space-3); }
 .near-empty .button { margin: 0 var(--space-1) var(--space-2) 0; }
-.near-empty[data-for=""] { display: none; }
+.near-empty[data-for=""], main[data-near-start] .near-empty { display: none; }
+.near-locate { margin-top: var(--space-4); }
+.near-locate[hidden], .near-empty .button[hidden] { display: none; }
+.near-locate p { margin: var(--space-3) 0 0; }
+.near-box input::placeholder { font-weight: 400; color: var(--ink-2); opacity: 1; }
 
 .place-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-4) 0 0; }
 .place-card {

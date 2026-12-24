@@ -54,6 +54,9 @@ var HalalMap = (function () {
     give: 'to give'
   };
 
+  // The heading of /map/ before a city is chosen.
+  var WHICH_CITY = 'Which city are you in?';
+
   // 1 → "1 place", 11 → "11 places", 0 → nothing: the site never says
   // "0 places" (MAS, 24 Dec 2026).
   function placesInWords(count) {
@@ -63,6 +66,7 @@ var HalalMap = (function () {
   // The heading over the cards. count: places for this need. total: all the
   // places in the city.
   function headingFor(need, count, total, city) {
+    if (!city) return WHICH_CITY;
     if (count) return placesInWords(count) + ' ' + LEADS[need] + ' in ' + city;
     return total ? 'Nothing found ' + LEADS[need] + ' in ' + city + ' yet' : 'Nothing found here yet';
   }
@@ -109,22 +113,26 @@ var HalalMap = (function () {
   }
 
   // The cities that match what is typed so far, at most `most` of them.
-  // cities is [{ name: 'Hyderabad', state: 'Telangana' }, …]. Best first:
-  // the name starts with it, then a later word of the name starts with it,
-  // then the state's name starts with it. Inside each group the order is kept.
+  // cities is [{ name: 'Hyderabad', state: 'Telangana', places: 5 }, …]; a
+  // town with no place has places: 0. Best first: the whole name is typed;
+  // then cities with a place (the name starts with it, a later word starts
+  // with it, the state starts with it); then towns with no place yet.
+  // Inside each group the order is kept.
   function findCities(cities, typed, most) {
     var text = tidy(typed);
     if (!text) return [];
-    var groups = [[], [], []];
+    var groups = [[], [], [], [], [], []];
     cities.forEach(function (city) {
-      var names = namesOf(city.name);
+      var names = namesOf(city.name).concat(city.otherName ? [tidy(city.otherName)] : []);
       var starts = names.some(function (name) { return name.indexOf(text) === 0; });
       var later = names.some(function (name) { return name.indexOf(' ' + text) !== -1; });
-      if (starts) groups[0].push(city);
-      else if (later) groups[1].push(city);
-      else if (tidy(city.state).indexOf(text) === 0) groups[2].push(city);
+      var empty = city.places === 0;
+      if (names.indexOf(text) !== -1) groups[0].push(city);
+      else if (starts) groups[empty ? 4 : 1].push(city);
+      else if (later) groups[empty ? 5 : 2].push(city);
+      else if (!empty && tidy(city.state).indexOf(text) === 0) groups[3].push(city);
     });
-    return groups[0].concat(groups[1], groups[2]).slice(0, most || 6);
+    return Array.prototype.concat.apply([], groups).slice(0, most || 6);
   }
 
   // The cities to show before anything is typed: the ones with the most places.
@@ -133,7 +141,48 @@ var HalalMap = (function () {
   }
 
 
-  /* 5. WHAT OTHER FILES MAY USE ============================================ */
+  /* 5. WHERE THE VISITOR IS (MAS, 24 Dec 2026) ============================= */
+
+  var SAME_CITY_KM = 30;      // a city with places this near is "your city": Noida is New Delhi
+  var KNOWN_TOWN_KM = 60;     // further than this from every town we know: we name no town
+
+  // How far apart two spots are, in km, in a straight line over the round
+  // earth. A spot is { lat: 17.38, lon: 78.46 }.
+  function kmBetween(a, b) {
+    var turn = Math.PI / 180;
+    var up = Math.sin((b.lat - a.lat) * turn / 2), across = Math.sin((b.lon - a.lon) * turn / 2);
+    return 12742 * Math.asin(Math.sqrt(up * up + Math.cos(a.lat * turn) * Math.cos(b.lat * turn) * across * across));
+  }
+
+  // The nearest of these cities: { city, km }, or null. A city whose position
+  // we do not know is passed over.
+  function nearestTo(spot, cities) {
+    var best = null;
+    cities.forEach(function (city) {
+      if (typeof city.lat !== 'number') return;
+      var km = kmBetween(spot, city);
+      if (!best || km < best.km) best = { city: city, km: km };
+    });
+    return best;
+  }
+
+  // Which city to open for a visitor at this spot: a city with places if one
+  // is near; else the town they are in, though it has nothing yet; else null.
+  function cityAt(spot, cities) {
+    var withPlaces = nearestTo(spot, cities.filter(function (city) { return city.places > 0; }));
+    if (withPlaces && withPlaces.km <= SAME_CITY_KM) return withPlaces.city;
+    var any = nearestTo(spot, cities);
+    return any && any.km <= KNOWN_TOWN_KM ? any.city : null;
+  }
+
+  // 3.2 → "5 km", 47 → "45 km", 253 → "250 km": it is only "about".
+  function kmInWords(km) {
+    var step = km < 100 ? 5 : 10;
+    return Math.max(step, Math.round(km / step) * step) + ' km';
+  }
+
+
+  /* 6. WHAT OTHER FILES MAY USE ============================================ */
 
   return {
     NEEDS: NEEDS,
@@ -143,7 +192,11 @@ var HalalMap = (function () {
     bestNeed: bestNeed,
     tidy: tidy,
     findCities: findCities,
-    biggestCities: biggestCities
+    biggestCities: biggestCities,
+    kmBetween: kmBetween,
+    nearestTo: nearestTo,
+    cityAt: cityAt,
+    kmInWords: kmInWords
   };
 
 })();

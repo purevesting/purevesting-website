@@ -19,24 +19,24 @@
 <!-- HEADER START -->
 <!-- HEADER END -->
 
-<main data-near{% if open_city %} data-need="{{ open_city.first_need }}"{% endif %}>
+<main data-near{% if no_city %} data-near-start data-need="{{ no_city.first_need }}"{% endif %}>
 
   <!-- THE TOP: the heading, the city box and the four buildings. -->
   <section class="near-top">
     <div class="wrap">
       <h1>Save, borrow and give without interest, near you</h1>
       {{ parts.all_india_tile() }}
-      {% if open_city %}{{ parts.top(open_city) }}{% endif %}
+      {% if no_city %}{{ parts.top(no_city) }}{% endif %}
     </div>
   </section>
 
   <section class="section near-page">
     <div class="wrap">
 
-      <!-- THE PLACES of one city: the one with the most places first, then the
-           one you type. -->
-      {% if open_city %}
-      {{ parts.results(open_city) }}
+      <!-- THE PLACES of one city: the one nearest to you, or the one you type.
+           No city is chosen for you (MAS, 24 Dec 2026). -->
+      {% if no_city %}
+      {{ parts.results(no_city) }}
       {% else %}
       <h2 class="near-heading">Nothing listed yet</h2>
       {% endif %}
@@ -65,6 +65,16 @@
       {% endif %}
 
       {{ parts.suggest() }}
+
+      <!-- SOURCES, closed: where the list of towns comes from. -->
+      <details class="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            <li>Where each town is: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, names compared with <a href="https://www.wikidata.org/">Wikidata</a>, as of <time datetime="2026-12-24">24 December 2026</time>.</li>
+          </ul>
+        </div>
+      </details>
       </div>
 
     </div>

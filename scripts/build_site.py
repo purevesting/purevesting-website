@@ -241,6 +241,7 @@ PLACE_NEEDS = {
 # Investing has no building: it is only on /map/all-india/ (step 3.5).
 ALL_NEEDS = {**PLACE_NEEDS,
              "invest": {"can_do": "invest", "name": "Invest", "lead": "to invest", "column": "card_invest", "button": "How to invest"}}
+WHICH_CITY = "Which city are you in?"           # the heading of /map/ before a city is chosen
 FIRST_NEED = "help"                             # the building that is on when the page opens
 CARD_LINE_MAX = 110                             # letters: a longer card line makes the cards uneven
 PLACE_TINTS = ["green", "gold", "sky"]          # the colours behind a place's two letters, in turn
@@ -271,6 +272,10 @@ INDIA_STATES = [
 ]
 # The list the city box reads (step 3.6), written by the page maker.
 CITIES_FILE = "assets/data/map-cities.json"
+# Where the towns of India are (24 Dec 2026), so the map can find the city
+# nearest to a visitor, and the city box knows a town that has no place yet.
+INDIA_CITIES_FILE = "data/india-cities.csv"
+INDIA_CITIES_COLUMNS = ["name", "state", "other_name", "latitude", "longitude"]
 
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
@@ -1070,15 +1075,17 @@ def all_india_extras(groups):
 
 
 def map_extras(cities):
-    """What /map/ needs on top of its cities. It opens on the city with the
-    most places; the city box brings the others. A city whose places are all
-    hidden is not on the map."""
+    """What /map/ needs on top of its cities. It opens on no city: the phone's
+    location or the city box chooses one (MAS, 24 Dec 2026). A city whose
+    places are all hidden is not on the map."""
     cities = [city for city in cities if city["places"]]
     places = [place for city in cities for place in city["places"]]
     all_places = places + all_india_places()
     city_count = f"{len(cities)} cit{'y' if len(cities) == 1 else 'ies'}"
     return {
-        "open_city": max(cities, key=lambda city: len(city["places"])) if cities else None,
+        "no_city": {"city": "", "state": "", "places": [], "first_need": FIRST_NEED,
+                    "needs": [{"key": key, "name": need["name"], "number": 0, "count": "", "heading": WHICH_CITY}
+                              for key, need in PLACE_NEEDS.items()]} if cities else None,
         "shown_cities": sorted(cities, key=lambda city: city["city"].lower()),
         "badge_counts": {key: sum(1 for place in all_places if place["badge_key"] == key) for key, _ in PLACE_BADGES.values()},
         "changed_iso": max([place["changed_iso"] for place in all_places] or [PLACES_FIRST_DAY]),
@@ -1092,12 +1099,46 @@ def map_extras(cities):
 
 def work_out_cities():
     """The new text of assets/data/map-cities.json, the list the city box on
-    the map reads: one line for each city that has a place, A to Z:
-    [its name, its state, its page, how many places]."""
+    the map reads. "cities": one line for each city that has a place, A to Z:
+    [its name, its state, its page, how many places, where it is]. "towns":
+    the other towns of India, one line for each state: [name, where it is,
+    its other name if it has one]. Where it is: latitude, longitude."""
+    towns = read_india_cities()
     cities = sorted((city for city in read_place_cities() if city["places"]), key=lambda city: city["city"].lower())
-    lines = [json.dumps([city["city"], city["state"], city["url"], len(city["places"])], ensure_ascii=False) for city in cities]
-    return ('{\n"madeBy": "scripts/build_site.py (the page maker), from data/places.csv. Never edit this file.",\n"cities": [\n'
-            + ",\n".join(lines) + "\n]\n}\n")
+    lines = []
+    for city in cities:
+        spot = towns.pop((city["city"], city["state"]), None)
+        if towns and not spot:
+            notes.append(f'{city["city"]} ({city["state"]}) is not in {INDIA_CITIES_FILE}, so the map cannot find it by '
+                         f'location. Add a line with its latitude and longitude.')
+        lines.append(json.dumps([city["city"], city["state"], city["url"], len(city["places"])] + (spot[:2] if spot else []), ensure_ascii=False))
+    by_state = {}
+    for (name, state), (latitude, longitude, other_name) in towns.items():
+        by_state.setdefault(state, []).append([name, latitude, longitude] + ([other_name] if other_name else []))
+    town_lines = [json.dumps(state) + ": " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) for state, rows in sorted(by_state.items())]
+    return ('{\n"madeBy": "scripts/build_site.py (the page maker), from data/places.csv and data/india-cities.csv. Never edit this file.",\n'
+            '"positions": "GeoNames, geonames.org, CC BY 4.0; names compared with Wikidata",\n"cities": [\n'
+            + ",\n".join(lines) + '\n],\n"towns": {\n' + ",\n".join(town_lines) + "\n}\n}\n")
+
+
+def read_india_cities():
+    """{(town, state): [latitude, longitude, other name]} from
+    data/india-cities.csv. No file: nothing."""
+    if not (SITE / INDIA_CITIES_FILE).is_file():
+        return {}
+    towns = {}
+    for line, row in read_csv_table(INDIA_CITIES_FILE, INDIA_CITIES_COLUMNS):
+        try:
+            spot = [round(float(row["latitude"]), 2), round(float(row["longitude"]), 2)]
+        except ValueError:
+            spot = [0, 0]
+        # India lies between 6 and 38 degrees north, and 68 and 98 degrees east.
+        if not row["name"] or row["state"] not in INDIA_STATES or not (6 < spot[0] < 38 and 68 < spot[1] < 98):
+            problems.append(f"{INDIA_CITIES_FILE}, line {line}: it needs a name, a state spelled as in India's list, "
+                            f"and a latitude and longitude inside India.")
+            continue
+        towns[(row["name"], row["state"])] = spot + [row["other_name"]]
+    return towns
 
 
 # ==========================================================================

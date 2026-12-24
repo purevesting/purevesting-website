@@ -682,7 +682,7 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.doesNotMatch(city, CAREFUL_WORDS);
 
   const map = read(folder, 'map/index.html');
-  assert.match(map, /data-near-cards data-city="Hyderabad"/, 'the map opens on the city with the most places');
+  assert.match(map, /data-near-cards data-city=""/, 'the map opens on no city: the phone or the visitor chooses');
   assert.deepEqual(JSON.parse(read(folder, 'assets/data/map-cities.json')).cities, [['Hyderabad', 'Telangana', '/map/telangana/hyderabad/', 2]]);
   assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
   assert.doesNotMatch(map, CAREFUL_WORDS);

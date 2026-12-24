@@ -202,7 +202,7 @@
     <form class="near-find" action="/map/" data-near-find>
       <div class="near-box">
         <label for="city-box">Your city</label>
-        <input id="city-box" type="text" value="Ahmedabad" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <input id="city-box" type="text" value="Ahmedabad" placeholder="Type its name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
         <button type="submit" aria-label="Find places"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       </div>
       <ul class="near-cities" id="near-cities" hidden></ul>
@@ -283,8 +283,11 @@
       <h2 class="near-heading"><span data-for="save">1 place to save without interest in Ahmedabad</span><span data-for="borrow">2 places to borrow without interest in Ahmedabad</span><span data-for="help">2 places to get help in Ahmedabad</span><span data-for="give">2 places to give in Ahmedabad</span></h2>
       <p class="visually-hidden" role="status" data-near-status></p>
 
+      
+
       <div class="near-empty" data-for="">
         <a class="button" href="#any-city">See what works all over India</a>
+        <a class="button button-quiet" href="/map/" data-near-nearest hidden></a>
         <a class="button button-quiet" href="/ask/">Suggest a place</a>
       </div>
 

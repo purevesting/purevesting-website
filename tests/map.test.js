@@ -71,6 +71,51 @@ test('Before anything is typed: the cities with the most places', () => {
 });
 
 
+test('A city with places comes before a town with none; a whole name comes first of all', () => {
+  const list = [...cities, { name: 'Delhi Cantonment', state: 'Delhi', places: 0 }, { name: 'Hyder', state: 'Bihar', places: 0 },
+    { name: 'Thalassery', state: 'Kerala', places: 0, otherName: 'Tellicherry' }];
+  const found = (typed) => HalalMap.findCities(list, typed).map((city) => city.name);
+  assert.deepEqual(found('delhi'), ['New Delhi', 'Delhi Cantonment']);
+  assert.deepEqual(found('hyde'), ['Hyderabad', 'Hyder']);
+  assert.deepEqual(found('hyder'), ['Hyder', 'Hyderabad']);
+  assert.deepEqual(found('tellich'), ['Thalassery'], 'its other name works');
+  assert.deepEqual(found('kera'), [], 'a state lists only its cities with places');
+});
+
+
+/* 1b. WHERE THE VISITOR IS (24 Dec 2026), with the real list of towns ====== */
+
+const file = JSON.parse(fs.readFileSync(path.join(SITE, 'assets', 'data', 'map-cities.json'), 'utf8'));
+const places = file.cities.map(([name, state, url, number, lat, lon]) => ({ name, state, url, places: number, lat, lon }));
+const everyTown = places.concat(Object.entries(file.towns).flatMap(([state, towns]) =>
+  towns.map(([name, lat, lon]) => ({ name, state, url: '', places: 0, lat, lon }))));
+
+test('Before a city is chosen the heading asks for one', () => {
+  assert.equal(HalalMap.headingFor('help', 0, 0, ''), 'Which city are you in?');
+});
+
+test('Kilometres: Delhi to Mumbai is about 1,150; words are round numbers', () => {
+  const km = HalalMap.kmBetween({ lat: 28.61, lon: 77.21 }, { lat: 19.08, lon: 72.88 });
+  assert.ok(km > 1130 && km < 1170, String(km));
+  assert.deepEqual([2, 47, 253].map(HalalMap.kmInWords), ['5 km', '45 km', '250 km']);
+});
+
+test('Every city with places has a position, and is found when you stand in it', () => {
+  places.forEach((city) => assert.equal(HalalMap.cityAt(city, everyTown).name, city.name));
+});
+
+test('The city at a spot: a near city with places, else your own town, never a far city', () => {
+  const at = (lat, lon) => { const city = HalalMap.cityAt({ lat, lon }, everyTown); return city && city.name; };
+  assert.equal(at(17.44, 78.50), 'Hyderabad', 'Secunderabad');
+  assert.equal(at(28.57, 77.32), 'New Delhi', 'Noida');
+  assert.equal(at(26.85, 80.95), 'Lucknow', 'nothing there yet, but it is where they are');
+  assert.equal(at(12.97, 77.59), 'Bengaluru');
+  assert.equal(at(25.20, 55.27), null, 'Dubai: no Indian city');
+  const nearest = HalalMap.nearestTo({ lat: 26.45, lon: 74.64 }, places);
+  assert.equal(nearest.city.name, 'Jaipur', 'the nearest city with places, for Ajmer');
+});
+
+
 /* 2. THE PAGE MAKER'S SIDE =============================================== */
 
 // Runs a few lines of Python with the page maker loaded, and reads the JSON
@@ -100,6 +145,13 @@ test('The two letters on a card, and a long list of areas made short', () => {
 
 
 /* 3. THE REAL PAGES ====================================================== */
+
+test('/map/ picks no city by itself: no cards, an empty box, and the question', () => {
+  const map = fs.readFileSync(path.join(SITE, 'map', 'index.html'), 'utf8');
+  assert.match(map, /data-near-cards data-city=""/);
+  assert.match(map, /id="city-box" type="text" value=""/);
+  assert.ok(!map.includes('<article') && map.includes('Which city are you in?'));
+});
 
 test('No page of the map says "0 places"', () => {
   fs.readdirSync(path.join(SITE, 'map'), { recursive: true }).map(String).filter((file) => file.endsWith('.html'))

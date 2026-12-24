@@ -189,7 +189,7 @@
 </header>
 <!-- HEADER END -->
 
-<main data-near data-need="help">
+<main data-near data-near-start data-need="help">
 
   <!-- THE TOP: the heading, the city box and the four buildings. -->
   <section class="near-top">
@@ -201,7 +201,7 @@
     <form class="near-find" action="/map/" data-near-find>
       <div class="near-box">
         <label for="city-box">Your city</label>
-        <input id="city-box" type="text" value="New Delhi" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <input id="city-box" type="text" value="" placeholder="Type its name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
         <button type="submit" aria-label="Find places"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       </div>
       <ul class="near-cities" id="near-cities" hidden></ul>
@@ -223,7 +223,7 @@
 <path class="fill-sky-soft" d="M88 82h6v98h-6zM146 82h6v98h-6z"/>
 </svg>
 
-        <span class="need-name"><b>Save</b> <span class="need-count" data-need-count="save">1 place</span></span>
+        <span class="need-name"><b>Save</b> <span class="need-count" data-need-count="save"></span></span>
       </label>
       
       <label class="need">
@@ -238,7 +238,7 @@
 <path class="fill-green-ink" d="M44 162h96v8H44z"/>
 </svg>
 
-        <span class="need-name"><b>Borrow</b> <span class="need-count" data-need-count="borrow">1 place</span></span>
+        <span class="need-name"><b>Borrow</b> <span class="need-count" data-need-count="borrow"></span></span>
       </label>
       
       <label class="need">
@@ -251,7 +251,7 @@
 <path class="fill-sky-ink" d="M96 134h48v46H96z"/><path class="fill-sky-tint" d="M119 134h2v46h-2z"/>
 </svg>
 
-        <span class="need-name"><b>Get help</b> <span class="need-count" data-need-count="help">4 places</span></span>
+        <span class="need-name"><b>Get help</b> <span class="need-count" data-need-count="help"></span></span>
       </label>
       
       <label class="need">
@@ -265,7 +265,7 @@
 <path class="fill-gold-ink" d="M34 138h118v9H34z"/>
 </svg>
 
-        <span class="need-name"><b>Give</b> <span class="need-count" data-need-count="give">1 place</span></span>
+        <span class="need-name"><b>Give</b> <span class="need-count" data-need-count="give"></span></span>
       </label>
       
       </div>
@@ -277,147 +277,29 @@
   <section class="section near-page">
     <div class="wrap">
 
-      <!-- THE PLACES of one city: the one with the most places first, then the
-           one you type. -->
+      <!-- THE PLACES of one city: the one nearest to you, or the one you type.
+           No city is chosen for you (MAS, 24 Dec 2026). -->
       
       
-      <h2 class="near-heading"><span data-for="save">1 place to save without interest in New Delhi</span><span data-for="borrow">1 place to borrow without interest in New Delhi</span><span data-for="help">4 places to get help in New Delhi</span><span data-for="give">1 place to give in New Delhi</span></h2>
+      <h2 class="near-heading"><span data-for="save">Which city are you in?</span><span data-for="borrow">Which city are you in?</span><span data-for="help">Which city are you in?</span><span data-for="give">Which city are you in?</span></h2>
       <p class="visually-hidden" role="status" data-near-status></p>
 
-      <div class="near-empty" data-for="">
+      
+      <!-- BEFORE A CITY IS CHOSEN: map-page.js asks the phone where it is, and
+           shows this button. -->
+      <div class="near-locate" data-near-locate hidden>
+        <button class="button" type="button">Use my location</button>
+        <p data-near-locate-words hidden></p>
+      </div>
+      
+
+      <div class="near-empty" data-for="save borrow help give ">
         <a class="button" href="#any-city">See what works all over India</a>
+        <a class="button button-quiet" href="/map/" data-near-nearest hidden></a>
         <a class="button button-quiet" href="/ask/">Suggest a place</a>
       </div>
 
-      <div class="place-cards" data-near-cards data-city="New Delhi" data-state="Delhi">
-        
-        
-<article class="place-card" data-for="help" data-place="obc-sc-st-scholarships-new-delhi">
-          <div class="place-top">
-            
-<span class="place-letters tint-green" aria-hidden="true">DG</span>
-
-            <div><h3>Delhi government scholarships for OBC, SC and ST students</h3><p class="place-area">I.P. Estate</p></div>
-          </div>
-          
-          <p class="place-line" data-for="help">Tuition fees paid back, class 1 to 12, Merit scholarship for college and professional courses and 1 more</p>
-          
-          
-          <div class="place-buttons">
-            
-            <a class="button" data-for="help" href="/map/place/obc-sc-st-scholarships-new-delhi/#join">How to get help<span class="visually-hidden">: Delhi government scholarships for OBC, SC and ST students</span></a>
-            
-            <a class="place-call" href="tel:01123379512" aria-label="Call Delhi government scholarships for OBC, SC and ST students"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
-          </div>
-          
-<p class="place-badge"><span class="meta">Found online 24 Dec 2026</span></p>
-
-        </article>
-
-        
-        
-<article class="place-card" data-for="help" data-place="higher-technical-education-support-scheme-new-delhi">
-          <div class="place-top">
-            
-<span class="place-letters tint-gold" aria-hidden="true">DH</span>
-
-            <div><h3>Delhi Higher and Technical Education Support Scheme</h3><p class="place-area">Pitampura</p></div>
-          </div>
-          
-          <p class="place-line" data-for="help">Tuition fee help for degree students</p>
-          
-          
-          <div class="place-buttons">
-            
-            <a class="button" data-for="help" href="/map/place/higher-technical-education-support-scheme-new-delhi/#join">How to get help<span class="visually-hidden">: Delhi Higher and Technical Education Support Scheme</span></a>
-            
-            <a class="place-call" href="tel:01127313035" aria-label="Call Delhi Higher and Technical Education Support Scheme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
-          </div>
-          
-<p class="place-badge"><span class="meta">Found online 24 Dec 2026</span></p>
-
-        </article>
-
-        
-        
-<article class="place-card" data-for="help" data-place="hamdard-national-foundation-new-delhi">
-          <div class="place-top">
-            
-<span class="place-letters tint-sky" aria-hidden="true">HN</span>
-
-            <div><h3>Hamdard National Foundation (India)</h3><p class="place-area">Asaf Ali Road</p></div>
-          </div>
-          
-          <p class="place-line" data-for="help">Merit-cum-Means Scholarship and Financial Aid 2026-27</p>
-          
-          
-          <div class="place-buttons">
-            
-            <a class="button" data-for="help" href="/map/place/hamdard-national-foundation-new-delhi/#join">How to get help<span class="visually-hidden">: Hamdard National Foundation (India)</span></a>
-            
-            <a class="place-call" href="tel:01123239801" aria-label="Call Hamdard National Foundation (India)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
-          </div>
-          
-<p class="place-badge"><span class="meta">Found online 24 Dec 2026</span></p>
-
-        </article>
-
-        
-        
-<article class="place-card" data-for="help give" data-place="muslim-education-foundation-new-delhi">
-          <div class="place-top">
-            
-<span class="place-letters tint-green" aria-hidden="true">ME</span>
-
-            <div><h3>Muslim Education Foundation</h3><p class="place-area">Abul Fazal Enclave, Jamia Nagar</p></div>
-          </div>
-          
-          <p class="place-line" data-for="help">Scholarship and financial help</p>
-          
-          <p class="place-line" data-for="give">Give zakat for students</p>
-          
-          
-          <div class="place-buttons">
-            
-            <a class="button" data-for="help" href="/map/place/muslim-education-foundation-new-delhi/#join">How to get help<span class="visually-hidden">: Muslim Education Foundation</span></a>
-            
-            <a class="button" data-for="give" href="/map/place/muslim-education-foundation-new-delhi/#join">How to give<span class="visually-hidden">: Muslim Education Foundation</span></a>
-            
-            <a class="place-call" href="tel:01147100178" aria-label="Call Muslim Education Foundation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
-          </div>
-          
-<p class="place-badge"><span class="meta">Found online 24 Dec 2026</span></p>
-
-        </article>
-
-        
-        
-<article class="place-card" data-for="save borrow" data-place="sahyog-jamia-nagar-new-delhi">
-          <div class="place-top">
-            
-<span class="place-letters tint-gold" aria-hidden="true">SU</span>
-
-            <div><h3>Sahyog Urban Thrift &amp; Credit Co-operative Society</h3><p class="place-area">Abul Fazal Enclave, Jamia Nagar</p></div>
-          </div>
-          
-          <p class="place-line" data-for="save">Daily Deposit Account, Saving Deposit (Amanat) Account, Saving for Haj, Umrah, marriage or studies</p>
-          
-          <p class="place-line" data-for="borrow">Demand Loan, Home appliances financing (consumer murabaha) and 1 more</p>
-          
-          <p class="place-warning">Not a bank. Savings here are not insured.</p>
-          <div class="place-buttons">
-            
-            <a class="button" data-for="save" href="/map/place/sahyog-jamia-nagar-new-delhi/#join">How to join<span class="visually-hidden">: Sahyog Urban Thrift &amp; Credit Co-operative Society</span></a>
-            
-            <a class="button" data-for="borrow" href="/map/place/sahyog-jamia-nagar-new-delhi/#join">How to join<span class="visually-hidden">: Sahyog Urban Thrift &amp; Credit Co-operative Society</span></a>
-            
-            <a class="place-call" href="tel:9311833900" aria-label="Call Sahyog Urban Thrift &amp; Credit Co-operative Society"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
-          </div>
-          
-<p class="place-badge"><span class="meta">Found online 24 Dec 2026</span></p>
-
-        </article>
-
+      <div class="place-cards" data-near-cards data-city="" data-state="">
         
       </div>
       <button class="button button-quiet near-more" type="button" data-near-more hidden></button>
@@ -512,6 +394,16 @@
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
 </div>
 
+
+      <!-- SOURCES, closed: where the list of towns comes from. -->
+      <details class="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            <li>Where each town is: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, names compared with <a href="https://www.wikidata.org/">Wikidata</a>, as of <time datetime="2026-12-24">24 December 2026</time>.</li>
+          </ul>
+        </div>
+      </details>
       </div>
 
     </div>

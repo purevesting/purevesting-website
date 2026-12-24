@@ -129,7 +129,7 @@
     <form class="near-find" action="/map/" data-near-find>
       <div class="near-box">
         <label for="city-box">Your city</label>
-        <input id="city-box" type="text" value="{{ city.city if city }}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <input id="city-box" type="text" value="{{ city.city if city }}" placeholder="Type its name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
         <button type="submit" aria-label="Find places"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       </div>
       <ul class="near-cities" id="near-cities" hidden></ul>
@@ -160,8 +160,18 @@
       </h2>
       <p class="visually-hidden" role="status" data-near-status></p>
 
-      <div class="near-empty" data-for="{% for need in city.needs if not need.number %}{{ need.key }} {% endfor %}"{% if not city.places %} data-place-is-hidden{% endif %}>
+      {% if not city.city %}
+      <!-- BEFORE A CITY IS CHOSEN: map-page.js asks the phone where it is, and
+           shows this button. -->
+      <div class="near-locate" data-near-locate hidden>
+        <button class="button" type="button">Use my location</button>
+        <p data-near-locate-words hidden></p>
+      </div>
+      {% endif %}
+
+      <div class="near-empty" data-for="{% for need in city.needs if not need.number %}{{ need.key }} {% endfor %}"{% if city.city and not city.places %} data-place-is-hidden{% endif %}>
         <a class="button" href="{{ all_india_page() or "#any-city" }}">See what works all over India</a>
+        <a class="button button-quiet" href="/map/" data-near-nearest hidden></a>
         <a class="button button-quiet" href="{{ "#suggest" if map_forms_key else "/ask/" }}">Suggest a place</a>
       </div>
 

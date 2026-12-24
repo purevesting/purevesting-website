@@ -472,6 +472,7 @@ purevesting.com/ask/.
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
 | `data/places.csv` | **The places on the halal map — the one file to edit for the map** (step 3.1). One line for each place. See "The halal map". |
 | `data/place-services.csv` | What each researched place offers, one line each (step 3.5). Written by the import; never edit it. |
+| `data/india-cities.csv` | About 1,800 towns of India and where they are, for the map's location and its city box (24 Dec 2026). From GeoNames (CC BY 4.0), each compared with Wikidata. |
 | `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "The missing list". |
 | `assets/data/map-cities.json` | The list of cities for the "Your city" box on the map (step 3.6). **Made by the page maker; never edit it.** |
 | `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
@@ -1442,9 +1443,20 @@ page and no tile, and "See what works all over India" leads to the part
 
 MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
 
-- **"Your city"** is one box. A tap shows the six cities with the most
-  places. Typing shows the cities that match; old names work too
-  ("Bangalore"). `assets/data/map-cities.json` is its list.
+- **/map/ picks no city by itself** (MAS, 24 Dec 2026). It asks the phone for
+  its location and opens the visitor's own city. A city with places within
+  30 km counts as theirs (Noida opens New Delhi). A town with nothing keeps
+  its own name and says "Nothing found here yet", with a button to the
+  nearest city that has places. If the phone says no, the page asks "Which
+  city are you in?". The location is worked out on the phone and sent
+  nowhere. City pages and shared addresses never ask.
+- **"Your city"** is one box. A tap shows "Use my location" and the six
+  cities with the most places. Typing finds about 1,800 towns of India,
+  cities with places first; old names work too ("Bangalore").
+  `assets/data/map-cities.json` is its list.
+- **A new city on the map needs its position**: one line in
+  `data/india-cities.csv` (name, state, other name, latitude, longitude). The
+  page maker tells you when one is missing, and a test fails.
 - **The four buildings** are the four needs. The one that is on has gold
   windows and a dark plate. Each plate shows how many places the city has.
   When there are none it shows no number: **the site never says "0 places"**.
@@ -1455,8 +1467,8 @@ MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
   "Show all 55 places".
 - **A city with nothing** gets no page. Typing it says "Nothing found here
   yet. See what works all over India, or suggest a place." (step 3.5).
-- **Many cities**: /map/ holds the cards of one city, the one with the most
-  places. The box fetches another city's page and takes its cards. So /map/
+- **Many cities**: /map/ holds no cards. It fetches the page of the city
+  that is chosen and takes its cards. So /map/
   stays small. It was tested with 500 make-believe places in 100 cities.
 - **Movement**: the tapped building wakes up, its windows light one by one,
   and the cards glide to their new spot. All of it stops when the phone asks
