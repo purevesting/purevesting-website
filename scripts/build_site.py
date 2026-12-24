@@ -196,9 +196,9 @@ ASKED_YOUTUBE = re.compile(
 # SHOW THE MAP? False: the map's pages (everything under /map/) are published,
 # but marked noindex, and left out of sitemap.xml and of the search box. Only
 # somebody who types the address finds them. True: all of that is switched on.
-# The menu, two tiles and the app's saved pages are not here: TODO.md, "Show
-# the map", has every step. (MAS, 23 Dec 2026)
-SHOW_THE_MAP = False
+# The menu, two tiles, the links on the safety pages and the app's saved pages
+# are not here: README.md, "The halal map". (MAS said "show the map", 24 Dec 2026)
+SHOW_THE_MAP = True
 
 # THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
 PLACES_FILE = "data/places.csv"
