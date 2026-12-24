@@ -69,11 +69,9 @@
          the rule cards (step 2.5)
      46. The install and notification cards — the small card that slides up
          at a good moment, and the Notifications box on /app/ (9 Dec 2026)
-     47. The halal map — the filter chips, the place cards, the badges,
-         how to reach a place (step 3.1)
-     48. India as squares, and the missing list — the state squares, the
-         city box and the opened state on /map/, and the lines on
-         /map/missing/ (step 3.3)
+     47. The halal map — the city box, the four buildings, the place
+         cards, a place's own page (step 3.1; MAS's design, step 3.6)
+     48. The missing list — the lines on /map/missing/ (step 3.3)
      49. The zakat pages, drawn — a room page's front door, small drawings,
          the answer as rooms, the fold list, steps, the years, the gold
          rings, the nisab shelves, the checklist (23 Dec 2026)
@@ -247,6 +245,7 @@
   --text-4xl:  3.5rem;     /* 56px */
   --title:     2.25rem;    /* H1 on a phone (3.5rem on a computer) */
   --heading:   1.65rem;    /* H2 on a phone (2.25rem on a computer) */
+  --title-map: clamp(2.375rem, 6vw, 4.25rem);   /* H1 of the map: 38px on a phone, 68px on a computer */
 
   /* --- Spacing, shape and depth ---
      rem = a multiple of the browser's base text size, normally 16px. Using
@@ -7673,81 +7672,251 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 
 /* 47. THE HALAL MAP =======================================================
-   Shows on: /map/, the city pages and the place pages (step 3.1). They are
-   made by the page maker from templates/map*.html.
-     1. The filter chips   2. The grid of cards   3. The place cards
-     4. The badges         5. A place's own page
-     6. "Suggest a place" and "Report a problem" (step 3.2)
-   Green is not used for a badge: on this site green means "Halal", and a
-   badge only says what a public register shows.
+   Shows on: /map/, the city pages and the place pages. They are made by the
+   page maker from templates/map*.html. The look is MAS's own design of 24 Dec
+   2026 (step 3.6).
+     1. What fits the need that is on     2. The top and the city box
+     3. The four buildings                4. The heading and the cards
+     5. The rows and the last lines       6. A place's own page
+     7. "Suggest a place" and "Report a problem" (step 3.2)
+     8. Movement
+   Two things here differ from the rest of the site, because the design has
+   them: a bigger title (--title-map), and a soft shadow under the city box
+   and the cards.
    ========================================================================== */
 
-/* 1. THE FILTER CHIPS. Each chip is a label for a hidden round button, so
-   a finger, a keyboard and a screen reader can all use it. */
-.map-filter {
+/* 1. WHAT FITS THE NEED THAT IS ON. Every card, line and button names its
+   needs in data-for, like data-for="help give". When "Give" is on, whatever
+   does not have "give" is not shown. With JavaScript the word sits in
+   data-need on <main>; without it, the round button itself decides. */
+.js main[data-need="save"]   [data-for]:not([data-for~="save"]),
+.js main[data-need="borrow"] [data-for]:not([data-for~="borrow"]),
+.js main[data-need="help"]   [data-for]:not([data-for~="help"]),
+.js main[data-need="give"]   [data-for]:not([data-for~="give"]),
+html:not(.js) main:has(#need-save:checked)   [data-for]:not([data-for~="save"]),
+html:not(.js) main:has(#need-borrow:checked) [data-for]:not([data-for~="borrow"]),
+html:not(.js) main:has(#need-help:checked)   [data-for]:not([data-for~="help"]),
+html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
+.place-card.is-more { display: none; }
+
+/* 2. THE TOP AND THE CITY BOX. The blue ends right under the buildings. */
+.near-top { padding: var(--space-6) 0 var(--space-4); background: var(--sky-tint); }
+.near-top h1 {
+  max-width: 15em;
+  margin: 0;
+  font-size: var(--title-map);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+
+.near-find { position: relative; max-width: 34rem; margin: var(--space-5) 0 0; }
+.near-box {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+  padding: 0.375rem 0.375rem 0.375rem var(--space-5);
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.near-box:focus-within { outline: 3px solid var(--sky-deep); outline-offset: 2px; }
+.near-box label { flex: none; font-weight: 600; color: var(--sky-ink); }
+.near-box input {
+  flex: 1;
   min-width: 0;
-  margin: var(--space-4) 0;
-  padding: 0;
+  min-height: var(--tap-main);
+  padding: 0 var(--space-1);
+  font: 600 var(--text-body) var(--font-body);
+  color: var(--ink);
+  text-overflow: ellipsis;
+  background: transparent;
   border: 0;
+  outline: none;               /* the ring round the whole box shows the focus */
 }
-
-.map-filter .room-chip { cursor: pointer; }
-
-.map-filter input:checked + .room-chip {
-  color: var(--white);
-  background: var(--sky-ink);
-  border-color: var(--sky-ink);
-}
-
-.map-filter input:focus-visible + .room-chip {
-  outline: 3px solid var(--sky);
-  outline-offset: 2px;
-}
-
-/* The filtering itself: when "Save" is on, hide what has no "save" in its
-   data-do. An old phone that does not know :has() shows everything. */
-.map-page:has(#do-save:checked) [data-do]:not([data-do~="save"]),
-.map-page:has(#do-borrow:checked) [data-do]:not([data-do~="borrow"]),
-.map-page:has(#do-give:checked) [data-do]:not([data-do~="give"]) { display: none; }
-
-/* The counts: only the one that fits the chip that is on. */
-.map-count:not([data-for="all"]) { display: none; }
-.map-page:has(#do-save:checked) .map-count[data-for="save"],
-.map-page:has(#do-borrow:checked) .map-count[data-for="borrow"],
-.map-page:has(#do-give:checked) .map-count[data-for="give"] { display: inline; }
-.map-page:has(.map-filter input:checked:not(#do-all)) .map-count[data-for="all"] { display: none; }
-
-/* 2. THE GRID OF CARDS on a city page. (The states are squares since step
-   3.3: section 48.) */
-.place-cards {
+.near-box button {
+  flex: none;
   display: grid;
-  gap: var(--space-4);
-  margin: 0 0 var(--space-5);
+  place-items: center;
+  width: var(--tap-main);
+  height: var(--tap-main);
+  padding: 0;
+  color: var(--white);
+  background: var(--green-deep);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
 }
+.near-box button:hover { background: var(--green-ink); }
+.near-box button:active { transform: scale(0.94); }
+.near-box svg, .place-call svg, .near-row svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-
-/* 3. THE PLACE CARDS (redrawn 23 Dec 2026). Every place has the same pale
-   blue card with a drawing of its kind; the badge says what we checked. */
-.place-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  background: var(--sky-tint);
+/* The cities that match, dropped down under the box. */
+.near-cities {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--white);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
-.place-card-words { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; }
-.place-card h2 { margin: 0; font-family: var(--font-body); font-size: var(--text-md); line-height: 1.25; letter-spacing: 0; }
-.place-card h2 a { color: inherit; text-decoration: none; }
-.place-card h2 a::after { content: ""; position: absolute; inset: 0; }      /* the whole card can be tapped */
-.place-card h2 a:hover { text-decoration: underline; }
-.place-card p { margin: 0 0 var(--space-2); }
-.place-card .place-actions { margin-bottom: var(--space-2); }
-.place-area { font-size: var(--text-sm); color: var(--ink-2); }
+.near-cities li { margin: 0; }
+.near-city, .near-city-none { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); min-height: var(--tap-main); padding: var(--space-1) var(--space-4); }
+.near-city { border-radius: var(--radius-sm); cursor: pointer; }
+.near-city:hover, .near-city[aria-selected="true"] { background: var(--sky-tint); }
+.near-city b { overflow-wrap: anywhere; }
+.near-city span, .near-city-none { font-size: var(--text-sm); color: var(--ink-2); }
+
+/* 3. THE FOUR BUILDINGS. Each is a round button (hidden) with a drawing and
+   a name plate as its label. On: gold windows and a dark plate. */
+.needs { min-width: 0; margin: var(--space-6) 0 0; padding: 0; border: 0; }
+.needs legend { padding: 0; font-size: var(--text-md); font-weight: 700; color: var(--sky-ink); }
+.needs-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.need { position: relative; display: flex; flex-direction: column; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.need-art { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+.need-window { fill: var(--sky-soft); transition: fill 320ms ease; }
+.need-name {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-1);
+  min-height: 3.5rem;
+  padding: 0.875rem var(--space-3);
+  line-height: 1.5;
+  color: var(--sky-ink);
+  background: var(--white);
+  border-radius: 0 0 var(--radius) var(--radius);
+  transition: background-color 260ms ease, color 260ms ease;
+}
+.need-name b { font-size: var(--text-md); }
+.need-count { font-size: var(--text-sm); white-space: nowrap; }
+@media (max-width: 23.75em) {   /* small phones: "Get help" and "55 places" stay on one line */
+  .need-name { padding-inline: var(--space-2); }
+  .need-count { font-size: var(--text-xs); }
+}
+
+.need input:checked ~ .need-name, .need-on .need-name { color: var(--white); background: var(--sky-ink); }
+.need input:checked ~ .need-art .need-window, .need-on .need-window { fill: var(--sun); }
+.need input:focus-visible ~ .need-name { outline: 3px solid var(--sky-deep); outline-offset: 2px; }
+@media (hover: hover) {
+  label.need:hover input:not(:checked) ~ .need-art .need-window { fill: var(--amber-soft); }
+}
+
+/* Colours only these drawings need. */
+.fill-emerald    { fill: var(--green); }
+.fill-green-ink  { fill: var(--green-ink); }
+.fill-amber      { fill: var(--amber); }
+.fill-gold-tint  { fill: var(--gold-tint); }
+.fill-gold-ink   { fill: var(--gold-ink); }
+.fill-sky-tint   { fill: var(--sky-tint); }
+.line-cross { fill: none; stroke: var(--green); stroke-width: 10; stroke-linecap: round; }
+.line-sign  { fill: none; stroke: var(--green-tint); stroke-width: 5; stroke-linecap: round; }
+
+/* 4. THE HEADING AND THE CARDS. */
+.section.near-page { padding: var(--space-6) 0 var(--space-7); }
+.near-page h2 { font-weight: 700; letter-spacing: -0.025em; }
+.near-heading { margin: 0; scroll-margin-top: var(--space-5); overflow-wrap: break-word; }
+.near-empty { margin-top: var(--space-3); }
+.near-empty p { max-width: 36em; margin: 0 0 var(--space-4); color: var(--ink-2); }
+.near-empty[data-for=""] { display: none; }
+
+.place-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-5) 0 0; }
+.place-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.place-top { display: flex; align-items: center; gap: var(--space-3); }
+.place-top > div { min-width: 0; }
+.place-top h3 { margin: 0; font: 700 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.015em; overflow-wrap: break-word; }
+.place-letters {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  font: 700 var(--text-lg)/1 var(--font-display);
+  border-radius: var(--radius-sm);
+}
+.tint-green { color: var(--green-ink); background: var(--green-tint); }
+.tint-gold  { color: var(--gold-ink);  background: var(--gold-tint); }
+.tint-sky   { color: var(--sky-ink);   background: var(--sky-tint); }
+.place-area { margin: 0; font-size: var(--text-sm); color: var(--ink-2); }
+.place-card .place-line { margin: var(--space-4) 0 0; line-height: 1.55; }
+.place-card .place-warning { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--gold-ink); }
+.place-buttons { display: flex; gap: var(--space-2); margin-top: auto; padding-top: var(--space-5); }
+.place-buttons .button { flex: 1; min-width: 0; }
+.place-call {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap-main);
+  height: var(--tap-main);
+  color: var(--sky-deep);
+  background: var(--sky-tint);
+  border-radius: 50%;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
+}
+.place-call:hover { background: var(--sky-soft); }
+.place-call:active { transform: scale(0.94); }
+.place-call:focus-visible { border-radius: 50%; }
+
+/* The badge, or only the day the place was found. */
+.place-badge { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; }
+.place-card .place-badge { margin-top: var(--space-3); }
+.chip-registered { color: var(--white); background: var(--sky-deep); }
+.chip-visited { color: var(--white); background: var(--sky-ink); }
+.near-more { margin-top: var(--space-5); }
+.near-more[hidden] { display: none; }
+
+/* 5. THE ROWS (a link on a thin line) AND THE LAST LINES. */
+.near-page .near-any { margin: var(--space-7) 0 0; font-size: var(--text-xl); }
+.near-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.near-rows li { display: grid; margin: 0; }
+.near-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.near-row > span { min-width: 0; }
+.near-row b { display: block; overflow-wrap: anywhere; }
+.near-row-words { font-size: var(--text-sm); color: var(--ink-2); }
+.near-row svg { flex: none; color: var(--sky-deep); transition: transform 200ms var(--ease); }
+.near-row:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.near-row:hover svg { transform: translateX(3px); }
+
+.near-missing { margin: var(--space-6) 0 0; font-size: var(--text-base); color: var(--ink-2); }
+.near-missing a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+.near-badges { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.near-badges li { margin: 0 0 var(--space-3); }
+.near-badges .chip { margin-right: var(--space-2); }
+.near-plain-cities { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.near-plain-cities a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 .place-more {
   display: inline-flex;
@@ -7757,124 +7926,120 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   font-weight: 700;
 }
 
-.place-card .place-more { position: relative; margin-top: auto; }
+/* 6. A PLACE'S OWN PAGE: the same top, with its own buildings; then how to
+   reach it, and what we know. */
+.near-top .room-link { margin: 0 0 var(--space-3); }
+.near-top .tint-sky { background: var(--white); }
+.place-title-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.place-title-row > h1 { min-width: 0; font-size: var(--text-2xl); line-height: 1.08; letter-spacing: -0.03em; }
+.place-kind { margin: 0 0 var(--space-1); }
+.near-top .meta { color: var(--ink-2); }
+.place-needs { margin-top: var(--space-5); }
+.place-needs .need { cursor: default; }
 
-/* What you can do there: small words in a row. They are not links. */
-.place-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-3);
-  padding: 0;
-  list-style: none;
-}
+.place-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.place-page h2 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
+.place-page > div > p:last-child { margin-bottom: 0; }
+.place-reach { scroll-margin-top: calc(var(--space-8) + var(--space-2)); }
+.place-reach p { margin: 0 0 var(--space-3); }
+.place-reach .place-warning { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 700; }
+.place-reach .button { margin-top: var(--space-2); }
+.place-reach .near-rows { grid-template-columns: minmax(0, 1fr); }
+.place-reach .near-rows li:last-child .near-row { border-bottom: 0; padding-bottom: 0; }
+.place-facts h2:not(:first-child) { margin-top: var(--space-6); }
+.place-facts > p { margin-bottom: var(--space-3); }
+.near-page .place-after .near-any { margin-top: 0; }
+.section.near-page:has(.place-page) { padding-bottom: var(--space-5); }
 
-.place-actions li {
-  margin: 0;
-  padding: 0.2em 0.7em;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--sky-ink);
-  background: var(--sky-tint);
-  border-radius: var(--radius-sm);
-}
-.place-card .place-actions li { background: var(--white); }
-
-/* 4. THE BADGES. */
-.place-badge {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-
-.chip-registered { color: var(--white); background: var(--sky-deep); }
-.chip-visited { color: var(--white); background: var(--sky-ink); }
-.chip-listed { color: var(--ink); background: var(--sky-soft); }
-
-/* 5. A PLACE'S OWN PAGE. */
-.place-warning {
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--white);
-  background: var(--sky-ink);
-  border-radius: var(--radius-sm);
-}
-
-/* The one line on a cooperative's page, on dark blue: "Not a bank". */
-.place-note {
+/* One folded line for each thing we know. The arrow turns when it opens. */
+.place-fold { border-bottom: 1px solid var(--line); }
+.place-fold summary {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  max-width: 46rem;
-  padding: var(--space-4);
-  background: var(--sky-tint);
-  border-radius: var(--radius);
+  min-height: 3.5rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
 }
-.place-note p { margin: 0; }
-.place-note-strong { color: var(--white); background: var(--sky-ink); }
-.place-note-strong .place-note-first { font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
-.place-note-strong .fill-sky-ink { fill: var(--sky-field); }
-.place-note-strong .art :is(.line-dash-big, .line-ask) { stroke: var(--white); }
-
-/* Call, write, open: one tile each, each with its drawing. */
-.place-reach { display: grid; gap: var(--space-2); max-width: 46rem; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
-.place-reach li { display: flex; min-width: 0; margin: 0; }
-.place-reach .tile, .map-missing-tile.tile { flex: 1; flex-direction: row; align-items: center; gap: var(--space-3); min-width: 0; min-height: 4.5rem; padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3); }
-.place-reach .tile-arrow, .map-missing-tile .tile-arrow { top: calc(50% - 0.625rem); }
-.map-missing-tile .tile-name { margin-top: var(--space-1); }
-.place-reach .tile-question { overflow-wrap: anywhere; }
-.place-page :is(p, ul, div) + h2 { margin-top: var(--space-6); }
-.map-door .place-badge { margin: var(--space-2) 0; }
-.map-door .chip-listed { background: var(--white); }
-.place-page .fact-list { max-width: 44rem; }
-.place-page .fact-list > div { background: var(--sky-tint); }
-.place-page .fact-list dd { overflow-wrap: anywhere; }
-
-/* 6. THE TWO FORMS: "Suggest a place" (/map/, city pages) and "Report a
-   problem" (place pages). While they are off, only a heading and a link show. */
-.map-form {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0 var(--space-3);
-  max-width: 38rem;
-  margin: var(--space-6) 0;
+.place-fold summary::-webkit-details-marker { display: none; }
+.place-fold summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: var(--space-2);
+  border: solid var(--sky-deep);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 200ms var(--ease);
 }
-.map-form .spot { grid-row: 1 / 3; }
-.map-form h2 { margin: 0; font-size: var(--text-lg); }
-.map-form-link { margin: 0; }
-.map-form .place-more { margin: 0; }
-.map-form form { grid-column: 1 / -1; margin-top: var(--space-4); }
+.place-fold[open] summary::after { transform: translateY(0.1rem) rotate(225deg); }
+.place-fold p { margin: 0 0 var(--space-3); }
+.place-fold dl { margin: 0 0 var(--space-4); }
+.place-fold dl > div { margin-bottom: var(--space-3); }
+.place-fold dt { font-size: var(--text-sm); color: var(--ink-2); }
+.place-fold dd { margin: 0; overflow-wrap: anywhere; }
+
+/* 7. THE TWO FORMS: "Suggest a place" (/map/, city pages) and "Report a
+   problem" (place pages). While they are off, only a line and a link show. */
+.map-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); max-width: 38rem; margin: var(--space-4) 0 0; }
+.near-page .map-form h2 { margin: 0; font: 400 var(--text-base)/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.map-form-link { margin: 0; font-size: var(--text-base); }
+.map-form form { width: 100%; margin-top: var(--space-4); }
 .map-form form[hidden], .map-form-link[hidden] { display: none; }
 .map-form .form-stack { margin-bottom: 0; }
 .map-form .pick span { white-space: normal; }
 
+/* 8. MOVEMENT, after a tap on a building: it stretches once like something
+   waking up, and its windows light one after another. The cards glide in
+   assets/tools/map-page.js. All of it stops when the phone asks for less
+   motion (section 14). */
+@keyframes need-wake {
+  0%   { transform: scale(1, 1); }
+  35%  { transform: scale(0.985, 1.045); }
+  70%  { transform: scale(1.005, 0.99); }
+  100% { transform: scale(1, 1); }
+}
+.need.is-tapped .need-art { animation: need-wake 520ms var(--ease); }
+.need.is-tapped .need-window:nth-of-type(2) { transition-delay: 60ms; }
+.need.is-tapped .need-window:nth-of-type(3) { transition-delay: 110ms; }
+.need.is-tapped .need-window:nth-of-type(4) { transition-delay: 150ms; }
+.need.is-tapped .need-window:nth-of-type(5) { transition-delay: 190ms; }
+.need.is-tapped .need-window:nth-of-type(6) { transition-delay: 230ms; }
+.place-cards[aria-busy="true"] { opacity: 0.35; transition: opacity 180ms ease; }
+
 @media (min-width: 46em) {
-  .place-reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .place-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .near-top { padding-top: 3.5rem; }
+  .needs { margin-top: var(--space-7); }
+  .needs-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+  .need-name { padding: 0.875rem var(--space-4); }
+  .section.near-page { padding: 3.25rem 0 var(--space-8); }
+  .place-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+  .near-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .near-page .near-any { margin-top: 4rem; }
+
+  /* A place's page: the name beside its buildings; how to reach it beside
+     what we know. */
+  .place-top-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+  .place-title { align-self: center; padding-bottom: var(--space-4); }
+  .place-title-row > h1 { font-size: var(--text-3xl); }
+  .place-needs { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); max-width: 32rem; width: 100%; margin: 0 0 0 auto; }
+  .place-needs .need:only-child { width: 15rem; margin-left: auto; }
+  .place-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .place-after { grid-column: 1 / -1; }
+  .place-after .near-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 
 /* ==========================================================================
-   48. INDIA AS SQUARES, AND THE MISSING LIST (step 3.3, 22 Dec 2026)
-
-   1. A MISSING THING: one folded line (section 49) for each thing India
-      does not have yet. Inside: what is true today, the source, what people
-      do meanwhile and the "Tell me when it exists" button.
-   2. THE CITY BOX: the round box of section 40, with matching cities under it.
-   3. THE SQUARES: a grid 7 wide and 7 high. Where each state sits is in
-      data/state-squares.csv. On the smallest phone (360px) a square is
-      exactly 44px, the smallest size a thumb can hit.
-      is-none palest · is-listed light blue (listed, but nobody has checked
-      it yet) · is-registered blue · is-visited green.
-   4. THE KEY: one small square and a word for each colour.
-   5. THE OPEN STATE: the white card right under the squares.
-   6. STATES, A TO Z: the plain list, which works without JavaScript.
+   48. THE MISSING LIST (step 3.3, 22 Dec 2026). Shows on: /map/missing/
+   One folded line (section 49) for each thing India does not have yet.
+   Inside: what is true today, the source, what people do meanwhile and the
+   "Tell me when it exists" button.
    ========================================================================== */
 
-/* 1. THE MISSING THINGS. Shows on: /map/missing/ */
 .missing-card { scroll-margin-top: var(--space-6); }      /* room above it when a link jumps here */
 .missing-list { margin-bottom: var(--space-5); }
 .missing-card .source-body .fold-source { margin-top: var(--space-2); }
@@ -7883,129 +8048,6 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 .fold .source-body .missing-meanwhile { margin: var(--space-4) 0 var(--space-2); font-weight: 700; color: var(--ink); }
 .fold .source-body .do-card { color: var(--ink); text-decoration: none; }
 .fold .source-body .missing-tell { width: 100%; margin-top: var(--space-3); color: var(--green-ink); text-decoration: none; }
-
-/* 2. THE CITY BOX. Shows on: /map/ */
-.india-find { position: relative; max-width: 32rem; margin-bottom: var(--space-4); }
-.india-find-label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
-.city-matches {
-  margin: var(--space-2) 0 0;
-  padding: var(--space-2);
-  list-style: none;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.city-matches li { margin: 0; }
-.city-match {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-3);
-  min-height: var(--tap-main);
-  padding: var(--space-2) var(--space-3);
-  color: var(--ink);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-}
-.city-match:hover { background: var(--sky-tint); }
-.city-match span { font-size: var(--text-sm); color: var(--ink-2); }
-.city-note { margin: var(--space-2) 0 0; color: var(--ink-2); }
-.city-note:empty { display: none; }
-
-/* 3. THE SQUARES. Shows on: /map/ */
-.india-squares {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2px;
-  max-width: 27rem;
-}
-.india-square {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap);
-  aspect-ratio: 1;
-  font: 700 var(--text-sm)/1.15 var(--font-body);
-  text-decoration: none;
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-  transition: transform 120ms var(--ease), background-color 200ms ease, color 200ms ease;
-}
-.india-square:active { transform: scale(0.94); }
-.india-square-count { font-size: var(--text-xs); }
-.india-square-count:empty { display: none; }
-
-/* The four looks. Green here means "visited", as MAS asked for the map; it
-   is not a "halal" sign, and the key under the squares says so. The key's little squares use the same four. */
-.is-none:is(.india-square, .india-key-square) { color: var(--ink-2); background: var(--sky-tint); }
-.is-registered:is(.india-square, .india-key-square) { color: var(--white); background: var(--sky-deep); }
-.is-visited:is(.india-square, .india-key-square) { color: var(--white); background: var(--green-deep); }
-.is-listed:is(.india-square, .india-key-square) { color: var(--ink); background: var(--sky-field); }
-
-/* The square that is open has a dark ring. */
-.india-square[aria-expanded="true"] { border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--white); }
-
-/* 4. THE KEY. Shows on: /map/ */
-.india-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-  list-style: none;
-}
-.india-key li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
-.india-key-square { width: 1.1rem; height: 1.1rem; border-radius: 0.35rem; }
-
-/* 5. THE OPEN STATE. Shows on: /map/, after a tap on a square. */
-.india-open {
-  max-width: 27rem;
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  background: var(--sky-tint);
-  border-radius: var(--radius);
-  scroll-margin: var(--space-8) 0 calc(var(--bottom-bar) + var(--space-4));   /* clear of the header and the bottom bar */
-}
-.india-open:focus { outline: none; }            /* it is moved to for screen readers; it is not a button */
-.india-open-name { margin: 0; font-size: var(--text-lg); }
-.india-open-count { font: 500 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-2); }
-.india-open-empty { margin: var(--space-2) 0 0; }
-
-/* A city and its places: in the open state, and in the list. */
-.state-city { margin-top: var(--space-3); }
-.state-city h3 { margin: 0; font-size: var(--text-body); }
-.state-city ul { margin: 0; padding: 0; list-style: none; }
-.state-city li { margin: 0; border-top: 1px solid var(--line); padding-bottom: var(--space-2); }
-.state-city h3 a, .state-city li a { display: flex; align-items: center; min-height: var(--tap); }
-.state-place-kind { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
-
-/* 6. STATES, A TO Z. Shows on: /map/ */
-.india-list { margin-top: var(--space-6); }
-.plain-page .india-list h2 { margin-top: 0; }
-.state-list { margin: 0; padding: 0; list-style: none; }
-.state-line { margin: 0 0 var(--space-2); }
-.state-line summary { align-items: center; }
-.state-line summary .state-name { flex: 1; font-weight: 700; }
-.state-line > p {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin: 0;
-  color: var(--ink-2);
-  scroll-margin-top: var(--space-8);
-}
-.map-missing-tile { max-width: 46rem; margin-top: var(--space-5); }
-.state-cities { padding: 0 var(--space-4) var(--space-3); scroll-margin-top: calc(var(--space-8) + var(--tap)); }
-
-/* On a computer the list sits beside the squares. */
-@media (min-width: 46em) {
-  .india-squares { gap: 4px; }
-  .india-side-by-side { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-  .india-list { margin-top: 0; }
-}
 
 
 /* ==========================================================================
@@ -9825,6 +9867,6 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
 
 /* Small words that sit on a stronger blue: one step darker, so they read. */
 .room-door .room-link a { color: var(--sky-ink); }
-.ask-sheet a:not(.button), .fold-answer a, .place-card .place-more { color: var(--green-ink); }
+.ask-sheet a:not(.button), .fold-answer a { color: var(--green-ink); }
 .ask-page .source-body p a { display: inline; }
 .ask-page .ask-other { margin-top: var(--space-4); }

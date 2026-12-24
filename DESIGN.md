@@ -269,6 +269,8 @@ read. The font files are on our own site.
 
 - **Title** (`--title`, weight 800, line height 1.04): the one H1. 2.25rem on a
   phone, 3.5rem on a computer.
+- **The map's title** (`--title-map`): only on /map/ and the city pages.
+  2.375rem on a phone, 4.25rem on a computer.
 - **Heading** (`--heading`, weight 800, line height 1.12): each H2. 1.65rem on a
   phone, 2.25rem on a computer.
 - **Line under a title** (`--text-md`), no wider than 34em.
@@ -324,7 +326,8 @@ Flat. Blocks are told apart by colour, not by shadow.
 ### Named Rules
 
 **The Flat Until It Floats Rule.** If it does not sit on top of something else,
-it has no shadow.
+it has no shadow. The one exception is the map: MAS's design has a soft shadow
+under its city box and its cards.
 
 ## Shapes
 
@@ -402,6 +405,20 @@ of the room. On a phone the whole house shows on the first screen.
 
 Three milestones on a road with a dashed gold line. It runs down the left side
 on a phone, and across on a computer.
+
+### Signature: the four buildings (the map only)
+
+A blue bank, a green shop with an awning, a white clinic and a gold donation
+stall stand on the edge of a pale blue band, side by side (two by two on a
+phone). Each stands on a white name plate and is one tap area. The one that is
+on has gold windows and a `sky-ink` plate with white words. A tap makes it
+stretch once, and its windows light one after another.
+
+- **A place's card** (`place-card`): white, 20px corners, `--shadow`, no line
+  round it. Two letters on a pale green, gold or blue square, the name, the
+  area, one line of text, one main button, a round call button.
+- **A line to tap** (`near-row`): bold words, a small line under them, an arrow
+  on the right and a thin line below. No box.
 
 ## Do's and Don'ts
 

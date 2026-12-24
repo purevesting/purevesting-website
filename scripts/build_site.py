@@ -203,8 +203,8 @@ SHOW_THE_MAP = False
 # THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
 PLACES_FILE = "data/places.csv"
 PLACES_BY_CITY = "data/places.csv, by city"     # the same file, one item for each city
-PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "state", "city", "area", "address",
-                  "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
+PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "card_save", "card_borrow",
+                  "card_get_help", "card_give", "state", "city", "area", "address", "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
                   "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge", "checked_on",
                   "checked_how", "found_on", "sources", "hidden"]
 # THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
@@ -215,11 +215,22 @@ PLACES_FIRST_DAY = "2026-12-22"                 # the day the map began (step 3.
 PLACE_IS_HIDDEN = "data-place-is-hidden"        # the mark the templates put on a hidden place's page
 PLACE_TYPES = {"cooperative": "Cooperative society", "trust": "Charity trust", "charity": "Charity",
                "company": "Company", "other": "Other"}
-PLACE_ACTIONS = {"save": "Save", "borrow": "Borrow", "give": "Give", "get help": "Get help"}
-PLACE_FILTERS = ["save", "borrow", "give"]      # the chips that filter the map
+# THE FOUR NEEDS (step 3.6): the four buildings on /map/ and the city pages, in
+# their order. For each: the words in can_do, the building's name, the end of
+# the heading ("4 places … in Hyderabad"), the column with the card's one line,
+# and the words on the card's button.
+PLACE_NEEDS = {
+    "save": {"can_do": "save", "name": "Save", "lead": "to save without interest", "column": "card_save", "button": "How to save there"},
+    "borrow": {"can_do": "borrow", "name": "Borrow", "lead": "to borrow without interest", "column": "card_borrow", "button": "How to borrow there"},
+    "help": {"can_do": "get help", "name": "Get help", "lead": "to get help", "column": "card_get_help", "button": "How to get help"},
+    "give": {"can_do": "give", "name": "Give", "lead": "to give", "column": "card_give", "button": "How to give"},
+}
+FIRST_NEED = "help"                             # the building that is on when the page opens
+CARD_LINE_MAX = 110                             # letters: a longer card line makes the cards uneven
+PLACE_TINTS = ["green", "gold", "sky"]          # the colours behind a place's two letters, in turn
 # Each badge: the short key site.css uses, and the words before its date.
 PLACE_BADGES = {check_places.REGISTERED: ("registered", "Checked"),
-                check_places.LISTED: ("listed", "From public pages, as of"),
+                check_places.LISTED: ("listed", "Found online"),
                 check_places.VISITED: ("visited", "Visited")}
 # Words that would turn a listing into praise or a promise (CLAUDE.md, "Never" 2 and 4).
 PLACE_WORDS_NOT_ALLOWED = ["best", "recommend", "assured", "top rated", "trusted", "insured", "fixed profit"]
@@ -230,10 +241,18 @@ MISSING_PAGE = "/map/missing/"
 MISSING_COLUMNS = ["slug", "name", "means", "question", "short_answer", "room", "search_words", "true_today",
                    "meanwhile", "meanwhile_link", "checked_on", "source_1", "source_1_link", "source_2", "source_2_link"]
 
-# INDIA AS SQUARES (step 3.3): where each state's square sits.
-SQUARES_FILE = "data/state-squares.csv"
-SQUARES_COLUMNS = ["state", "short", "row", "column"]
-STATES_AND_TERRITORIES = 36        # 28 states and 8 union territories
+# The 28 states and 8 union territories, so a wrong spelling in data/places.csv
+# is caught before it makes a page of its own.
+INDIA_STATES = [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
+    "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+    "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+    "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+    "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi",
+    "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
+]
+# The list the city box reads (step 3.6), written by the page maker.
+CITIES_FILE = "assets/data/map-cities.json"
 
 # What to tell someone who has not installed Jinja2.
 JINJA_HELP = ("Jinja2 is not installed, and a page is made from data. Install it once "
@@ -709,6 +728,24 @@ def day_in_words(day):
     return f"{day.day} {day.strftime('%B')} {day.year}"
 
 
+def day_short(day):
+    return f"{day.day} {day.strftime('%b')} {day.year}"
+
+
+def two_letters(name):
+    """The two letters in the small square on a place's card: the first
+    letters of its first two words, or of its one word.
+    "Helping Hand Foundation" -> "HH", "FEED" -> "FE"."""
+    words = [word for word in re.findall(r"[^\W_]+", name) if word.lower() not in ("the", "of", "and", "for")] or [name]
+    return (words[0][0] + words[1][0]).upper() if len(words) > 1 else words[0][:1].upper() + words[0][1:2]
+
+
+def short_area(area):
+    """A long list of areas, cut for the card: "A, B, C, D" -> "A, B and 2 more"."""
+    parts = split_cell(area, ",")
+    return area if len(parts) < 4 else f"{parts[0]}, {parts[1]} and {len(parts) - 2} more"
+
+
 def maps_link(row):
     """The "Open in Google Maps" link: the exact spot if the sheet has it,
     else a search for the address (or the name) and the city."""
@@ -750,10 +787,20 @@ def read_places():
         seen.add(row["slug"])
         if row["type"] not in PLACE_TYPES:
             wrong.append(f'type must be one of {", ".join(PLACE_TYPES)} (it is "{row["type"]}").')
+        if row["state"] and row["state"] not in INDIA_STATES:
+            wrong.append(f'the state "{row["state"]}" ({row["city"]}) is not one of India\'s states and union '
+                         f"territories. Check the spelling.")
         actions = split_cell(row["can_do"].lower(), ";")
+        may_do = [need["can_do"] for need in PLACE_NEEDS.values()]
         for action in actions:
-            if action not in PLACE_ACTIONS:
-                wrong.append(f'can_do may hold {", ".join(PLACE_ACTIONS)}, with ";" between them (it has "{action}").')
+            if action not in may_do:
+                wrong.append(f'can_do may hold {", ".join(may_do)}, with ";" between them (it has "{action}").')
+        for need in PLACE_NEEDS.values():
+            line_length = len(row[need["column"]])
+            if line_length > CARD_LINE_MAX:
+                wrong.append(f'{need["column"]} is {line_length} letters long; the most is {CARD_LINE_MAX}.')
+            if line_length and need["can_do"] not in actions:
+                wrong.append(f'{need["column"]} has words, but can_do does not say "{need["can_do"]}".')
 
         # The badge and its dates.
         if row["badge"] not in PLACE_BADGES:
@@ -796,6 +843,15 @@ def read_places():
 
         badge_key, date_words = PLACE_BADGES[row["badge"]]
         cooperative = row["type"] == "cooperative"
+        about = split_cell(row["about"])
+        # The day under a card: for a badge, the day of the check; without
+        # one, the day the place was found.
+        badge_day = days["found_on"] if badge_key == "listed" else days["checked_on"]
+        # What a visitor can do there, one entry for each need it fits: the
+        # card's line (else the first sentence of "about") and its button.
+        needs = [{"key": key, "name": need["name"], "line": row[need["column"]] or (about[0] if about else ""),
+                  "button": "How to join" if cooperative else need["button"]}
+                 for key, need in PLACE_NEEDS.items() if need["can_do"] in actions]
         city_page = f"/map/{make_slug(row['state'])}/{make_slug(row['city'])}/"
         in_words = f"{row['name']}, {row['city']}"
         other_name = row["official_name"] if row["official_name"] != row["name"] else ""
@@ -805,9 +861,8 @@ def read_places():
             "hidden": bool(row["hidden"]),
             "official_name": row["official_name"] or row["name"], "kind": PLACE_TYPES[row["type"]],
             "cooperative": cooperative,
-            "actions": [PLACE_ACTIONS[action] for action in PLACE_ACTIONS if action in actions],
-            "action_keys": [key for key in PLACE_FILTERS if key in actions],
-            "about": split_cell(row["about"]),
+            "needs": needs, "need_keys": [need["key"] for need in needs], "about": about,
+            "letters": two_letters(row["name"]), "short_area": short_area(row["area"]),
             "state": row["state"], "city": row["city"], "city_url": city_page, "area": row["area"],
             "address": row["address"], "maps_url": maps_link(row),
             "phones": [{"text": phone, "href": "tel:" + re.sub(r"[^\d+]", "", phone)} for phone in split_cell(row["phone"], ";")],
@@ -820,7 +875,7 @@ def read_places():
             "shariah_check": split_cell(row["shariah_check_as_they_say"]),
             # "Listed" is no badge on the page: only the line with its date shows.
             "badge": "" if badge_key == "listed" else row["badge"], "badge_key": badge_key,
-            "badge_date": f"{date_words} {day_in_words(days['checked_on'])}" if days["checked_on"] else "",
+            "badge_date": f"{date_words} {day_short(badge_day)}",
             # What the public lists show: only what was found, never what was not.
             "checked_how": "" if badge_key == "listed" else row["checked_how"],
             "checked_iso": days["checked_on"].isoformat() if days["checked_on"] else "",
@@ -836,18 +891,36 @@ def read_places():
             "description": shorten_words(f"{row['name']} in {row['city']}: what you can do there, "
                                          f"and how to reach them.", check_site.DESCRIPTION_MAX),
         })
-    return sorted(places, key=lambda place: place["name"].lower())
+    places.sort(key=lambda place: place["name"].lower())
+    # The colour behind a place's two letters goes round inside its city, so
+    # neighbours differ.
+    in_city = {}
+    for place in places:
+        number = in_city.get(place["city_url"], 0)
+        place["tint"] = PLACE_TINTS[number % len(PLACE_TINTS)]
+        in_city[place["city_url"]] = number + (0 if place["hidden"] else 1)
+    return places
 
 
-def count_places(places):
-    """How many places there are for each filter chip, in words:
-    {"all": "5 places", "save": "1 place", …}."""
-    def in_words(number):
-        return f"{number} place{'' if number == 1 else 's'}"
-    counts = {"all": in_words(len(places))}
-    for key in PLACE_FILTERS:
-        counts[key] = in_words(sum(1 for place in places if key in place["action_keys"]))
-    return counts
+def places_in_words(number):
+    """1 -> "1 place", 5 -> "5 places". Nothing for 0: the site never says
+    "0 places" (MAS, 24 Dec 2026)."""
+    return f"{number} place{'' if number == 1 else 's'}" if number else ""
+
+
+def need_heading(key, number, total, city):
+    """The heading over the cards. The same words as headingFor in
+    assets/calc/map.js; tests/map.test.js compares the two."""
+    if number:
+        return f"{places_in_words(number)} {PLACE_NEEDS[key]['lead']} in {city}"
+    return f"Nothing found {PLACE_NEEDS[key]['lead'] + ' ' if total else ''}in {city} yet"
+
+
+def first_need(places):
+    """The building that is on when a city opens: FIRST_NEED if the city has
+    it, else the need with the most places."""
+    numbers = {key: sum(1 for place in places if key in place["need_keys"]) for key in PLACE_NEEDS}
+    return FIRST_NEED if numbers[FIRST_NEED] or not places else max(numbers, key=numbers.get)
 
 
 def read_place_cities():
@@ -859,38 +932,52 @@ def read_place_cities():
     cities = []
     for (state, city), all_places in sorted(groups.items()):
         places = [place for place in all_places if not place["hidden"]]
+        # The four buildings: how many places each has here, and the heading.
+        needs = []
+        for key, need in PLACE_NEEDS.items():
+            number = sum(1 for place in places if key in place["need_keys"])
+            needs.append({"key": key, "name": need["name"], "number": number, "count": places_in_words(number),
+                          "heading": need_heading(key, number, len(places), city)})
         cities.append({
             "state": state, "city": city, "state_slug": make_slug(state), "city_slug": make_slug(city),
-            "url": all_places[0]["city_url"], "places": places, "counts": count_places(places),
+            "url": all_places[0]["city_url"], "places": places, "needs": needs, "first_need": first_need(places),
             "first_day": min(place["found_iso"] for place in all_places),
-            "action_keys": [key for key in PLACE_FILTERS if any(key in place["action_keys"] for place in places)],
             "changed_iso": max(place["changed_iso"] for place in all_places),
-            "pv_answer": {"q": f"Halal money places in {city}", "a": count_places(places)["all"] + " listed", "sign": "none",
+            "pv_answer": {"q": f"Halal money places in {city}",
+                          "a": f"{places_in_words(len(places))} listed" if places else "Nothing listed yet", "sign": "none",
                           "room": "save", "words": [city.lower(), state.lower(), "near me", "halal map"]},
         })
     return cities
 
 
-def map_states(cities):
-    """What /map/ needs on top of its cities: every state with its square
-    (step 3.3), the counts, and the day of the newest look in the registers.
-    A city whose places are all hidden is not on the map."""
+def map_extras(cities):
+    """What /map/ needs on top of its cities. It opens on the city with the
+    most places; the city box brings the others. A city whose places are all
+    hidden is not on the map."""
     cities = [city for city in cities if city["places"]]
     places = [place for city in cities for place in city["places"]]
-    checked_days = [place["checked_iso"] for place in places if place["checked_iso"]]
-    newest = max(checked_days) if checked_days else ""
     city_count = f"{len(cities)} cit{'y' if len(cities) == 1 else 'ies'}"
     return {
-        "india": states_for_map(cities), "counts": count_places(places), "city_count": city_count,
+        "open_city": max(cities, key=lambda city: len(city["places"])) if cities else None,
+        "shown_cities": sorted(cities, key=lambda city: city["city"].lower()),
         "badge_counts": {key: sum(1 for place in places if place["badge_key"] == key) for key, _ in PLACE_BADGES.values()},
-        "newest_iso": newest,
-        "newest_text": day_in_words(datetime.date.fromisoformat(newest)) if newest else "",
         "changed_iso": max([place["changed_iso"] for place in places] or [PLACES_FIRST_DAY]),
         "first_day": PLACES_FIRST_DAY,
-        "pv_answer": {"q": "Where is halal money help near me?", "a": f"{count_places(places)['all']}, {city_count}",
+        "pv_answer": {"q": "Where is halal money help near me?",
+                      "a": f"{places_in_words(len(places))}, {city_count}" if places else "Nothing listed yet",
                       "sign": "none", "room": "save",
                       "words": ["halal map", "map", "near me", "cooperative", "interest-free loan"]},
     }
+
+
+def work_out_cities():
+    """The new text of assets/data/map-cities.json, the list the city box on
+    the map reads: one line for each city that has a place, A to Z:
+    [its name, its state, its page, how many places]."""
+    cities = sorted((city for city in read_place_cities() if city["places"]), key=lambda city: city["city"].lower())
+    lines = [json.dumps([city["city"], city["state"], city["url"], len(city["places"])], ensure_ascii=False) for city in cities]
+    return ('{\n"madeBy": "scripts/build_site.py (the page maker), from data/places.csv. Never edit this file.",\n"cities": [\n'
+            + ",\n".join(lines) + "\n]\n}\n")
 
 
 # ==========================================================================
@@ -989,73 +1076,11 @@ def missing_answers():
             for row in records_read.get(MISSING_FILE, [])]
 
 
-# ==========================================================================
-# INDIA AS SQUARES — data/state-squares.csv and the places (step 3.3).
-# Shows on: /map/ (templates/map-squares.html draws it).
-#
-# data/state-squares.csv has one line for each of the 28 states and 8 union
-# territories: its name, its short letters, and where its square sits
-# (row 1 is the top, column 1 is the left). To move a square, change its
-# row or column, and run the page maker.
-# ==========================================================================
-
-def read_state_squares():
-    """The lines of data/state-squares.csv, checked: all 36, no name or
-    letters twice, and no two squares on the same spot."""
-    squares, names, letters, spots = [], set(), set(), {}
-    for line, row in read_csv_table(SQUARES_FILE, SQUARES_COLUMNS):
-        where = f"{SQUARES_FILE}, line {line}"
-        if not row["state"] or not re.fullmatch(r"[A-Z]{2}", row["short"]):
-            problems.append(f"{where}: it needs a state and two capital letters.")
-            continue
-        if not all(re.fullmatch(r"[1-7]", row[c]) for c in ("row", "column")):
-            problems.append(f"{where}: row and column must each be a number from 1 to 7.")
-            continue
-        spot = (int(row["row"]), int(row["column"]))
-        if spot in spots:
-            problems.append(f"{where}: {row['state']} sits on the same spot as {spots[spot]}.")
-        if row["state"] in names or row["short"] in letters:
-            problems.append(f"{where}: {row['state']} ({row['short']}) is there twice.")
-        spots[spot] = row["state"]
-        names.add(row["state"])
-        letters.add(row["short"])
-        squares.append({"name": row["state"], "short": row["short"], "row": spot[0], "column": spot[1]})
-    if len(squares) != STATES_AND_TERRITORIES and not problems:
-        problems.append(f"{SQUARES_FILE}: it has {len(squares)} lines; India has {STATES_AND_TERRITORIES} "
-                        f"states and union territories.")
-    return squares
-
-
-def states_for_map(cities):
-    """What templates/map-squares.html needs: every state, A to Z, with its
-    square, its cities (from read_place_cities above) and its counts."""
-    states = {square["name"]: {**square, "slug": make_slug(square["name"]), "cities": [], "places": []}
-              for square in read_state_squares()}
-    for city in cities:
-        if city["state"] not in states:
-            problems.append(f'{PLACES_FILE}: the state "{city["state"]}" ({city["city"]}) is not in {SQUARES_FILE}. '
-                            f"Check the spelling.")
-            continue
-        states[city["state"]]["cities"].append(city)
-        states[city["state"]]["places"].extend(city["places"])
-
-    for state in states.values():
-        # The best badge in the state decides the square's colour (the same
-        # rule as lookOf in assets/calc/map.js, for a phone without JavaScript).
-        badges = {place["badge_key"] for place in state["places"]}
-        state["look"] = next((key for key in ("visited", "registered", "listed") if key in badges), "none")
-        state["count"] = len(state["places"])
-        state["counts"] = count_places(state["places"])
-        state["count_words"] = state["counts"]["all"] if state["count"] else "Nothing yet"
-        state["action_keys"] = [key for key in PLACE_FILTERS if any(key in place["action_keys"] for place in state["places"])]
-    return [states[name] for name in sorted(states)]
-
-
 # The readers for data files that are not JSON, and what a list page (an
 # address with no {slug}) is given on top of `items`.
 DATA_READERS = {ASKED_FILE: read_asked_rows, PLACES_FILE: read_places, PLACES_BY_CITY: read_place_cities,
                 MISSING_FILE: read_missing_rows}
-LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_states, MISSING_FILE: missing_extras}
+LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_extras, MISSING_FILE: missing_extras}
 
 
 # ==========================================================================
@@ -1423,6 +1448,14 @@ def work_out_everything():
     new_answers, answer_pages, answer_companies = work_out_answers(new_pages)
     if new_answers != old_answers:
         changes[ANSWERS_FILE] = (new_answers, answers_break)
+
+    # The list of cities the map's city box reads (step 3.6).
+    old_cities, cities_break = None, "\n"
+    if (SITE / CITIES_FILE).is_file():
+        old_cities, cities_break = read_page(SITE / CITIES_FILE)
+    new_cities = work_out_cities()
+    if new_cities != old_cities:
+        changes[CITIES_FILE] = (new_cities, cities_break)
 
     counts = {
         "hand_written": hand_written,

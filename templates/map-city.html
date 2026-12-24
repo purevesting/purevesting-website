@@ -7,10 +7,12 @@
 {#
   ONE CITY OF THE HALAL MAP (step 3.1). Made by scripts/build_site.py from
   the lines of data/places.csv that have this city. Never edit the page by
-  hand. The places are in A to Z order: no place is put first on purpose.
+  hand. The same look as /map/ (step 3.6), open on this city. The places are
+  in A to Z order: no place is put first on purpose.
   Shows on: /map/<state>/<city>/, like /map/telangana/hyderabad/.
 #}
 {% import "templates/map-parts.html" as parts %}
+{% set this_city = {"city": city, "state": state, "places": places, "needs": needs, "first_need": first_need} %}
 {{ parts.head("Halal money places in " ~ city, "Interest-free societies, zakat trusts and scholarships in " ~ city ~ ": what you can do at each, and how to reach them.", url, first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, url]], pv_answer) }}
 </head>
 
@@ -19,58 +21,29 @@
 <!-- HEADER START -->
 <!-- HEADER END -->
 
-<main>
+<main data-near="city" data-need="{{ first_need }}">
 
-  <section class="room-door door-short map-door">
+  <!-- THE TOP: the heading, the city box and the four buildings. -->
+  <section class="near-top">
     <div class="wrap">
-
-      <div class="room-door-words">
-        <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
-        <h1>Halal money places in <span class="word-green">{{ city }}</span></h1>
-        <p class="standfirst"><span data-count="all">{{ counts.all }}</span>, from A to Z.</p>
-      </div>
-
-      <svg class="art room-scene" viewBox="46 8 262 172" aria-hidden="true">
-        <!-- a street with three doors, a pin over each -->
-<path class="fill-sky-deep" d="M60 92h72v88H60z"/><path class="fill-sky-ink" d="M52 82h88v13H52zM84 132h24v48H84z"/><path class="fill-white" d="M68 106h14v14H68zM110 106h14v14h-14z"/>
-<path class="fill-clay" d="M146 112h66v68h-66z"/><path class="fill-green" d="M139 102h80v12h-80zM168 138h22v42h-22z"/><path class="fill-white" d="M153 124h11v11h-11zM195 124h11v11h-11z"/>
-<path class="fill-white" d="M226 84h70v96h-70z"/><path class="fill-sky-ink" d="M219 75h84v12h-84z"/><path class="fill-sky" d="M236 98h16v14h-16zM270 98h16v14h-16z"/><path class="fill-ink" d="M250 134h22v46h-22z"/>
-<g transform="translate(96 72) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(179 92) scale(0.95)"><path class="fill-sky-ink" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(261 65) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g>
-      </svg>
-
+      <h1>Halal money places in <span data-city-name>{{ city }}</span></h1>
+      {{ parts.top(this_city) }}
     </div>
   </section>
 
-  <section class="section plain-page">
-    <div class="wrap map-page">
+  <section class="section near-page">
+    <div class="wrap">
 
-      {{ parts.filter() }}
-      <p class="visually-hidden" role="status">{{ parts.count(counts) }}</p>
+      <!-- THE PLACES: one card each. -->
+      {{ parts.results(this_city) }}
 
-      <!-- THE PLACES: one card each, the same for all: a drawing of its kind,
-           what you can do there, its badge, and the way to reach it. -->
-      <div class="place-cards">
-        {% for place in places %}
-        <article class="place-card place-{{ place.badge_key }}" data-do="{{ place.action_keys|join(' ') }}" data-badge="{{ place.badge_key }}" data-place="{{ place.slug }}">
-          {{ parts.drawing(place) }}
-          <div class="place-card-words">
-            <h2><a href="{{ place.url }}">{{ place.name }}</a></h2>
-            {% if place.area %}<p class="place-area">{{ place.area }}</p>{% endif %}
-            {{ parts.actions(place) }}
-            {% if place.cooperative %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
-            {{ parts.badge(place) }}
-            <a class="place-more" href="{{ place.url }}#join">{{ place.join_words }} <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: {{ place.name }}</span></a>
-          </div>
-        </article>
-        {% else %}
-        <p data-place-is-hidden>No place to show here right now.</p>
-        {% endfor %}
-      </div>
+      <noscript><p><a href="/map/">Other cities</a></p></noscript>
+
+      <div data-near-rest>
+      {{ parts.any_city() }}
 
       {{ parts.suggest() }}
-
-      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
-      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+      </div>
 
     </div>
   </section>
@@ -81,7 +54,8 @@
 <!-- FOOTER END -->
 
 <script src="/assets/site.js"></script>
-<script src="/assets/tools/map-filter.js"></script>
+<script src="/assets/calc/map.js"></script>
+<script src="/assets/tools/map-page.js"></script>
 {{ parts.form_scripts() }}
 <!-- BOTTOM BAR START -->
 <!-- BOTTOM BAR END -->

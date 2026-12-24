@@ -1,6 +1,7 @@
 {#
-  THE PARTS THE THREE MAP PAGES SHARE (step 3.1): the top of the page, the
-  filter chips and the badge. Not a page by itself.
+  THE PARTS THE THREE MAP PAGES SHARE (step 3.1; new look in step 3.6): the
+  top of the page, the four buildings, the city box, the cards and the badge.
+  Not a page by itself.
   Shows on: /map/, every city page and every place page.
   Used by map.html, map-city.html and map-place.html, which ask for a part
   by its name, like  parts.badge(place).
@@ -78,26 +79,139 @@
 {% endmacro %}
 
 
-{# THE FILTER CHIPS: All · Save · Borrow · Give. Only one can be on. The
-   stylesheet does the filtering (site.css, section 47), so the chips work
-   without JavaScript. #}
-{% macro filter() %}
-<fieldset class="map-filter">
-  <legend class="visually-hidden">What do you want to do?</legend>
-  {% for key, word in [("all", "All"), ("save", "Save"), ("borrow", "Borrow"), ("give", "Give")] %}
-  <input class="visually-hidden" type="radio" name="do" id="do-{{ key }}" autocomplete="off"{{ " checked" if key == "all" }}>
-  <label class="room-chip" for="do-{{ key }}">{{ word }}</label>
-  {% endfor %}
-</fieldset>
+{# ONE OF THE FOUR BUILDINGS (MAS's own design, 24 Dec 2026): a house with
+   pillars for Save, a shop for Borrow, a hospital for Get help, a stall with
+   a giving box for Give. Its windows light up when it is the one that is on
+   (site.css, section 47, part 2). Shows on: /map/, city pages, place pages. #}
+{% macro building(key) %}
+<svg class="need-art" viewBox="0 0 240 180" aria-hidden="true">
+{%- if key == "save" %}
+<circle class="fill-sun" cx="196" cy="40" r="20"/>
+<path class="fill-sky-deep" d="M30 74L120 26l90 48z"/><circle class="fill-sun" cx="120" cy="56" r="11"/>
+<path class="fill-sky" d="M38 74h164v106H38z"/><path class="fill-sky-ink" d="M30 72h180v10H30z"/>
+<rect class="need-window" x="54" y="98" width="26" height="40" rx="3"/><rect class="need-window" x="160" y="98" width="26" height="40" rx="3"/>
+<path class="fill-sky-ink" d="M98 180v-58a22 22 0 0144 0v58z"/><circle class="fill-sun" cx="134" cy="152" r="2.5"/>
+<path class="fill-sky-soft" d="M88 82h6v98h-6zM146 82h6v98h-6z"/>
+{%- elif key == "borrow" %}
+<path class="fill-emerald" d="M34 50h172v130H34z"/><rect class="fill-green-ink" x="62" y="28" width="116" height="30" rx="6"/>
+<path class="line-sign" d="M78 43h84"/>
+<path class="fill-amber" d="M18.5 98v2a15.5 10 0 0030.5 0 14.5 10 0 0027 0 14.5 10 0 0029 0 15 10 0 0030 0 14.5 10 0 0029 0 14 10 0 0027 0 15.5 10 0 0030.5 0v-2z"/>
+<path class="fill-gold-tint" d="M26 74h188l8 26H18z"/><path class="fill-amber" d="M26 74h27l-4 26H18zM80 74h27l-2 26H76zM133 74h27l4 26h-29zM187 74h27l8 26h-31z"/>
+<rect class="need-window" x="50" y="122" width="84" height="40" rx="3"/><rect class="fill-green-ink" x="150" y="118" width="38" height="62" rx="3"/><circle class="fill-sun" cx="158" cy="150" r="2.5"/>
+<path class="fill-green-ink" d="M44 162h96v8H44z"/>
+{%- elif key == "help" %}
+<path class="fill-white" d="M20 86h200v94H20zM76 34h88v146H76z"/><path class="fill-sky-deep" d="M70 28h100v10H70zM14 80h62v8H14zM164 80h62v8h-62z"/>
+<path class="line-cross" d="M120 50v30M105 65h30"/>
+<rect class="need-window" x="32" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="32" y="138" width="30" height="24" rx="3"/><rect class="need-window" x="92" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="124" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="178" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="178" y="138" width="30" height="24" rx="3"/>
+<path class="fill-sky-ink" d="M96 134h48v46H96z"/><path class="fill-sky-tint" d="M119 134h2v46h-2z"/>
+{%- else %}
+<path class="fill-gold-deep" d="M150 96h8v84h-8z"/><circle class="fill-emerald" cx="190" cy="98" r="30"/><path class="fill-green-ink" d="M187 118h6v62h-6z"/>
+<path class="fill-amber" d="M28 64h130v116H28z"/><path class="fill-gold-deep" d="M20 66l20-30h106l20 30z"/>
+<rect class="need-window" x="42" y="84" width="102" height="54" rx="4"/>
+<rect class="fill-green" x="66" y="98" width="54" height="40" rx="4"/><rect class="fill-ink" x="82" y="104" width="22" height="4" rx="2"/><path class="fill-white" d="M93 131c-9-6-12-9-12-13a5.5 5.5 0 0112-2 5.5 5.5 0 0112 2c0 4-3 7-12 13z"/>
+<path class="fill-gold-ink" d="M34 138h118v9H34z"/>
+{%- endif %}
+</svg>
 {% endmacro %}
 
 
-{# HOW MANY PLACES, once for each chip. The stylesheet shows the one that
-   fits the chip that is on. #}
-{% macro count(counts) %}
-{%- for key in ["all", "save", "borrow", "give"] -%}
-<span class="map-count" data-for="{{ key }}">{{ counts[key] }}</span>
-{%- endfor -%}
+{# THE TOP OF THE MAP: the heading, the city box and the four buildings.
+   city is the item the page opens with (none: an empty map). The buildings
+   are round buttons with a drawing as their label, so they work without
+   JavaScript: the stylesheet shows the cards that fit. #}
+{% macro top(city) %}
+    <form class="near-find" action="/map/" data-near-find>
+      <div class="near-box">
+        <label for="city-box">Your city</label>
+        <input id="city-box" type="text" value="{{ city.city if city }}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <button type="submit" aria-label="Find places"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </div>
+      <ul class="near-cities" id="near-cities" hidden></ul>
+    </form>
+
+    <fieldset class="needs">
+      <legend>What do you need?</legend>
+      <div class="needs-row">
+      {% for need in (city.needs if city else []) %}
+      <label class="need">
+        <input class="visually-hidden" type="radio" name="need" id="need-{{ need.key }}" value="{{ need.key }}" autocomplete="off"{{ " checked" if need.key == city.first_need }}>
+        {{ building(need.key) }}
+        <span class="need-name"><b>{{ need.name }}</b> <span class="need-count" data-need-count="{{ need.key }}">{{ need.count }}</span></span>
+      </label>
+      {% endfor %}
+      </div>
+    </fieldset>
+{% endmacro %}
+
+
+{# THE HEADING AND THE CARDS of one city. Everything with data-for shows only
+   while one of its needs is on (site.css, section 47, part 1), so each word
+   here is on the page once and JavaScript is not needed to choose.
+   suggest_link: where "Suggest a place" goes. #}
+{% macro results(city) %}
+      <h2 class="near-heading">
+        {%- for need in city.needs %}<span data-for="{{ need.key }}">{{ need.heading }}</span>{% endfor -%}
+      </h2>
+      <p class="visually-hidden" role="status" data-near-status></p>
+
+      <div class="near-empty" data-for="{% for need in city.needs if not need.number %}{{ need.key }} {% endfor %}"{% if not city.places %} data-place-is-hidden{% endif %}>
+        <p>Do you know a society or trust there? Tell me its name and I will look it up. Until then, these work from any city.</p>
+        <a class="button" href="{{ "#suggest" if map_forms_key else "/ask/" }}">Suggest a place</a>
+      </div>
+
+      <div class="place-cards" data-near-cards data-city="{{ city.city }}" data-state="{{ city.state }}">
+        {% for place in city.places %}
+        {{ card(place) }}
+        {% endfor %}
+      </div>
+      <button class="button button-quiet near-more" type="button" data-near-more hidden></button>
+{% endmacro %}
+
+
+{# ONE PLACE'S CARD: its two letters, its name and area, one line for the need
+   that is on, the button, the phone, and where the facts come from. #}
+{% macro card(place) %}
+<article class="place-card" data-for="{{ place.need_keys|join(' ') }}" data-place="{{ place.slug }}">
+          <div class="place-top">
+            {{ letters(place) }}
+            <div><h3>{{ place.name }}</h3>{% if place.short_area %}<p class="place-area">{{ place.short_area }}</p>{% endif %}</div>
+          </div>
+          {% for need in place.needs if need.line %}
+          <p class="place-line" data-for="{{ need.key }}">{{ need.line }}</p>
+          {% endfor %}
+          {% if place.cooperative %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
+          <div class="place-buttons">
+            {% for need in place.needs %}
+            <a class="button" data-for="{{ need.key }}" href="{{ place.url }}#join">{{ need.button }}<span class="visually-hidden">: {{ place.name }}</span></a>
+            {% endfor %}
+            {% if place.phones %}<a class="place-call" href="{{ place.phones[0].href }}" aria-label="Call {{ place.name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>{% endif %}
+          </div>
+          {{ badge(place) }}
+        </article>
+{% endmacro %}
+
+
+{# THE TWO LETTERS in their small square: on the card and the place's page. #}
+{% macro letters(place) %}
+<span class="place-letters tint-{{ place.tint }}" aria-hidden="true">{{ place.letters }}</span>
+{% endmacro %}
+
+
+{# A ROW THAT IS A LINK, with a thin line under it. Shows on: "Works from any
+   city", and the phone, email, website and map of a place. #}
+{% macro row(href, title, words="", outside=false) %}
+<li><a class="near-row" href="{{ href }}"{% if outside %} rel="noopener nofollow"{% endif %}><span><b>{{ title }}</b>{% if words %}<span class="near-row-words">{{ words }}</span>{% endif %}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+{% endmacro %}
+
+
+{# WORKS FROM ANY CITY: three of our own pages, under the cards. #}
+{% macro any_city() %}
+      <h2 class="near-any">Works from any city</h2>
+      <ul class="near-rows">
+        {{ row("/compare/shariah-mutual-funds/", "Halal mutual funds", "See all of them side by side") }}
+        {{ row("/debt-planner/", "Debt planner", "Find your loan-free month") }}
+        {{ row("/is-it-registered/", "Is it registered?", "Check any “halal” scheme in 3 minutes") }}
+      </ul>
 {% endmacro %}
 
 
@@ -108,7 +222,6 @@
    and assets/tools/map-forms.js swaps it with the link. #}
 {% macro suggest() %}
 <div class="map-form" id="suggest">
-  <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
   <h2>Know a place we missed?</h2>
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
   {%- if map_forms_key %}
@@ -142,7 +255,6 @@
    the form above. The four words are the ones worker/places.js knows. #}
 {% macro report(slug) %}
 <div class="map-form" id="report">
-  <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="10" y="8" width="52" height="58" rx="5"/><path class="fill-sky-deep" d="M18 18h28v7H18z"/><path class="line-bill" d="M18 34h34M18 44h22"/><path class="fill-sun" d="M60 26h26a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H74l-9 9v-9h-5a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5z"/><path class="line-ask" d="M69 34a4.5 4.5 0 1 1 6 4q-2 1-2 3M73 46v.2"/></svg>
   <h2>Is something wrong here?</h2>
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me what is wrong <span aria-hidden="true">&rarr;</span></a></p>
   {%- if map_forms_key %}
@@ -166,7 +278,7 @@
 {% endmacro %}
 
 
-{# THE TWO SCRIPTS, only while the forms are on (step 3.2). #}
+{# THE FORMS' TWO SCRIPTS, only while the forms are on (step 3.2). #}
 {% macro form_scripts() %}
 {%- if map_forms_key %}
 <script src="/assets/tools/map-hidden.js"></script>
@@ -183,25 +295,8 @@
 
 
 {# THE BADGE: Registered or Visited, with its date. A place with neither shows
-   only where and when we found it: one short line, no warning (CLAUDE.md,
-   "Never", rule 10). #}
+   only when we found it: one short line, no warning (CLAUDE.md, "Never",
+   rule 10). #}
 {% macro badge(place) %}
-<p class="place-badge">{% if place.badge %}<span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span>{% endif %}{% if place.badge_date %} <span class="meta">{{ place.badge_date }}</span>{% endif %}</p>
-{% endmacro %}
-
-
-{# WHAT YOU CAN DO THERE: Save, Borrow, Give, Get help. #}
-{% macro actions(place) %}
-<ul class="place-actions" aria-label="What you can do there">
-  {% for action in place.actions %}
-  <li>{{ action }}</li>
-  {% endfor %}
-</ul>
-{% endmacro %}
-
-
-{# THE DRAWING OF A PLACE, by its kind: a society's counter, a trust's house or
-   a charity's office. A drawing of the kind of place, not of the real house. #}
-{% macro drawing(place) %}
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true">{%- if place.cooperative %}<path class="fill-sky-deep" d="M12 28h72v40H12z"/><path class="fill-sky-ink" d="M6 18h84v12H6z"/><path class="fill-white" d="M20 38h22v16H20z"/><path class="fill-sky-ink" d="M56 38h18v30H56z"/><circle class="fill-sun" cx="31" cy="46" r="5"/><path class="fill-clay" d="M16 54h30v4H16z"/><path class="fill-white" d="M34 6h28v12H34z"/><path class="line-bill" d="M40 12h16"/>{% elif place.kind == "Charity trust" %}<path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/>{% else %}<path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/>{% endif -%}</svg>
+<p class="place-badge">{% if place.badge %}<span class="chip chip-{{ place.badge_key }}">{{ place.badge }}</span> {% endif %}<span class="meta">{{ place.badge_date }}</span></p>
 {% endmacro %}

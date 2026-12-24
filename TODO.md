@@ -638,10 +638,9 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       (see "Show the map", section 0a). /map/ shows one square for each state, a
       "Type your city" box, the chips and every state A to Z (it works
       without JavaScript). /map/missing/ is made from `data/missing.csv`,
-      with six answers for the search box, off for now. README.md, "India
-      as squares, and the missing list". No square is blue or green yet:
-      all five places are "Listed", so Telangana has a
-      dashed edge. Open points: section 0, item 50.
+      with six answers for the search box, off for now. README.md, "The
+      missing list". Open points: section 0, item 50. **The squares and the
+      A-to-Z list were taken away in step 3.6.**
 
 - [x] **3.4 Three answer pages that make the map safe to use** — done 22
       Dec 2026, on branch claude/serene-maxwell-qy44hv (the branch this
@@ -656,6 +655,18 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       are switched off while the map is hidden: they wait in "Show the
       map", section 0a, step 6. What is left for MAS: section 0, item 51.
 
+- [x] **3.6 A new look for the map** — built 24 Dec 2026, on branch
+      claude/intelligent-turing-rktphj. **Not live yet: it waits for MAS's
+      "go live".** /map/, the city pages and the place pages follow MAS's own
+      design: four buildings to tap, the "Your city" box, white cards. The
+      state squares and the A-to-Z list are gone, and nothing says "0
+      places". Tested with 500 make-believe places in 100 cities. The map
+      stays hidden (section 0a). `data/places.csv` has four new columns, the
+      short lines on the cards. README.md, "The look of the map". Left out of
+      the design on purpose: the cream page (DESIGN.md: white), "Not checked
+      yet" and "Check a place yourself" (CLAUDE.md, rule 10). What is left
+      for MAS: section 0, item 49.
+
 ---
 
 **Writing rules: see the top of README.md (set by MAS, 6 November 2026).**
@@ -669,7 +680,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 23 December 2026, step 2.9 of the plan above: bare minimum
+Last updated: 24 December 2026, step 3.6 of the plan above: a new look for
+the map. Before that, 23 December 2026, step 2.9: bare minimum
 caution (live; section 0, item 54). Before that, the same day, the
 five loans and banking pages in the new look (site.css section 54; live).
 Before that, the same day, the seven savings pages in the new look
@@ -2287,12 +2299,12 @@ decision only he can make.
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
-- [ ] **49. Look at the hidden map on your phone (added 23 Dec 2026).**
-      Type purevesting.com/map/ and purevesting.com/map/missing/ in the
-      browser. Also open one city and one place. When you like it, say
-      "show the map" (section 0a). Good to know: a charity's card says "How
-      to reach them", not "How to join"; "Get help" is on the cards but is
-      not a chip, because you asked for three.
+- [ ] **49. The new look of the map: say yes or no (step 3.6, 24 Dec 2026).**
+      1. Look at the pictures in the chat. If you like them, say "go live".
+         The new map then goes on the website, still hidden.
+      2. On your phone open purevesting.com/map/. Tap each building, type a
+         city, and open one place.
+      3. When everybody may see it, say "show the map" (section 0a).
 - [ ] **50. The missing list: three things to know (added 22 Dec).** None of
       the six missing things was confirmed to exist.
       (a) One life insurer's ULIP uses a Shariah-certified fund, but its own

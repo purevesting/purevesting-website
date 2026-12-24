@@ -71,9 +71,6 @@ const FILES_IT_NEEDS = [
   'templates/map-city.html',
   'templates/map-place.html',
   'templates/map-parts.html',
-  // Step 3.3: the squares inside the map, and where each one sits.
-  'templates/map-squares.html',
-  'data/state-squares.csv',
   // Step 3.3: /map/missing/ is made from this one.
   'templates/map-missing.html',
 ];
@@ -664,7 +661,7 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
 
   const society = read(folder, 'map/place/noor-society/index.html');
   assert.doesNotMatch(society, CAREFUL_WORDS);
-  assert.match(society, /<p class="place-badge">\s*<span class="meta">From public pages, as of 22 December 2026<\/span>/);
+  assert.match(society, /<p class="place-badge">\s*<span class="meta">Found online 20 Dec 2026<\/span>/);
   assert.ok(society.includes('Not a bank. Savings here are not insured.'));
   assert.ok(society.includes('https://www.google.com/maps/search/?api=1&amp;query=Noor+Credit+Society'));
   assert.ok(!society.includes('The cost, in their words'), 'an empty cell shows nothing');
@@ -676,11 +673,16 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   const city = read(folder, 'map/telangana/hyderabad/index.html');
   assert.equal(count(city, '<article'), 2);
   assert.ok(city.indexOf('Amal Trust') < city.indexOf('Noor Credit Society'), 'A to Z');
-  assert.equal(count(city, 'place-listed'), 2);
+  assert.equal(count(city, 'Found online 20 Dec 2026'), 2);
+  // The design of step 3.6: each card names the buildings it fits, and each building its number.
+  assert.match(city, /<article class="place-card" data-for="give" data-place="amal-trust">/);
+  assert.match(city, /data-need-count="save">1 place</);
+  assert.match(city, /data-need-count="help"><\/span>/, 'a building with nothing shows no number');
   assert.doesNotMatch(city, CAREFUL_WORDS);
 
   const map = read(folder, 'map/index.html');
-  assert.match(map, /2 places<\/span> in <span data-city-count>1 city/);
+  assert.match(map, /data-near-cards data-city="Hyderabad"/, 'the map opens on the city with the most places');
+  assert.deepEqual(JSON.parse(read(folder, 'assets/data/map-cities.json')).cities, [['Hyderabad', 'Telangana', '/map/telangana/hyderabad/', 2]]);
   assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
   assert.doesNotMatch(map, CAREFUL_WORDS);
   assert.ok(!map.includes('How we check a place'), 'no place has a badge, so no badge is explained');
@@ -703,7 +705,7 @@ test('the halal map: a date Excel turned round (22-12-2026) is still read', () =
   const folder = mapSite(placeLine({ badge: 'Visited by Moin', checked_on: '21-12-2026' }));
   run(folder);
   assert.ok(read(folder, 'map/index.html').includes('id="how-we-check"'), 'a badge on the map is explained');
-  assert.match(read(folder, 'map/place/noor-society/index.html'), /Visited 21 December 2026/);
+  assert.match(read(folder, 'map/place/noor-society/index.html'), /Visited 21 Dec 2026/);
 });
 
 [
@@ -713,6 +715,8 @@ test('the halal map: a date Excel turned round (22-12-2026) is still read', () =
   ['a word of praise', { about: 'The best place.' }, /no praise and no promise/],
   ['a source with no link', { sources: 'I heard it' }, /sources must be like/],
   ['a latitude alone', { latitude: '17.38' }, /go together/],
+  ['a state spelled wrong', { state: 'Telengana' }, /the state "Telengana" \(Hyderabad\) is not one of India's states/],
+  ['a card line that is too long', { card_save: 'Save here. '.repeat(12) }, /card_save is \d+ letters long/],
   ['an unknown type', { type: 'club' }, /type must be one of/],
 ].forEach(([what, change, message]) => {
   test('the halal map: ' + what + ' stops everything and is named', () => {
@@ -807,7 +811,7 @@ test('a hidden place is off the map, the city page and the search box; its own p
   assert.equal(count(result.out, 'Stopped'), 0, result.out);
   ['map/index.html', 'map/telangana/hyderabad/index.html', ANSWERS, 'sitemap.xml']
     .forEach((file) => assert.ok(!read(folder, file).includes('noor-society'), file));
-  assert.match(read(folder, 'map/index.html'), /1 place<\/span> in <span data-city-count>1 city/);
+  assert.equal(JSON.parse(read(folder, 'assets/data/map-cities.json')).cities[0][3], 1);
   const page = read(folder, 'map/place/noor-society/index.html');
   assert.match(page, /hidden from the map while we check it again/);
   assert.equal(count(page, 'noindex'), 1);
@@ -818,9 +822,10 @@ test('a hidden place is off the map, the city page and the search box; its own p
 test('a city whose only place is hidden: the map is empty, the city page stays and says so', () => {
   const folder = mapSite(placeLine(HIDDEN));
   assert.equal(count(run(folder).out, 'Stopped'), 0);
-  assert.match(read(folder, 'map/index.html'), /0 places<\/span> in <span data-city-count>0 cities/);
+  assert.match(read(folder, 'map/index.html'), /Nothing listed yet/);
+  assert.doesNotMatch(read(folder, 'map/index.html'), /\b0 (places?|cit)/);
   assert.ok(!read(folder, 'map/index.html').includes('href="/map/telangana/hyderabad/"'));
-  assert.match(read(folder, 'map/telangana/hyderabad/index.html'), /No place to show here right now/);
+  assert.match(read(folder, 'map/telangana/hyderabad/index.html'), /Nothing found in Hyderabad yet/);
   assert.ok(!read(folder, ANSWERS).includes('hyderabad'));
 });
 

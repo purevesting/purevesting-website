@@ -9,6 +9,7 @@
 
 
 
+
 <!-- Hidden for now: not for Google. See SHOW_THE_MAP in scripts/build_site.py. -->
 <meta name="robots" content="noindex">
 
@@ -192,187 +193,273 @@
 </header>
 <!-- HEADER END -->
 
-<main>
+<main data-near="city" data-need="help">
 
-  <section class="room-door door-short map-door">
+  <!-- THE TOP: the heading, the city box and the four buildings. -->
+  <section class="near-top">
     <div class="wrap">
-
-      <div class="room-door-words">
-        <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
-        <h1>Halal money places in <span class="word-green">Hyderabad</span></h1>
-        <p class="standfirst"><span data-count="all">5 places</span>, from A to Z.</p>
+      <h1>Halal money places in <span data-city-name>Hyderabad</span></h1>
+      
+    <form class="near-find" action="/map/" data-near-find>
+      <div class="near-box">
+        <label for="city-box">Your city</label>
+        <input id="city-box" type="text" value="Hyderabad" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <button type="submit" aria-label="Find places"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       </div>
+      <ul class="near-cities" id="near-cities" hidden></ul>
+    </form>
 
-      <svg class="art room-scene" viewBox="46 8 262 172" aria-hidden="true">
-        <!-- a street with three doors, a pin over each -->
-<path class="fill-sky-deep" d="M60 92h72v88H60z"/><path class="fill-sky-ink" d="M52 82h88v13H52zM84 132h24v48H84z"/><path class="fill-white" d="M68 106h14v14H68zM110 106h14v14h-14z"/>
-<path class="fill-clay" d="M146 112h66v68h-66z"/><path class="fill-green" d="M139 102h80v12h-80zM168 138h22v42h-22z"/><path class="fill-white" d="M153 124h11v11h-11zM195 124h11v11h-11z"/>
-<path class="fill-white" d="M226 84h70v96h-70z"/><path class="fill-sky-ink" d="M219 75h84v12h-84z"/><path class="fill-sky" d="M236 98h16v14h-16zM270 98h16v14h-16z"/><path class="fill-ink" d="M250 134h22v46h-22z"/>
-<g transform="translate(96 72) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(179 92) scale(0.95)"><path class="fill-sky-ink" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g><g transform="translate(261 65) scale(0.95)"><path class="fill-green" d="M0 0q-20-24-20-38a20 20 0 0 1 40 0q0 14-20 38z"/><circle class="fill-white" cx="0" cy="-38" r="8"/></g>
-      </svg>
+    <fieldset class="needs">
+      <legend>What do you need?</legend>
+      <div class="needs-row">
+      
+      <label class="need">
+        <input class="visually-hidden" type="radio" name="need" id="need-save" value="save" autocomplete="off">
+        
+<svg class="need-art" viewBox="0 0 240 180" aria-hidden="true">
+<circle class="fill-sun" cx="196" cy="40" r="20"/>
+<path class="fill-sky-deep" d="M30 74L120 26l90 48z"/><circle class="fill-sun" cx="120" cy="56" r="11"/>
+<path class="fill-sky" d="M38 74h164v106H38z"/><path class="fill-sky-ink" d="M30 72h180v10H30z"/>
+<rect class="need-window" x="54" y="98" width="26" height="40" rx="3"/><rect class="need-window" x="160" y="98" width="26" height="40" rx="3"/>
+<path class="fill-sky-ink" d="M98 180v-58a22 22 0 0144 0v58z"/><circle class="fill-sun" cx="134" cy="152" r="2.5"/>
+<path class="fill-sky-soft" d="M88 82h6v98h-6zM146 82h6v98h-6z"/>
+</svg>
+
+        <span class="need-name"><b>Save</b> <span class="need-count" data-need-count="save">1 place</span></span>
+      </label>
+      
+      <label class="need">
+        <input class="visually-hidden" type="radio" name="need" id="need-borrow" value="borrow" autocomplete="off">
+        
+<svg class="need-art" viewBox="0 0 240 180" aria-hidden="true">
+<path class="fill-emerald" d="M34 50h172v130H34z"/><rect class="fill-green-ink" x="62" y="28" width="116" height="30" rx="6"/>
+<path class="line-sign" d="M78 43h84"/>
+<path class="fill-amber" d="M18.5 98v2a15.5 10 0 0030.5 0 14.5 10 0 0027 0 14.5 10 0 0029 0 15 10 0 0030 0 14.5 10 0 0029 0 14 10 0 0027 0 15.5 10 0 0030.5 0v-2z"/>
+<path class="fill-gold-tint" d="M26 74h188l8 26H18z"/><path class="fill-amber" d="M26 74h27l-4 26H18zM80 74h27l-2 26H76zM133 74h27l4 26h-29zM187 74h27l8 26h-31z"/>
+<rect class="need-window" x="50" y="122" width="84" height="40" rx="3"/><rect class="fill-green-ink" x="150" y="118" width="38" height="62" rx="3"/><circle class="fill-sun" cx="158" cy="150" r="2.5"/>
+<path class="fill-green-ink" d="M44 162h96v8H44z"/>
+</svg>
+
+        <span class="need-name"><b>Borrow</b> <span class="need-count" data-need-count="borrow">1 place</span></span>
+      </label>
+      
+      <label class="need">
+        <input class="visually-hidden" type="radio" name="need" id="need-help" value="help" autocomplete="off" checked>
+        
+<svg class="need-art" viewBox="0 0 240 180" aria-hidden="true">
+<path class="fill-white" d="M20 86h200v94H20zM76 34h88v146H76z"/><path class="fill-sky-deep" d="M70 28h100v10H70zM14 80h62v8H14zM164 80h62v8h-62z"/>
+<path class="line-cross" d="M120 50v30M105 65h30"/>
+<rect class="need-window" x="32" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="32" y="138" width="30" height="24" rx="3"/><rect class="need-window" x="92" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="124" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="178" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="178" y="138" width="30" height="24" rx="3"/>
+<path class="fill-sky-ink" d="M96 134h48v46H96z"/><path class="fill-sky-tint" d="M119 134h2v46h-2z"/>
+</svg>
+
+        <span class="need-name"><b>Get help</b> <span class="need-count" data-need-count="help">4 places</span></span>
+      </label>
+      
+      <label class="need">
+        <input class="visually-hidden" type="radio" name="need" id="need-give" value="give" autocomplete="off">
+        
+<svg class="need-art" viewBox="0 0 240 180" aria-hidden="true">
+<path class="fill-gold-deep" d="M150 96h8v84h-8z"/><circle class="fill-emerald" cx="190" cy="98" r="30"/><path class="fill-green-ink" d="M187 118h6v62h-6z"/>
+<path class="fill-amber" d="M28 64h130v116H28z"/><path class="fill-gold-deep" d="M20 66l20-30h106l20 30z"/>
+<rect class="need-window" x="42" y="84" width="102" height="54" rx="4"/>
+<rect class="fill-green" x="66" y="98" width="54" height="40" rx="4"/><rect class="fill-ink" x="82" y="104" width="22" height="4" rx="2"/><path class="fill-white" d="M93 131c-9-6-12-9-12-13a5.5 5.5 0 0112-2 5.5 5.5 0 0112 2c0 4-3 7-12 13z"/>
+<path class="fill-gold-ink" d="M34 138h118v9H34z"/>
+</svg>
+
+        <span class="need-name"><b>Give</b> <span class="need-count" data-need-count="give">4 places</span></span>
+      </label>
+      
+      </div>
+    </fieldset>
 
     </div>
   </section>
 
-  <section class="section plain-page">
-    <div class="wrap map-page">
+  <section class="section near-page">
+    <div class="wrap">
 
+      <!-- THE PLACES: one card each. -->
       
-<fieldset class="map-filter">
-  <legend class="visually-hidden">What do you want to do?</legend>
-  
-  <input class="visually-hidden" type="radio" name="do" id="do-all" autocomplete="off" checked>
-  <label class="room-chip" for="do-all">All</label>
-  
-  <input class="visually-hidden" type="radio" name="do" id="do-save" autocomplete="off">
-  <label class="room-chip" for="do-save">Save</label>
-  
-  <input class="visually-hidden" type="radio" name="do" id="do-borrow" autocomplete="off">
-  <label class="room-chip" for="do-borrow">Borrow</label>
-  
-  <input class="visually-hidden" type="radio" name="do" id="do-give" autocomplete="off">
-  <label class="room-chip" for="do-give">Give</label>
-  
-</fieldset>
+      <h2 class="near-heading"><span data-for="save">1 place to save without interest in Hyderabad</span><span data-for="borrow">1 place to borrow without interest in Hyderabad</span><span data-for="help">4 places to get help in Hyderabad</span><span data-for="give">4 places to give in Hyderabad</span></h2>
+      <p class="visually-hidden" role="status" data-near-status></p>
 
-      <p class="visually-hidden" role="status"><span class="map-count" data-for="all">5 places</span><span class="map-count" data-for="save">1 place</span><span class="map-count" data-for="borrow">1 place</span><span class="map-count" data-for="give">4 places</span></p>
+      <div class="near-empty" data-for="">
+        <p>Do you know a society or trust there? Tell me its name and I will look it up. Until then, these work from any city.</p>
+        <a class="button" href="/ask/">Suggest a place</a>
+      </div>
 
-      <!-- THE PLACES: one card each, the same for all: a drawing of its kind,
-           what you can do there, its badge, and the way to reach it. -->
-      <div class="place-cards">
+      <div class="place-cards" data-near-cards data-city="Hyderabad" data-state="Telangana">
         
-        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="feed-hyderabad">
-          
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/></svg>
-
-          <div class="place-card-words">
-            <h2><a href="/map/place/feed-hyderabad/">FEED</a></h2>
-            <p class="place-area">Begumpet</p>
-            
-<ul class="place-actions" aria-label="What you can do there">
-  
-  <li>Give</li>
-  
-  <li>Get help</li>
-  
-</ul>
-
-            
-            
-<p class="place-badge"> <span class="meta">From public pages, as of 22 December 2026</span></p>
-
-            <a class="place-more" href="/map/place/feed-hyderabad/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: FEED</span></a>
-          </div>
-        </article>
         
-        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="helping-hand-foundation">
-          
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M18 14h60v54H18z"/><path class="fill-sky-ink" d="M12 8h72v9H12z"/><path class="fill-white" d="M26 26h12v12H26zM58 26h12v12H58z"/><path class="fill-ink" d="M41 46h14v22H41z"/><path class="fill-white" d="M26 46h8v12h-8zM62 46h8v12h-8z"/><path class="fill-green" d="M48 40q-10-6-10-12 0-5 5-5 3 0 5 3 2-3 5-3 5 0 5 5 0 6-10 12z"/></svg>
-
-          <div class="place-card-words">
-            <h2><a href="/map/place/helping-hand-foundation/">Helping Hand Foundation</a></h2>
-            <p class="place-area">Shivrampally</p>
+<article class="place-card" data-for="help give" data-place="feed-hyderabad">
+          <div class="place-top">
             
-<ul class="place-actions" aria-label="What you can do there">
-  
-  <li>Give</li>
-  
-  <li>Get help</li>
-  
-</ul>
+<span class="place-letters tint-green" aria-hidden="true">FE</span>
 
-            
-            
-<p class="place-badge"> <span class="meta">From public pages, as of 22 December 2026</span></p>
-
-            <a class="place-more" href="/map/place/helping-hand-foundation/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Helping Hand Foundation</span></a>
+            <div><h3>FEED</h3><p class="place-area">Begumpet</p></div>
           </div>
+          
+          <p class="place-line" data-for="help">Scholarships for orphan students, from LKG to post-graduation.</p>
+          
+          <p class="place-line" data-for="give">Give for orphan students. Ask the office how.</p>
+          
+          
+          <div class="place-buttons">
+            
+            <a class="button" data-for="help" href="/map/place/feed-hyderabad/#join">How to get help<span class="visually-hidden">: FEED</span></a>
+            
+            <a class="button" data-for="give" href="/map/place/feed-hyderabad/#join">How to give<span class="visually-hidden">: FEED</span></a>
+            
+            <a class="place-call" href="tel:+914027907680" aria-label="Call FEED"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
+          </div>
+          
+<p class="place-badge"><span class="meta">Found online 22 Dec 2026</span></p>
+
         </article>
+
         
-        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="hyderabad-zakat-and-charitable-trust">
-          
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/></svg>
-
-          <div class="place-card-words">
-            <h2><a href="/map/place/hyderabad-zakat-and-charitable-trust/">Hyderabad Zakat and Charitable Trust</a></h2>
-            <p class="place-area">Begumpet</p>
-            
-<ul class="place-actions" aria-label="What you can do there">
-  
-  <li>Give</li>
-  
-  <li>Get help</li>
-  
-</ul>
-
-            
-            
-<p class="place-badge"> <span class="meta">From public pages, as of 22 December 2026</span></p>
-
-            <a class="place-more" href="/map/place/hyderabad-zakat-and-charitable-trust/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Hyderabad Zakat and Charitable Trust</span></a>
-          </div>
-        </article>
         
-        <article class="place-card place-listed" data-do="give" data-badge="listed" data-place="safa-baitul-maal">
-          
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M14 26h68v42H14z"/><path class="fill-white" d="M22 36h13v13H22zM61 36h13v13H61z"/><path class="fill-ink" d="M41 42h14v26H41z"/><path class="fill-green" d="M8 18h80v10H8z"/><path class="fill-leaf" d="M48 17q-12-1-11-15 11 1 11 15 0-14 11-15 1 14-11 15z"/></svg>
-
-          <div class="place-card-words">
-            <h2><a href="/map/place/safa-baitul-maal/">Safa Baitul Maal</a></h2>
-            <p class="place-area">Old Malakpet</p>
+<article class="place-card" data-for="help give" data-place="helping-hand-foundation">
+          <div class="place-top">
             
-<ul class="place-actions" aria-label="What you can do there">
-  
-  <li>Give</li>
-  
-  <li>Get help</li>
-  
-</ul>
+<span class="place-letters tint-gold" aria-hidden="true">HH</span>
 
-            
-            
-<p class="place-badge"> <span class="meta">From public pages, as of 22 December 2026</span></p>
-
-            <a class="place-more" href="/map/place/safa-baitul-maal/#join">How to reach them <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Safa Baitul Maal</span></a>
+            <div><h3>Helping Hand Foundation</h3><p class="place-area">Shivrampally</p></div>
           </div>
+          
+          <p class="place-line" data-for="help">Help desks in government hospitals, and money in a medical emergency.</p>
+          
+          <p class="place-line" data-for="give">Give for poor patients, on its website.</p>
+          
+          
+          <div class="place-buttons">
+            
+            <a class="button" data-for="help" href="/map/place/helping-hand-foundation/#join">How to get help<span class="visually-hidden">: Helping Hand Foundation</span></a>
+            
+            <a class="button" data-for="give" href="/map/place/helping-hand-foundation/#join">How to give<span class="visually-hidden">: Helping Hand Foundation</span></a>
+            
+            <a class="place-call" href="tel:+918019078297" aria-label="Call Helping Hand Foundation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
+          </div>
+          
+<p class="place-badge"><span class="meta">Found online 22 Dec 2026</span></p>
+
         </article>
+
         
-        <article class="place-card place-listed" data-do="save borrow" data-badge="listed" data-place="seva-credit-society-hyderabad">
-          
-<svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M12 28h72v40H12z"/><path class="fill-sky-ink" d="M6 18h84v12H6z"/><path class="fill-white" d="M20 38h22v16H20z"/><path class="fill-sky-ink" d="M56 38h18v30H56z"/><circle class="fill-sun" cx="31" cy="46" r="5"/><path class="fill-clay" d="M16 54h30v4H16z"/><path class="fill-white" d="M34 6h28v12H34z"/><path class="line-bill" d="M40 12h16"/></svg>
-
-          <div class="place-card-words">
-            <h2><a href="/map/place/seva-credit-society-hyderabad/">Seva Thrift and Credit Society</a></h2>
-            <p class="place-area">Tolichowki, Charminar, Falaknuma, MS Maqta</p>
+        
+<article class="place-card" data-for="help give" data-place="hyderabad-zakat-and-charitable-trust">
+          <div class="place-top">
             
-<ul class="place-actions" aria-label="What you can do there">
-  
-  <li>Save</li>
-  
-  <li>Borrow</li>
-  
-</ul>
+<span class="place-letters tint-sky" aria-hidden="true">HZ</span>
 
-            <p class="place-warning">Not a bank. Savings here are not insured.</p>
-            
-<p class="place-badge"> <span class="meta">From public pages, as of 22 December 2026</span></p>
-
-            <a class="place-more" href="/map/place/seva-credit-society-hyderabad/#join">How to join <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: Seva Thrift and Credit Society</span></a>
+            <div><h3>Hyderabad Zakat and Charitable Trust</h3><p class="place-area">Begumpet</p></div>
           </div>
+          
+          <p class="place-line" data-for="help">Scholarships for orphans, and for medicine, engineering and law.</p>
+          
+          <p class="place-line" data-for="give">Pay zakat on its website. The trust gives scholarships and helps young widows.</p>
+          
+          
+          <div class="place-buttons">
+            
+            <a class="button" data-for="help" href="/map/place/hyderabad-zakat-and-charitable-trust/#join">How to get help<span class="visually-hidden">: Hyderabad Zakat and Charitable Trust</span></a>
+            
+            <a class="button" data-for="give" href="/map/place/hyderabad-zakat-and-charitable-trust/#join">How to give<span class="visually-hidden">: Hyderabad Zakat and Charitable Trust</span></a>
+            
+            <a class="place-call" href="tel:+914027907680" aria-label="Call Hyderabad Zakat and Charitable Trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
+          </div>
+          
+<p class="place-badge"><span class="meta">Found online 22 Dec 2026</span></p>
+
         </article>
+
+        
+        
+<article class="place-card" data-for="help give" data-place="safa-baitul-maal">
+          <div class="place-top">
+            
+<span class="place-letters tint-green" aria-hidden="true">SB</span>
+
+            <div><h3>Safa Baitul Maal</h3><p class="place-area">Old Malakpet</p></div>
+          </div>
+          
+          <p class="place-line" data-for="help">Free or low-cost treatment, school support for orphans, and tools to start small work.</p>
+          
+          <p class="place-line" data-for="give">Give on its website. Ask which projects can take zakat.</p>
+          
+          
+          <div class="place-buttons">
+            
+            <a class="button" data-for="help" href="/map/place/safa-baitul-maal/#join">How to get help<span class="visually-hidden">: Safa Baitul Maal</span></a>
+            
+            <a class="button" data-for="give" href="/map/place/safa-baitul-maal/#join">How to give<span class="visually-hidden">: Safa Baitul Maal</span></a>
+            
+            <a class="place-call" href="tel:+918142211111" aria-label="Call Safa Baitul Maal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a>
+          </div>
+          
+<p class="place-badge"><span class="meta">Found online 22 Dec 2026</span></p>
+
+        </article>
+
+        
+        
+<article class="place-card" data-for="save borrow" data-place="seva-credit-society-hyderabad">
+          <div class="place-top">
+            
+<span class="place-letters tint-gold" aria-hidden="true">ST</span>
+
+            <div><h3>Seva Thrift and Credit Society</h3><p class="place-area">Tolichowki, Charminar and 2 more</p></div>
+          </div>
+          
+          <p class="place-line" data-for="save">Save a little every day, or keep money for a fixed time.</p>
+          
+          <p class="place-line" data-for="borrow">Borrow against your gold, or get goods for your shop and pay in parts.</p>
+          
+          <p class="place-warning">Not a bank. Savings here are not insured.</p>
+          <div class="place-buttons">
+            
+            <a class="button" data-for="save" href="/map/place/seva-credit-society-hyderabad/#join">How to join<span class="visually-hidden">: Seva Thrift and Credit Society</span></a>
+            
+            <a class="button" data-for="borrow" href="/map/place/seva-credit-society-hyderabad/#join">How to join<span class="visually-hidden">: Seva Thrift and Credit Society</span></a>
+            
+            
+          </div>
+          
+<p class="place-badge"><span class="meta">Found online 22 Dec 2026</span></p>
+
+        </article>
+
         
       </div>
+      <button class="button button-quiet near-more" type="button" data-near-more hidden></button>
+
+
+      <noscript><p><a href="/map/">Other cities</a></p></noscript>
+
+      <div data-near-rest>
+      
+      <h2 class="near-any">Works from any city</h2>
+      <ul class="near-rows">
+        
+<li><a class="near-row" href="/compare/shariah-mutual-funds/"><span><b>Halal mutual funds</b><span class="near-row-words">See all of them side by side</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+
+        
+<li><a class="near-row" href="/debt-planner/"><span><b>Debt planner</b><span class="near-row-words">Find your loan-free month</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+
+        
+<li><a class="near-row" href="/is-it-registered/"><span><b>Is it registered?</b><span class="near-row-words">Check any “halal” scheme in 3 minutes</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+
+      </ul>
+
 
       
 <div class="map-form" id="suggest">
-  <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-ink" d="M44 20h8v48h-8z"/><path class="fill-sun" d="M50 6h30l10 10-10 10H50z"/><path class="fill-sky" d="M46 32H18L8 42l10 10h28z"/></svg>
   <h2>Know a place we missed?</h2>
   <p class="map-form-link"><a class="place-more" href="/ask/">Tell me about it <span aria-hidden="true">&rarr;</span></a></p>
 </div>
 
-
-      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
-      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+      </div>
 
     </div>
   </section>
@@ -452,7 +539,8 @@
 <!-- FOOTER END -->
 
 <script src="/assets/site.js"></script>
-<script src="/assets/tools/map-filter.js"></script>
+<script src="/assets/calc/map.js"></script>
+<script src="/assets/tools/map-page.js"></script>
 
 
 <!-- BOTTOM BAR START -->
