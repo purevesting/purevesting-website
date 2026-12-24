@@ -233,8 +233,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       comments; it now says "intl" (visitors never saw it). sitemap:
       Nisab today dated 30 Nov. What is left for MAS: section 0, item 39.
       **Phase 1 finished on 30 November 2026.**
-- [ ] **1.6 The autopilot** — built 24 Dec 2026, on branch
-      claude/admiring-gauss-f7913z; waits for MAS's "go live". Every job
+- [x] **1.6 The autopilot** — done and live 24 Dec 2026. Every job
       that repeats now runs by itself: the gold and silver rate, the
       Ramadan banner, new videos, NSE's Shariah list with every figure from
       it, fund returns, sizes and fees, the SIP calculator's two rates, the
