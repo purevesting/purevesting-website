@@ -8824,9 +8824,22 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
 .calculator-page .loan-lead { margin: 0; font-size: var(--text-md); font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .loan-lead strong { color: var(--danger); }
 
-/* The three boxes in one row, so the EMI is on a phone's first screen. */
-.calculator-rows > .loan-boxes { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+/* "What do you want to find?": four buttons of one size, in one row. */
+.loan-find { display: none; margin-bottom: var(--space-3); }
+.js .loan-find { display: block; }
+.loan-find-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.js .loan-find .grid-switch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.loan-find .switch-button { padding: 0 var(--space-1); }
+
+/* The three known numbers in one row, so the answer is on a phone's first
+   screen. The time is two small boxes (years, months) with one slider. */
+.calculator-rows > .loan-boxes { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-2); }
+.calculator-rows > .loan-boxes[data-finding="rate"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1.6fr); }
+.calculator-rows > .loan-boxes[data-finding="amount"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr); }
+.calculator-rows > .loan-boxes[data-finding="time"] { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr); }
 .loan-boxes > div { justify-content: flex-start; }
+.loan-boxes > .loan-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: var(--space-2); }
+.loan-boxes > div[hidden] { display: none; }
 .loan-boxes label { display: flex; align-items: flex-end; min-height: 2.8em; }
 .loan-boxes input[type="number"] { padding: 0 var(--space-2); }
 
@@ -8842,6 +8855,12 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
 
 .loan-things[data-size="middle"] { --thing: 3.4rem; }
 .loan-things[data-size="small"] { --thing: 2.1rem; }
+.loan-things[data-size="tiny"] { --thing: 1.25rem; }
+.loan-things[data-size="tiny"] .thing-red { gap: var(--space-1); }
+
+/* While the boxes don't make a loan: the last answer goes pale. */
+.loan-result > * { transition: opacity 150ms ease; }
+.loan-result.is-waiting > :not(.calculator-main) { opacity: 0.25; }
 
 .thing { position: relative; display: block; flex: none; width: var(--thing); aspect-ratio: 64 / 56; }
 .thing .art { display: block; width: 100%; height: 100%; }
@@ -8852,7 +8871,9 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
 .thing .thing-full { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--part, 100%)) 0 0); }
 
 .loan-page .loan-result .calculator-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.loan-page .loan-result.is-long .calculator-split { grid-template-columns: minmax(0, 1fr); }
 .loan-page .key-loan { background: var(--sky-deep); }
+.loan-page .calculator-main .calculator-value { line-height: 1.1; }
 .loan-page .calculator-value { font-size: var(--text-lg); font-variant-numeric: proportional-nums; letter-spacing: -0.02em; }
 .loan-page .loan-pay { padding-top: var(--space-3); border-top: 1px solid var(--sky-soft); }
 .loan-page .loan-pay .calculator-value { font-size: var(--text-md); }

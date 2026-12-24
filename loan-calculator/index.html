@@ -10,7 +10,7 @@
      ================================================================== -->
 
 <title>Loan EMI calculator: how much interest you really pay</title>
-<meta name="description" content="Loan EMI calculator: see your EMI, the total interest, and how much of every rupee you repay is interest. Typical rates for home, car and personal loans.">
+<meta name="description" content="Loan EMI calculator: type any three of the loan amount, EMI, interest rate and years, and get the fourth. See the total interest you really pay.">
 <link rel="canonical" href="https://purevesting.com/loan-calculator/">
 <meta property="og:title" content="How much does a loan really cost?">
 <meta property="og:description" content="Your EMI, and the total interest drawn beside your loan. Typical home, car, education, personal loan and credit card rates.">
@@ -37,11 +37,11 @@
       "@type": "WebPage",
       "@id": "https://purevesting.com/loan-calculator/#page",
       "name": "Loan EMI calculator",
-      "description": "Loan EMI calculator: see your EMI, the total interest, and how much of every rupee you repay is interest. Typical rates for home, car and personal loans.",
+      "description": "Loan EMI calculator: type any three of the loan amount, EMI, interest rate and years, and get the fourth. See the total interest you really pay.",
       "url": "https://purevesting.com/loan-calculator/",
       "image": "https://purevesting.com/assets/og/loan-calculator.jpg",
       "datePublished": "2026-10-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-24",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://purevesting.com/#website"
@@ -239,7 +239,10 @@
 
       <!-- THE CALCULATOR: the boxes and the answer, drawn, on the first
            screen of a phone (MAS, 6 Nov 2026, part 3). The buttons fill in
-           a typical loan; the boxes can be changed freely. Without
+           a typical loan; the boxes can be changed freely. "What do you
+           want to find?" (MAS, 24 Dec 2026): a loan has four numbers; the
+           visitor picks the one they don't know, that box goes away, and
+           the other three give the answer. Without
            JavaScript the boxes stay hidden and the answer is already
            written out for the home loan button (₹30 lakh at 8.5% for 20
            years). The typical rates are listed in "Read more" under the
@@ -257,20 +260,37 @@
             <button type="button" class="thing-button" data-preset="card" aria-pressed="false" aria-label="Credit card dues"><svg class="art" viewBox="0 0 64 56" aria-hidden="true"><use href="#thing-card"/></svg>Card</button>
           </div>
 
+          <!-- WHAT DO YOU WANT TO FIND? The chosen number has no box below. -->
+          <div class="loan-find">
+            <p class="loan-find-title" id="find-title">What do you want to find?</p>
+            <div class="grid-switch" role="group" aria-labelledby="find-title">
+              <button type="button" class="switch-button" data-find="emi" aria-pressed="true">EMI</button>
+              <button type="button" class="switch-button" data-find="rate" aria-pressed="false">Interest</button>
+              <button type="button" class="switch-button" data-find="amount" aria-pressed="false">Amount</button>
+              <button type="button" class="switch-button" data-find="time" aria-pressed="false">Years</button>
+            </div>
+          </div>
+
           <div class="calculator-fields calculator-rows">
-            <div class="calculator-pair loan-boxes">
-              <div>
+            <div class="calculator-pair loan-boxes" id="loan-boxes" data-finding="emi">
+              <div data-box="amount">
                 <label for="amount-box">Loan amount (₹)</label>
-                <input id="amount-box" type="number" value="3000000" min="1" step="10000" inputmode="numeric">
+                <input id="amount-box" type="number" value="3000000" min="1" step="any" inputmode="numeric">
               </div>
-              <div>
+              <div data-box="emi" hidden>
+                <label for="emi-box">Monthly EMI (₹)</label>
+                <input id="emi-box" type="number" value="26035" min="1" step="any" inputmode="numeric">
+              </div>
+              <div data-box="rate">
                 <label for="rate-box">Interest a year (%)</label>
-                <input id="rate-box" type="number" value="8.5" min="0" max="60" step="0.5" inputmode="decimal">
+                <input id="rate-box" type="number" value="8.5" min="0" max="200" step="any" inputmode="decimal">
                 <input id="rate-slider" type="range" value="8.5" min="1" max="50" step="0.5" aria-label="Interest a year (%)">
               </div>
-              <div>
-                <label for="years-box">Years to repay</label>
-                <input id="years-box" type="number" value="20" min="1" max="30" step="1" inputmode="numeric">
+              <div data-box="time" class="loan-time">
+                <label for="years-box">Years</label>
+                <label for="months-box">Months</label>
+                <input id="years-box" type="number" value="20" min="0" max="50" step="any" inputmode="decimal">
+                <input id="months-box" type="number" value="0" min="0" max="600" step="1" inputmode="numeric">
                 <input id="years-slider" type="range" value="20" min="1" max="30" step="1" aria-label="Years to repay">
               </div>
             </div>
@@ -280,6 +300,13 @@
         </div>
 
         <div class="calculator-answer loan-result" aria-live="polite">
+
+          <!-- THE NUMBER THEY ASKED FOR, first and big. "—" while the boxes
+               don't make a loan; the rest of the answer is then pale. -->
+          <div class="calculator-stat calculator-main">
+            <span class="calculator-label" id="found-label">Monthly EMI</span>
+            <span class="calculator-value num" id="found-value">₹26,035</span>
+          </div>
 
           <p class="loan-lead" id="answer-ratio-words">You pay <strong>₹108 in interest</strong> for every ₹100 you borrow</p>
 
@@ -293,7 +320,8 @@
           </div>
 
           <!-- THE AMOUNTS: blue is what you borrow, red is the interest, like
-               the drawing above them; then the EMI and the total. -->
+               the drawing above them; then the EMI (unless it is the number
+               on top) and the total. -->
           <div class="calculator-split loan-amounts">
             <p class="loan-borrow"><span class="calculator-label"><span class="key key-loan"></span>You borrow</span>
                <span class="calculator-value num" id="answer-borrow">₹30,00,000</span></p>
@@ -301,7 +329,7 @@
                <span class="calculator-value num" id="answer-interest">₹32,48,327</span></p>
           </div>
           <div class="calculator-split loan-pay">
-            <p><span class="calculator-label">Monthly EMI</span>
+            <p id="emi-part" hidden><span class="calculator-label">Monthly EMI</span>
                <span class="calculator-value num" id="answer-emi">₹26,035</span></p>
             <p><span class="calculator-label" id="total-label">You pay back in 20 years</span>
                <span class="calculator-value num" id="answer-total">₹62,48,327</span>
@@ -404,7 +432,8 @@
               <li><span>Credit card dues</span> <span>about 42% a year (3.5% a month) over 2</span></li>
             </ul>
             <p>The EMI is worked out the standard way, with the yearly rate
-               divided by twelve each month. Processing fees, insurance and
+               divided by twelve each month. The interest, the amount and
+               the years come from the same sum, worked backwards. Processing fees, insurance and
                penalties are not included, and they make a loan cost more. A
                real loan's rate can change over its life if it is a floating
                rate.</p>
@@ -519,15 +548,15 @@
 <script src="/assets/share-card.js"></script>
 
 <!-- ==================================================================
-     CALCULATOR SCRIPT — used on this page only. It does the sums, and
-     redraws the answer (the red houses, the four amounts)
-     and the year-by-year table each time a box, slider or button
-     changes.
-       EMI = loan × m × (1 + m)^months ÷ ((1 + m)^months − 1),
-       where m = the yearly rate ÷ 12 ÷ 100.
+     CALCULATOR SCRIPT — used on this page only. The sums are in
+     /assets/calc/loan.js (tested in tests/loan.test.js). This part reads
+     the boxes, asks that file for the missing number, and redraws the
+     answer (the red houses, the amounts) and the year-by-year table each
+     time a box, slider or button changes.
      TYPICAL holds the buttons' loans: change a number here AND in the
      "Read more" under the answer.
      ================================================================== -->
+<script src="/assets/calc/loan.js"></script>
 <script>
 (function () {
 
@@ -542,18 +571,20 @@
   };
 
   // THE BOXES, SLIDERS AND BUTTONS on the page (their ids are in the HTML).
-  var amountBox = document.getElementById('amount-box');
-  var rateBox = document.getElementById('rate-box'), rateSlider = document.getElementById('rate-slider');
-  var yearsBox = document.getElementById('years-box'), yearsSlider = document.getElementById('years-slider');
-  var hintLine = document.getElementById('hint-line');
+  function part(id) { return document.getElementById(id); }
+  var amountBox = part('amount-box'), emiBox = part('emi-box');
+  var rateBox = part('rate-box'), rateSlider = part('rate-slider');
+  var yearsBox = part('years-box'), monthsBox = part('months-box'), yearsSlider = part('years-slider');
+  var boxes = part('loan-boxes'), hintLine = part('hint-line');
   var loanButtons = document.querySelectorAll('[data-preset]');
-  var things = document.getElementById('loan-things'), redThings = document.getElementById('loan-things-red');
-  var thing = 'home';   // what is drawn: the last loan button tapped
-  if (!amountBox || !rateBox || !yearsBox) return;
+  var findButtons = document.querySelectorAll('[data-find]');
+  var things = part('loan-things'), redThings = part('loan-things-red');
+  var resultCard = document.querySelector('.loan-result');
+  if (!boxes || typeof Loan === 'undefined') return;
 
-  // The line under the boxes: empty while every box is fine.
-  var HINT_OK = '';
-  var HINT_BAD = 'Each box needs a number: an amount above zero, a rate of 0 to 60, and 1 to 30 years.';
+  var finding = 'emi';   // the number to work out: emi, rate, amount or time
+  var thing = 'home';    // what is drawn: the last loan button tapped
+  var lastLoan = null;   // the last loan that worked out
 
   // ₹ with Indian commas: 2603500 → "₹26,03,500".
   function rupees(x) { return '₹' + Math.round(x).toLocaleString('en-IN'); }
@@ -565,7 +596,66 @@
     return 'about ' + rupees(x);
   }
 
-  function show(id, text) { document.getElementById(id).textContent = text; }
+  function show(id, text) { part(id).textContent = text; }
+
+  /* ---- Filling and reading the boxes ---------------------------------- */
+
+  // A box the page fills in shows a rounded number (₹26,035). The exact one
+  // (26034.70) is kept here and used until the visitor types in that box,
+  // so changing what to find never changes the loan by a few rupees.
+  var exactNumbers = {};
+  function fillBox(box, exact, shown) {
+    box.value = shown;
+    exactNumbers[box.id] = { shown: box.value, exact: exact };
+  }
+  function readBox(box) {
+    var kept = exactNumbers[box.id];
+    return kept && kept.shown === box.value ? kept.exact : parseFloat(box.value);
+  }
+
+  function fillTime(months) {
+    yearsBox.value = yearsSlider.value = Math.floor(months / 12);
+    monthsBox.value = months % 12;
+  }
+
+  // The time in months. An empty box counts as 0, so "36" in Months alone
+  // is fine, and so is 2.5 in Years.
+  function readTime() {
+    return Math.round((parseFloat(yearsBox.value) || 0) * 12 + (parseFloat(monthsBox.value) || 0));
+  }
+
+  // Puts one number of a loan in its own box ('time' has two).
+  function fillFrom(loan, which) {
+    if (which === 'amount') fillBox(amountBox, loan.amount, Math.round(loan.amount));
+    if (which === 'emi') fillBox(emiBox, loan.emi, Math.round(loan.emi));
+    if (which === 'rate') {
+      fillBox(rateBox, loan.rate, Math.round(loan.rate * 100) / 100);
+      rateSlider.value = loan.rate;
+    }
+    if (which === 'time') fillTime(loan.months);
+  }
+
+  /* ---- The line under the boxes, when they don't make a loan ---------- */
+
+  function problemWords(problem, known) {
+    switch (problem) {
+      case 'amount': return 'Type the loan amount.';
+      case 'emi':    return 'Type the EMI: what you pay each month.';
+      case 'rate':   return 'Type the interest: a number from 0 to ' + Loan.HIGHEST_RATE + '.';
+      case 'time':   return 'Type the time: from 1 month to ' + Loan.MAX_MONTHS / 12 + ' years.';
+      case 'pays-too-little':
+        return known.months + (known.months === 1 ? ' EMI of ' : ' EMIs of ') + rupees(known.emi) + (known.months === 1 ? ' is ' : ' add up to ') +
+               rupees(known.emi * known.months) + '. That is less than the loan.';
+      case 'rate-too-high':
+        return 'That is more than ' + Loan.HIGHEST_RATE + '% a year. Check the EMI and the time.';
+      case 'never-ends':
+        return 'This EMI never ends the loan. The interest alone is ' + rupees(known.amount * known.rate / 1200) + ' a month.';
+      default:
+        return 'At this EMI the loan takes more than ' + Loan.MAX_MONTHS / 12 + ' years.';
+    }
+  }
+
+  /* ---- Drawing the answer --------------------------------------------- */
 
   // One copy of the thing you borrow for (its shape is at the top of the page).
   function thingSvg(extraClass) {
@@ -577,94 +667,119 @@
   function drawThings(interestPer100) {
     var red = '', count = Math.max(1, Math.ceil(interestPer100 / 100));
     for (var i = 0; i < count; i++) {
-      var part = Math.min(100, Math.max(0, interestPer100 - i * 100));
-      red += '<span class="thing thing-interest" style="--part: ' + part + '%">' + thingSvg(' thing-pale') + thingSvg(' thing-full') + '</span>';
+      var filled = Math.min(100, Math.max(0, interestPer100 - i * 100));
+      red += '<span class="thing thing-interest" style="--part: ' + filled + '%">' + thingSvg(' thing-pale') + thingSvg(' thing-full') + '</span>';
     }
     things.querySelector('.thing-loan').innerHTML = thingSvg('');
     redThings.innerHTML = red;
-    things.setAttribute('data-size', count <= 2 ? 'big' : count <= 6 ? 'middle' : 'small');
+    things.setAttribute('data-size', count <= 2 ? 'big' : count <= 6 ? 'middle' : count <= 18 ? 'small' : 'tiny');
+  }
+
+  // The number they asked for, on top of the answer.
+  function foundLabel() {
+    return { emi: 'Monthly EMI', rate: 'Interest a year', amount: 'Loan amount', time: 'Time to repay' }[finding];
+  }
+  function foundValue(loan) {
+    if (finding === 'emi') return rupees(loan.emi);
+    if (finding === 'rate') return Loan.formatRate(loan.rate);
+    if (finding === 'amount') return rupees(loan.amount);
+    return Loan.timeInWords(loan.months);
   }
 
   // Reads the boxes and redraws the whole answer.
   function update() {
-    var loan = parseFloat(amountBox.value);
-    var yearlyRate = parseFloat(rateBox.value);
-    var years = parseInt(yearsBox.value, 10);
-    var allFine = loan > 0 && yearlyRate >= 0 && yearlyRate <= 60 && years >= 1 && years <= 30;
-    hintLine.textContent = allFine ? HINT_OK : HINT_BAD;
-    if (!allFine) return;
+    var known = { amount: readBox(amountBox), emi: readBox(emiBox), rate: readBox(rateBox), months: readTime() };
+    var loan = Loan.answer(finding, known);
 
-    var monthlyRate = yearlyRate / 12 / 100, months = years * 12;
-    var emi = monthlyRate === 0 ? loan / months
-            : loan * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
-    var totalRepaid = emi * months, interest = totalRepaid - loan;
-    var interestPer100 = Math.round(interest / loan * 100);   // ₹ of interest per ₹100 borrowed
+    show('found-label', foundLabel());
+    part('emi-part').hidden = finding === 'emi';
+    resultCard.classList.toggle('is-waiting', !!loan.problem);
+    hintLine.textContent = loan.problem ? problemWords(loan.problem, known) : '';
+    if (loan.problem) { show('found-value', '—'); return; }
+    lastLoan = loan;
+    resultCard.classList.toggle('is-long', loan.total >= 1e8);   // 10 crore or more: one figure a line
 
-    show('answer-emi', rupees(emi));
-    show('answer-borrow', rupees(loan));
-    show('answer-interest', rupees(interest));
-    show('answer-total', rupees(totalRepaid));
-    show('answer-words', inWords(totalRepaid));
-    show('total-label', 'You pay back in ' + years + (years === 1 ? ' year' : ' years'));
+    var interestPer100 = Math.round(loan.interest / loan.amount * 100);   // ₹ of interest per ₹100 borrowed
+
+    show('found-value', foundValue(loan));
+    show('answer-emi', rupees(loan.emi));
+    show('answer-borrow', rupees(loan.amount));
+    show('answer-interest', rupees(loan.interest));
+    show('answer-total', rupees(loan.total));
+    show('answer-words', inWords(loan.total));
+    show('total-label', 'You pay back in ' + Loan.timeInWords(loan.months));
     show('answer-ratio', interestPer100 + '%');
     // "You pay ₹108 in interest for every ₹100 you borrow", the ₹108 in red.
-    var lead = document.getElementById('answer-ratio-words'), strong = document.createElement('strong');
-    strong.textContent = '₹' + interestPer100 + ' in interest';
+    var lead = part('answer-ratio-words'), strong = document.createElement('strong');
+    strong.textContent = rupees(interestPer100) + ' in interest';
     lead.textContent = 'You pay ';
     lead.appendChild(strong);
     lead.appendChild(document.createTextNode(' for every ₹100 you borrow'));
     drawThings(interestPer100);
-    show('answer-share', Math.round(interest / totalRepaid * 100) + '%');
+    show('answer-share', Math.round(loan.interest / loan.total * 100) + '%');
 
     // The year-by-year table under "Read more", and its first-year line.
-    var balance = loan, tableRows = '', firstYear = null;
-    for (var year = 1; year <= years; year++) {
-      var paidThisYear = 0, interestThisYear = 0;
-      for (var month = 0; month < 12; month++) {
-        var interestThisMonth = balance * monthlyRate;
-        balance -= emi - interestThisMonth;
-        paidThisYear += emi;
-        interestThisYear += interestThisMonth;
-      }
-      if (!firstYear) firstYear = { paid: paidThisYear, interest: interestThisYear };
-      tableRows += '<tr><td>Year ' + year + '</td><td class="num">' + rupees(paidThisYear) + '</td><td class="num">' +
-                   rupees(interestThisYear) + '</td><td class="num">' + rupees(Math.max(balance, 0)) + '</td></tr>';
-    }
-    document.getElementById('year-rows').innerHTML = tableRows;
+    var firstYear = loan.years[0], tableRows = '';
+    loan.years.forEach(function (year, i) {
+      tableRows += '<tr><td>Year ' + (i + 1) + '</td><td class="num">' + rupees(year.paid) + '</td><td class="num">' +
+                   rupees(year.interest) + '</td><td class="num">' + rupees(year.owed) + '</td></tr>';
+    });
+    part('year-rows').innerHTML = tableRows;
     show('first-year-line', 'In the first year, ' + rupees(firstYear.interest) + ' of the ' + rupees(firstYear.paid) +
          ' you pay is interest — ' + Math.round(firstYear.interest / firstYear.paid * 100) +
          '%. An EMI pays the interest first, so the loan itself shrinks slowly at the start.');
   }
 
-  // Marks one typical-loan button as chosen (or none, once a box changes).
-  function chooseLoanButton(key) {
-    for (var i = 0; i < loanButtons.length; i++) {
-      loanButtons[i].setAttribute('aria-pressed', loanButtons[i].getAttribute('data-preset') === key ? 'true' : 'false');
+  /* ---- The buttons ---------------------------------------------------- */
+
+  // Marks one button of a group as chosen (or none).
+  function choose(buttons, name, chosen) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute(name) === chosen ? 'true' : 'false');
     }
   }
 
-  // The typical-loan buttons fill in all three boxes.
+  // "What do you want to find?": the number found until now goes into its
+  // own box, and the box of the new one goes away. The loan stays the same.
+  function find(which) {
+    if (which === finding) return;
+    if (lastLoan) fillFrom(lastLoan, finding);
+    finding = which;
+    choose(findButtons, 'data-find', which);
+    boxes.setAttribute('data-finding', which);
+    var parts = boxes.querySelectorAll('[data-box]');
+    for (var i = 0; i < parts.length; i++) parts[i].hidden = parts[i].getAttribute('data-box') === which;
+    update();
+  }
+  for (var f = 0; f < findButtons.length; f++) {
+    findButtons[f].addEventListener('click', function () { find(this.getAttribute('data-find')); });
+  }
+
+  // The typical-loan buttons fill in every box, the hidden one too.
   for (var i = 0; i < loanButtons.length; i++) {
     loanButtons[i].addEventListener('click', function () {
-      var key = this.getAttribute('data-preset'), loan = TYPICAL[key];
-      amountBox.value = loan.amount;
-      rateBox.value = rateSlider.value = loan.rate;
-      yearsBox.value = yearsSlider.value = loan.years;
-      chooseLoanButton(key);
+      var key = this.getAttribute('data-preset'), typical = TYPICAL[key];
+      var loan = Loan.answer('emi', { amount: typical.amount, rate: typical.rate, months: typical.years * 12 });
+      ['amount', 'emi', 'rate', 'time'].forEach(function (which) { fillFrom(loan, which); });
+      choose(loanButtons, 'data-preset', key);
       thing = key;
       update();
     });
   }
 
-  // A box and its slider move together; changing either one means no
-  // typical loan is chosen any more.
-  function linkBoxAndSlider(box, slider) {
-    box.addEventListener('input', function () { if (slider) slider.value = box.value; chooseLoanButton(null); update(); });
-    if (slider) slider.addEventListener('input', function () { box.value = slider.value; chooseLoanButton(null); update(); });
-  }
-  linkBoxAndSlider(amountBox, null);
-  linkBoxAndSlider(rateBox, rateSlider);
-  linkBoxAndSlider(yearsBox, yearsSlider);
+  // Changing any box or slider means no typical loan is chosen any more.
+  function changed() { choose(loanButtons, 'data-preset', null); update(); }
+  [amountBox, emiBox, monthsBox].forEach(function (box) { box.addEventListener('input', changed); });
+
+  // The rate and the years have a slider that moves with their box. The
+  // years' slider means whole years, so it empties the months.
+  rateBox.addEventListener('input', function () { rateSlider.value = rateBox.value; changed(); });
+  rateSlider.addEventListener('input', function () { rateBox.value = rateSlider.value; changed(); });
+  yearsBox.addEventListener('input', function () { yearsSlider.value = yearsBox.value || 0; changed(); });
+  yearsSlider.addEventListener('input', function () { yearsBox.value = yearsSlider.value; monthsBox.value = 0; changed(); });
+
+  // The first loan: the home loan already written in the page.
+  update();
 
 })();
 </script>
