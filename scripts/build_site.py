@@ -100,6 +100,9 @@ PAGES_FROM_DATA = [
     ("templates/map-place.html", "data/places.csv", "map/place/{slug}/index.html"),
     ("templates/map-city.html", "data/places.csv, by city", "map/{state_slug}/{city_slug}/index.html"),
     ("templates/map.html", "data/places.csv, by city", "map/index.html"),
+    # The places that work all over India (step 3.5) are together on one page.
+    # With none in the CSV, the page is not made (NOT_WHEN_EMPTY).
+    ("templates/map-all-india.html", "data/places.csv, all India", "map/all-india/index.html"),
 
     # WHAT DOES NOT EXIST IN INDIA YET (step 3.3). data/missing.csv has one
     # line for each missing thing (an Islamic bank, a halal home loan…). All
@@ -203,10 +206,20 @@ SHOW_THE_MAP = True
 # THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
 PLACES_FILE = "data/places.csv"
 PLACES_BY_CITY = "data/places.csv, by city"     # the same file, one item for each city
+PLACES_ALL_INDIA = "data/places.csv, all India" # the same file, only what works everywhere (step 3.5)
 PLACES_COLUMNS = ["slug", "name", "official_name", "type", "can_do", "about", "card_save", "card_borrow",
-                  "card_get_help", "card_give", "state", "city", "area", "address", "latitude", "longitude", "phone", "email", "website", "registration_law", "registration_number",
-                  "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge", "checked_on",
-                  "checked_how", "found_on", "sources", "hidden"]
+                  "card_get_help", "card_give", "card_invest", "works_in", "state", "city", "area", "address", "latitude",
+                  "longitude", "phone", "email", "timings", "other_offices", "website", "registration_law",
+                  "registration_number", "how_to_join", "cost_in_their_words", "shariah_check_as_they_say", "badge",
+                  "checked_on", "checked_how", "found_on", "sources", "hidden", "database_id"]
+# What each place from the database offers (step 3.5): one line for each thing,
+# written by scripts/import_places.py. "database_id" says whose it is.
+PLACE_SERVICES_FILE = "data/place-services.csv"
+PLACE_SERVICES_COLUMNS = ["database_id", "service", "need", "name", "who_can_join", "where", "smallest_amount",
+                          "largest_amount", "fee", "papers_needed", "how_to_join", "link"]
+ALL_INDIA = "all India"                         # in "works_in": the place is on /map/all-india/, not on a city
+ALL_INDIA_PAGE = "/map/all-india/"
+NOT_WHEN_EMPTY = ("map/all-india/index.html",)  # a page that is not made when it would hold nothing
 # THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
 # False: the map pages show a plain link to /ask/ instead. Turn it to True
 # only when the helper is set up (TODO.md, section 0, item 46, job 7).
@@ -214,7 +227,7 @@ MAP_FORMS_ON = False
 PLACES_FIRST_DAY = "2026-12-22"                 # the day the map began (step 3.1)
 PLACE_IS_HIDDEN = "data-place-is-hidden"        # the mark the templates put on a hidden place's page
 PLACE_TYPES = {"cooperative": "Cooperative society", "trust": "Charity trust", "charity": "Charity",
-               "company": "Company", "other": "Other"}
+               "company": "Company", "network": "Network of local groups", "government": "Government", "other": "Other"}
 # THE FOUR NEEDS (step 3.6): the four buildings on /map/ and the city pages, in
 # their order. For each: the words in can_do, the building's name, the end of
 # the heading ("4 places … in Hyderabad"), the column with the card's one line,
@@ -225,6 +238,9 @@ PLACE_NEEDS = {
     "help": {"can_do": "get help", "name": "Get help", "lead": "to get help", "column": "card_get_help", "button": "How to get help"},
     "give": {"can_do": "give", "name": "Give", "lead": "to give", "column": "card_give", "button": "How to give"},
 }
+# Investing has no building: it is only on /map/all-india/ (step 3.5).
+ALL_NEEDS = {**PLACE_NEEDS,
+             "invest": {"can_do": "invest", "name": "Invest", "lead": "to invest", "column": "card_invest", "button": "How to invest"}}
 FIRST_NEED = "help"                             # the building that is on when the page opens
 CARD_LINE_MAX = 110                             # letters: a longer card line makes the cards uneven
 PLACE_TINTS = ["green", "gold", "sky"]          # the colours behind a place's two letters, in turn
@@ -234,6 +250,8 @@ PLACE_BADGES = {check_places.REGISTERED: ("registered", "Checked"),
                 check_places.VISITED: ("visited", "Visited")}
 # Words that would turn a listing into praise or a promise (CLAUDE.md, "Never" 2 and 4).
 PLACE_WORDS_NOT_ALLOWED = ["best", "recommend", "assured", "top rated", "trusted", "insured", "fixed profit"]
+# "bank" in words about a cooperative (CLAUDE.md, "Never" 4). A "bank cheque" is only a paper to bring.
+CALLED_A_BANK = re.compile(r"\bbank(?!\s+(?:cheque|transfer|account|passbook|statement)s?\b)", re.I)
 
 # THE MISSING LIST (step 3.3): the file and its columns.
 MISSING_FILE = "data/missing.csv"
@@ -407,8 +425,11 @@ def jinja_environment():
         undefined=jinja2.StrictUndefined,          # a name missing in the data is an error, not a blank
         keep_trailing_newline=True,
     )
+    # A long email may go on to a second line, but only after its "@".
+    environment.filters["break_after_at"] = lambda email: jinja2.utils.markupsafe.escape(email).replace("@", jinja2.utils.markupsafe.Markup("@<wbr>"))
     environment.globals["map_forms_key"] = map_forms_key()     # every template may ask "are the forms on?"
     environment.globals["show_the_map"] = SHOW_THE_MAP      # the map's templates ask for it
+    environment.globals["all_india_page"] = all_india_page  # and for the page "Works all over India", if there is one
     return environment, jinja2
 
 
@@ -426,6 +447,8 @@ def make_pages_from_data(partials):
 
         # An address with no {slug}: ONE page, made from ALL the items.
         if "{" not in where:
+            if not records and where in NOT_WHEN_EMPTY:
+                continue
             extras = LIST_PAGE_EXTRAS.get(data_file, lambda items: {})(records)
             try:
                 text = environment.get_template(template_file).render(items=records, **extras)
@@ -736,7 +759,7 @@ def two_letters(name):
     """The two letters in the small square on a place's card: the first
     letters of its first two words, or of its one word.
     "Helping Hand Foundation" -> "HH", "FEED" -> "FE"."""
-    words = [word for word in re.findall(r"[^\W_]+", name) if word.lower() not in ("the", "of", "and", "for")] or [name]
+    words = [word for word in re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", name)) if word.lower() not in ("the", "of", "and", "for")] or [name]
     return (words[0][0] + words[1][0]).upper() if len(words) > 1 else words[0][:1].upper() + words[0][1:2]
 
 
@@ -757,15 +780,57 @@ def maps_link(row):
 
 
 def read_place_sources(cell):
-    """"The branches https://… | News report https://…" -> [{label, href}],
-    or None when a piece has no words or no link at its end."""
+    """"The branches https://… | News report https://… 2026-12-24" ->
+    [{label, href, iso, text}], or None when a piece has no words or no link.
+    The day at the end may be left out: then the page prints found_on."""
     found = []
     for piece in split_cell(cell):
-        match = re.match(r"^(\S.*?)\s+(https?://\S+)$", piece)
-        if not match:
+        match = re.match(r"^(\S.*?)\s+(https?://\S+)(?:\s+(\d{4}-\d{2}-\d{2}))?$", piece)
+        day = read_day(match.group(3)) if match and match.group(3) else None
+        if not match or (match.group(3) and not day):
             return None
-        found.append({"label": match.group(1), "href": match.group(2)})
+        found.append({"label": match.group(1), "href": match.group(2),
+                      "iso": day.isoformat() if day else "", "text": day_in_words(day) if day else ""})
     return found
+
+
+def read_steps(text):
+    """"1) Fill the form.|2) Pay." -> (["Fill the form.", "Pay."], []): numbered
+    pieces are steps, the others stay paragraphs."""
+    pieces = split_cell(text)
+    if len(pieces) > 1 and all(re.match(r"^\d\)\s", piece) for piece in pieces):
+        return [piece[2:].strip() for piece in pieces], []
+    return [], pieces
+
+
+@lru_cache(maxsize=1)
+def read_place_services():
+    """What each place from the database offers: {database_id: [service, …]},
+    from data/place-services.csv (step 3.5). No file: nothing."""
+    if not (SITE / PLACE_SERVICES_FILE).is_file():
+        return {}
+    services = {}
+    for line, row in read_csv_table(PLACE_SERVICES_FILE, PLACE_SERVICES_COLUMNS):
+        wrong = []
+        if not row["database_id"] or not row["name"]:
+            wrong.append("database_id and name must not be empty.")
+        if row["need"] not in ALL_NEEDS:
+            wrong.append(f'need must be one of {", ".join(ALL_NEEDS)} (it is "{row["need"]}").')
+        if row["link"] and not re.match(r"^https?://\S+$", row["link"]):
+            wrong.append("link must start with https:// (or be empty).")
+        wrong += wrong_words(" ".join(row[column] for column in PLACE_SERVICES_COLUMNS if column not in ("database_id", "service", "link")))
+        problems.extend(f"{PLACE_SERVICES_FILE}, line {line}: {sentence}" for sentence in wrong)
+        how_steps, how = read_steps(row["how_to_join"])
+        services.setdefault(row["database_id"], []).append({**row, "how_steps": how_steps, "how": how})
+    return services
+
+
+def wrong_words(shown):
+    """What the house rules do not allow in the words of a place, in sentences."""
+    return ([f'it names "{match.group(0)}". Say "scholars" instead.'
+             for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES)]
+            + [f'it says "{match.group(0)}". The map lists facts: no praise and no promise.'
+               for _, match in check_site.find_phrases(shown, check_site.ADVICE_WORDS + PLACE_WORDS_NOT_ALLOWED)])
 
 
 @lru_cache(maxsize=1)      # read once, though two lines of PAGES_FROM_DATA need it
@@ -777,9 +842,13 @@ def read_places():
     for line, row in read_csv_table(PLACES_FILE, PLACES_COLUMNS):
         wrong = []
 
-        for column in ("slug", "name", "type", "can_do", "state", "city", "badge", "found_on", "sources"):
+        everywhere = row["works_in"] == ALL_INDIA
+        needed = ("slug", "name", "type", "can_do", "badge", "found_on", "sources") + (() if everywhere else ("state", "city"))
+        for column in needed:
             if not row[column]:
                 wrong.append(f"{column} is empty.")
+        if row["works_in"] and not everywhere:
+            wrong.append(f'works_in is "{ALL_INDIA}" or empty (it is "{row["works_in"]}").')
         if row["slug"] and not ASKED_SLUG.match(row["slug"]):
             wrong.append(f'slug "{row["slug"]}" must be small letters, numbers and "-" only.')
         if row["slug"] in seen:
@@ -791,11 +860,11 @@ def read_places():
             wrong.append(f'the state "{row["state"]}" ({row["city"]}) is not one of India\'s states and union '
                          f"territories. Check the spelling.")
         actions = split_cell(row["can_do"].lower(), ";")
-        may_do = [need["can_do"] for need in PLACE_NEEDS.values()]
+        may_do = [need["can_do"] for need in (ALL_NEEDS if everywhere else PLACE_NEEDS).values()]
         for action in actions:
             if action not in may_do:
                 wrong.append(f'can_do may hold {", ".join(may_do)}, with ";" between them (it has "{action}").')
-        for need in PLACE_NEEDS.values():
+        for need in ALL_NEEDS.values():
             line_length = len(row[need["column"]])
             if line_length > CARD_LINE_MAX:
                 wrong.append(f'{need["column"]} is {line_length} letters long; the most is {CARD_LINE_MAX}.')
@@ -825,16 +894,14 @@ def read_places():
                 wrong.append(f'{column} must be a number like 17.3850 (it is "{row[column]}").')
         sources = read_place_sources(row["sources"])
         if sources is None:
-            wrong.append('sources must be like: The branches https://… | News report, 18 July 2017 https://…')
+            wrong.append('sources must be like: The branches https://… | News report, 18 July 2017 https://… 2026-12-24')
 
         # The house rules, for every word a visitor will read.
         shown = " ".join([row[c] for c in PLACES_COLUMNS if c not in ("sources", "website", "slug", "email")]
                          + [source["label"] for source in sources or []])
-        for _, match in check_site.find_phrases(shown, check_site.BANNED_NAMES):
-            wrong.append(f'it names "{match.group(0)}". Say "scholars" instead.')
-        for _, match in check_site.find_phrases(shown, check_site.ADVICE_WORDS + PLACE_WORDS_NOT_ALLOWED):
-            wrong.append(f'it says "{match.group(0)}". The map lists facts: no praise and no promise.')
-        if row["type"] == "cooperative" and re.search(r"\bbank", shown, re.I):
+        wrong += wrong_words(shown)
+        about_it = " ".join(row[c] for c in PLACES_COLUMNS if c not in ("sources", "website", "slug", "email", "address", "other_offices"))
+        if row["type"] == "cooperative" and CALLED_A_BANK.search(about_it):      # (a street may be called Bank Road)
             wrong.append('it says "bank". Never call a cooperative a bank.')
 
         if wrong:
@@ -851,9 +918,15 @@ def read_places():
         # card's line (else the first sentence of "about") and its button.
         needs = [{"key": key, "name": need["name"], "line": row[need["column"]] or (about[0] if about else ""),
                   "button": "How to join" if cooperative else need["button"]}
-                 for key, need in PLACE_NEEDS.items() if need["can_do"] in actions]
-        city_page = f"/map/{make_slug(row['state'])}/{make_slug(row['city'])}/"
-        in_words = f"{row['name']}, {row['city']}"
+                 for key, need in ALL_NEEDS.items() if need["can_do"] in actions]
+        # Where it is: its city's page, or the page for all of India.
+        city = "all over India" if everywhere else row["city"]
+        city_page = ALL_INDIA_PAGE if everywhere else f"/map/{make_slug(row['state'])}/{make_slug(row['city'])}/"
+        in_words = f"{row['name']}, {city}"
+        # What it offers, one by one, and how to join when it is the same for all.
+        services = read_place_services().get(row["database_id"], []) if row["database_id"] else []
+        join_steps, how_to_join = read_steps(row["how_to_join"])
+        joined = row["type"] in ("cooperative", "network")
         other_name = row["official_name"] if row["official_name"] != row["name"] else ""
         places.append({
             "slug": row["slug"], "url": f"/map/place/{row['slug']}/", "name": row["name"],
@@ -863,15 +936,16 @@ def read_places():
             "cooperative": cooperative,
             "needs": needs, "need_keys": [need["key"] for need in needs], "about": about,
             "letters": two_letters(row["name"]), "short_area": short_area(row["area"]),
-            "state": row["state"], "city": row["city"], "city_url": city_page, "area": row["area"],
-            "address": row["address"], "maps_url": maps_link(row),
+            "state": row["state"], "city": city, "city_url": city_page, "area": row["area"], "everywhere": everywhere,
+            "address": row["address"], "maps_url": maps_link(row) if row["address"] or not everywhere else "",
+            "timings": row["timings"], "other_offices": split_cell(row["other_offices"]), "services": services,
             "phones": [{"text": phone, "href": "tel:" + re.sub(r"[^\d+]", "", phone)} for phone in split_cell(row["phone"], ";")],
             "email": row["email"], "website": row["website"],
             "website_name": re.sub(r"^https?://(?:www\.)?|/$", "", row["website"]),
             "registration_law": row["registration_law"], "registration_number": row["registration_number"],
             # A society is joined; a charity is reached.
-            "join_words": "How to join" if cooperative else "How to reach them",
-            "how_to_join": split_cell(row["how_to_join"]), "cost": split_cell(row["cost_in_their_words"]),
+            "join_words": "How to join" if joined else "How to reach them", "joined": joined,
+            "join_steps": join_steps, "how_to_join": how_to_join, "cost": split_cell(row["cost_in_their_words"]),
             "shariah_check": split_cell(row["shariah_check_as_they_say"]),
             # "Listed" is no badge on the page: only the line with its date shows.
             "badge": "" if badge_key == "listed" else row["badge"], "badge_key": badge_key,
@@ -885,10 +959,10 @@ def read_places():
             # The search box: never the sign of a "yes", because a badge is not a ruling.
             "pv_answer": {"q": shorten_words(in_words, ANSWER_QUESTION_MAX),
                           "a": row["badge"].replace(" ·", ",") if badge_key != "listed" else "See what they do", "sign": "none",
-                          "room": "save" if cooperative else "zakat",
+                          "room": "save" if joined else "invest" if "invest" in actions else "zakat",
                           "words": ["halal map"] + ([other_name.lower()] if other_name else [])},
             "title": shorten_words(in_words, check_site.TITLE_MAX),
-            "description": shorten_words(f"{row['name']} in {row['city']}: what you can do there, "
+            "description": shorten_words(f"{row['name']}{', ' if everywhere else ' in '}{city}: what you can do there, "
                                          f"and how to reach them.", check_site.DESCRIPTION_MAX),
         })
     places.sort(key=lambda place: place["name"].lower())
@@ -913,7 +987,7 @@ def need_heading(key, number, total, city):
     assets/calc/map.js; tests/map.test.js compares the two."""
     if number:
         return f"{places_in_words(number)} {PLACE_NEEDS[key]['lead']} in {city}"
-    return f"Nothing found {PLACE_NEEDS[key]['lead'] + ' ' if total else ''}in {city} yet"
+    return f"Nothing found {PLACE_NEEDS[key]['lead']} in {city} yet" if total else "Nothing found here yet"
 
 
 def first_need(places):
@@ -928,6 +1002,8 @@ def read_place_cities():
     (a hidden place is left out; its city keeps its page)."""
     groups = {}
     for place in read_places():
+        if place["everywhere"]:
+            continue                       # it is on /map/all-india/ (step 3.5)
         groups.setdefault((place["state"], place["city"]), []).append(place)
     cities = []
     for (state, city), all_places in sorted(groups.items()):
@@ -950,18 +1026,51 @@ def read_place_cities():
     return cities
 
 
+def all_india_places():
+    """The places that work all over India, and are not hidden."""
+    return [place for place in read_places() if place["everywhere"] and not place["hidden"]]
+
+
+def all_india_page():
+    """The address of the page "Works all over India", or "" while no place in
+    the CSV works everywhere: then there is no such page and no tile."""
+    return ALL_INDIA_PAGE if all_india_places() else ""
+
+
+def read_all_india():
+    """One item for each need that has a place working all over India: the
+    place is in every group it fits (step 3.5)."""
+    groups = []
+    for key, need in ALL_NEEDS.items():
+        rows = [{"url": place["url"], "name": place["name"], "slug": place["slug"], "cooperative": place["cooperative"],
+                 "line": next(one["line"] for one in place["needs"] if one["key"] == key)}
+                for place in all_india_places() if key in place["need_keys"]]
+        if rows:
+            groups.append({"key": key, "name": need["name"], "places": rows})
+    return groups
+
+
+def all_india_extras(groups):
+    """What /map/all-india/ needs on top of its groups."""
+    places = all_india_places()
+    return {"first_day": min(place["found_iso"] for place in places), "changed_iso": max(place["changed_iso"] for place in places),
+            "pv_answer": {"q": "What works all over India?", "a": f"{places_in_words(len(places))} listed", "sign": "none",
+                          "room": "save", "words": ["halal map", "all india", "any city", "online"]}}
+
+
 def map_extras(cities):
     """What /map/ needs on top of its cities. It opens on the city with the
     most places; the city box brings the others. A city whose places are all
     hidden is not on the map."""
     cities = [city for city in cities if city["places"]]
     places = [place for city in cities for place in city["places"]]
+    all_places = places + all_india_places()
     city_count = f"{len(cities)} cit{'y' if len(cities) == 1 else 'ies'}"
     return {
         "open_city": max(cities, key=lambda city: len(city["places"])) if cities else None,
         "shown_cities": sorted(cities, key=lambda city: city["city"].lower()),
-        "badge_counts": {key: sum(1 for place in places if place["badge_key"] == key) for key, _ in PLACE_BADGES.values()},
-        "changed_iso": max([place["changed_iso"] for place in places] or [PLACES_FIRST_DAY]),
+        "badge_counts": {key: sum(1 for place in all_places if place["badge_key"] == key) for key, _ in PLACE_BADGES.values()},
+        "changed_iso": max([place["changed_iso"] for place in all_places] or [PLACES_FIRST_DAY]),
         "first_day": PLACES_FIRST_DAY,
         "pv_answer": {"q": "Where is halal money help near me?",
                       "a": f"{places_in_words(len(places))}, {city_count}" if places else "Nothing listed yet",
@@ -1079,8 +1188,10 @@ def missing_answers():
 # The readers for data files that are not JSON, and what a list page (an
 # address with no {slug}) is given on top of `items`.
 DATA_READERS = {ASKED_FILE: read_asked_rows, PLACES_FILE: read_places, PLACES_BY_CITY: read_place_cities,
+                PLACES_ALL_INDIA: read_all_india,
                 MISSING_FILE: read_missing_rows}
-LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_extras, MISSING_FILE: missing_extras}
+LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_extras, PLACES_ALL_INDIA: all_india_extras,
+                    MISSING_FILE: missing_extras}
 
 
 # ==========================================================================

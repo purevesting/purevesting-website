@@ -385,7 +385,7 @@ purevesting.com/ask/.
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. Since 23 Dec 2026 `tools/` opens with a street stall drawing and lists the tools in three groups (Loans and interest, Shares and SIPs, Zakat); the app tile and the chips are under them. |
 | `join/` | "Join": the one place to join the email list. The heading, one line, Beehiiv's sign-up box and two small grey lines; on a 360px phone the heading and the box show without scrolling. Under them (since 23 Dec 2026): an envelope with the free guide coming out and MAS's photo as its stamp, two short points, and a link to the example email on /newsletter/. The Join pill at the top of every page, "Join free" in the footer, the home page's newsletter part and the line under "Still have a doubt? Ask me" all lead here. A WhatsApp Channel button waits inside comment marks for MAS's link. Since 17 Nov 2026 (step 0.3). A second line for Ramadan, "Join and get the zakat checklist.", waits inside comment marks too (step 1.4; see "The Ramadan switch"). |
 | `newsletter/`, `ask/`, `about/`, `app/` | HalalEdge sign-up, with an example email coming out of its envelope (made from the answer on /instruments/epf/: if that answer changes, change it here too; since 23 Dec 2026); the question form (since step 2.7 it posts to the helper, `/api/ask`, and falls back to Web3Forms when JavaScript is off); about Purevesting; installing the app. Since step 2.8, /about/ also holds "My own road" under its first part: MAS's three lines and one bar, "My loans: [..]% paid". It is built but switched off inside comment marks until MAS writes his words and gives his number: see "How /how-we-work/ and \"My own road\" are kept true", below. |
-| `map/` | **The halal map** (step 3.1): `/map/`, one page for each city (`map/<state>/<city>/`) and one for each place (`map/place/<name>/`). **Made by the page maker from `data/places.csv`; never edit these pages by hand.** Since step 3.6 all three have MAS's own design: a "Your city" box, four buildings to tap (Save, Borrow, Get help, Give) and a white card for each place. Shown since 24 Dec 2026. |
+| `map/` | **The halal map** (step 3.1): `/map/`, one page for each city (`map/<state>/<city>/`) one for each place (`map/place/<name>/`), and `map/all-india/` when a place works everywhere (step 3.5). **Made by the page maker from `data/places.csv`; never edit these pages by hand.** Since step 3.6 all three have MAS's own design: a "Your city" box, four buildings to tap (Save, Borrow, Get help, Give) and a white card for each place. Shown since 24 Dec 2026. |
 | `asked/` | **People asked** (step 2.7): the questions I answered, grouped by room, newest first (`/asked/`), and one answer page for each (`asked/<slug>/`), in the answer-page pattern: the answer, then the words around it, "Where to look next" (after a "no", "What people do instead"), ask and join, and the closed Sources. **Made by the page maker from `data/asked.csv`; never edit these pages by hand.** A tile on /learn/. See "People asked". |
 | `corrections/`, `disclaimer/`, `privacy/` | The corrections log and the two legal pages. Both are short since step 2.9 (23 Dec 2026): `privacy/` has one card for each thing the site keeps or counts, and who handles it; `disclaimer/` has five lines. |
 | `stop-the-genocide/` | The boycott list. Rewritten by `scripts/update_boycott.py` when its dataset changes. Linked from the menu (on a computer), the home page and the footer. |
@@ -448,8 +448,9 @@ purevesting.com/ask/.
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`, and since step 3.1 the halal map from `data/places.csv`. |
 | `scripts/check_places.py` | **The places checker** (step 3.1): looks up each place of `data/places.csv` in the official lists it can open, and sets its badge. With `--recheck` it also hides a place that has left its list (the 3-month check, step 3.2). See "The halal map". |
+| `scripts/import_places.py` | **The import** (step 3.5): copies the ready places from the private database into `data/places.csv` and `data/place-services.csv`, and shows what is new. See "The import". |
 | `requirements.txt` | One line: `Jinja2`, the only extra the page maker may use, and only for pages made from data (since step 2.7: the People asked pages, so the checker needs it too, and both GitHub workflows install it). Install it once (Windows: `py -m pip install -r requirements.txt`). Since step 2.1. |
-| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). `map.html`, `map-city.html`, `map-place.html` and `map-parts.html` make the halal map (step 3.1). `map-missing.html` is /map/missing/ (step 3.3). Since step 2.1. |
+| `templates/` | The templates of pages the page maker makes from data (Jinja2). `asked.html` is one answered question and `asked-index.html` is the list at /asked/ (since step 2.7). `map.html`, `map-city.html`, `map-place.html` and `map-parts.html` make the halal map (step 3.1), and `map-all-india.html` the page "Works all over India" (step 3.5). `map-missing.html` is /map/missing/ (step 3.3). Since step 2.1. |
 | `og-template.html` | Makes the link pictures in `assets/og/` (ask the website chat). |
 | `scripts/make-push-keys.js` | Makes the pair of keys that prove a notification comes from purevesting.com. You run it **once**: `node scripts/make-push-keys.js`, and paste the two lines it prints into Cloudflare as secrets (TODO.md, item 48). Since 9 Dec 2026. |
 | `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. Since 9 Dec 2026 it also reads `worker/notifications.txt` (see "Install popup and notifications"). |
@@ -464,12 +465,13 @@ purevesting.com/ask/.
 | `scripts/autopilot/` | **The autopilot** (step 1.6): `jobs.py` (the list of every repeating job), `run.py` (runs one job safely, and tells MAS when it is stuck), `common.py` (the small tools they share) and one file for each job. See "The autopilot". |
 | `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
 | `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
 | `data/asked.csv` | **The questions I answered — the one file to edit for "People asked"** (step 2.7). One line for each question: `slug,question,short_answer,sign,room,full_answer,links,date,video`. See "People asked". It starts with two example rows marked "EXAMPLE — delete". |
 | `data/places.csv` | **The places on the halal map — the one file to edit for the map** (step 3.1). One line for each place. See "The halal map". |
+| `data/place-services.csv` | What each researched place offers, one line each (step 3.5). Written by the import; never edit it. |
 | `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "The missing list". |
 | `assets/data/map-cities.json` | The list of cities for the "Your city" box on the map (step 3.6). **Made by the page maker; never edit it.** |
 | `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
@@ -1314,7 +1316,11 @@ the pages the app saves. `SHOW_THE_MAP` near the top of
 box. To hide the map again, ask the website chat: the menu, the tiles, the
 links on the safety pages and `sw.js` must change back too.
 
-**How to add a place**
+**How the researched places come in (step 3.5).** The research is in a second,
+private repo. `scripts/import_places.py` brings the ready part here. See "The
+import", below. A place that you add by hand still works:
+
+**How to add a place by hand**
 
 1. Open `data/places.csv` in Google Sheets, on github.com, or in Excel (in
    Excel save with **Save as → CSV UTF-8**).
@@ -1332,20 +1338,23 @@ links on the safety pages and `sw.js` must change back too.
 | `slug` | The page's address: small letters, numbers and `-`, like `safa-baitul-maal`. |
 | `name` | The name people use. |
 | `official_name` | The full name on its papers. The checker looks for this one. |
-| `type` | `cooperative`, `trust`, `charity`, `company` or `other`. A cooperative gets the line "Not a bank. Savings here are not insured." by itself. |
-| `can_do` | `save`, `borrow`, `give`, `get help`, with `;` between. |
+| `type` | `cooperative`, `network` (of local groups), `trust`, `charity`, `company`, `government` or `other`. A cooperative gets the line "Not a bank. Savings here are not insured." by itself. |
+| `can_do` | `save`, `borrow`, `give`, `get help`, with `;` between. A place that works all over India may also have `invest`. |
 | `about` | What it offers, in short sentences. A `\|` starts a new paragraph (in the next text columns too). |
-| `card_save`, `card_borrow`, `card_get_help`, `card_give` | The one short line on its card, one for each building the place fits: 110 letters at most, only what `about` or `how_to_join` already says. Empty: the card shows the first words of `about`. |
+| `card_save`, `card_borrow`, `card_get_help`, `card_give`, `card_invest` | The one short line on its card, one for each building the place fits: 110 letters at most, only what `about` or `how_to_join` already says. Empty: the card shows the first words of `about`. |
 | `state`, `city`, `area`, `address` | Where it is. A state that is spelled wrong stops the page maker. |
+| `works_in` | Empty, or `all India`: then the place is on /map/all-india/ and on no city's page. |
 | `latitude`, `longitude` | Only if a source gives them. Both, or neither. Kept for a map with pins later. |
 | `phone`, `email`, `website` | More than one phone: put `;` between. |
 | `registration_law`, `registration_number` | As the place prints them. |
-| `how_to_join` | How to become a member, get help or give. |
+| `timings`, `other_offices` | Opening hours, and its other offices in the same city (`\|` between two). |
+| `how_to_join` | How to become a member, get help or give. For numbered steps: `1) Go to the office.\|2) Fill in the form.` |
 | `cost_in_their_words` | Their own words, in quote marks. |
 | `shariah_check_as_they_say` | How they describe it. No names of boards or councils. |
 | `badge`, `checked_on`, `checked_how` | Set by the checker. You touch these only for a visit. |
 | `found_on` | The day you found these facts. The Sources part shows it. |
-| `sources` | Words, a space, the link. `\|` between two: `Its branches https://… \| News report, 18 July 2017 https://…` |
+| `database_id` | Filled in by the import. Leave it empty on a line written by hand. |
+| `sources` | Words, a space, the link, and if you like the day it was seen (`2026-12-24`). `\|` between two: `Its branches https://… \| News report, 18 July 2017 https://…` |
 | `hidden` | Empty for a place on the map. Any words here hide it. See "Suggestions, reports and hidden places". |
 
 This repo is public on GitHub, so anyone can read this sheet there. Write
@@ -1378,9 +1387,42 @@ and never changes a line that has it.
 So a trust or a cooperative stays "Listed" for now. The
 script gives "Registered · checked online" only when the name **and** the
 number match (with no number in the sheet: the name and the city). When a
-list does not open, a badge that is already there stays. When the first
-place of a new state is a cooperative, add the state's number to
-`STATE_NUMBERS` at the top of the script.
+list does not open, a badge that is already there stays. A government office
+and a badge that came with the research are left as they are.
+
+### The import (step 3.5)
+
+`python3 scripts/import_places.py` copies the ready places from the private
+repo purevesting-database, which must lie beside this folder. `--check` only
+shows what is new. Then run the page maker. Nothing goes live by itself.
+
+**To do it again:** paste the same prompt into the website chat. It runs the
+script, shows what is new, and waits for "go live". There is no timer: MAS
+asked for none (24 Dec 2026).
+
+- **It copies** only batches marked "researched" or "checked", and from them
+  only places with high or medium confidence that may be published and are
+  not called "may be closed". A place for all India also waits for the
+  national list.
+- **It never copies** the private contacts (it cannot even open that file),
+  notes, trouble findings or low-confidence entries. This repo is public.
+  `tests/import-places.test.js` proves it with a made-up database in which
+  everything private holds the word SECRET.
+- **It writes two files.** `data/places.csv` has one line for each place in a
+  city. `data/place-services.csv` has one line for each thing a place offers:
+  who can join, the fee, the papers and the steps. Do not edit a line that has
+  a `database_id`: the next run writes it again. Correct it in the database.
+- **It cuts sentences** that the house rules do not allow, and prints each one.
+- **It keeps** the badge "Visited by Moin", the words in `hidden`, a page's
+  address, and lines written by hand. A place that the database no longer
+  allows gets words in `hidden`. It is never deleted.
+- **The badge:** "Registered" only when an official record in the research has
+  the same name and the same number. Every other place is "Listed".
+
+**/map/all-india/** and the big tile at the top of /map/ are made when the
+first place with `works_in` = `all India` comes in. Until then there is no
+page and no tile, and "See what works all over India" leads to the part
+"Works from any city" on the same page.
 
 ### The look of the map (step 3.6)
 
@@ -1397,8 +1439,8 @@ MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
 - **The cards**: two letters, the name, the area, one short line for the
   need that is on, one green button and a call button. After 12 cards comes
   "Show all 55 places".
-- **A city with nothing** says "Nothing found in Patna yet" and has the
-  button "Suggest a place".
+- **A city with nothing** gets no page. Typing it says "Nothing found here
+  yet. See what works all over India, or suggest a place." (step 3.5).
 - **Many cities**: /map/ holds the cards of one city, the one with the most
   places. The box fetches another city's page and takes its cards. So /map/
   stays small. It was tested with 500 make-believe places in 100 cities.
@@ -1409,7 +1451,7 @@ MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
   "back" from a place opens the same cards.
 - **Without JavaScript** the buildings still work, and the cities are links.
 
-**The files:** `templates/map.html`, `map-city.html`, `map-place.html` and
+**The files:** `templates/map.html`, `map-city.html`, `map-place.html`, `map-all-india.html` and
 `map-parts.html` (the buildings, the cards, the lines); site.css section 47;
 `assets/calc/map.js` (the small rules; add an old city name at its top) with
 `tests/map.test.js`; and `assets/tools/map-page.js` (the screen code). The

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+{#
+  WORKS ALL OVER INDIA (step 3.5). Made by scripts/build_site.py from the lines
+  of data/places.csv with "all India" in works_in. Never edit the page by hand.
+  One group for each need, with its building and one row for each place. While
+  no line works everywhere, this page is not made.
+  Shows on: /map/all-india/.
+#}
+{% import "templates/map-parts.html" as parts %}
+{{ parts.head("Halal money help that works all over India", "Scholarships, zakat help and halal funds you can use from any city in India: what each one offers, and how to reach it.", "/map/all-india/", first_day, changed_iso, [["Home", "/"], ["The halal map", "/map/"], ["All over India", "/map/all-india/"]], pv_answer) }}
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <!-- THE TOP: the heading. -->
+  <section class="near-top near-top-plain">
+    <div class="wrap">
+      <p class="eyebrow room-link"><a href="/map/">The halal map</a></p>
+      <h1>Works all over India</h1>
+    </div>
+  </section>
+
+  <section class="section near-page">
+    <div class="wrap">
+
+      <!-- ONE GROUP FOR EACH NEED: its building, its name and the places. -->
+      {% for group in items %}
+      <section class="india-group" id="{{ group.key }}">
+        <h2>{{ parts.building(group.key) }} {{ group.name }}</h2>
+        <ul class="near-rows">
+          {% for place in group.places %}
+          {{ parts.row(place.url, place.name, place.line) }}
+          {% endfor %}
+        </ul>
+        {% if group.key == "save" and group.places|selectattr("cooperative")|list %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
+      </section>
+      {% endfor %}
+
+      {{ parts.any_city("Our free tools") }}
+
+      {{ parts.suggest() }}
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+{{ parts.form_scripts() }}
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

@@ -35,7 +35,10 @@ var HalalMap = (function () {
     banaras: 'varanasi',
     gurgaon: 'gurugram',
     vizag: 'visakhapatnam',
-    aurangabad: 'chhatrapati sambhajinagar'
+    aurangabad: 'chhatrapati sambhajinagar',
+    tiruchirappalli: 'trichy',
+    ernakulam: 'kochi',
+    alwaye: 'aluva'
   };
 
 
@@ -61,7 +64,7 @@ var HalalMap = (function () {
   // places in the city.
   function headingFor(need, count, total, city) {
     if (count) return placesInWords(count) + ' ' + LEADS[need] + ' in ' + city;
-    return 'Nothing found ' + (total ? LEADS[need] + ' ' : '') + 'in ' + city + ' yet';
+    return total ? 'Nothing found ' + LEADS[need] + ' in ' + city + ' yet' : 'Nothing found here yet';
   }
 
 

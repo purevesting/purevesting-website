@@ -124,6 +124,7 @@ CAREFUL_FILES = [
     "sw.js",
     "data/asked.csv",
     "data/places.csv",
+    "data/place-services.csv",
     "data/missing.csv",
     "worker/*.js",
     "worker/*.txt",

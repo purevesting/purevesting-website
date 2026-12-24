@@ -11,7 +11,7 @@
   Shows on: /map/place/<name>/.
 #}
 {% import "templates/map-parts.html" as parts %}
-{{ parts.head(title, description, url, found_iso, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city, city_url], [name, url]], pv_answer) }}
+{{ parts.head(title, description, url, found_iso, changed_iso, [["Home", "/"], ["The halal map", "/map/"], [city|capitalize if everywhere else city, city_url], [name, url]], pv_answer) }}
 {% if hidden and show_the_map %}<meta name="robots" content="noindex">
 {% endif %}</head>
 
@@ -27,7 +27,7 @@
        it, so the page says only this. -->
   <section class="section" data-place-is-hidden>
     <div class="wrap place-page">
-      <p class="eyebrow room-link"><a href="{{ city_url }}">{{ city }}</a></p>
+      <p class="eyebrow room-link"><a href="{{ "/map/" if everywhere else city_url }}">{{ "The halal map" if everywhere else city }}</a></p>
       <h1>{{ name }}</h1>
       {{ parts.hidden_note() }}
     </div>
@@ -49,7 +49,7 @@
   <section class="near-top place-top-band">
     <div class="wrap">
       <div class="place-title">
-        <p class="eyebrow room-link"><a href="{{ city_url }}">{{ city }}</a></p>
+        <p class="eyebrow room-link"><a href="{{ city_url }}">{{ "Works all over India" if everywhere else city }}</a></p>
         <div class="place-title-row">
           {{ parts.letters({"tint": tint, "letters": letters}) }}
           <h1>{{ name }}</h1>
@@ -73,19 +73,18 @@
       <div class="place-card place-reach" id="join">
         <h2>{{ join_words }}</h2>
         {% if cooperative %}<p class="place-warning">Not a bank. Savings here are not insured.</p>{% endif %}
-        {% for paragraph in how_to_join %}
-        <p>{{ paragraph }}</p>
-        {% endfor %}
+        {{ parts.how(join_steps, how_to_join) }}
         {% if phones %}
         <a class="button" href="{{ phones[0].href }}">Call {{ phones[0].text }}</a>
         {% endif %}
+        {% if timings %}<p class="place-timings">Open: {{ timings }}</p>{% endif %}
         <ul class="near-rows">
           {% for phone in phones[1:] %}
           {{ parts.row(phone.href, phone.text, "Another number") }}
           {% endfor %}
           {% if website %}{{ parts.row(website, website_name, "Its website", true) }}{% endif %}
-          {% if email %}{{ parts.row("mailto:" ~ email, email, "Email") }}{% endif %}
-          {{ parts.row(maps_url, "Open in Google Maps", address, true) }}
+          {% if email %}{{ parts.row("mailto:" ~ email, email|break_after_at, "Email") }}{% endif %}
+          {% if maps_url %}{{ parts.row(maps_url, "Open in Google Maps", address, true) }}{% endif %}
         </ul>
       </div>
 
@@ -94,6 +93,23 @@
         {% for paragraph in about %}
         <p>{{ paragraph }}</p>
         {% endfor %}
+
+        <!-- EACH THING IT OFFERS (step 3.5), from data/place-services.csv: who
+             can join, the fee, the papers, the steps. One thing is open; more
+             are folded lines, so the page stays short. -->
+        {% if services|length == 1 %}
+        <div class="place-one">
+          <h3>{{ services[0].name }}</h3>
+          {{ parts.service(services[0], joined) }}
+        </div>
+        {% else %}
+        {% for one in services %}
+        <details class="place-fold">
+          <summary>{{ one.name }}</summary>
+          {{ parts.service(one, joined) }}
+        </details>
+        {% endfor %}
+        {% endif %}
 
         <!-- WHAT WE KNOW ABOUT IT: one folded line for each thing we found. An
              empty cell of the CSV shows nothing. -->
@@ -112,6 +128,14 @@
           <summary>Their Shariah check, as they describe it</summary>
           {% for paragraph in shariah_check %}
           <p>{{ paragraph }}</p>
+          {% endfor %}
+        </details>
+        {% endif %}
+        {% if other_offices %}
+        <details class="place-fold">
+          <summary>Other offices in {{ city }}</summary>
+          {% for office in other_offices %}
+          <p>{{ office }}</p>
           {% endfor %}
         </details>
         {% endif %}
@@ -154,7 +178,7 @@
           <ul>
             {% for source in sources %}
             <li id="src-{{ loop.index }}"><a href="{{ source.href }}" rel="noopener nofollow">{{ source.label }}</a>, as of
-              <time datetime="{{ found_iso }}">{{ found_text }}</time>.</li>
+              <time datetime="{{ source.iso or found_iso }}">{{ source.text or found_text }}</time>.</li>
             {% endfor %}
           </ul>
         </div>

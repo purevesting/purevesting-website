@@ -72,7 +72,7 @@
       line.textContent = HalalMap.headingFor(line.dataset.for, counts[line.dataset.for], everyCard.length, city);
     });
 
-    // "Do you know a society or trust there?" shows for a building with nothing.
+    // "See what works all over India, or suggest a place" shows for a building with nothing.
     empty.dataset.for = HalalMap.NEEDS.filter(function (key) { return !counts[key]; }).join(' ');
 
     // The first 12 cards, and one button for the others.
@@ -290,6 +290,23 @@
     status.textContent = words;
   }
 
+  // No city matches what is typed: say so, with the same two links that stand
+  // over the cards of a city with nothing.
+  function showNothingHere() {
+    showNote('Nothing found here yet. ');
+    var links = empty.querySelectorAll('a');
+    var words = document.createElement('span');
+    [['See ', links[0], 'what works all over India'], [', or ', links[1], 'suggest a place']].forEach(function (part) {
+      var link = document.createElement('a');
+      link.href = part[1].getAttribute('href');
+      link.textContent = part[2];
+      words.append(part[0], link);
+    });
+    words.append('.');
+    list.firstChild.appendChild(words);
+    status.textContent = list.textContent;
+  }
+
   // The drop-down: the cities that match; before anything is typed, the
   // cities with the most places.
   function showMatches() {
@@ -299,7 +316,7 @@
     matches = untouched ? HalalMap.biggestCities(cities, 6) : HalalMap.findCities(cities, typed, 6);
     active = -1;
     box.removeAttribute('aria-activedescendant');
-    if (!matches.length) { showNote('Nothing in “' + typed + '” yet'); return; }
+    if (!matches.length) { showNothingHere(); return; }
 
     list.textContent = '';
     matches.forEach(function (found, number) {
@@ -355,6 +372,7 @@
   list.addEventListener('click', function (event) {
     var row = event.target.closest('.near-city');
     if (row) chooseCity(matches[Array.prototype.indexOf.call(list.children, row)]);
+    else if (event.target.closest('a')) { closeList(); box.blur(); }
   });
 
   // The green button, or Enter: the city the arrows are on, else the first match.

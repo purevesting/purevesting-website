@@ -31,6 +31,8 @@ WHAT IT DOES
                                        changes it. Only MAS types it.
   4. It writes the day it looked (checked_on) and what it found
      (checked_how) beside the badge.
+     A government office, and a badge that came with the research
+     (step 3.5), are left as they are.
   5. (Step 3.2) If a place HAD the badge "Registered" and the list no longer
      shows it, it also fills in "hidden". The page maker then takes the place
      off the map. Only a person empties "hidden" again.
@@ -73,6 +75,10 @@ PLACES_FILE = SITE / "data" / "places.csv"
 REGISTERED = "Registered · checked online"
 LISTED = "Listed"
 VISITED = "Visited by Moin"          # only MAS types this one
+# How "checked_how" begins when the badge came with the research, from
+# scripts/import_places.py (step 3.5). That record was read by hand, often on
+# a list this script cannot open, so this script leaves such a badge alone.
+FROM_THE_RESEARCH = "Its name and number match an official record"
 
 # The company register: a table on data.gov.in, from the Ministry of
 # Corporate Affairs. The key is the sample key data.gov.in prints for
@@ -85,13 +91,21 @@ COMPANY_KEY = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b"
 KNOWN_COMPANY_NUMBER = "L22210MH1995PLC084781"
 
 # The cooperative database. {state} is the government's number for the
-# state. When the first place of a new state is added, add its number here.
+# state (its "LGD code").
 COOPERATIVE_LIST = "the National Cooperative Database"
 COOPERATIVE_ADDRESSES = [
     "https://www.cooperatives.gov.in/multi-state-cooperatives-list?state={state}&page={page}",
     "https://www.cooperatives.gov.in/cooperatives-list?functional_status=1&type=state_wise&state={state}&location=1&page={page}",
 ]
-STATE_NUMBERS = {"Telangana": "36"}
+STATE_NUMBERS = {
+    "Jammu and Kashmir": "1", "Himachal Pradesh": "2", "Punjab": "3", "Chandigarh": "4", "Uttarakhand": "5", "Haryana": "6",
+    "Delhi": "7", "Rajasthan": "8", "Uttar Pradesh": "9", "Bihar": "10", "Sikkim": "11", "Arunachal Pradesh": "12",
+    "Nagaland": "13", "Manipur": "14", "Mizoram": "15", "Tripura": "16", "Meghalaya": "17", "Assam": "18", "West Bengal": "19",
+    "Jharkhand": "20", "Odisha": "21", "Chhattisgarh": "22", "Madhya Pradesh": "23", "Gujarat": "24", "Maharashtra": "27",
+    "Andhra Pradesh": "28", "Karnataka": "29", "Goa": "30", "Lakshadweep": "31", "Kerala": "32", "Tamil Nadu": "33",
+    "Puducherry": "34", "Andaman and Nicobar Islands": "35", "Telangana": "36", "Ladakh": "37",
+    "Dadra and Nagar Haveli and Daman and Diu": "38",
+}
 MINUTES_FOR_COOPERATIVES = 10        # it is a long list: stop after this long
 
 SECONDS_TO_WAIT = 25                 # for one page to open
@@ -284,7 +298,11 @@ class CooperativeDatabase:
 
 # Which list fits which kind of place. A charity can be a company too (many
 # foundations are), so every kind except a cooperative is looked up there.
+# A government office is in neither. A badge that came with the research is
+# looked after there, not here.
 def lists_for(place, companies, cooperatives):
+    if place["type"] == "government" or place["checked_how"].startswith(FROM_THE_RESEARCH):
+        return []
     return [cooperatives] if place["type"] == "cooperative" else [companies]
 
 
@@ -296,7 +314,7 @@ def check_one_place(place, lists, today, keep_if_shut=False):
     """What the sheet should say for this place: {badge, checked_on,
     checked_how}, or None to leave its line exactly as it is. With
     keep_if_shut, a list that did not open changes nothing at all."""
-    if place["badge"] == VISITED:
+    if place["badge"] == VISITED or not lists:
         return None
     opened, closed = [], []
     for official_list in lists:
@@ -432,10 +450,11 @@ def main():
         if args.recheck and today[:7] + "-05" <= row["checked_on"] < today:
             print(f"{row['name']}: already looked up this month.")
             continue
-        result = check_one_place(row, lists_for(row, companies, cooperatives), today, keep_if_shut=bool(args.recheck))
+        lists = lists_for(row, companies, cooperatives)
+        result = check_one_place(row, lists, today, keep_if_shut=bool(args.recheck))
         if result is None:
             print(f"{row['name']}: {row['badge']}. Left as it is.")
-            if row["badge"] != VISITED:
+            if row["badge"] != VISITED and lists:
                 left_alone.append(row["slug"])
             continue
         change = put_result_in(row, result, today)

@@ -71,6 +71,7 @@ const FILES_IT_NEEDS = [
   'templates/map-city.html',
   'templates/map-place.html',
   'templates/map-parts.html',
+  'templates/map-all-india.html',   // step 3.5: "Works all over India"
   // Step 3.3: /map/missing/ is made from this one.
   'templates/map-missing.html',
 ];
@@ -689,6 +690,68 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
 });
 
+/* 9b. BRINGING THE RESEARCH TO THE MAP (step 3.5) ========================= */
+
+const SERVICES_HEADER = fs.readFileSync(path.join(SITE, 'data', 'place-services.csv'), 'utf8').split(/\r?\n/)[0] + '\n';
+function serviceLine(change = {}) {
+  const service = {
+    database_id: 'noor', service: 'loan', need: 'borrow', name: 'Small loan', who_can_join: 'Members of 3 months', where: 'Telangana',
+    largest_amount: '₹20,000', fee: 'Not published, ask them.', papers_needed: 'Photo and address proof',
+    how_to_join: '1) Go to the office.|2) Fill in the form.', link: 'https://example.org/loan', ...change,
+  };
+  return SERVICES_HEADER.trim().split(',').map((column) => '"' + (service[column] || '').replace(/"/g, '""') + '"').join(',') + '\n';
+}
+function servicesSite(places, services) {
+  const folder = mapSite(...places);
+  fs.writeFileSync(path.join(folder, 'data', 'place-services.csv'), SERVICES_HEADER + services.join(''));
+  return folder;
+}
+
+test('a place page shows who can join, the fee, the papers, the steps, the hours and when each source was seen', () => {
+  const folder = servicesSite([placeLine({ database_id: 'noor', phone: '040 1234567', timings: '10 am to 5 pm',
+    how_to_join: '1) Visit the office.|2) Pay ₹100.', other_offices: 'Begumpet: 2 Main Road', about: '',
+    sources: 'About it https://example.org/noor 2026-12-18 | Small loan https://example.org/loan' })], [serviceLine()]);
+  const result = run(folder);
+  const page = read(folder, 'map/place/noor-society/index.html');
+  assert.match(page, /<ol class="place-steps">\s*<li>Visit the office\.<\/li>\s*<li>Pay ₹100\.<\/li>/, result.out);
+  ['Small loan', 'Members of 3 months', 'Not published, ask them.', 'Photo and address proof', '₹20,000', 'Open: 10 am to 5 pm',
+    '<li>Fill in the form.</li>', 'Other offices in Hyderabad', 'Begumpet: 2 Main Road', 'Found online 20 Dec 2026']
+    .forEach((words) => assert.ok(page.includes(words), words));
+  assert.match(page, /datetime="2026-12-18">18 December 2026<\/time>/, 'its own day');
+  assert.match(page, /datetime="2026-12-20">20 December 2026<\/time>/, 'else the day we found the place');
+  assert.doesNotMatch(page, CAREFUL_WORDS);
+});
+
+test('a place that works all over India gets the page /map/all-india/ and the big tile, and no city page', () => {
+  const folder = servicesSite([placeLine(), placeLine({ slug: 'far-loans', name: 'Far Loans', official_name: 'Far Loans', type: 'charity', can_do: 'borrow',
+    works_in: 'all India', state: 'Goa', city: 'Panaji', about: '', database_id: 'far' })], [serviceLine({ database_id: 'far' })]);
+  const result = run(folder);
+  assert.match(read(folder, 'map/all-india/index.html'), /href="\/map\/place\/far-loans\/"/, result.out);
+  const map = read(folder, 'map/index.html');
+  assert.match(map, /<a class="near-india" href="\/map\/all-india\/">/);
+  assert.ok(!fs.existsSync(path.join(folder, 'map', 'goa')), 'its head office makes no city page');
+  assert.ok(read(folder, 'sitemap.xml').includes('https://purevesting.com/map/all-india/<'));
+  assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
+});
+
+test('nothing works all over India: no page, no tile, and no link to it', () => {
+  const folder = mapSite(placeLine());
+  run(folder);
+  assert.ok(!fs.existsSync(path.join(folder, 'map', 'all-india')));
+  ['map/index.html', 'map/telangana/hyderabad/index.html', 'sitemap.xml', ANSWERS]
+    .forEach((file) => assert.ok(!read(folder, file).includes('all-india'), file));
+  assert.match(read(folder, 'map/index.html'), /href="#any-city">See what works all over India</);
+});
+
+test('a service with a wrong word or an unknown need stops everything', () => {
+  [[{ who_can_join: 'The best place for members' }, /no praise and no promise/], [{ need: 'shop' }, /need/]]
+    .forEach(([change, message]) => {
+      const result = run(servicesSite([placeLine({ database_id: 'noor' })], [serviceLine(change)]));
+      assert.equal(result.code, 1, JSON.stringify(change));
+      assert.match(result.out, message);
+    });
+});
+
 test('the halal map: the real sheet has no private_notes column (this repo is public)', () => {
   assert.ok(!PLACES_HEADER.includes('private_notes'));
 });
@@ -825,7 +888,7 @@ test('a city whose only place is hidden: the map is empty, the city page stays a
   assert.match(read(folder, 'map/index.html'), /Nothing listed yet/);
   assert.doesNotMatch(read(folder, 'map/index.html'), /\b0 (places?|cit)/);
   assert.ok(!read(folder, 'map/index.html').includes('href="/map/telangana/hyderabad/"'));
-  assert.match(read(folder, 'map/telangana/hyderabad/index.html'), /Nothing found in Hyderabad yet/);
+  assert.match(read(folder, 'map/telangana/hyderabad/index.html'), /Nothing found here yet/);
   assert.ok(!read(folder, ANSWERS).includes('hyderabad'));
 });
 

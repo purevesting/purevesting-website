@@ -415,6 +415,9 @@ place shows without scrolling. Each stands on a white name plate and is one tap 
 on has gold windows and a `sky-ink` plate with white words. A tap makes it
 stretch once, and its windows light one after another.
 
+- **Works all over India** (`near-india`): a white tile above the city box,
+  with a rooftop garden as its drawing. It is one tap area. The rooftop garden
+  also stands for "Invest" on /map/all-india/.
 - **A place's card** (`place-card`): white, 20px corners, `--shadow`, no line
   round it. Two letters on a pale green, gold or blue square, the name, the
   area, one line of text, one main button, a round call button.

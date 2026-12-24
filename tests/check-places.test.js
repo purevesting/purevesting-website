@@ -61,6 +61,14 @@ test('"Visited by Moin" is never touched, whatever the list says', () => {
   assert.equal(check({ badge: 'Visited by Moin' }, []), null);
 });
 
+test('a government office, and a badge that came with the research, are not looked up here', () => {
+  const lists = (change) => python('out = len(c.lists_for(json.loads(' + JSON.stringify(JSON.stringify({ ...PLACE, ...change })) + '), 1, 2))');
+  assert.equal(lists({}), 1);
+  assert.equal(lists({ type: 'government' }), 0);
+  assert.equal(lists({ checked_how: 'Its name and number match an official record.' }), 0);
+  assert.equal(python('out = c.check_one_place(json.loads(' + JSON.stringify(JSON.stringify(PLACE)) + '), [], "2026-12-22")'), null);
+});
+
 test('a list that does not open: a badge already there stays; a listed place says so', () => {
   assert.equal(check({ badge: 'Registered · checked online' }, 'shut'), null);
   assert.match(check({}, 'shut').checked_how, /did not open/);

@@ -32,7 +32,7 @@ test('The heading: a number, or "Nothing found … yet"', () => {
   assert.equal(HalalMap.headingFor('help', 4, 5, 'Hyderabad'), '4 places to get help in Hyderabad');
   assert.equal(HalalMap.headingFor('save', 1, 5, 'Hyderabad'), '1 place to save without interest in Hyderabad');
   assert.equal(HalalMap.headingFor('save', 0, 5, 'Hyderabad'), 'Nothing found to save without interest in Hyderabad yet');
-  assert.equal(HalalMap.headingFor('save', 0, 0, 'Patna'), 'Nothing found in Patna yet');
+  assert.equal(HalalMap.headingFor('save', 0, 0, 'Patna'), 'Nothing found here yet');
 });
 
 test('How many places fit each building; a place can fit two', () => {

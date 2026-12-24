@@ -104,6 +104,12 @@
 <path class="line-cross" d="M120 50v30M105 65h30"/>
 <rect class="need-window" x="32" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="32" y="138" width="30" height="24" rx="3"/><rect class="need-window" x="92" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="124" y="96" width="24" height="24" rx="3"/><rect class="need-window" x="178" y="102" width="30" height="24" rx="3"/><rect class="need-window" x="178" y="138" width="30" height="24" rx="3"/>
 <path class="fill-sky-ink" d="M96 134h48v46H96z"/><path class="fill-sky-tint" d="M119 134h2v46h-2z"/>
+{%- elif key == "invest" %}
+<path class="fill-sky-deep" d="M34 106h172v74H34z"/><path class="fill-sky-ink" d="M24 96h192v12H24z"/>
+<rect class="need-window" x="54" y="124" width="34" height="34" rx="3"/><rect class="need-window" x="152" y="124" width="34" height="34" rx="3"/><path class="fill-sky-ink" d="M104 180v-44h32v44z"/>
+<path class="fill-gold-deep" d="M46 76h30l-4 20H50zM105 76h30l-4 20h-22zM164 76h30l-4 20h-22z"/>
+<path class="fill-green" d="M61 76c-13-2-17-11-16-21 12 1 17 9 16 21zM120 76c-19-5-25-19-22-34 17 4 24 17 22 34zM179 76c-25-8-32-29-27-51 22 7 32 27 27 51z"/>
+<path class="fill-emerald" d="M61 76c0-10 5-16 14-17 1 10-4 16-14 17zM120 76c0-16 8-26 21-28 1 16-6 26-21 28zM179 76c1-23 11-37 29-41 2 23-8 37-29 41z"/>
 {%- else %}
 <path class="fill-gold-deep" d="M150 96h8v84h-8z"/><circle class="fill-emerald" cx="190" cy="98" r="30"/><path class="fill-green-ink" d="M187 118h6v62h-6z"/>
 <path class="fill-amber" d="M28 64h130v116H28z"/><path class="fill-gold-deep" d="M20 66l20-30h106l20 30z"/>
@@ -155,8 +161,8 @@
       <p class="visually-hidden" role="status" data-near-status></p>
 
       <div class="near-empty" data-for="{% for need in city.needs if not need.number %}{{ need.key }} {% endfor %}"{% if not city.places %} data-place-is-hidden{% endif %}>
-        <p>Do you know a society or trust there? Tell me its name and I will look it up. Until then, these work from any city.</p>
-        <a class="button" href="{{ "#suggest" if map_forms_key else "/ask/" }}">Suggest a place</a>
+        <a class="button" href="{{ all_india_page() or "#any-city" }}">See what works all over India</a>
+        <a class="button button-quiet" href="{{ "#suggest" if map_forms_key else "/ask/" }}">Suggest a place</a>
       </div>
 
       <div class="place-cards" data-near-cards data-city="{{ city.city }}" data-state="{{ city.state }}">
@@ -204,9 +210,52 @@
 {% endmacro %}
 
 
+{# WORKS ALL OVER INDIA (step 3.5): the big tile at the top of /map/. No place
+   in the CSV works everywhere: no page, and no tile. #}
+{% macro all_india_tile() %}
+{%- if all_india_page() %}
+      <a class="near-india" href="{{ all_india_page() }}">
+        {{ building("invest") }}
+        <span><b>Works all over India</b><span class="near-row-words">Use it from any city</span></span>
+        <svg class="near-india-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+{%- endif %}
+{% endmacro %}
+
+
+{# HOW TO JOIN, STEP BY STEP: numbered steps, or a paragraph when there is only
+   one. Shows on: a place's page. #}
+{% macro how(steps, paragraphs) %}
+{%- if steps %}
+<ol class="place-steps">
+          {% for step in steps %}<li>{{ step }}</li>
+          {% endfor %}</ol>
+{%- endif %}
+{%- for paragraph in paragraphs %}
+<p>{{ paragraph }}</p>
+{%- endfor %}
+{% endmacro %}
+
+
+{# ONE THING A PLACE OFFERS (step 3.5): who can join, the fee, the papers and
+   the steps. An empty cell shows nothing. Shows on: a place's page. #}
+{% macro service(one, joined) %}
+<dl>
+            {% if one.who_can_join %}<div><dt>Who can {{ "join" if joined else "apply" }}</dt><dd>{{ one.who_can_join }}</dd></div>{% endif %}
+            {% if one.where %}<div><dt>Where</dt><dd>{{ one.where }}</dd></div>{% endif %}
+            {% if one.smallest_amount %}<div><dt>Smallest amount</dt><dd>{{ one.smallest_amount }}</dd></div>{% endif %}
+            {% if one.largest_amount %}<div><dt>{{ "Largest amount" if one.smallest_amount else "Amount" if one.need == "help" else "Largest amount" }}</dt><dd>{{ one.largest_amount }}</dd></div>{% endif %}
+            {% if one.fee %}<div><dt>Fee</dt><dd>{{ one.fee }}</dd></div>{% endif %}
+            {% if one.papers_needed %}<div><dt>Papers needed</dt><dd>{{ one.papers_needed }}</dd></div>{% endif %}
+            {% if one.how_steps or one.how %}<div><dt>How to {{ "join" if joined else "give" if one.need == "give" else "apply" }}</dt><dd>{{ how(one.how_steps, one.how) }}</dd></div>{% endif %}
+          </dl>
+          {% if one.link %}<p><a class="place-more" href="{{ one.link }}" rel="noopener nofollow">See it on their website <span aria-hidden="true">&rarr;</span></a></p>{% endif %}
+{% endmacro %}
+
+
 {# WORKS FROM ANY CITY: three of our own pages, under the cards. #}
-{% macro any_city() %}
-      <h2 class="near-any">Works from any city</h2>
+{% macro any_city(heading="Works from any city") %}
+      <h2 class="near-any" id="any-city">{{ heading }}</h2>
       <ul class="near-rows">
         {{ row("/compare/shariah-mutual-funds/", "Halal mutual funds", "See all of them side by side") }}
         {{ row("/debt-planner/", "Debt planner", "Find your loan-free month") }}

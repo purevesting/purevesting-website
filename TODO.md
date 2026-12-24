@@ -662,6 +662,16 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       (`templates/map-place.html`). The links to /map/ and /map/missing/
       are switched on since 24 Dec 2026. What is left for MAS: section 0, item 51.
 
+- [x] **3.5 The researched places on the map** — built 24 Dec 2026, on
+      branch claude/happy-bell-zmrsfi. **Not live: waits for MAS's "go
+      live".** `scripts/import_places.py` copies the ready places from the
+      private database, never the private parts (`tests/import-places.test.js`
+      proves it). Place pages now show who can join, the fee, the papers, the
+      steps, the hours and when each source was seen. Only Kerala is ready
+      today: 12 new lines (Kerala 9, and 3 branches in Tamil Nadu). /map/all-india/ and its
+      tile are built and come by themselves when the national list is ready.
+      README.md, "The import". What is left for MAS: section 0, item 61.
+
 - [x] **3.6 A new look for the map** — built 24 Dec 2026, on branch
       claude/intelligent-turing-rktphj; live and shown since 24 Dec 2026. /map/, the city pages and the place pages follow MAS's own
       design: four buildings to tap, the "Your city" box, white cards. The
@@ -686,8 +696,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 24 December 2026: the halal map is shown (section 0a). Before
-that, the same day, step 3.6 of the plan above: a new look for the map.
+Last updated: 24 December 2026, step 3.5 of the plan above: the researched
+places on the map (not live yet; section 0, item 61). Before that, the same
+day: the halal map is shown (section 0a). Before that, the same day, step 3.6 of the plan above: a new look for the map.
 Before that, 23 December 2026, step 2.9: bare minimum
 caution (live; section 0, item 54). Before that, the same day, the
 five loans and banking pages in the new look (site.css section 54; live).
@@ -2381,6 +2392,16 @@ decision only he can make.
       new look.
 
 ---
+
+- [ ] **61. Step 3.5: the Kerala places (added 24 Dec 2026).**
+      1. Look at the pictures in the chat, then say **"go live"**.
+      2. The small line on a place says "Found online 24 Dec 2026" (your
+         design of step 3.6). Your prompt for this step had the older words,
+         "From public pages, as of". Say **"use the older words"** if you
+         want them back.
+      3. More states ready in the database? Paste the same prompt again (no
+         timer: your rule in the prompt). The last dates of four Kerala
+         scholarships on the pages are 31 December, 5, 14 and 15 January.
 
 - [ ] **54. Step 2.9: bare minimum caution (added 23 Dec 2026).**
       1. ~~Say what should come back.~~ DONE 23 Dec 2026. MAS brought back

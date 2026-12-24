@@ -7679,7 +7679,7 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
      3. The four buildings                4. The heading and the cards
      5. The rows and the last lines       6. A place's own page
      7. "Suggest a place" and "Report a problem" (step 3.2)
-     8. Movement
+     8. Movement                          9. Works all over India (step 3.5)
    Two things here differ from the rest of the site, because the design has
    them: a bigger title (--title-map), and a soft shadow under the city box
    and the cards.
@@ -7772,6 +7772,8 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .near-city:hover, .near-city[aria-selected="true"] { background: var(--sky-tint); }
 .near-city b { overflow-wrap: anywhere; }
 .near-city span, .near-city-none { font-size: var(--text-sm); color: var(--ink-2); }
+.near-city-none { display: block; padding-block: var(--space-3); }
+.near-city-none a { display: inline-block; padding-block: var(--space-3); margin-block: calc(-1 * var(--space-3)); font-weight: 700; }
 
 /* 3. THE FOUR BUILDINGS. Each is a round button (hidden) with a drawing and
    a name plate as its label. On: gold windows and a dark plate. On a phone
@@ -7829,7 +7831,7 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .near-page h2 { font-weight: 700; letter-spacing: -0.025em; }
 .near-heading { margin: 0; scroll-margin-top: var(--space-5); overflow-wrap: break-word; }
 .near-empty { margin-top: var(--space-3); }
-.near-empty p { max-width: 36em; margin: 0 0 var(--space-4); color: var(--ink-2); }
+.near-empty .button { margin: 0 var(--space-1) var(--space-2) 0; }
 .near-empty[data-for=""] { display: none; }
 
 .place-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-4) 0 0; }
@@ -7956,6 +7958,7 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 3.5rem;
+  padding: var(--space-3) 0;
   font-weight: 700;
   list-style: none;
   cursor: pointer;
@@ -7978,6 +7981,19 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .place-fold dl > div { margin-bottom: var(--space-3); }
 .place-fold dt { font-size: var(--text-sm); color: var(--ink-2); }
 .place-fold dd { margin: 0; overflow-wrap: anywhere; }
+
+/* What a place offers (step 3.5): one thing stands open, more are folded. The
+   steps are numbered; the opening hours sit under the call button. */
+.place-one h3 { margin: 0 0 var(--space-3); }
+.place-one dl { margin: 0; }
+.place-one dl > div { margin-bottom: var(--space-3); }
+.place-one dt { font-size: var(--text-sm); color: var(--ink-2); }
+.place-one dd { margin: 0; overflow-wrap: anywhere; }
+.place-steps { margin: 0 0 var(--space-3); padding-left: var(--space-5); }
+.place-steps li { margin-bottom: var(--space-2); }
+.place-steps li::marker { font-weight: 700; color: var(--sky-ink); }
+dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
+.place-reach .place-timings { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-2); }
 
 /* 7. THE TWO FORMS: "Suggest a place" (/map/, city pages) and "Report a
    problem" (place pages). While they are off, only a line and a link show. */
@@ -8007,6 +8023,38 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
 .need.is-tapped .need-window:nth-of-type(6) { transition-delay: 230ms; }
 .place-cards[aria-busy="true"] { opacity: 0.35; transition: opacity 180ms ease; }
 
+/* 9. WORKS ALL OVER INDIA (step 3.5): the big tile at the top of /map/, and
+   the groups on /map/all-india/. The rooftop garden is its drawing. */
+.near-india {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 34rem;
+  min-height: 4.5rem;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--white);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
+}
+.near-india:hover { background: var(--sky-soft); }
+.near-india:active { transform: scale(0.97); }
+.near-india > span { flex: 1; min-width: 0; }
+.near-india b { display: block; font: 700 var(--text-md)/1.25 var(--font-display); }
+.near-india .need-art { flex: none; width: 4.5rem; }
+.near-india .need-window, .india-group .need-window { fill: var(--sun); }
+.near-india-arrow { flex: none; width: 1.25rem; height: 1.25rem; fill: none; color: var(--sky-deep); stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.near-top-plain { padding-bottom: var(--space-5); }
+.india-group + .india-group { margin-top: var(--space-7); }
+.india-group { scroll-margin-top: var(--space-5); }
+.near-page .india-group h2 { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--text-xl); }
+.india-group h2 .need-art { width: 4.5rem; padding: var(--space-2) var(--space-2) 0; background: var(--sky-tint); border-radius: var(--radius-sm); }
+.india-group .place-warning { margin: var(--space-3) 0 0; font-weight: 700; color: var(--gold-ink); }
+
 @media (min-width: 46em) {
   .near-top { padding-top: 3.5rem; }
   .near-find { margin-top: var(--space-5); }
@@ -8026,6 +8074,10 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
   .place-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); margin-top: var(--space-5); }
   .near-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .near-page .near-any { margin-top: 4rem; }
+  .near-india { margin-top: var(--space-4); }
+  .near-india .need-art { width: 6rem; }
+  .near-top-plain { padding-bottom: 3.5rem; }
+  .india-group .near-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* A place's page: the name beside its buildings; how to reach it beside
      what we know. */
