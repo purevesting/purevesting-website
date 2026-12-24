@@ -225,6 +225,21 @@ test('"No Shariah claim" never turns into a Shariah check on the page', () => {
   assert.deepEqual(lines(place, 'places.csv').map((line) => line.shariah_check_as_they_say), ['', 'They say it is interest-free.']);
 });
 
+test('what MAS took off a page stays off: an address, a PDF in Sources', () => {
+  const pdf = { file: 'organisations', row_id: 'gujarat-al-ameen-lokhit-trust', column: 'name', link: 'https://trust.example.org/list.pdf', date_seen: '2026-12-20', source_type: 'own website' };
+  const place = makeFolders([
+    organisation('gujarat-wbvf-bharuch', { state: 'Gujarat', city: 'Bharuch' }),
+    organisation('gujarat-al-ameen-lokhit-trust', { state: 'Gujarat', city: 'Ahmedabad', sources: [pdf] }),
+  ], { batches: [['0', 'National lists (all India)', 'checking'], ['10', 'Gujarat', 'researched']] });
+  importPlaces(place);
+  const [first, second] = lines(place, 'places.csv');
+  assert.equal(first.address, '');
+  assert.notEqual(first.phone, '');
+  assert.notEqual(second.address, '');
+  assert.match(second.sources, /example\.org\/about/);
+  assert.doesNotMatch(second.sources, /\.pdf/);
+});
+
 test('one service that is closed now is left out, and its note is never shown', () => {
   const good = organisation('kerala-good');
   good.services.push({ ...good.services[0], service_id: 'kerala-good--old', service_name: 'Old loan', notes: 'CLOSED since June. SECRET reason' });

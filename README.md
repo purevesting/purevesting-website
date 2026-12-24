@@ -1405,6 +1405,8 @@ asked for none (24 Dec 2026).
   not called "may be closed". A place for all India also waits for the
   national list. So do the three places in `FOUND_BY_NATIONAL` (at the top of
   the script): only the national list found them, for example Al-Khair, Patna.
+- **What MAS took off a page stays off:** `NO_ADDRESS` and `NO_PDF_SOURCES`, at
+  the top of the script.
 - **"No Shariah claim"** in the research means the page shows no Shariah box.
 - **It never copies** the private contacts (it cannot even open that file),
   notes, trouble findings or low-confidence entries. This repo is public.

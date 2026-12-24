@@ -76,6 +76,11 @@ ALL_INDIA = "all India"                      # in a service's "area": it works e
 # national list AND their own state. (A state batch improved one? Take it out.)
 FOUND_BY_NATIONAL = ("bihar-al-khair", "madhya-pradesh-sahulat-bhopal", "delhi-human-welfare-foundation")
 
+# MAS took these off the pages (24 Dec 2026). They stay off on every run, until
+# the name is taken out here.
+NO_ADDRESS = ("gujarat-wbvf-bharuch",)                  # the page shows no address
+NO_PDF_SOURCES = ("gujarat-al-ameen-lokhit-trust",)     # its Sources part has no PDF
+
 # What a service is called in the database -> which of the map's needs it is.
 NEED_OF_SERVICE = {
     "save": "save", "borrow": "borrow", "business loan": "borrow", "gold-backed loan": "borrow", "home": "borrow",
@@ -308,6 +313,8 @@ def sources_of(organisation, services, offices, sources):
             words = "About it"
         else:
             continue
+        if organisation["id"] in NO_PDF_SOURCES and urlsplit(source["link"]).path.lower().endswith(".pdf"):
+            continue
         if source["source_type"] == "news":
             words = "News report"
         elif source["source_type"] == "official":
@@ -400,6 +407,8 @@ def lines_of(organisation, services, branches, sources):
             line["other_offices"] = "|".join(
                 ": ".join(part for part in (area_of(office) or city, address_of(office)) if part)
                 + (f" ({office['office_phone']})" if office["office_phone"] else "") for office in others)
+        if organisation["id"] in NO_ADDRESS:
+            line.update({"area": "", "address": "", "other_offices": ""})
         lines.append(line)
     return lines, service_lines
 

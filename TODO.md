@@ -2400,11 +2400,11 @@ decision only he can make.
          "From public pages, as of". Say **"use the older words"** if you
          want them back.
       3. **Second run, 24 Dec 2026: 20 new places** (Gujarat 7, Andhra Pradesh
-         6, West Bengal 4, Bihar 2, Tamil Nadu 1). Not live yet: on branch
-         claude/sleepy-maxwell-k11tpe. Say **"go live"**. Four small
-         decisions about single places are in Notion, under this chat's name
-         (never here: this repo is public, and the research is private).
-         Al-Khair, Patna waits until the national list is checked.
+         6, West Bengal 4, Bihar 2, Tamil Nadu 1). ~~Say "go live".~~ DONE by
+         MAS, 24 Dec 2026. Two small decisions about single places are in
+         Notion, under the chat "3.5D 2 Halal map data pipeline" (never here:
+         this repo is public, and the research is private). Al-Khair, Patna
+         waits until the national list is checked.
       4. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala
          scholarships on the pages are 31 December, 5, 14 and 15 January.
