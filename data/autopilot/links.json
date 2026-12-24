@@ -471,7 +471,9 @@
    "last_opened": "2026-12-24"
   },
   "https://www.indiapost.gov.in/banking-services/savings": {
-   "last_opened": "2026-12-24"
+   "last_opened": "2026-12-24",
+   "now": "silent",
+   "told": false
   },
   "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf": {
    "last_opened": "2026-12-24"
