@@ -2420,7 +2420,7 @@ decision only he can make.
          Notion. /map/all-india/ waits until the national list is checked.
       6. **The map finds your city (24 Dec 2026).** MAS saw that /map/ showed a
          city by itself. Now it asks the phone for its location, and the city
-         box knows about 1,800 towns. Same branch; the same "go live" covers
+         box knows about 1,800 towns and forgives small spelling mistakes. Same branch; the same "go live" covers
          it. Test it once on your own phone after that.
       7. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala

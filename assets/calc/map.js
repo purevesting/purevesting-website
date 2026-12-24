@@ -36,6 +36,16 @@ var HalalMap = (function () {
     gurgaon: 'gurugram',
     vizag: 'visakhapatnam',
     pondicherry: 'puducherry',
+    cuddapah: 'kadapa',
+    mewat: 'nuh',
+    dehli: 'new delhi',
+    lakhnau: 'lucknow',
+    faizabad: 'ayodhya',
+    gulbarga: 'kalaburagi',
+    belgaum: 'belagavi',
+    hubli: 'hubballi',
+    shimoga: 'shivamogga',
+    bijapur: 'vijayapura',
     aurangabad: 'chhatrapati sambhajinagar',
     tiruchirappalli: 'trichy',
     ernakulam: 'kochi',
@@ -113,18 +123,32 @@ var HalalMap = (function () {
     return names;
   }
 
+  // The same for one city of the list, with the other name the list gives it.
+  function everyNameOf(city) {
+    return namesOf(city.name).concat(city.otherName ? [tidy(city.otherName)] : []);
+  }
+
   // The cities that match what is typed so far, at most `most` of them.
   // cities is [{ name: 'Hyderabad', state: 'Telangana', places: 5 }, …]; a
   // town with no place has places: 0. Best first: the whole name is typed;
   // then cities with a place (the name starts with it, a later word starts
   // with it, the state starts with it); then towns with no place yet.
-  // Inside each group the order is kept.
+  // Inside each group the order is kept. Nothing matches? Then "Patna, Bihar"
+  // is tried without the state, and then a small spelling mistake is forgiven.
   function findCities(cities, typed, most) {
     var text = tidy(typed);
     if (!text) return [];
+    most = most || 6;
+    var found = citiesThatMatch(cities, text);
+    if (!found.length) found = citiesWithState(cities, text);
+    if (!found.length) found = citiesSpelledLike(cities, text);
+    return found.slice(0, most);
+  }
+
+  function citiesThatMatch(cities, text) {
     var groups = [[], [], [], [], [], []];
     cities.forEach(function (city) {
-      var names = namesOf(city.name).concat(city.otherName ? [tidy(city.otherName)] : []);
+      var names = everyNameOf(city);
       var starts = names.some(function (name) { return name.indexOf(text) === 0; });
       var later = names.some(function (name) { return name.indexOf(' ' + text) !== -1; });
       var empty = city.places === 0;
@@ -133,7 +157,50 @@ var HalalMap = (function () {
       else if (later) groups[empty ? 5 : 2].push(city);
       else if (!empty && tidy(city.state).indexOf(text) === 0) groups[3].push(city);
     });
-    return Array.prototype.concat.apply([], groups).slice(0, most || 6);
+    return Array.prototype.concat.apply([], groups);
+  }
+
+  // "patna bihar" → Patna: the city's name, and then its state (or the start of it).
+  function citiesWithState(cities, text) {
+    return cities.filter(function (city) {
+      return everyNameOf(city).some(function (name) {
+        return text.indexOf(name + ' ') === 0 && tidy(city.state).indexOf(text.slice(name.length + 1)) === 0;
+      });
+    });
+  }
+
+  // "hydrabad" → Hyderabad. One wrong letter is forgiven in a name of 5 or 6
+  // letters, two in a longer one. The closest name first; of two that are as
+  // close, the city with more places.
+  function citiesSpelledLike(cities, text) {
+    var allowed = text.length < 5 ? 0 : text.length < 7 ? 1 : 2;
+    if (!allowed) return [];
+    var close = [];
+    cities.forEach(function (city) {
+      var wrong = Math.min.apply(null, everyNameOf(city).map(function (name) {
+        return Math.abs(name.length - text.length) > allowed ? 99 : lettersWrong(name, text);
+      }));
+      if (wrong <= allowed) close.push({ city: city, wrong: wrong });
+    });
+    close.sort(function (a, b) { return a.wrong - b.wrong || b.city.places - a.city.places; });
+    return close.map(function (one) { return one.city; });
+  }
+
+  // How many letters must be added, taken away, changed or swapped with the
+  // next one to turn one word into the other: "banglore", "bangalore" → 1.
+  function lettersWrong(one, other) {
+    var rows = [];
+    for (var i = 0; i <= one.length; i += 1) {
+      rows[i] = [i];
+      for (var j = 1; j <= other.length; j += 1) {
+        if (!i) { rows[i][j] = j; continue; }
+        var same = one[i - 1] === other[j - 1];
+        rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (same ? 0 : 1));
+        var swapped = i > 1 && j > 1 && one[i - 1] === other[j - 2] && one[i - 2] === other[j - 1];
+        if (swapped) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+      }
+    }
+    return rows[one.length][other.length];
   }
 
   // The cities to show before anything is typed: the ones with the most places.

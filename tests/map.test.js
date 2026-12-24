@@ -90,6 +90,16 @@ const places = file.cities.map(([name, state, url, number, lat, lon]) => ({ name
 const everyTown = places.concat(Object.entries(file.towns).flatMap(([state, towns]) =>
   towns.map(([name, lat, lon]) => ({ name, state, url: '', places: 0, lat, lon }))));
 
+test('The city box forgives a small spelling mistake, and a state after the name', () => {
+  const first = (typed) => { const [found] = HalalMap.findCities(everyTown, typed, 6); return found && found.name; };
+  assert.deepEqual(['Hydrabad', 'hyderbad', 'Banglore', 'Kolkatta', 'Ahemdabad', 'Srinagr', 'Trivendrum', 'Vishakapatnam'].map(first),
+    ['Hyderabad', 'Hyderabad', 'Bengaluru', 'Kolkata', 'Ahmedabad', 'Srinagar', 'Thiruvananthapuram', 'Visakhapatnam']);
+  assert.deepEqual(['Patna, Bihar', 'Hyderabad Telangana', 'Cuddapah', 'Mewat', 'Dehli', 'Gulbarga'].map(first),
+    ['Patna', 'Hyderabad', 'Kadapa', 'Nuh', 'New Delhi', 'Kalaburagi']);
+  assert.deepEqual(['Surat', 'Lucknow', 'Delhi'].map(first), ['Surat', 'Lucknow', 'New Delhi'], 'a right name is not changed');
+  assert.deepEqual(['xyzxyz', 'zz', 'Paris'].map(first), [undefined, undefined, undefined], 'no city is guessed');
+});
+
 test('Before a city is chosen the heading asks for one', () => {
   assert.equal(HalalMap.headingFor('help', 0, 0, ''), 'Which city are you in?');
 });

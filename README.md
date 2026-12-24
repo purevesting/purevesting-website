@@ -1454,7 +1454,8 @@ MAS's own design, 24 Dec 2026. The same on /map/, on a city and on a place.
   nowhere. City pages and shared addresses never ask.
 - **"Your city"** is one box. A tap shows "Use my location" and the six
   cities with the most places. Typing finds about 1,800 towns of India,
-  cities with places first; old names work too ("Bangalore").
+  cities with places first; old names work too ("Bangalore"), and so do a
+  small spelling mistake ("Hydrabad") and a state after the name ("Patna, Bihar").
   `assets/data/map-cities.json` is its list.
 - **A new city on the map needs its position**: one line in
   `data/india-cities.csv` (name, state, other name, latitude, longitude). The
