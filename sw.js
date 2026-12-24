@@ -66,7 +66,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v10';  // v10: the halal map is saved too (24 Dec 2026)
+var VERSION = 'v11';  // v11: the halal map is hidden again, so it is no longer saved (24 Dec 2026)
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -75,7 +75,6 @@ var ZAKAT_URL = '/zakat-calculator/';         // the zakat calculator (step 1.2)
 var INTEREST_URL = '/interest-to-give-away/';  // interest to give away (step 1.3)
 var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
 var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
-var MAP_URL = '/map/';                         // the halal map (step 3.1)
 var ANSWERS_URL = '/assets/data/answers.json';  // what the one search box looks in (step 2.3)
 var SEARCH_URL = '/search/';                   // the Search page (step 2.3)
 var START_URL = '/start/';                     // the page for the Instagram bio (step 2.3)
@@ -97,7 +96,6 @@ var PRECACHE = [
   INTEREST_URL,
   NISAB_URL,
   DEBT_URL,
-  MAP_URL,
   SEARCH_URL,
   START_URL,
   '/assets/site.css',
@@ -110,9 +108,6 @@ var PRECACHE = [
   '/assets/tools/interest-page.js',
   '/assets/calc/debt.js',
   '/assets/tools/debt-page.js',
-  '/assets/tools/map-filter.js',
-  '/assets/calc/map.js',
-  '/assets/tools/map-page.js',
   '/assets/tools/answer-box.js',
   RATES_URL,
   ANSWERS_URL,
@@ -126,7 +121,7 @@ var PRECACHE = [
 
 // The pages in that list; they go in the pages store.
 var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL,
-                      DEBT_URL, MAP_URL, SEARCH_URL, START_URL];
+                      DEBT_URL, SEARCH_URL, START_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

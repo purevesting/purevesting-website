@@ -198,7 +198,7 @@ ASKED_YOUTUBE = re.compile(
 # somebody who types the address finds them. True: all of that is switched on.
 # The menu, two tiles and the app's saved pages are not here: TODO.md, "Show
 # the map", has every step. (MAS, 23 Dec 2026)
-SHOW_THE_MAP = True
+SHOW_THE_MAP = False
 
 # THE HALAL MAP (step 3.1): the file, its columns and the words it may use.
 PLACES_FILE = "data/places.csv"

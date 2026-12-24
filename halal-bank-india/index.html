@@ -114,7 +114,7 @@
      Without it nothing hides and nothing animates. Keep it in <head>. -->
 <script>document.documentElement.classList.add('js');</script>
 <!-- THE ONE BOX — this page's own short answer, in six parts: q = the question the page answers, a = the answer in 2 to 5 words (the page's own answer card), sign = yes, no, differ, open, note or none, room = riba, save, invest, zakat or help, words = other words people type. Visitors never see it. scripts/build_site.py reads it into assets/data/answers.json. Shows on: the answers that drop down from the search box, and /search/. -->
-<script type="application/json" id="pv-answer">{"q":"Is there a halal bank in India?","a":"No. Not yet.","sign":"no","room":"save","words":["halal bank","islamic banking","halal banking","sharia bank","shariah bank","interest free bank","interest-free banking","bank without interest","zero interest bank","current account","bank halal"]}</script>
+<script type="application/json" id="pv-answer">{"q":"Is there a halal bank in India?","a":"No. Not yet.","sign":"no","room":"save","words":["halal bank","islamic bank","islamic banking","halal banking","sharia bank","shariah bank","interest free bank","interest-free banking","bank without interest","zero interest bank","current account","bank halal"]}</script>
 </head>
 
 <body>
@@ -171,7 +171,6 @@
           <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
           <a href="/instruments/digital-gold/">Is digital gold halal?</a>
           <a href="/instruments/">All of them, checked</a>
-          <a href="/map/">The halal map: places near you</a>
           <a href="/halal-bank-india/">Is there a halal bank in India?</a>
           <a href="/is-it-registered/">Is this "halal" scheme real?</a>
           <a href="/save/how-a-cooperative-works/">How an interest-free cooperative works</a>
@@ -211,7 +210,6 @@
           <a href="/zakat-calculator/">Zakat calculator</a>
           <a href="/interest-to-give-away/">Interest to give away</a>
           <a href="/debt-planner/">Debt planner</a>
-          <a href="/map/">The halal map</a>
           <a href="/app/">Install the app</a>
           <a href="/tools/">All tools</a>
         </div>
@@ -252,7 +250,9 @@
        the same answer in sentences, for "Download as image".
        WHAT EXISTS INSTEAD (site.css, section 44): three small cards, each with
        one link to our own pages, under the answer or beside it.
-       The second card opens the halal map since 24 Dec 2026.
+       MAS: only when you say "show the map", the second card's address
+       changes from /save/how-a-cooperative-works/ to /map/ (TODO.md,
+       section 0a, step 6). The map is hidden until then.
        ============================================================ -->
 
   <section class="section answer-page stocks-page">
@@ -310,7 +310,7 @@
             </a>
           </li>
           <li>
-            <a class="do-card" href="/map/">
+            <a class="do-card" href="/save/how-a-cooperative-works/">
               <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M13.5 15c.7-1.3 1.6-2 2.5-2 2.2 0 4 2 4.5 5"/></svg></span>
               <span class="do-card-words"><span class="nowrap">Interest-free</span> cooperatives</span>
               <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -456,15 +456,8 @@
       <p class="after-cards">Already have a savings account?
          <a href="/interest-to-give-away/">Add up the interest to give away</a>.</p>
 
-      <!-- WHAT IS STILL MISSING: the way to the missing list (step 3.3). -->
-      <a class="tile tool-next" href="/map/missing/">
-        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 6h72v60H12z"/><path class="line-bill" d="M22 18h34M22 28h24"/><path class="line-dash-big" d="M22 40h52v16H22z"/></svg>
-        <span class="tile-text">
-          <span class="tile-question">What is still missing in India?</span>
-          <span class="tile-name">The halal options that do not exist yet</span>
-        </span>
-        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
+      <!-- WHAT IS STILL MISSING: a tile to the missing list goes here when
+           MAS says "show the map" (TODO.md, section 0a, step 6). -->
 
     </div>
   </section>
