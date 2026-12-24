@@ -1,26 +1,19 @@
 /* ==========================================================================
    PUREVESTING — THE MAP'S SMALL SUMS
    Save at:  /assets/calc/map.js
-   Shows on: /map/ (India as squares, and the "Type your city" box).
+   Shows on: /map/ and every city page, like /map/telangana/hyderabad/.
 
-   Small "pure" functions: each is given a list and gives back an answer.
+   Small "pure" functions: each is given something and gives back an answer.
    None of them reads the page, the internet or the phone's storage, so
    tests/map.test.js can check every one. Run the tests with:
    node --test tests/
 
-   A PLACE, here, is only what these functions need to know:
-     { does: ['save', 'borrow'], badge: 'registered' }
-   does   what you can do there: save, borrow, give (or anything else the
-          places sheet says)
-   badge  visited      Moin has been there
-          registered   its registration was checked online
-          listed       on the map, with neither of the two badges
-
    The page's screen code (/assets/tools/map-page.js) uses these as
-   IndiaMap.lookOf(...) and so on; the tests load this file with require().
+   HalalMap.findCities(...) and so on; the tests load this file with
+   require().
    ========================================================================== */
 
-var IndiaMap = (function () {
+var HalalMap = (function () {
 
   /* 1. OLD AND NEW NAMES OF CITIES =========================================
      People still type the old name. Each line is: old name → name today.
@@ -46,55 +39,60 @@ var IndiaMap = (function () {
   };
 
 
-  /* 2. SAVE, BORROW, GIVE ================================================== */
+  /* 2. WORDS =============================================================== */
 
-  // The places where you can do this one thing. "all" keeps every place.
-  function placesFor(places, choice) {
-    if (!choice || choice === 'all') return places.slice();
-    return places.filter(function (place) { return place.does.indexOf(choice) !== -1; });
-  }
+  // The four buildings, in their order, and how each heading ends. The page
+  // maker has the same words (PLACE_NEEDS in scripts/build_site.py).
+  var NEEDS = ['save', 'borrow', 'help', 'give'];
+  var LEADS = {
+    save: 'to save without interest',
+    borrow: 'to borrow without interest',
+    help: 'to get help',
+    give: 'to give'
+  };
 
-
-  /* 3. THE COLOUR OF A SQUARE ============================================== */
-
-  // The best badge in a state decides its square:
-  //   'visited' (green) → 'registered' (blue) → 'listed' (light blue,
-  //   because nobody has checked it yet) → 'none' (pale).
-  function lookOf(places) {
-    var order = ['visited', 'registered', 'listed'];
-    for (var i = 0; i < order.length; i++) {
-      for (var j = 0; j < places.length; j++) {
-        if (places[j].badge === order[i]) return order[i];
-      }
-    }
-    return 'none';
-  }
-
-
-  /* 4. WORDS =============================================================== */
-
-  // 0 → "Nothing yet", 1 → "1 place", 11 → "11 places".
+  // 1 → "1 place", 11 → "11 places", 0 → nothing: the site never says
+  // "0 places" (MAS, 24 Dec 2026).
   function placesInWords(count) {
-    if (!count) return 'Nothing yet';
-    return count + (count === 1 ? ' place' : ' places');
+    return count ? count + (count === 1 ? ' place' : ' places') : '';
   }
 
-  // What a square's colour means, for a screen reader.
-  var LOOK_WORDS = { visited: 'visited by Moin', registered: 'registered' };
-
-  // "Telangana: 5 places, registered" or "Kerala: Nothing yet".
-  function squareInWords(stateName, places) {
-    var look = LOOK_WORDS[lookOf(places)];
-    return stateName + ': ' + placesInWords(places.length) + (look ? ', ' + look : '');
+  // The heading over the cards. count: places for this need. total: all the
+  // places in the city.
+  function headingFor(need, count, total, city) {
+    if (count) return placesInWords(count) + ' ' + LEADS[need] + ' in ' + city;
+    return 'Nothing found ' + (total ? LEADS[need] + ' ' : '') + 'in ' + city + ' yet';
   }
+
+
+  /* 3. THE BUILDINGS ======================================================= */
+
+  // How many places fit each building. places is a list like
+  // [['help', 'give'], ['save']]: what can be done at each place.
+  function countNeeds(places) {
+    var counts = {};
+    NEEDS.forEach(function (need) {
+      counts[need] = places.filter(function (does) { return does.indexOf(need) !== -1; }).length;
+    });
+    return counts;
+  }
+
+  // The building to turn on when a city opens: the one that is on now if the
+  // city has it, else the one with the most places.
+  function bestNeed(counts, now) {
+    if (counts[now]) return now;
+    var best = now;
+    NEEDS.forEach(function (need) { if (counts[need] > (counts[best] || 0)) best = need; });
+    return best;
+  }
+
+
+  /* 4. TYPE YOUR CITY ====================================================== */
 
   // Small letters, no dots or extra spaces: " New  Delhi." → "new delhi".
   function tidy(text) {
     return String(text || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
   }
-
-
-  /* 5. TYPE YOUR CITY ====================================================== */
 
   // The names a city can be found by: its own, and every other name for it.
   function namesOf(cityName) {
@@ -126,16 +124,23 @@ var IndiaMap = (function () {
     return groups[0].concat(groups[1], groups[2]).slice(0, most || 6);
   }
 
+  // The cities to show before anything is typed: the ones with the most places.
+  function biggestCities(cities, most) {
+    return cities.slice().sort(function (a, b) { return b.places - a.places; }).slice(0, most || 6);
+  }
 
-  /* 6. WHAT OTHER FILES MAY USE ============================================ */
+
+  /* 5. WHAT OTHER FILES MAY USE ============================================ */
 
   return {
-    placesFor: placesFor,
-    lookOf: lookOf,
+    NEEDS: NEEDS,
     placesInWords: placesInWords,
-    squareInWords: squareInWords,
+    headingFor: headingFor,
+    countNeeds: countNeeds,
+    bestNeed: bestNeed,
     tidy: tidy,
-    findCities: findCities
+    findCities: findCities,
+    biggestCities: biggestCities
   };
 
 })();
@@ -143,5 +148,5 @@ var IndiaMap = (function () {
 // Lets the tests (in Node) load this same file. In a browser this line
 // does nothing.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = IndiaMap;
+  module.exports = HalalMap;
 }

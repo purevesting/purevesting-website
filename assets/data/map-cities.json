@@ -1,0 +1,6 @@
+{
+"madeBy": "scripts/build_site.py (the page maker), from data/places.csv. Never edit this file.",
+"cities": [
+["Hyderabad", "Telangana", "/map/telangana/hyderabad/", 5]
+]
+}

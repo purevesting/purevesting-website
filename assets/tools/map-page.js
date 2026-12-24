@@ -1,228 +1,408 @@
 /* ==========================================================================
-   PUREVESTING — THE MAP PAGE'S SCREEN CODE
+   PUREVESTING — THE MAP'S SCREEN CODE
    Save at:  /assets/tools/map-page.js
-   Shows on: /map/
+   Shows on: /map/ and every city page, like /map/telangana/hyderabad/.
 
    What it does, in five lines:
-     1. Reads the states, cities and places from the A-to-Z list that is
-        already on the page. Nothing is fetched, so it is quick on a small phone.
-     2. "Type your city" shows matching cities while you type; a tap opens one.
-     3. A tap on a square opens that state's cities and places right under
-        the squares. Another square swaps them. The same square closes them.
-     4. Save / Borrow / Give changes which squares light up, and which places
-        the opened state shows.
-     5. Without JavaScript none of this runs: a square is a link that jumps
-        to its state in the A-to-Z list.
+     1. A tap on a building (Save, Borrow, Get help, Give) shows the cards
+        that fit. The stylesheet does the showing (site.css, section 47,
+        part 1); this file moves the cards softly to their new spot.
+     2. "Your city" shows matching cities while you type. The list of cities
+        is /assets/data/map-cities.json, fetched when the box is tapped.
+     3. Choosing a city fetches that city's own page, and takes its cards. So
+        each place is written on one page only, and /map/ stays small.
+     4. The address keeps the city and the building, so "back" from a place
+        brings you to the same cards.
+     5. Without JavaScript none of this runs: the buildings still work, and
+        /map/ shows the cities as links.
 
-   The rules (which colour, which cities match) are in /assets/calc/map.js.
-   Nothing typed here leaves the phone.
+   The small sums (which cities match, the words of the heading) are in
+   /assets/calc/map.js. Nothing typed here leaves the phone.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var map = document.getElementById('india');
-  if (!map || typeof IndiaMap === 'undefined') return;
+  var main = document.querySelector('main[data-near]');
+  var cards = document.querySelector('[data-near-cards]');
+  if (!main || !cards || typeof HalalMap === 'undefined') return;
 
-  var cityBox = document.getElementById('city-box');
-  var matchList = document.getElementById('city-matches');
-  var cityNote = document.getElementById('city-note');
-  var openCard = document.getElementById('india-open');
-  var squares = Array.prototype.slice.call(map.querySelectorAll('.india-square'));
+  var onCityPage = main.dataset.near === 'city';
+  var heading = main.querySelector('.near-heading');
+  var status = main.querySelector('[data-near-status]');
+  var empty = main.querySelector('.near-empty');
+  var more = main.querySelector('[data-near-more]');
+  var rest = main.querySelector('[data-near-rest]');
+  var form = main.querySelector('[data-near-find]');
+  var box = document.getElementById('city-box');
+  var list = document.getElementById('near-cities');
 
-  var choice = 'all';      // all, save, borrow or give
-  var openState = null;    // the state shown under the squares
+  var CARDS_AT_FIRST = 12;                      // more than this wait behind one button
+  var CITIES_FILE = '/assets/data/map-cities.json';
+
+  var city = cards.dataset.city;                // the city on the screen
+  var cityUrl = '';                             // its page; empty while it is not known
+  var need = main.dataset.need;                 // the building that is on
+  var tapped = false;                           // true once the visitor has chosen a building
+  var showAll = false;                          // true after "Show all"
+  var hiddenPlaces = [];                        // reported places (map-hidden.js)
+
+  function lessMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function allCards() { return Array.prototype.slice.call(cards.querySelectorAll('.place-card')); }
+  function doesOf(card) { return card.dataset.for.split(' '); }
+  function fits(card) { return doesOf(card).indexOf(need) !== -1; }
 
 
-  /* 1. READ THE A-TO-Z LIST ================================================ */
+  /* 1. DRAW: the numbers, the heading and the cards for the city and the
+     need that are on ====================================================== */
 
-  var states = {};         // by short address: { slug, name, cities }
-  var cities = [];         // every city, for the box
+  function draw() {
+    var everyCard = allCards();
+    var counts = HalalMap.countNeeds(everyCard.map(doesOf));
 
-  function readTheList() {
-    states = {};
-    cities = [];
-    map.querySelectorAll('.state-line').forEach(readOneState);
-  }
-
-  function readOneState(line) {
-    var state = { slug: line.dataset.state, name: line.dataset.name, cities: [] };
-    line.querySelectorAll('.state-city').forEach(function (block) {
-      var city = {
-        name: block.dataset.city,
-        state: state.name,
-        link: block.querySelector('h3 a'),      // map-filter.js keeps the chip's word in this link
-        places: Array.prototype.map.call(block.querySelectorAll('li'), function (item) {
-          return { does: item.dataset.do.split(' '), badge: item.dataset.badge, item: item };
-        })
-      };
-      state.cities.push(city);
-      cities.push(city);
+    // The buildings: the one that is on, and how many places each has.
+    main.dataset.need = need;
+    document.getElementById('need-' + need).checked = true;
+    main.querySelectorAll('[data-need-count]').forEach(function (number) {
+      number.textContent = HalalMap.placesInWords(counts[number.dataset.needCount]);
     });
-    states[state.slug] = state;
+
+    // The heading has one line for each building; the stylesheet shows one.
+    heading.querySelectorAll('[data-for]').forEach(function (line) {
+      line.textContent = HalalMap.headingFor(line.dataset.for, counts[line.dataset.for], everyCard.length, city);
+    });
+
+    // "Do you know a society or trust there?" shows for a building with nothing.
+    empty.dataset.for = HalalMap.NEEDS.filter(function (key) { return !counts[key]; }).join(' ');
+
+    // The first 12 cards, and one button for the others.
+    var fitting = everyCard.filter(fits);
+    everyCard.forEach(function (card) {
+      card.classList.toggle('is-more', !showAll && fitting.indexOf(card) >= CARDS_AT_FIRST);
+    });
+    more.hidden = showAll || fitting.length <= CARDS_AT_FIRST;
+    more.textContent = 'Show all ' + HalalMap.placesInWords(fitting.length);
   }
 
-  readTheList();
+  // Tells a screen reader what is shown now.
+  function say() {
+    status.textContent = heading.querySelector('[data-for="' + need + '"]').textContent;
+  }
 
-  // Step 3.2: map-hidden.js took a place out of the list, so read it again.
-  document.addEventListener('places-changed', function () {
-    readTheList();
-    openState = openState && states[openState.slug];
-    colourSquares();
-    drawOpenState();
-    showMatches();
+  // Keeps the city and the building in the address: /map/#telangana/hyderabad/give
+  // or, on a city page, /map/telangana/hyderabad/#give.
+  function keepInAddress() {
+    var page = cityUrl.replace(/^\/map\//, '');
+    history.replaceState(history.state, '', '#' + (onCityPage || !page ? '' : page) + need);
+  }
+
+
+  /* 2. SOFT MOVEMENT ======================================================= */
+
+  // Where each card (and the part under the cards) is on the screen now.
+  function whereTheyAre() {
+    var spots = new Map();
+    allCards().concat(rest).forEach(function (thing) {
+      var spot = thing.getBoundingClientRect();
+      if (spot.height) spots.set(thing, spot);
+    });
+    return spots;
+  }
+
+  // Makes a change, then lets every card glide from its old spot to its new
+  // one. A card that was not there before rises gently into view.
+  function moveSoftly(change) {
+    if (lessMotion() || !cards.animate) { change(); return; }
+    var before = whereTheyAre();
+    change();
+    var after = whereTheyAre();
+    var ease = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+    var newOnes = 0;
+    after.forEach(function (spot, thing) {
+      var old = before.get(thing);
+      if (old) {
+        var x = old.left - spot.left, y = old.top - spot.top;
+        if (x || y) thing.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' }, { transform: 'none' }], { duration: 420, easing: ease });
+        var line = thing.querySelector('.place-line[data-for="' + need + '"]');
+        if (line) line.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      } else {
+        thing.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 420, delay: 60 + Math.min(newOnes, 6) * 45, easing: ease, fill: 'backwards' });
+        newOnes += 1;
+      }
+    });
+    heading.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
+  }
+
+  // On a phone the cards can be below the screen. Slides just enough to show
+  // the heading and the top of the first card; never away from the buildings.
+  function bringIntoView() {
+    var bar = document.querySelector('.bottom-bar');
+    var floor = window.innerHeight - (bar ? bar.offsetHeight : 0);
+    var missing = heading.getBoundingClientRect().bottom + 150 - floor;
+    if (missing > 0) window.scrollBy({ top: missing, behavior: lessMotion() ? 'auto' : 'smooth' });
+  }
+
+
+  /* 3. A TAP ON A BUILDING ================================================= */
+
+  main.querySelector('.needs').addEventListener('change', function (event) {
+    var label = event.target.closest('.need');
+    main.querySelectorAll('.need.is-tapped').forEach(function (old) { old.classList.remove('is-tapped'); });
+    label.classList.add('is-tapped');
+    moveSoftly(function () {
+      need = event.target.value;
+      tapped = true;
+      showAll = false;
+      draw();
+    });
+    say();
+    keepInAddress();
+    bringIntoView();
   });
 
-  // A state's places that fit the Save / Borrow / Give button.
-  function placesIn(state) {
-    var all = [];
-    state.cities.forEach(function (city) { all = all.concat(city.places); });
-    return IndiaMap.placesFor(all, choice);
-  }
-
-  // Makes one element with words in it.
-  function make(tag, className, words) {
-    var element = document.createElement(tag);
-    if (className) element.className = className;
-    if (words) element.textContent = words;
-    return element;
-  }
+  more.addEventListener('click', function () {
+    var firstNew = allCards().filter(fits)[CARDS_AT_FIRST];
+    moveSoftly(function () { showAll = true; draw(); });
+    firstNew.querySelector('a.button[data-for="' + need + '"]').focus({ preventScroll: true });
+  });
 
 
-  /* 2. THE SQUARES ========================================================= */
+  /* 4. ANOTHER CITY ======================================================== */
 
-  // Colours every square and writes its count, for the chosen button.
-  function colourSquares() {
-    squares.forEach(function (square) {
-      var state = states[square.dataset.state];
-      var places = placesIn(state);
-      square.className = 'india-square is-' + IndiaMap.lookOf(places);
-      square.querySelector('.india-square-count').textContent = places.length || '';
-      square.setAttribute('aria-label', IndiaMap.squareInWords(state.name, places));
-      square.setAttribute('aria-expanded', String(state === openState));
-    });
-  }
+  var pagesFetched = {};      // each city's page is fetched once
 
-
-  /* 3. THE STATE THAT IS OPEN ============================================== */
-
-  function drawOpenState() {
-    openCard.hidden = !openState;
-    openCard.textContent = '';
-    if (!openState) return;
-
-    var count = placesIn(openState).length;
-    var head = make('h2', 'india-open-name', openState.name + ' ');
-    head.appendChild(make('span', 'india-open-count', !count && openState.cities.length ? '' : IndiaMap.placesInWords(count)));
-    openCard.appendChild(head);
-
-    openState.cities.forEach(function (city) {
-      var places = IndiaMap.placesFor(city.places, choice);
-      if (!places.length) return;
-      var block = make('div', 'state-city');
-      var title = make('h3');
-      title.appendChild(city.link.cloneNode(true));
-      block.appendChild(title);
-      var list = make('ul');
-      places.forEach(function (place) { list.appendChild(place.item.cloneNode(true)); });
-      block.appendChild(list);
-      openCard.appendChild(block);
-    });
-
-    // Nothing to show: either the state is empty, or it only has places for
-    // another button (then say so, or "nothing yet" would be wrong).
-    if (!count && openState.cities.length) {
-      openCard.appendChild(make('p', 'india-open-empty', 'Nothing for this button. Tap All to see this state’s other places.'));
-    } else if (!count) {
-      var empty = make('p', 'india-open-empty', 'Know a place here? ');
-      var ask = make('a', '', 'Tell me');
-      ask.href = '/ask/';
-      empty.appendChild(ask);
-      openCard.appendChild(empty);
+  // The cards of a city, from its own page.
+  function fetchCity(url) {
+    if (!pagesFetched[url]) {
+      pagesFetched[url] = fetch(url).then(function (response) {
+        if (!response.ok) throw new Error('no page');
+        return response.text();
+      }).then(function (text) {
+        var page = new DOMParser().parseFromString(text, 'text/html').querySelector('[data-near-cards]');
+        return { city: page.dataset.city, cards: Array.prototype.slice.call(page.querySelectorAll('.place-card')) };
+      });
+      pagesFetched[url].catch(function () { delete pagesFetched[url]; });
     }
+    return pagesFetched[url];
   }
 
-  // Opens a state, and brings the card into view if it is off the screen.
-  function openThe(state) {
-    openState = state;
-    colourSquares();
-    drawOpenState();
-    if (!state) return;
-    openCard.focus({ preventScroll: true });
-    var lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    openCard.scrollIntoView({ block: 'nearest', behavior: lessMotion ? 'auto' : 'smooth' });
-  }
-
-  squares.forEach(function (square) {
-    square.setAttribute('role', 'button');
-    square.setAttribute('aria-controls', 'india-open');
-    square.addEventListener('click', function (event) {
-      event.preventDefault();
-      var state = states[square.dataset.state];
-      openThe(state === openState ? null : state);
+  // Puts a city's cards on the page. url is empty for a city we do not have.
+  function putCity(name, url, newCards, wantedNeed) {
+    moveSoftly(function () {
+      city = name;
+      cityUrl = url;
+      showAll = false;
+      cards.textContent = '';
+      newCards.forEach(function (card) {
+        if (hiddenPlaces.indexOf(card.dataset.place) < 0) cards.appendChild(document.importNode(card, true));
+      });
+      cards.removeAttribute('aria-busy');
+      // The building the visitor chose stays on. If they chose none, the city
+      // opens on a building that has something.
+      need = wantedNeed || (tapped ? need : HalalMap.bestNeed(HalalMap.countNeeds(allCards().map(doesOf)), need));
+      box.value = name;
+      var nameInTitle = main.querySelector('[data-city-name]');
+      if (nameInTitle) {
+        nameInTitle.textContent = name;
+        document.title = 'Halal money places in ' + name;
+      }
+      draw();
     });
-    // A button also answers to the space bar.
-    square.addEventListener('keydown', function (event) {
-      if (event.key === ' ') { event.preventDefault(); square.click(); }
-    });
-  });
-
-
-  /* 4. SAVE · BORROW · GIVE ================================================ */
-
-  // The chips are the ones every map page has. Each is a round button named
-  // do-all, do-save, do-borrow or do-give.
-  function readChoice() {
-    choice = map.querySelector('.map-filter input:checked').id.replace('do-', '');
+    say();
   }
 
-  map.querySelector('.map-filter').addEventListener('change', function () {
-    readChoice();
-    colourSquares();
-    drawOpenState();
-    showMatches();
-  });
+  var newest = 0;             // only the city asked for last is shown
+
+  // Opens a city. wantedNeed: the building the address names, if any.
+  function openCity(url, wantedNeed) {
+    var mine = newest += 1;
+    var slow = setTimeout(function () { cards.setAttribute('aria-busy', 'true'); }, 120);
+    return fetchCity(url).then(function (page) {
+      clearTimeout(slow);
+      if (mine !== newest) return false;
+      putCity(page.city, url, page.cards, wantedNeed);
+      return true;
+    }, function () {
+      clearTimeout(slow);
+      window.location.href = url;         // no luck: the phone opens the page itself
+      return false;
+    });
+  }
+
+  // A city from the list: open it, and remember it in the address.
+  function chooseCity(chosen) {
+    closeList();
+    box.value = chosen.name;
+    box.blur();
+    openCity(chosen.url).then(function (shown) {
+      if (!shown) return;
+      if (onCityPage && window.location.pathname !== chosen.url) history.pushState(null, '', chosen.url + '#' + need);
+      else keepInAddress();
+      bringIntoView();
+    });
+  }
+
+  // A city we do not have: say so, and offer what works from any city.
+  function noSuchCity(typed) {
+    closeList();
+    box.blur();
+    newest += 1;
+    putCity(typed, '', []);
+    keepInAddress();
+    bringIntoView();
+  }
 
 
-  /* 5. TYPE YOUR CITY ====================================================== */
+  /* 5. THE CITY BOX ======================================================== */
 
+  var cities = null;          // [{ name, state, url, places }], once fetched
+  var matches = [];           // the cities in the drop-down now
+  var active = -1;            // the one the arrow keys are on
+  var asking = null;
+
+  function fetchCities() {
+    asking = asking || fetch(CITIES_FILE).then(function (response) {
+      if (!response.ok) throw new Error('no list');
+      return response.json();
+    }).then(function (file) {
+      cities = file.cities.map(function (one) { return { name: one[0], state: one[1], url: one[2], places: one[3] }; });
+    });
+    asking.catch(function () { asking = null; });
+    return asking;
+  }
+
+  function closeList() {
+    list.hidden = true;
+    active = -1;
+    box.setAttribute('aria-expanded', 'false');
+    box.removeAttribute('aria-activedescendant');
+  }
+
+  function showNote(words) {
+    var note = document.createElement('li');
+    note.className = 'near-city-none';
+    note.setAttribute('role', 'presentation');
+    note.textContent = words;
+    list.textContent = '';
+    list.appendChild(note);
+    list.hidden = false;
+    status.textContent = words;
+  }
+
+  // The drop-down: the cities that match; before anything is typed, the
+  // cities with the most places.
   function showMatches() {
-    var found = IndiaMap.findCities(cities, cityBox.value, 6);
-    var typed = cityBox.value.trim();
-    matchList.textContent = '';
-    matchList.hidden = !found.length;
-    found.forEach(function (city) {
-      var line = make('li');
-      var link = make('a', 'city-match');
-      link.href = city.link.getAttribute('href');
-      link.appendChild(make('strong', '', city.name));
-      link.appendChild(make('span', '', city.state + ' · ' + IndiaMap.placesInWords(city.places.length)));
-      line.appendChild(link);
-      matchList.appendChild(line);
-    });
+    if (!cities) return;
+    var typed = box.value.trim();
+    var untouched = !typed || typed === city;
+    matches = untouched ? HalalMap.biggestCities(cities, 6) : HalalMap.findCities(cities, typed, 6);
+    active = -1;
+    box.removeAttribute('aria-activedescendant');
+    if (!matches.length) { showNote('Nothing in “' + typed + '” yet'); return; }
 
-    cityNote.textContent = '';
-    if (typed && !found.length) {
-      cityNote.textContent = 'Nothing listed in “' + typed + '” yet. ';
-      var ask = make('a', '', 'Know a place? Tell me');
-      ask.href = '/ask/';
-      cityNote.appendChild(ask);
-    }
+    list.textContent = '';
+    matches.forEach(function (found, number) {
+      var row = document.createElement('li');
+      row.className = 'near-city';
+      row.id = 'near-city-' + number;
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', 'false');
+      var name = document.createElement('b');
+      name.textContent = found.name;
+      var state = document.createElement('span');
+      state.textContent = found.state;
+      row.appendChild(name);
+      row.appendChild(state);
+      list.appendChild(row);
+    });
+    list.hidden = false;
+    box.setAttribute('aria-expanded', 'true');
+    if (!untouched && matches.length < 3) matches.forEach(function (found) { fetchCity(found.url).catch(function () {}); });
   }
 
-  cityBox.addEventListener('input', showMatches);
+  function openList() {
+    fetchCities().then(showMatches, function () { showNote('The list of cities did not open. Please try again.'); });
+  }
 
-  // The Enter key opens the first match.
-  cityBox.addEventListener('keydown', function (event) {
-    var first = matchList.querySelector('a');
-    if (event.key === 'Enter' && first) { event.preventDefault(); first.click(); }
+  function highlight(number) {
+    active = (number + matches.length) % matches.length;
+    Array.prototype.forEach.call(list.children, function (row, index) {
+      row.setAttribute('aria-selected', String(index === active));
+    });
+    box.setAttribute('aria-activedescendant', 'near-city-' + active);
+  }
+
+  box.setAttribute('role', 'combobox');
+  box.setAttribute('aria-controls', 'near-cities');
+  box.setAttribute('aria-expanded', 'false');
+  box.setAttribute('aria-autocomplete', 'list');
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', 'Cities');
+
+  box.addEventListener('focus', function () { box.select(); openList(); });
+  box.addEventListener('click', function () { if (list.hidden) openList(); });
+  box.addEventListener('input', openList);
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !list.hidden) { closeList(); event.preventDefault(); }
+    if (list.hidden || !matches.length) return;
+    if (event.key === 'ArrowDown') { event.preventDefault(); highlight(active + 1); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); highlight(active < 0 ? -1 : active - 1); }
+  });
+
+  // The finger goes down on a row: keep the box from closing the list first.
+  list.addEventListener('pointerdown', function (event) { event.preventDefault(); });
+  list.addEventListener('click', function (event) {
+    var row = event.target.closest('.near-city');
+    if (row) chooseCity(matches[Array.prototype.indexOf.call(list.children, row)]);
+  });
+
+  // The green button, or Enter: the city the arrows are on, else the first match.
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var typed = box.value.trim();
+    if (!typed) { box.focus(); return; }
+    if (typed === city && active < 0) { closeList(); box.blur(); bringIntoView(); return; }
+    fetchCities().then(function () {
+      var chosen = active >= 0 ? matches[active] : HalalMap.findCities(cities, typed, 1)[0];
+      if (chosen) chooseCity(chosen); else noSuchCity(typed);
+    }, function () { showNote('The list of cities did not open. Please try again.'); });
+  });
+
+  // Leaving the box closes the list and puts the city's name back.
+  box.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (document.activeElement === box) return;
+      closeList();
+      if (!box.value.trim()) box.value = city;
+    }, 150);
   });
 
 
-  /* 6. START =============================================================== */
+  /* 6. REPORTED PLACES (step 3.2): map-hidden.js names them ================ */
 
-  map.querySelector('.india-find').hidden = false;
-  readChoice();        // map-filter.js may have turned a chip on, from the address
-  colourSquares();
-  if (cityBox.value) showMatches();
+  document.addEventListener('places-hidden', function (event) {
+    hiddenPlaces = event.detail;
+    allCards().forEach(function (card) {
+      if (hiddenPlaces.indexOf(card.dataset.place) >= 0) card.remove();
+    });
+    draw();
+  });
+
+
+  /* 7. START: open what the address names ================================== */
+
+  function readAddress() {
+    var parts = /^#(?:([a-z0-9-]+\/[a-z0-9-]+\/))?(save|borrow|help|give)$/.exec(window.location.hash) || [];
+    var url = onCityPage ? window.location.pathname : parts[1] && '/map/' + parts[1];
+    if (url && url !== cityUrl) { openCity(url, parts[2]); return; }
+    if (parts[2] && parts[2] !== need) need = parts[2];
+    draw();
+  }
+
+  if (onCityPage) {
+    cityUrl = window.location.pathname;
+    window.addEventListener('popstate', readAddress);
+  }
+  readAddress();
 })();

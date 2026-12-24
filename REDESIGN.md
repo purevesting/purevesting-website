@@ -141,6 +141,10 @@ The line after each page is its **main** problem. The problems in list 1 are the
 - [x] **Safa Baitul Maal** `/map/place/safa-baitul-maal/` — Same as FEED: how to reach them is not first. **Done: the same as FEED. Live since 23 Dec 2026.**
 - [x] **Seva Credit Society** `/map/place/seva-credit-society-hyderabad/` — Same as FEED, and the "Not a bank" warning looks like any other box. **Done: the same as FEED, and "Not a bank" is a dark blue box at the top. Live since 23 Dec 2026.**
 
+- **Since 24 Dec 2026 (step 3.6) the map, its city pages and its place pages
+  have a newer look, MAS's own design.** It wins over the lines above. The
+  missing list stays as it is.
+
 **The rest**
 
 - [x] **Stop the genocide** `/stop-the-genocide/` — The brand search comes after two paragraphs. **Done: the search is right under the title. Live since 23 Dec 2026.**

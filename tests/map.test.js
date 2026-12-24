@@ -1,60 +1,58 @@
 /* ==========================================================================
-   TESTS FOR INDIA AS SQUARES (step 3.3)
+   TESTS FOR THE MAP'S SMALL SUMS (step 3.6)
    Run all the tests with:  node --test tests/
 
-   1. The small sums in assets/calc/map.js: which places fit Save / Borrow /
-      Give, which colour a square gets, and which cities match what is typed.
-   2. The page maker's side (states_for_map in scripts/build_site.py): every
-      state, A to Z, with its square, its cities and its counts.
-   3. data/state-squares.csv: 36 squares, none on top of another.
+   1. assets/calc/map.js: the words of the heading, how many places fit each
+      building, which building opens, and which cities match what is typed.
+   2. The page maker (scripts/build_site.py) says the same words, and stops
+      at a state that is spelled wrong.
+   3. The real pages: never "0 places".
    Not published on the site (tests/ is in .assetsignore).
    ========================================================================== */
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const IndiaMap = require('../assets/calc/map.js');
+const HalalMap = require('../assets/calc/map.js');
 const SITE = path.join(__dirname, '..');
 
 
 /* 1. THE SMALL SUMS ====================================================== */
 
-const places = [
-  { does: ['save', 'borrow'], badge: 'registered' },
-  { does: ['give'], badge: 'listed' },
-  { does: ['save'], badge: 'visited' }
-];
-
-test('Save, Borrow and Give keep only the places where you can do that', () => {
-  assert.equal(IndiaMap.placesFor(places, 'all').length, 3);
-  assert.equal(IndiaMap.placesFor(places, 'save').length, 2);
-  assert.deepEqual(IndiaMap.placesFor(places, 'give'), [places[1]]);
+test('Counts in words: nothing at all for 0', () => {
+  assert.equal(HalalMap.placesInWords(0), '');
+  assert.equal(HalalMap.placesInWords(1), '1 place');
+  assert.equal(HalalMap.placesInWords(11), '11 places');
 });
 
-test('A square: visited beats registered, registered beats listed, and empty is none', () => {
-  assert.equal(IndiaMap.lookOf(places), 'visited');
-  assert.equal(IndiaMap.lookOf(places.slice(0, 2)), 'registered');
-  assert.equal(IndiaMap.lookOf([places[1]]), 'listed', 'a place nobody checked must never turn a square blue');
-  assert.equal(IndiaMap.lookOf([]), 'none');
+test('The heading: a number, or "Nothing found … yet"', () => {
+  assert.equal(HalalMap.headingFor('help', 4, 5, 'Hyderabad'), '4 places to get help in Hyderabad');
+  assert.equal(HalalMap.headingFor('save', 1, 5, 'Hyderabad'), '1 place to save without interest in Hyderabad');
+  assert.equal(HalalMap.headingFor('save', 0, 5, 'Hyderabad'), 'Nothing found to save without interest in Hyderabad yet');
+  assert.equal(HalalMap.headingFor('save', 0, 0, 'Patna'), 'Nothing found in Patna yet');
 });
 
-test('Counts in words', () => {
-  assert.equal(IndiaMap.placesInWords(0), 'Nothing yet');
-  assert.equal(IndiaMap.placesInWords(1), '1 place');
-  assert.equal(IndiaMap.placesInWords(11), '11 places');
-  assert.equal(IndiaMap.squareInWords('Goa', [places[1]]), 'Goa: 1 place');
-  assert.equal(IndiaMap.squareInWords('Goa', []), 'Goa: Nothing yet');
+test('How many places fit each building; a place can fit two', () => {
+  assert.deepEqual(HalalMap.countNeeds([['help', 'give'], ['give'], ['save']]), { save: 1, borrow: 0, help: 1, give: 2 });
+  assert.deepEqual(HalalMap.countNeeds([]), { save: 0, borrow: 0, help: 0, give: 0 });
+});
+
+test('A new city keeps the building that is on, or opens the fullest one', () => {
+  assert.equal(HalalMap.bestNeed({ save: 5, borrow: 0, help: 1, give: 0 }, 'help'), 'help');
+  assert.equal(HalalMap.bestNeed({ save: 1, borrow: 3, help: 0, give: 0 }, 'help'), 'borrow');
+  assert.equal(HalalMap.bestNeed({ save: 0, borrow: 0, help: 0, give: 0 }, 'help'), 'help');
 });
 
 const cities = [
-  { name: 'Hyderabad', state: 'Telangana' },
-  { name: 'Warangal', state: 'Telangana' },
-  { name: 'Bengaluru', state: 'Karnataka' },
-  { name: 'New Delhi', state: 'Delhi' }
+  { name: 'Hyderabad', state: 'Telangana', places: 5 },
+  { name: 'Warangal', state: 'Telangana', places: 1 },
+  { name: 'Bengaluru', state: 'Karnataka', places: 9 },
+  { name: 'New Delhi', state: 'Delhi', places: 2 }
 ];
-const names = (typed, most) => IndiaMap.findCities(cities, typed, most).map((city) => city.name);
+const names = (typed, most) => HalalMap.findCities(cities, typed, most).map((city) => city.name);
 
 test('Type your city: the start of a name, a later word, an old name, or a state', () => {
   assert.deepEqual(names('hyd'), ['Hyderabad']);
@@ -67,8 +65,13 @@ test('Type your city: the start of a name, a later word, an old name, or a state
   assert.deepEqual(names('patna'), []);
 });
 
+test('Before anything is typed: the cities with the most places', () => {
+  assert.deepEqual(HalalMap.biggestCities(cities, 2).map((city) => city.name), ['Bengaluru', 'Hyderabad']);
+  assert.equal(cities[0].name, 'Hyderabad', 'the list itself keeps its order');
+});
 
-/* 2 and 3. THE PAGE MAKER'S SIDE ========================================= */
+
+/* 2. THE PAGE MAKER'S SIDE =============================================== */
 
 // Runs a few lines of Python with the page maker loaded, and reads the JSON
 // they print. -B: leave no __pycache__ behind.
@@ -80,26 +83,25 @@ function askPython(lines) {
   return JSON.parse(result.stdout);
 }
 
-test('data/state-squares.csv has 36 squares and no mistake', () => {
-  const { squares, problems } = askPython('print(json.dumps({"squares": b.read_state_squares(), "problems": b.problems}))');
-  assert.deepEqual(problems, []);
-  assert.equal(squares.length, 36);
-  assert.equal(new Set(squares.map((s) => `${s.row}-${s.column}`)).size, 36);
+test('The page maker writes the same headings as the screen code', () => {
+  const cases = HalalMap.NEEDS.flatMap((need) => [[need, 0, 0], [need, 0, 3], [need, 1, 3], [need, 12, 30]]);
+  const python = askPython(`
+cases = json.loads('''${JSON.stringify(cases)}''')
+print(json.dumps({"needs": list(b.PLACE_NEEDS), "headings": [b.need_heading(*case, "Pune") for case in cases]}))`);
+  assert.deepEqual(python.needs, HalalMap.NEEDS);
+  assert.deepEqual(python.headings, cases.map((one) => HalalMap.headingFor(...one, 'Pune')));
 });
 
-test('The states come A to Z with their cities, counts and colour; a wrong state is named', () => {
-  const { india, problems } = askPython(`
-def city(state, name, *badges):
-    return dict(state=state, city=name, places=[dict(name=badge, badge_key=badge, action_keys=["save"]) for badge in badges])
-india = b.states_for_map([city("Bihar", "Patna", "listed"), city("Goa", "Panaji", "visited", "listed"), city("Telangana", "Hyderabad", "registered"),
-                          city("Telangana", "Warangal", "listed"), city("Telengana", "Lost city", "listed")])
-print(json.dumps({"india": india, "problems": b.problems}))`);
-  const state = (name) => india.find((s) => s.name === name);
-  assert.equal(india.length, 36);
-  assert.deepEqual(india.map((s) => s.name), india.map((s) => s.name).sort());
-  assert.deepEqual(state('Telangana').cities.map((c) => c.city), ['Hyderabad', 'Warangal']);
-  assert.equal(state('Telangana').count_words, '2 places');
-  assert.deepEqual(['Telangana', 'Goa', 'Bihar', 'Kerala'].map((n) => state(n).look), ['registered', 'visited', 'listed', 'none']);
-  assert.equal(problems.length, 1);
-  assert.match(problems[0], /Telengana.*Lost city/);
+test('The two letters on a card, and a long list of areas made short', () => {
+  const words = askPython(`print(json.dumps([b.two_letters(n) for n in ("Helping Hand Foundation", "FEED", "The House of Zakat")]
+    + [b.short_area("Tolichowki, Charminar, Falaknuma, MS Maqta"), b.short_area("Begumpet")]))`);
+  assert.deepEqual(words, ['HH', 'FE', 'HZ', 'Tolichowki, Charminar and 2 more', 'Begumpet']);
+});
+
+
+/* 3. THE REAL PAGES ====================================================== */
+
+test('No page of the map says "0 places"', () => {
+  fs.readdirSync(path.join(SITE, 'map'), { recursive: true }).map(String).filter((file) => file.endsWith('.html'))
+    .forEach((file) => assert.doesNotMatch(fs.readFileSync(path.join(SITE, 'map', file), 'utf8'), /\b0 (places?|cit)/, file));
 });
