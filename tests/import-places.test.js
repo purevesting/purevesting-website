@@ -203,6 +203,28 @@ test('a service for all India waits for the national list too', () => {
   assert.deepEqual(lines(ready, 'places.csv').map((line) => line.works_in), ['all India']);
 });
 
+test('a place that only the national list found waits for it, also when its state is ready', () => {
+  const one = [organisation('bihar-al-khair', { state: 'Bihar', city: 'Patna' })];
+  const withNational = (status) => [['0', 'National lists (all India)', status], ['6', 'Bihar', 'researched']];
+  const waiting = makeFolders(one, { batches: withNational('checking') });
+  const run = importPlaces(waiting);
+  assert.equal(run.status, 0, run.out);
+  assert.equal(lines(waiting, 'places.csv').length, 0);
+  assert.match(run.out, /waits for National lists/);
+  const ready = makeFolders(one, { batches: withNational('checked') });
+  importPlaces(ready);
+  assert.equal(lines(ready, 'places.csv').length, 1);
+});
+
+test('"No Shariah claim" never turns into a Shariah check on the page', () => {
+  const place = makeFolders([
+    organisation('kerala-none', { org: { shariah_side: 'No Shariah claim. A minister said the loans are interest-free.' } }),
+    organisation('kerala-says', { city: 'Aluva', org: { shariah_side: 'They say it is interest-free. No outside check is named.' } }),
+  ]);
+  importPlaces(place);
+  assert.deepEqual(lines(place, 'places.csv').map((line) => line.shariah_check_as_they_say), ['', 'They say it is interest-free.']);
+});
+
 test('one service that is closed now is left out, and its note is never shown', () => {
   const good = organisation('kerala-good');
   good.services.push({ ...good.services[0], service_id: 'kerala-good--old', service_name: 'Old loan', notes: 'CLOSED since June. SECRET reason' });

@@ -1,15 +1,26 @@
 {
 "madeBy": "scripts/build_site.py (the page maker), from data/places.csv. Never edit this file.",
 "cities": [
+["Ahmedabad", "Gujarat", "/map/gujarat/ahmedabad/", 3],
 ["Aluva", "Kerala", "/map/kerala/aluva/", 1],
+["Amaravati", "Andhra Pradesh", "/map/andhra-pradesh/amaravati/", 1],
+["Anantapur", "Andhra Pradesh", "/map/andhra-pradesh/anantapur/", 1],
+["Bharuch", "Gujarat", "/map/gujarat/bharuch/", 2],
+["Chennai", "Tamil Nadu", "/map/tamil-nadu/chennai/", 1],
 ["Erattupetta", "Kerala", "/map/kerala/erattupetta/", 1],
 ["Hyderabad", "Telangana", "/map/telangana/hyderabad/", 5],
+["Kadapa", "Andhra Pradesh", "/map/andhra-pradesh/kadapa/", 2],
+["Khalatpur", "West Bengal", "/map/west-bengal/khalatpur/", 1],
 ["Kochi", "Kerala", "/map/kerala/kochi/", 1],
+["Kolkata", "West Bengal", "/map/west-bengal/kolkata/", 3],
 ["Kozhikode", "Kerala", "/map/kerala/kozhikode/", 4],
 ["Kuttiady", "Kerala", "/map/kerala/kuttiady/", 1],
+["Patna", "Bihar", "/map/bihar/patna/", 2],
+["Surat", "Gujarat", "/map/gujarat/surat/", 2],
 ["Thiruvananthapuram", "Kerala", "/map/kerala/thiruvananthapuram/", 1],
 ["Trichy", "Tamil Nadu", "/map/tamil-nadu/trichy/", 1],
 ["Vaniyambadi", "Tamil Nadu", "/map/tamil-nadu/vaniyambadi/", 1],
+["Vijayawada", "Andhra Pradesh", "/map/andhra-pradesh/vijayawada/", 2],
 ["Virudhunagar", "Tamil Nadu", "/map/tamil-nadu/virudhunagar/", 1]
 ]
 }

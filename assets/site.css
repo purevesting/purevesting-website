@@ -7896,6 +7896,7 @@ html:not(.js) main:has(#need-give:checked)   [data-for]:not([data-for~="give"]),
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--tap);
   padding: var(--space-4) 0;
   line-height: 1.5;
   color: var(--ink);

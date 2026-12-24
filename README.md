@@ -1403,7 +1403,9 @@ asked for none (24 Dec 2026).
 - **It copies** only batches marked "researched" or "checked", and from them
   only places with high or medium confidence that may be published and are
   not called "may be closed". A place for all India also waits for the
-  national list.
+  national list. So do the three places in `FOUND_BY_NATIONAL` (at the top of
+  the script): only the national list found them, for example Al-Khair, Patna.
+- **"No Shariah claim"** in the research means the page shows no Shariah box.
 - **It never copies** the private contacts (it cannot even open that file),
   notes, trouble findings or low-confidence entries. This repo is public.
   `tests/import-places.test.js` proves it with a made-up database in which

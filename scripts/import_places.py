@@ -71,6 +71,10 @@ READY = ("researched", "checked")            # a batch with one of these words i
 GOOD_CONFIDENCE = ("high", "medium")
 NATIONAL = "National lists (all India)"      # the name of batch 0 in progress.csv
 ALL_INDIA = "all India"                      # in a service's "area": it works everywhere
+# Found by the national list, and no state batch has looked at them since. The
+# database does not say this anywhere, so they are named here. They wait for the
+# national list AND their own state. (A state batch improved one? Take it out.)
+FOUND_BY_NATIONAL = ("bihar-al-khair", "madhya-pradesh-sahulat-bhopal", "delhi-human-welfare-foundation")
 
 # What a service is called in the database -> which of the map's needs it is.
 NEED_OF_SERVICE = {
@@ -90,7 +94,7 @@ KIND_OF_TYPE = [
 # rule 10: no lists of what we did not find).
 RESEARCHER_TALK = re.compile(
     r"\bwe (read|found|could|did not|have not)\b|\bnot clear\b|\bcould not be read\b|\bconfirm\b|\bsee notes\b"
-    r"|^No Shariah (board is named|or halal claim|claim)\b|\bno Shariah claim on\b", re.I)
+    r"|^No Shariah (board is named|or halal claim|claim)\b|^No outside check is named\b|\bno Shariah claim on\b", re.I)
 # One city, one page: the name the map uses for a city that has two.
 CITY_TODAY = {"Bangalore": "Bengaluru", "Bombay": "Mumbai", "Calcutta": "Kolkata", "Madras": "Chennai", "Calicut": "Kozhikode",
               "Cochin": "Kochi", "Trivandrum": "Thiruvananthapuram", "Mysore": "Mysuru", "Mangalore": "Mangaluru",
@@ -141,7 +145,7 @@ def batches_of(organisation, services, status_of):
     on the safe side: in doubt it names both the state and the national list."""
     state = state_of(organisation["id"])
     batches = []
-    if not state or any(is_all_india(service) for service in services):
+    if not state or organisation["id"] in FOUND_BY_NATIONAL or any(is_all_india(service) for service in services):
         batches.append(NATIONAL)
     if state and status_of.get(state, "not started") != "not started":
         batches.append(state)
@@ -369,7 +373,10 @@ def lines_of(organisation, services, branches, sources):
     })
     # Their own words about Shariah. If the only money service was left out as
     # closed, those words speak of something that is not on the page.
-    if organisation["money_service_left_out"] is False or set(needs) & {"save", "borrow", "invest"}:
+    # "No Shariah claim" means there is no Shariah check to show: the sentences
+    # after it speak of something else, so the box stays empty.
+    no_claim = re.match(r"No Shariah (or halal )?claim\b", organisation["shariah_side"], re.I)
+    if not no_claim and (organisation["money_service_left_out"] is False or set(needs) & {"save", "borrow", "invest"}):
         place["shariah_check_as_they_say"] = clean(organisation["shariah_side"], organisation)
     for key in needs:
         place[build_site.ALL_NEEDS[key]["column"]] = card_line([line["name"] for line in service_lines if line["need"] == key])
@@ -403,7 +410,7 @@ def lines_of(organisation, services, branches, sources):
 
 def read_database(database):
     """Everything that may go on the map today, and why the rest may not:
-    a dict with places, services, status, not_ready, refused, closed."""
+    a dict with places, services, status, not_ready, refused, closed, waiting."""
     status_of = {row["area"]: row["status"] for row in read_table(database, "progress.csv")}
     by_organisation = collections.defaultdict(lambda: {"branches": [], "services": [], "sources": []})
     for name in ("branches", "services"):
@@ -413,7 +420,7 @@ def read_database(database):
         by_organisation[row["row_id"].split("--")[0]]["sources"].append(row)
 
     result = {"places": [], "services": [], "status": status_of, "not_ready": set(), "refused": {}, "closed": [], "no_city": [],
-              "names": {}}
+              "waiting": [], "names": {}}
     for organisation in read_table(database, "organisations.csv"):
         rows = by_organisation[organisation["id"]]
         result["names"][organisation["id"]] = organisation["name"]
@@ -421,6 +428,8 @@ def read_database(database):
         waiting = [batch for batch in batches_of(organisation, rows["services"], status_of) if status_of.get(batch) not in READY]
         if waiting:
             result["not_ready"].add(organisation["id"])
+            if organisation["id"] in FOUND_BY_NATIONAL and not reason:
+                result["waiting"].append(f'{organisation["name"]}: waits for {" and ".join(waiting)}')
             continue
         if reason:
             result["refused"][organisation["id"]] = reason
@@ -539,6 +548,7 @@ def print_report(found, places, news):
     print_list("LEFT OUT, from the ready batches:", [f"{number} × {reason}" for reason, number in reasons.items()])
     print_list("LEFT OUT, because this one service is closed now:", [f"{service} ({name})" for name, service in found["closed"]])
     print_list("LEFT OUT, because no city is known:", found["no_city"])
+    print_list("NOT YET, because the national list found them:", found["waiting"])
     print_list("WORDS LEFT OUT (the house rules do not allow them on a page):",
                [f"{name}: {sentence}" for name, sentence in dict.fromkeys(left_out_words)])
 

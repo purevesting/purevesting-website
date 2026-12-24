@@ -667,8 +667,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       `scripts/import_places.py` copies the ready places from the
       private database, never the private parts (`tests/import-places.test.js`
       proves it). Place pages now show who can join, the fee, the papers, the
-      steps, the hours and when each source was seen. Only Kerala is ready
-      today: 12 new lines (Kerala 9, and 3 branches in Tamil Nadu). /map/all-india/ and its
+      steps, the hours and when each source was seen. Only Kerala was ready
+      that day: 12 new lines (Kerala 9, and 3 branches in Tamil Nadu). /map/all-india/ and its
       tile are built and come by themselves when the national list is ready.
       README.md, "The import". What is left for MAS: section 0, item 61.
 
@@ -2399,7 +2399,13 @@ decision only he can make.
          design of step 3.6). Your prompt for this step had the older words,
          "From public pages, as of". Say **"use the older words"** if you
          want them back.
-      3. More states ready in the database? Paste the same prompt again (no
+      3. **Second run, 24 Dec 2026: 20 new places** (Gujarat 7, Andhra Pradesh
+         6, West Bengal 4, Bihar 2, Tamil Nadu 1). Not live yet: on branch
+         claude/sleepy-maxwell-k11tpe. Say **"go live"**. Four small
+         decisions about single places are in Notion, under this chat's name
+         (never here: this repo is public, and the research is private).
+         Al-Khair, Patna waits until the national list is checked.
+      4. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala
          scholarships on the pages are 31 December, 5, 14 and 15 January.
 
