@@ -656,8 +656,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       map", section 0a, step 6. What is left for MAS: section 0, item 51.
 
 - [x] **3.6 A new look for the map** — built 24 Dec 2026, on branch
-      claude/intelligent-turing-rktphj. **Not live yet: it waits for MAS's
-      "go live".** /map/, the city pages and the place pages follow MAS's own
+      claude/intelligent-turing-rktphj; live since 24 Dec 2026 (MAS said "go
+      live"), but HIDDEN. /map/, the city pages and the place pages follow MAS's own
       design: four buildings to tap, the "Your city" box, white cards. The
       state squares and the A-to-Z list are gone, and nothing says "0
       places". Tested with 500 make-believe places in 100 cities. The map
@@ -2299,12 +2299,11 @@ decision only he can make.
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
-- [ ] **49. The new look of the map: say yes or no (step 3.6, 24 Dec 2026).**
-      1. Look at the pictures in the chat. If you like them, say "go live".
-         The new map then goes on the website, still hidden.
-      2. On your phone open purevesting.com/map/. Tap each building, type a
-         city, and open one place.
-      3. When everybody may see it, say "show the map" (section 0a).
+- [ ] **49. Try the new map on your phone (step 3.6, 24 Dec 2026).** It is
+      live since 24 Dec, but hidden.
+      1. Open purevesting.com/map/. Tap each building, type a city, and open
+         one place.
+      2. When everybody may see it, say "show the map" (section 0a).
 - [ ] **50. The missing list: three things to know (added 22 Dec).** None of
       the six missing things was confirmed to exist.
       (a) One life insurer's ULIP uses a Shariah-certified fund, but its own
