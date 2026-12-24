@@ -56,7 +56,7 @@ import notificationsFile from "./notifications.txt";
 
 // The halal map (step 3.2): suggestions, reports, and the monthly email.
 // The second watchman (step 1.6): is the autopilot on GitHub still running?
-import { checkAutopilot, sendMissedQuestions } from "./watch.js";
+import { checkAutopilot, checkSender, sendMissedQuestions } from "./watch.js";
 import { handleSuggest, handleReport, handleHidden, handleWork, sendMonthlySummary, cleanUpPlaces } from "./places.js";
 
 
@@ -704,6 +704,9 @@ export default {
     } else if (controller && controller.cron === WATCH_CRON) {
       ctx.waitUntil(checkAutopilot(env, TOOLS, Date.now()).catch(function (problem) {
         console.error("The watchman stopped on a problem");
+      }));
+      ctx.waitUntil(checkSender(env, TOOLS, Date.now(), notificationsFile).catch(function (problem) {
+        console.error("The sender could not be looked at");
       }));
       ctx.waitUntil(sendMissedQuestions(env, TOOLS).catch(function (problem) {
         console.error("The missed questions could not be sent");

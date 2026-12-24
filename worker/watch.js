@@ -6,7 +6,7 @@
    The autopilot runs on GitHub, and its own watchman
    (scripts/autopilot/watchman.py) runs there too. If GitHub itself stops
    the timers, that watchman stops with them. So this one looks from
-   outside, at two things:
+   outside, at three things:
 
      1. THE GOLD RATE'S DATE, in assets/data/prices.json. It changes every
         working day. Older than a week means the autopilot has stopped: you
@@ -14,9 +14,13 @@
      2. QUESTIONS YOU NEVER HEARD ABOUT. When the email about a question
         did not go out, the question sits in the database and nobody knows.
         This sends it to you again.
+     3. NOTIFICATIONS THAT DID NOT GO OUT. A message of yesterday that the
+        sender (sender.js) never finished: you get an email.
 
    Not published on the site (worker/ is in .assetsignore).
    ========================================================================== */
+
+import { parseMessages } from "./schedule.js";
 
 const OUR_EMAIL = "salam@purevesting.com";
 const FROM = "Purevesting website <ask@purevesting.com>";
@@ -41,6 +45,28 @@ export async function checkAutopilot(env, tools, now) {
     text: "The gold and silver rate on purevesting.com is from " + asOf + ", " + days + " days ago. It should change every working day.\n\n" +
       "The nisab pages still show that rate, with its date.\n\n" +
       "What to do: open a new Claude Code chat for purevesting-website, paste this and send it:\n\n" + PROMPT,
+  }, env);
+}
+
+export async function checkSender(env, tools, now, file) {
+  if (!env.DB || !env.RESEND_API_KEY || !env.VAPID_PRIVATE_KEY) return;
+  // Due in the last day, and 3 hours ago or more: the sender has given up on it.
+  const hour = 3600000;
+  const due = parseMessages(file).messages.filter(function (one) {
+    return now - one.when > 3 * hour && now - one.when <= 27 * hour;
+  });
+  const missed = [];
+  for (const one of due) {
+    const row = (await env.DB.prepare("SELECT done FROM push_sends WHERE message_id = ?1").bind(one.id).all()).results[0];
+    if (!row || !row.done) missed.push("- " + one.id + "  " + one.title);
+  }
+  if (!missed.length) return;
+  await tools.sendEmail({
+    from: FROM, to: [OUR_EMAIL], subject: "[Autopilot] A notification did not go out",
+    text: "This was planned, and it did not reach every phone:\n\n" + missed.join("\n") + "\n\n" +
+      "What to do: open a new Claude Code chat for purevesting-website, paste this and send it:\n\n" +
+      "The notification sender did not finish these messages:\n" + missed.join("\n") + "\nRead README.md (\"Install popup and " +
+      "notifications\"), find out why worker/sender.js stopped, fix it on a branch, and wait for my \"go live\".",
   }, env);
 }
 

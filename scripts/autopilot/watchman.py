@@ -10,6 +10,7 @@ Every day it asks GitHub when each job of jobs.py last worked.
   - The numbers themselves are too old (the gold rate 7 days, NSE's list
     45 days, the funds a quarter late), although the job says it works:
     MAS gets a message too.
+  - Cloudflare's helper (notifications, questions) does not answer: the same.
   - It writes "last time it worked" into TODO.md's table. That daily save
     also keeps the timers alive: GitHub switches them off when nothing is
     saved for 60 days.
@@ -25,13 +26,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (date_words, github, open_issue, prompt_box, put, read, read_state, run, today,  # noqa: E402
+from common import (NotToday, close_issue, date_words, download, github, open_issue, prompt_box, put, read, read_state, run, today,  # noqa: E402
                     write)
 from jobs import JOBS  # noqa: E402
 from nse_files import saved_months  # noqa: E402
 
 # The autopilot's first day: before it, no run had a step "It worked".
 START = datetime.date(2026, 12, 24)
+
+# An address the helper answers, with no secret in it.
+HELPER = "https://purevesting.com/api/push/key"
 
 # How old the newest numbers may be, in days.
 GOLD_DAYS, NSE_DAYS, FUND_DAYS = 7, 45, 140
@@ -41,7 +45,7 @@ CLOUDFLARE_JOBS = [
     ("Sending the notifications", "every minute it looks for one that is due"),
     ("Map suggestions and reports, as one email", "the 1st of the month, only if there are any"),
     ("Deleting old questions", "the 1st of the month"),
-    ("Is the autopilot itself alive? Did every question reach MAS?", "every day"),
+    ("Is the autopilot alive? Did every question and notification go out?", "every day"),
 ]
 
 
@@ -104,14 +108,30 @@ def look_at_the_numbers():
                             f"next quarter should be there by now.")
 
 
-def table(worked):
+def look_at_the_helper():
+    """Whether Cloudflare's helper answers. Gives back today, or None."""
+    title = "The website's helper at Cloudflare does not answer"
+    try:
+        download(HELPER)
+    except NotToday as reason:
+        prompt = (f"The helper of purevesting.com does not answer: {reason}\nRead README.md (\"The helper\"), find out why, fix "
+                  f"it on a branch, and wait for my \"go live\".")
+        open_issue(title, f"**What happened.** {reason} It sends the notifications and takes the questions from /ask/.\n\n"
+                          f"{prompt_box(prompt)}\n")
+        return None
+    close_issue(title, f"It answers again since {date_words(today())}. Nothing to do.")
+    return today()
+
+
+def table(worked, helper):
     """The table for TODO.md, as text."""
     rows = ["| Job | How often | Who does it | Last time it worked |", "|---|---|---|---|"]
     for name, job in JOBS.items():
         when = date_words(worked[name]) if worked.get(name) else "not yet"
         rows.append(f"| {job['name']} | {job['often']} | GitHub, `{job['workflow']}` | {when} |")
+    answered = f"the helper answered on {date_words(helper)}" if helper else "the helper did not answer"
     for job, often in CLOUDFLARE_JOBS:
-        rows.append(f"| {job} | {often} | Cloudflare's helper, `worker/` | emails MAS when needed |")
+        rows.append(f"| {job} | {often} | Cloudflare's helper, `worker/` | {answered} |")
     return "\n".join(rows) + "\n"
 
 
@@ -122,7 +142,7 @@ def main():
         print(f"{JOBS[name]['name']}: {'last worked ' + date_words(day) if day else 'not run yet'}")
     look_at_the_numbers()
     write("TODO.md", put(read("TODO.md"), r"<!-- AUTOPILOT TABLE START -->\n(.*?)<!-- AUTOPILOT TABLE END -->",
-                         table(worked), "the autopilot's table in TODO.md"))
+                         table(worked, look_at_the_helper()), "the autopilot's table in TODO.md"))
 
 
 if __name__ == "__main__":

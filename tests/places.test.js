@@ -246,6 +246,20 @@ check('second watchman: an old gold rate sends one email a week, a fresh one non
   assert.match(emails[0].text, /paste this and send it/);
 }));
 
+check('second watchman: a notification that never went out is told, one that did is not', () => withServices(async (emails) => {
+  const { checkSender } = await import(pathToFileURL(path.join(WORKER, 'watch.js')).href);
+  const env = newEnv({ VAPID_PRIVATE_KEY: 'k' });
+  env.DB.exec("INSERT INTO push_sends (message_id, done) VALUES ('2027-01-04 21:30', 1)");
+  const file = 'When: 2027-01-04 21:30\nTitle: Sent one\nText: a\nOpen: /zakat/\n\nWhen: 2027-01-05 21:30\nTitle: Lost one\nText: b\nOpen: /zakat/\n';
+  const tools = { sendEmail: async (message) => { emails.push(message); return true; } };
+  const nextMorning = (day) => Date.parse(day + 'T05:47:00Z');
+  await checkSender(env, tools, nextMorning('2027-01-05'), file);
+  assert.equal(emails.length, 0);
+  await checkSender(env, tools, nextMorning('2027-01-06'), file);
+  assert.equal(emails.length, 1);
+  assert.match(emails[0].text, /2027-01-05 21:30 {2}Lost one/);
+}));
+
 check('second watchman: a question whose email never went out is sent once', () => withServices(async (emails) => {
   const env = newEnv({ ASSETS: { fetch: async () => new Response('{"as_of":"' + new Date().toISOString().slice(0, 10) + '"}') } });
   env.DB.exec(`INSERT INTO questions (asked_at, topic, question, email, notified) VALUES
