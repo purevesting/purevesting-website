@@ -696,8 +696,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 24 December 2026, step 3.5 again: 21 more places (not
-live yet; section 0, item 61). Before that, the same day, step 3.5 of the plan above:
+Last updated: 24 December 2026, step 3.5 again: 21 more places
+(live; section 0, item 61). Before that, the same day, step 3.5 of the plan above:
 the researched places on the map (live). Before that, the same
 day: the halal map is shown (section 0a). Before that, the same day, step 3.6 of the plan above: a new look for the map.
 Before that, 23 December 2026, step 2.9: bare minimum
@@ -2414,15 +2414,15 @@ decision only he can make.
          and Daman and Diu 4, Puducherry 3, Chandigarh 2, Chhattisgarh 2,
          Haryana 2, Jammu and Kashmir 2, Uttarakhand 2, Lakshadweep 1,
          Nagaland 1, Odisha 1, Punjab 1), on branch
-         claude/epic-archimedes-jftpxm. Say "go live".
+         claude/epic-archimedes-jftpxm. ~~Say "go live".~~ DONE by MAS, 24 Dec
+         2026.
          One loan scheme in Goa waits for a yes or no too; the question is in
          Notion. /map/all-india/ waits until the national list is checked.
       6. **The map finds your city (24 Dec 2026).** MAS saw that /map/ showed a
          city by itself. Now it asks the phone for its location, and the city
          box knows about 1,800 towns. Live since 24 Dec 2026. **Left for MAS:**
          open /map/ on your phone, tap Allow, and say if the city is right.
-         Forgiving small spelling mistakes ("Hydrabad") is not live yet: it
-         goes live with the 21 places.
+         It also forgives small spelling mistakes ("Hydrabad"; live).
       7. More states ready in the database? Paste the same prompt again (no
          timer: your rule in the prompt). The last dates of four Kerala
          scholarships on the pages are 31 December, 5, 14 and 15 January. Of
