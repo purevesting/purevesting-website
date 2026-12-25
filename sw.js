@@ -39,6 +39,8 @@
    - The debt planner (since step 2.5): the page and its two scripts are
      saved the same way, so it works in flight mode too. Its numbers never
      leave the phone, so there is nothing else to fetch.
+   - The company check (since step 4.3: /check-a-stock/): the page and its
+     two scripts are saved the same way, so it works in flight mode too.
    - The Riba Check result page (/result/, since the Riba Check): never
      saved and never touched. Its link carries the visitor's own answers, and
      a saved copy would keep them on the phone. The full plan (/plan/) is
@@ -66,7 +68,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v12';  // v12: the halal map is saved too (24 Dec 2026)
+var VERSION = 'v13';  // v13: the company check is saved too (25 Dec 2026)
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -75,6 +77,7 @@ var ZAKAT_URL = '/zakat-calculator/';         // the zakat calculator (step 1.2)
 var INTEREST_URL = '/interest-to-give-away/';  // interest to give away (step 1.3)
 var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
 var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
+var CHECK_URL = '/check-a-stock/';             // check a company yourself (step 4.3)
 var MAP_URL = '/map/';                         // the halal map (steps 3.1 and 3.6)
 var ANSWERS_URL = '/assets/data/answers.json';  // what the one search box looks in (step 2.3)
 var SEARCH_URL = '/search/';                   // the Search page (step 2.3)
@@ -83,9 +86,9 @@ var START_URL = '/start/';                     // the page for the Instagram bio
 // Saved the moment the app is installed (or the site is first visited), so
 // the home page, the "you're offline" page, the four room pages, the zakat
 // calculator (with its scripts and the rates), the interest tool (with its
-// scripts), Nisab today, the debt planner (with its scripts), and (since step
-// 2.3) the Search page and the start page, with the one box's script and
-// answers, open even with no internet.
+// scripts), Nisab today, the debt planner and the company check (with their
+// scripts), and (since step 2.3) the Search page and the start page, with the
+// one box's script and answers, open even with no internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
@@ -97,6 +100,7 @@ var PRECACHE = [
   INTEREST_URL,
   NISAB_URL,
   DEBT_URL,
+  CHECK_URL,
   MAP_URL,
   SEARCH_URL,
   START_URL,
@@ -110,6 +114,8 @@ var PRECACHE = [
   '/assets/tools/interest-page.js',
   '/assets/calc/debt.js',
   '/assets/tools/debt-page.js',
+  '/assets/calc/screen.js',
+  '/assets/tools/screen-page.js',
   '/assets/calc/map.js',
   '/assets/tools/map-page.js',
   '/assets/tools/answer-box.js',
@@ -125,7 +131,7 @@ var PRECACHE = [
 
 // The pages in that list; they go in the pages store.
 var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL,
-                      DEBT_URL, MAP_URL, SEARCH_URL, START_URL];
+                      DEBT_URL, CHECK_URL, MAP_URL, SEARCH_URL, START_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

@@ -182,8 +182,8 @@ test('when the browser changes the phone\'s address, a new one is made with the 
   assert.equal(nothing.posts.length, 0);
 });
 
-test('the older rules are untouched: the helper\'s /api/ and the Riba Check /result/ are never saved, and VERSION is v12', () => {
+test('the older rules are untouched: the helper\'s /api/ and the Riba Check /result/ are never saved, and VERSION is v13', () => {
   assert.match(SOURCE, /if \(url\.pathname\.indexOf\('\/api\/'\) === 0\) return;/);
   assert.match(SOURCE, /url\.pathname === '\/result'/);
-  assert.match(SOURCE, /var VERSION = 'v12';/);
+  assert.match(SOURCE, /var VERSION = 'v13';/);
 });

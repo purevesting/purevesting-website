@@ -761,6 +761,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
     '#zakat-amount',        // /zakat-calculator/
     '#interest-total',      // /interest-to-give-away/
     '#debt-headline',       // /debt-planner/
+    '#check-headline',      // /check-a-stock/
     '.loan-result',         // /loan-calculator/
     '.calculator-answer',   // /sip-calculator/, /purification-calculator/, /zakat/nisab-today/
     '#screener-answer',     // /screener/

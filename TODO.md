@@ -692,6 +692,15 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       (logged in /corrections/). Two jobs in the autopilot: returns every
       month, sizes and fees every 3 months. README.md, "How the fund numbers
       are made". What is left for MAS: section 0, item 62.
+- [x] **4.3 Check a company yourself (Part A)** — built 25 Dec 2026, on
+      branch claude/zen-johnson-pp5ra9; not live until MAS says "go live".
+      New: /check-a-stock/. The business first, then nine numbers (each with
+      a drawing of where it is), then six bars: three of NSE's limits, three
+      of the international standard's. The sums are in
+      `assets/calc/screen.js`; /methodology/ uses the same file and shows the
+      same 22.0% and 27.5%. In the menu, on /invest/ and /tools/, in the
+      search box, and it works with no internet (`sw.js` v13). README.md,
+      "How the company check works". What is left for MAS: section 0, item 63.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -713,7 +722,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 25 December 2026, step 4.2 of the plan above: the fund
+Last updated: 25 December 2026, step 4.3 of the plan above: check a company
+yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
 numbers come from a script (section 0, item 62). Before that, 24 December
 2026, step 3.5 again: 21 more places
 (live; section 0, item 61). Before that, the same day, step 3.5 of the plan above:
@@ -2412,6 +2422,16 @@ decision only he can make.
       new look.
 
 ---
+
+- [ ] **63. Step 4.3: check a company yourself (added 25 Dec 2026).**
+      1. Say **"go live"**. The page is on branch claude/zen-johnson-pp5ra9.
+      2. **Exactly 5%: within or over?** /methodology/ says "under 5%" for the
+         international standard, so the new page calls exactly 5.00% over.
+         The paper we quote says "must remain below 5%" in its text, but
+         "≤ 5%" in its Table 1. Other pages quote the standard as "does not
+         exceed 5%", which would make exactly 5.00% within. I could not open
+         the standard itself. Say **"keep under 5%"** or **"make it up to
+         5%"**; the second changes /methodology/ too.
 
 - [x] ~~**62. Step 4.2: the fund numbers (added 25 Dec 2026).**~~ DONE by MAS,
       25 Dec 2026: he said "go live". Four funds are marked Halal (Quantum is

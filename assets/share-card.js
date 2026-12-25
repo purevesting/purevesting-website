@@ -40,6 +40,7 @@
      6. Start-up — waits for the fonts and logo, then adds the button
      7. The zakat picture — drawn in three sizes, for the zakat calculator
      8. The debt picture — the same three sizes, for the debt planner
+     9. The company check's picture — six bars, for /check-a-stock/
 
    THE DEBT PICTURE (step 2.5, MAS, 6 Dec 2026): "I made my plan to be
    debt-free", with our logo, a few squares that fill with green as loans
@@ -48,13 +49,20 @@
    screen code (assets/tools/debt-page.js) asks for it through
    window.PurevestingShare (section 8). Its words are in section 0 too.
 
+   THE COMPANY CHECK'S PICTURE (step 4.3, MAS, 25 Dec 2026): the six bars
+   with their limits, the line above them, our logo and
+   purevesting.com/check-a-stock, in the same three sizes. It has no
+   company name and no amount: only percentages. The page's screen code
+   (assets/tools/screen-page.js) asks for it (section 9).
+
    Section 0, before them all, holds the pictures' words: plain code with
    no page in it, so the tests can load it in Node.
    ========================================================================== */
 
 
 /* 0. THE PICTURES' WORDS =================================================
-   Shows on: the zakat calculator's share picture, and the debt planner's.
+   Shows on: the share pictures of the zakat calculator, the debt planner
+   and /check-a-stock/.
    What each picture says, and the three sizes. zakatWords() gives back
    the words for one zakat picture: the amount is there ONLY when "Show
    my amount" is on and there is an amount; otherwise it is null and the
@@ -110,11 +118,33 @@ var ShareCardWords = (function () {
     return colours;
   }
 
+  // The company check's picture (step 4.3): the names of the six bars, by
+  // the ids in assets/calc/screen.js. There is no place for a company name.
+  function screenWords() {
+    return {
+      cards: [
+        { name: 'NSE', bars: [
+          { id: 'nse-debt', name: 'Debt', limit: 'up to 25%' },
+          { id: 'nse-income', name: 'Interest income', limit: 'up to 2.5%' },
+          { id: 'nse-cash', name: 'Cash + receivables', limit: 'up to 90%' }
+        ] },
+        { name: 'International standard', bars: [
+          { id: 'intl-debt', name: 'Debt', limit: 'up to 30%' },
+          { id: 'intl-deposits', name: 'Deposits', limit: 'up to 30%' },
+          { id: 'intl-income', name: 'Income not allowed', limit: 'under 5%' }
+        ] }
+      ],
+      address: 'purevesting.com/check-a-stock',
+      shareText: 'I checked a company against six Shariah limits. https://purevesting.com/check-a-stock'
+    };
+  }
+
   return {
     ZAKAT_SIZES: ZAKAT_SIZES,
     zakatWords: zakatWords,
     debtWords: debtWords,
-    debtSquares: debtSquares
+    debtSquares: debtSquares,
+    screenWords: screenWords
   };
 })();
 
@@ -1137,13 +1167,128 @@ if (typeof module !== 'undefined' && module.exports) {
     shareFile(file, 'Debt planner', ShareCardWords.debtWords().shareText);
   }
 
-  // What the zakat calculator's and the debt planner's screen code may use.
+
+  /* 9. THE COMPANY CHECK'S PICTURE =======================================
+     Shows on: /check-a-stock/, when Share is tapped.
+     The logo and name, the line above the cards, the six bars in two
+     groups (side by side on a wide picture, one under the other on the
+     tall ones), and purevesting.com/check-a-stock at the bottom. Each bar
+     is drawn as on the page, with its limit as a dark line. */
+
+  // Sizes in each picture. head: the line at the top; name: a group's
+  // name; text: the words of a bar; track: its thickness; row: the height
+  // of one bar with its words; across: groups side by side.
+  var SCREEN_LAYOUT = {
+    wide:   { pad: 64, top: 48, bottom: 44, brand: 0.9, head: 46, name: 28, text: 22, track: 16, row: 80, address: 26, across: 2 },
+    square: { pad: 84, top: 68, bottom: 60, brand: 1.05, head: 58, name: 36, text: 28, track: 20, row: 88, address: 34, across: 1 },
+    story:  { pad: 96, top: 230, bottom: 270, brand: 1.4, head: 76, name: 46, text: 34, track: 26, row: 126, address: 44, across: 1 }
+  };
+
+  // One bar: its name and limit on the left, the figure and "Within" or
+  // "Over" on the right, and the track under them with the limit's line.
+  function drawScreenBar(ctx, x, y, width, words, bar, layout) {
+    var text = layout.text;
+    ctx.font = font(700, text, FONT.body);
+    ctx.fillStyle = C.ink;
+    ctx.fillText(words.name, x, y);
+    var nameWidth = ctx.measureText(words.name).width;
+
+    var answer = bar.value + (bar.within === null ? '' : (bar.within ? '  ✓ Within' : '  ✗ Over'));
+    ctx.textAlign = 'right';
+    ctx.font = font(800, text, FONT.body);
+    ctx.fillStyle = bar.within === true ? C.greenDeep : C.ink;
+    ctx.fillText(answer, x + width, y);
+    ctx.textAlign = 'left';
+    var answerWidth = ctx.measureText(answer).width;
+
+    // The limit in words, unless a very long figure leaves no room for it.
+    ctx.font = font(400, text * 0.86, FONT.body);
+    ctx.fillStyle = C.ink2;
+    if (nameWidth + ctx.measureText(words.limit).width + answerWidth + text * 0.9 < width) {
+      ctx.fillText(words.limit, x + nameWidth + text * 0.45, y + text * 0.12);
+    }
+
+    var trackY = y + text * 1.65, thick = layout.track;
+    ctx.fillStyle = C.skyTint;
+    roundRect(ctx, x, trackY, width, thick, thick / 2);
+    ctx.fill();
+    if (bar.length > 0) {
+      ctx.fillStyle = C.sky;
+      roundRect(ctx, x, trackY, Math.max(thick, width * bar.length / 100), thick, thick / 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = C.ink;
+    ctx.fillRect(x + width * bar.limitAt / 100 - 2, trackY - 6, 4, thick + 12);
+  }
+
+  // Draws one picture and gives back the canvas. headline: the line above
+  // the cards. bars: one { id, value, within, length, limitAt } per check.
+  function drawScreenPicture(sizeName, headline, bars) {
+    var size = ShareCardWords.ZAKAT_SIZES[sizeName] || ShareCardWords.ZAKAT_SIZES.wide;   // the same three sizes
+    var layout = SCREEN_LAYOUT[sizeName] || SCREEN_LAYOUT.wide;
+    var words = ShareCardWords.screenWords();
+    var pad = layout.pad, inner = size.width - pad * 2;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = size.width;
+    canvas.height = size.height;
+    var ctx = canvas.getContext('2d');
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = C.white;
+    ctx.fillRect(0, 0, size.width, size.height);
+
+    drawBrand(ctx, pad, layout.top, layout.brand);
+    var addressY = size.height - layout.bottom - layout.address * 1.2;
+    ctx.font = font(700, layout.address, FONT.body);
+    ctx.fillStyle = C.greenDeep;
+    ctx.fillText(words.address, pad, addressY);
+
+    // Everything between the logo and the address, centred in that space.
+    ctx.font = font(800, layout.head, FONT.display);
+    var lines = wrap(ctx, headline, inner);
+    var lineH = layout.head * 1.12;
+    var groupH = layout.name * 1.7 + layout.row * 3;
+    var groupsDown = words.cards.length / layout.across;
+    var blockH = lines.length * lineH + layout.head * 0.55 + groupH * groupsDown + layout.name * (groupsDown - 1) * 0.6;
+    var spaceTop = layout.top + 56 * layout.brand;
+    var y = spaceTop + Math.max(layout.head * 0.4, (addressY - spaceTop - blockH) / 2);
+
+    ctx.fillStyle = C.ink;
+    lines.forEach(function (line) { ctx.fillText(line, pad, y); y += lineH; });
+    y += layout.head * 0.55;
+
+    var gutter = 56;
+    var groupW = layout.across === 2 ? (inner - gutter) / 2 : inner;
+    words.cards.forEach(function (card, index) {
+      var x = pad + (layout.across === 2 ? index * (groupW + gutter) : 0);
+      var top = y + (layout.across === 2 ? 0 : index * (groupH + layout.name * 0.6));
+      ctx.font = font(800, layout.name, FONT.display);
+      ctx.fillStyle = C.skyInk;
+      ctx.fillText(card.name, x, top);
+      card.bars.forEach(function (barWords, place) {
+        var bar = bars.filter(function (one) { return one.id === barWords.id; })[0];
+        if (bar) drawScreenBar(ctx, x, top + layout.name * 1.7 + place * layout.row, groupW, barWords, bar, layout);
+      });
+    });
+    return canvas;
+  }
+
+  // Shares one picture (or downloads it on a computer). Call it straight
+  // from a tap: a phone opens the share sheet only then.
+  function shareScreenPicture(sizeName, headline, bars) {
+    var file = canvasToFile(drawScreenPicture(sizeName, headline, bars), 'purevesting-company-check-' + sizeName + '.png');
+    shareFile(file, 'Check a company yourself', ShareCardWords.screenWords().shareText);
+  }
+
+  // What the tools' screen code may use.
   window.PurevestingShare = {
     canShareFiles: CAN_SHARE_FILES,
     whenReady: function (then) { allReady.then(then); },
     drawZakatPicture: drawZakatPicture,
     shareZakatPicture: shareZakatPicture,
     drawDebtPicture: drawDebtPicture,
-    shareDebtPicture: shareDebtPicture
+    shareDebtPicture: shareDebtPicture,
+    drawScreenPicture: drawScreenPicture,
+    shareScreenPicture: shareScreenPicture
   };
 })();

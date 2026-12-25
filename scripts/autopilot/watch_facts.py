@@ -333,7 +333,8 @@ def compare_rule_book(value, state):
         tell(f"NSE changed its Shariah rules ({date_words(today())})",
              f"The part on Shariah indices in NSE's rule book has different words now.{limits}",
              f"NSE changed the section on Shariah indices in its rule book: {RULE_BOOK}\n{limits.strip()}\nCompare it with "
-             f"/methodology/ (the limits 25%, 2.5% and 90%, the steps, the edition in the sources) and /halal-stocks/. Tell me what "
+             f"/methodology/ (the limits 25%, 2.5% and 90%, the steps, the edition in the sources), /check-a-stock/ with "
+             f"assets/calc/screen.js and assets/share-card.js (the same limits) and /halal-stocks/. Tell me what "
              f"changed, in simple words, then change the pages. {WAIT}")
         state["told"] = value
 

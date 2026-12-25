@@ -654,6 +654,9 @@ function mapSite(...lines) {
 
 // Step 2.9 (MAS, 23 Dec 2026): one short line, no list of what was not found.
 const CAREFUL_WORDS = /not checked yet|yourself|vouch|does not hold|did not find|found no/i;
+// The page without the shared menu: since step 4.3 every menu has the line
+// "Check a company yourself", which is not the map's own words.
+const withoutMenu = (page) => page.replace(/<!-- HEADER START -->[\s\S]*?<!-- HEADER END -->/, '');
 
 test('the halal map: a line makes a place page, a city page and the map', () => {
   const folder = mapSite(placeLine(), placeLine({ slug: 'amal-trust', name: 'Amal Trust', type: 'trust', can_do: 'give', area: 'Begumpet' }));
@@ -661,14 +664,14 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.equal(count(result.out, 'Stopped'), 0, result.out);
 
   const society = read(folder, 'map/place/noor-society/index.html');
-  assert.doesNotMatch(society, CAREFUL_WORDS);
+  assert.doesNotMatch(withoutMenu(society), CAREFUL_WORDS);
   assert.match(society, /<p class="place-badge">\s*<span class="meta">Found online 20 Dec 2026<\/span>/);
   assert.ok(society.includes('Not a bank. Savings here are not insured.'));
   assert.ok(society.includes('https://www.google.com/maps/search/?api=1&amp;query=Noor+Credit+Society'));
   assert.ok(!society.includes('The cost, in their words'), 'an empty cell shows nothing');
 
   const trust = read(folder, 'map/place/amal-trust/index.html');
-  assert.doesNotMatch(trust, CAREFUL_WORDS);
+  assert.doesNotMatch(withoutMenu(trust), CAREFUL_WORDS);
   assert.ok(!trust.includes('Not a bank'), 'only a cooperative gets this line');
 
   const city = read(folder, 'map/telangana/hyderabad/index.html');
@@ -679,13 +682,13 @@ test('the halal map: a line makes a place page, a city page and the map', () => 
   assert.match(city, /<article class="place-card" data-for="give" data-place="amal-trust">/);
   assert.match(city, /data-need-count="save">1 place</);
   assert.match(city, /data-need-count="help"><\/span>/, 'a building with nothing shows no number');
-  assert.doesNotMatch(city, CAREFUL_WORDS);
+  assert.doesNotMatch(withoutMenu(city), CAREFUL_WORDS);
 
   const map = read(folder, 'map/index.html');
   assert.match(map, /data-near-cards data-city=""/, 'the map opens on no city: the phone or the visitor chooses');
   assert.deepEqual(JSON.parse(read(folder, 'assets/data/map-cities.json')).cities, [['Hyderabad', 'Telangana', '/map/telangana/hyderabad/', 2]]);
   assert.match(map, /href="\/map\/telangana\/hyderabad\/"/);
-  assert.doesNotMatch(map, CAREFUL_WORDS);
+  assert.doesNotMatch(withoutMenu(map), CAREFUL_WORDS);
   assert.ok(!map.includes('How we check a place'), 'no place has a badge, so no badge is explained');
   assert.equal(run(folder, '--check').code, 0, 'a second run changes nothing');
 });
@@ -719,7 +722,7 @@ test('a place page shows who can join, the fee, the papers, the steps, the hours
     .forEach((words) => assert.ok(page.includes(words), words));
   assert.match(page, /datetime="2026-12-18">18 December 2026<\/time>/, 'its own day');
   assert.match(page, /datetime="2026-12-20">20 December 2026<\/time>/, 'else the day we found the place');
-  assert.doesNotMatch(page, CAREFUL_WORDS);
+  assert.doesNotMatch(withoutMenu(page), CAREFUL_WORDS);
 });
 
 test('a place page: one link for each email, and "their website" only for their own or a government one', () => {

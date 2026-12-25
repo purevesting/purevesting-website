@@ -89,6 +89,8 @@
      55. The other pages, drawn — the short door, the videos by room, the
          ask sheet, about and how we work, the legal pages, the calendar
          leaf of a correction, the phone screens on /app/
+     56. Check a company yourself — the nine boxes, a page of a report
+         drawn, the two cards of limits (step 4.3)
    ========================================================================== */
 
 
@@ -7087,8 +7089,10 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 /* The links page (section 35) styles every ".link-button" as a big white
    card, which also catches the small text-link buttons of section 34
    ("Print my plan", "Clear my numbers", "Send the link only"). In the
-   planner's answer they stay plain text links, as section 34 meant. */
-.debt-answer .link-button {
+   planner's answer, and on /check-a-stock/ (section 56), they stay plain
+   text links, as section 34 meant. */
+.debt-answer .link-button,
+.check-actions .link-button {
   display: inline-flex;
   min-height: var(--tap);
   padding: 0;
@@ -7101,8 +7105,10 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   text-decoration-thickness: 1px;
 }
 
-.debt-answer .link-button:hover { border-color: transparent; box-shadow: none; }
-.debt-answer .link-button:active { transform: none; }
+.debt-answer .link-button:hover,
+.check-actions .link-button:hover { border-color: transparent; box-shadow: none; }
+.debt-answer .link-button:active,
+.check-actions .link-button:active { transform: none; }
 .debt-answer .answer-more .link-button { color: var(--green-deep); }
 
 .debt-result {
@@ -9960,3 +9966,98 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
 .ask-sheet a:not(.button), .fold-answer a { color: var(--green-ink); }
 .ask-page .source-body p a { display: inline; }
 .ask-page .ask-other { margin-top: var(--space-4); }
+
+
+/* 56. CHECK A COMPANY YOURSELF ===========================================
+   Shows on: /check-a-stock/ (step 4.3, MAS, 25 Dec 2026).
+   The bars, the chips and the legend are the limit card of section 30, in
+   the colours of "Try it" on /methodology/ (section 52, "screen-try"). The
+   list of what is out is section 52's. This section adds only:
+
+   1. FIRST, THE BUSINESS: the card with the list.
+   2. THE NINE BOXES: three groups, each box with "Where do I find this?"
+      beside it.
+   3. A PAGE OF A REPORT, DRAWN: a few lines, the one to copy highlighted.
+   4. THE ANSWER: the line above, the two cards, Save · Share · What next.
+   ========================================================================== */
+
+/* 1. FIRST, THE BUSINESS. */
+.check-page h1 { margin-bottom: var(--space-2); }
+.check-first { max-width: 60rem; }
+.check-first h2 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.check-first p { margin: 0; }
+.check-page .check-first-last { margin-top: var(--space-4); }
+.check-first-last a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* 2. THE NINE BOXES. On a phone the label is above; the box and its button
+   share one row. */
+.number-form { display: grid; gap: var(--space-5); max-width: 60rem; margin-top: var(--space-4); }
+.number-group { display: grid; gap: var(--space-4); align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.number-group legend { margin-bottom: var(--space-3); padding: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: 1.2; color: var(--sky-ink); }
+.number-side { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+
+.number-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.number-field > :is(.step-label, .step-hint, .find-panel) { grid-column: 1 / -1; }
+.number-field .step-label small { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--ink-2); }
+.number-field .unit-chip { font-size: var(--text-sm); white-space: nowrap; }
+
+.find-button {
+  min-height: var(--tap);
+  padding: 0;
+  font: 600 var(--text-sm)/1.3 var(--font-body);
+  color: var(--green-deep);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Without JavaScript the boxes can't work: only the drawings stay. */
+html:not(.js) .number-field > :is(.unit-box, .find-button) { display: none; }
+
+/* 3. A PAGE OF A REPORT, DRAWN: white paper on pale blue. The line to copy
+   is bold on the amber highlighter. */
+.find-panel { padding: var(--space-3); background: var(--sky-tint); border-radius: var(--radius-sm); }
+.find-panel[hidden] { display: none; }
+.report-title { display: flex; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 700; line-height: 1.3; color: var(--sky-ink); }
+.report-unit { flex: none; font-weight: 400; }
+.report { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); list-style: none; font-size: var(--text-sm); line-height: 1.35; background: var(--white); }
+.report li { display: flex; justify-content: space-between; gap: var(--space-3); margin: 0; padding: var(--space-2); color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.report li:last-child { border-bottom: 0; }
+.report li span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+.report .is-found { font-weight: 800; color: var(--ink); background: var(--amber-soft); }
+
+/* 4. THE ANSWER. */
+.check-answer { max-width: 60rem; margin-top: var(--space-6); }
+.check-example { max-width: none; margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--ink-2); }
+.check-headline { max-width: none; margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.check-cards { display: grid; gap: var(--space-4); }
+.check-page .limit-card { align-content: start; max-width: none; margin: 0; }
+.check-page .limit-card h3 { margin: 0; font-size: var(--text-lg); color: var(--sky-ink); }
+.check-page .limit-value { min-width: 4.5rem; }
+.check-page .limit-row .step-hint { margin-top: var(--space-2); font-weight: 600; color: var(--ink-2); }
+.check-page .limit-head .chip { flex: none; }
+.check-page .limit-row { display: grid; align-content: space-between; }
+.check-actions { display: grid; gap: var(--space-3); max-width: 30rem; }
+.check-actions > :is(p, ul) { margin: 0; }
+.check-actions [hidden] { display: none; }
+
+@media (min-width: 46em) {
+  .check-first h2,
+  .number-group legend { font-size: var(--text-xl); }
+  .number-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .number-side { gap: var(--space-6); }
+  .number-field { grid-template-columns: minmax(0, 1fr) max-content; }
+  .check-headline { font-size: var(--text-2xl); }
+  /* The two cards side by side, their bars level with each other. */
+  .check-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(3, auto) auto; column-gap: var(--space-5); }
+  .check-page .limit-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+}
