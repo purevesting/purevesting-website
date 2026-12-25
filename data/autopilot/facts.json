@@ -1,13 +1,13 @@
 {
  "EPF rate": {
-  "opened": "2026-12-24",
+  "opened": "2026-12-26",
   "value": [
    "2025-26",
    8.25
   ]
  },
  "NSE's rule book": {
-  "opened": "2026-12-24",
+  "opened": "2026-12-26",
   "told": {
    "fingerprint": "9bd09565093faf6e",
    "limits": [
@@ -26,12 +26,12 @@
   }
  },
  "RBI's rules": {
-  "opened": "2026-12-24",
+  "opened": "2026-12-26",
   "seen": [],
   "value": {}
  },
  "bank rates": {
-  "opened": "2026-12-24",
+  "opened": "2026-12-26",
   "told": {
    "repo": 6.0,
    "sbi_one_year": 6.5
@@ -45,7 +45,7 @@
   "told": []
  },
  "new halal products": {
-  "opened": "2026-12-24",
+  "opened": "2026-12-26",
   "told": {
    "halal-credit-card": [
     "still none"
