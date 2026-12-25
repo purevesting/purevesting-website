@@ -702,7 +702,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       search box, and it works with no internet (`sw.js` v13). README.md,
       "How the company check works". What is left for MAS: section 0, item 63.
 - [x] **4.4 Check my stocks** — built 25 Dec 2026, on branch
-      claude/great-tesla-p1tslx; not live until MAS says "go live".
+      claude/great-tesla-p1tslx; live since 25 Dec 2026.
       New: /check-my-stocks/. Paste names, or choose a CSV file from a
       broker; the page says which are on NSE's Shariah list, as squares and
       as a list. The matching is in `assets/calc/match.js`, with tests. The
@@ -2434,7 +2434,7 @@ decision only he can make.
 ---
 
 - [ ] **64. Step 4.4: check my stocks (added 25 Dec 2026).**
-      1. Say **"go live"**.
+      1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
       2. **Send the first line of a real holdings file.** Open your broker's
          holdings file in Excel or Google Sheets and copy only the line with
          the headings (like "Symbol, Quantity, Avg price"). No numbers, no
