@@ -46,7 +46,9 @@ What it does:
      is in the Shariah index — between the "GRID START" and "GRID END"
      markers on each page in GRID_PAGES, and rewrites the counts marked
      data-screener-in (in the index) and data-screener-all (all
-     companies) on those pages. (Since 6 Nov 2026.)
+     companies) on those pages. (Since 6 Nov 2026.) It also
+     rewrites the date on the pages in DATE_PAGES (/check-my-stocks/,
+     since step 4.4).
   4. Writes the month into data/shariah-history.csv: one row per Nifty 500
      company, with five columns — month (YYYY-MM), date_of_data, symbol,
      company, on_list (1 = in the Shariah index that month, 0 = not). If
@@ -93,6 +95,11 @@ ALL_NSE_NAME = (['equity_l'], '.csv')
 
 # Pages with a grid of squares (between "GRID START" and "GRID END").
 GRID_PAGES = ['index.html', os.path.join('halal-stocks', 'index.html')]
+
+# Pages with no grid that also print the date of the data (marked
+# data-screener-date). Since step 4.4. The answers of /check-my-stocks/
+# themselves come from assets/data/answers.json (the page maker writes it).
+DATE_PAGES = [os.path.join('check-my-stocks', 'index.html')]
 
 # Where the copy of NSE's three files is kept, one folder per date of the
 # data, with these three names. (Since 18 Nov 2026; the third since
@@ -297,6 +304,14 @@ def write(rows, squares, as_of, n_in, n_all):
                        lambda m: m.group(1) + grid(squares) + m.group(2), s, flags=re.S)
         if n != 1:
             sys.exit(f'Stopped: could not find the GRID markers in {page}.')
+        open(h, 'w', encoding='utf-8').write(s)
+    for page in DATE_PAGES:
+        h = os.path.join(ROOT, page)
+        s = open(h, encoding='utf-8').read()
+        s, n = re.subn(r'<time datetime="[0-9-]+"( id="[a-z-]+")? data-screener-date>[^<]*</time>',
+                       lambda m: f'<time datetime="{iso}"{m.group(1) or ""} data-screener-date>{text}</time>', s)
+        if n == 0:
+            sys.exit(f'Stopped: could not find a date marked data-screener-date in {page}.')
         open(h, 'w', encoding='utf-8').write(s)
     print(f'Done: {n_in} of {n_all} companies in the Nifty500 Shariah index, as of {text}.')
     print('The squares are redrawn on: ' + ', '.join(GRID_PAGES) + '.')

@@ -41,6 +41,7 @@
      7. The zakat picture — drawn in three sizes, for the zakat calculator
      8. The debt picture — the same three sizes, for the debt planner
      9. The company check's picture — six bars, for /check-a-stock/
+    10. The "my stocks" picture — squares, for /check-my-stocks/
 
    THE DEBT PICTURE (step 2.5, MAS, 6 Dec 2026): "I made my plan to be
    debt-free", with our logo, a few squares that fill with green as loans
@@ -55,14 +56,20 @@
    company name and no amount: only percentages. The page's screen code
    (assets/tools/screen-page.js) asks for it (section 9).
 
+   THE "MY STOCKS" PICTURE (step 4.4, MAS, 25 Dec 2026): "[x] of my [y]
+   companies are on NSE's Shariah list", one square per company, our logo
+   and purevesting.com/check-my-stocks, in the same three sizes. It is given
+   only the counts, so no company's name can be on it. The page's screen
+   code (assets/tools/my-stocks-page.js) asks for it (section 10).
+
    Section 0, before them all, holds the pictures' words: plain code with
    no page in it, so the tests can load it in Node.
    ========================================================================== */
 
 
 /* 0. THE PICTURES' WORDS =================================================
-   Shows on: the share pictures of the zakat calculator, the debt planner
-   and /check-a-stock/.
+   Shows on: the share pictures of the zakat calculator, the debt planner,
+   /check-a-stock/ and /check-my-stocks/.
    What each picture says, and the three sizes. zakatWords() gives back
    the words for one zakat picture: the amount is there ONLY when "Show
    my amount" is on and there is an amount; otherwise it is null and the
@@ -139,12 +146,27 @@ var ShareCardWords = (function () {
     };
   }
 
+  // The "my stocks" picture (step 4.4): the words under the squares, from
+  // the three counts. A zero is left out. There is no place for a name.
+  function stocksWords(counts) {
+    return {
+      key: [
+        { kind: 'on', count: counts.on, words: 'on the list' },
+        { kind: 'off', count: counts.off, words: 'not on it' },
+        { kind: 'unknown', count: counts.unknown, words: 'don\'t know yet' }
+      ].filter(function (part) { return part.count > 0; }),
+      address: 'purevesting.com/check-my-stocks',
+      shareText: 'See how many of your companies are on NSE\'s Shariah list. https://purevesting.com/check-my-stocks'
+    };
+  }
+
   return {
     ZAKAT_SIZES: ZAKAT_SIZES,
     zakatWords: zakatWords,
     debtWords: debtWords,
     debtSquares: debtSquares,
-    screenWords: screenWords
+    screenWords: screenWords,
+    stocksWords: stocksWords
   };
 })();
 
@@ -185,7 +207,8 @@ if (typeof module !== 'undefined' && module.exports) {
     ink3: '#566773', line: '#D5E4ED', green: '#0BA36F',
     greenDeep: '#08805A', greenTint: '#D3F6E6', greenInk: '#076A4B',
     goldDeep: '#946200', goldInk: '#6B4700', goldTint: '#FFF3CF',
-    skyDeep: '#0A6CA8', skyInk: '#0B4A6F', sky: '#1C96E3', skyTint: '#DFF2FE'
+    skyDeep: '#0A6CA8', skyInk: '#0B4A6F', sky: '#1C96E3', skyTint: '#DFF2FE',
+    steelLight: '#C3D3DE'
   };
 
   var FONT = {                // the fonts from site.css
@@ -1280,6 +1303,132 @@ if (typeof module !== 'undefined' && module.exports) {
     shareFile(file, 'Check a company yourself', ShareCardWords.screenWords().shareText);
   }
 
+
+  /* 10. THE "MY STOCKS" PICTURE ==========================================
+     Shows on: /check-my-stocks/, when Share is tapped.
+     The logo and name, the line, one square per company (green for on the
+     list, grey for not, a dashed outline for "don't know yet"), what the
+     colours mean, the source with its date, and the page's address. */
+
+  // Sizes in each picture. head: the line; square: the biggest a square may
+  // be; text: the words under the squares; address: the page's address.
+  var STOCKS_LAYOUT = {
+    wide:   { pad: 64, top: 48, bottom: 44, brand: 0.9, head: 62, square: 76, text: 24, address: 26 },
+    square: { pad: 84, top: 72, bottom: 64, brand: 1.05, head: 84, square: 116, text: 32, address: 34 },
+    story:  { pad: 96, top: 230, bottom: 270, brand: 1.4, head: 104, square: 140, text: 40, address: 44 }
+  };
+
+  // The biggest square that lets `count` of them fit in the space.
+  function squareSize(count, width, height, biggest) {
+    var size = biggest;
+    while (size > 6) {
+      var step = size * 1.2;                                     // a square and its gap
+      var across = Math.max(1, Math.floor((width + size * 0.2) / step));
+      if (Math.ceil(count / across) * step - size * 0.2 <= height) break;
+      size -= 1;
+    }
+    return size;
+  }
+
+  // One square, or one small one in the key under them.
+  function drawStocksSquare(ctx, x, y, size, kind) {
+    roundRect(ctx, x, y, size, size, size * 0.2);
+    ctx.fillStyle = kind === 'on' ? C.green : (kind === 'off' ? C.steelLight : C.white);
+    ctx.fill();
+    if (kind !== 'unknown') return;
+    var line = Math.max(2, size * 0.05);
+    ctx.save();
+    roundRect(ctx, x + line / 2, y + line / 2, size - line, size - line, size * 0.18);
+    ctx.strokeStyle = C.ink3;
+    ctx.lineWidth = line;
+    ctx.setLineDash([size * 0.14, size * 0.1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draws one picture and gives back the canvas. about: { line, source, on,
+  // off, unknown }: two lines of words and three counts.
+  function drawStocksPicture(sizeName, about) {
+    var size = ShareCardWords.ZAKAT_SIZES[sizeName] || ShareCardWords.ZAKAT_SIZES.wide;   // the same three sizes
+    var layout = STOCKS_LAYOUT[sizeName] || STOCKS_LAYOUT.wide;
+    var words = ShareCardWords.stocksWords(about);
+    var pad = layout.pad, inner = size.width - pad * 2, text = layout.text;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = size.width;
+    canvas.height = size.height;
+    var ctx = canvas.getContext('2d');
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = C.white;
+    ctx.fillRect(0, 0, size.width, size.height);
+
+    drawBrand(ctx, pad, layout.top, layout.brand);
+    var addressY = size.height - layout.bottom - layout.address * 1.2;
+    ctx.font = font(700, layout.address, FONT.body);
+    ctx.fillStyle = C.greenDeep;
+    ctx.fillText(words.address, pad, addressY);
+
+    // The space between the logo and the address, and what goes in it.
+    ctx.font = font(800, layout.head, FONT.display);
+    var lines = wrap(ctx, about.line, inner);
+    for (var narrow = inner; narrow > inner / 2; narrow -= 20) {   // lines of about the same length, so no word is left alone
+      var evener = wrap(ctx, about.line, narrow);
+      if (evener.length > lines.length) break;
+      lines = evener;
+    }
+    var headH = lines.length * layout.head * 1.1, gap = layout.head * 0.45;
+    ctx.font = font(700, text, FONT.body);
+    var keyX = 0, keyLine = 0;                                   // where each part of the key goes; a full line starts a new one
+    var key = words.key.map(function (part) {
+      var line = part.count + ' ' + part.words, wide = text * 1.4 + ctx.measureText(line).width;
+      if (keyX && keyX + wide > inner) { keyX = 0; keyLine += 1; }
+      var place = { kind: part.kind, line: line, x: pad + keyX, down: keyLine * text * 1.6 };
+      keyX += wide + text * 1.2;
+      return place;
+    });
+    var keyH = (keyLine + 1) * text * 1.6;
+    var wordsH = gap + keyH + text * 1.5;                        // the key, then the source
+    var spaceTop = layout.top + 56 * layout.brand + gap * 0.8;
+    var room = addressY - gap * 0.8 - spaceTop;
+    var count = about.on + about.off + about.unknown;
+    var square = squareSize(count, inner, room - headH - gap - wordsH, layout.square);
+    var step = square * 1.2;
+    var across = Math.max(1, Math.floor((inner + square * 0.2) / step));
+    var squaresH = Math.ceil(count / across) * step - square * 0.2;
+    var y = spaceTop + Math.max(0, (room - headH - gap - squaresH - wordsH) / 2);
+
+    ctx.font = font(800, layout.head, FONT.display);
+    ctx.fillStyle = C.ink;
+    lines.forEach(function (line) { ctx.fillText(line, pad, y); y += layout.head * 1.1; });
+    y += gap;
+
+    for (var i = 0; i < count; i++) {
+      var kind = i < about.on ? 'on' : (i < about.on + about.off ? 'off' : 'unknown');
+      drawStocksSquare(ctx, pad + (i % across) * step, y + Math.floor(i / across) * step, square, kind);
+    }
+    y += squaresH + gap;
+
+    // The key: a small square, then "3 on the list".
+    ctx.font = font(700, text, FONT.body);
+    key.forEach(function (part) {
+      drawStocksSquare(ctx, part.x, y + part.down + text * 0.1, text, part.kind);
+      ctx.fillStyle = C.ink;
+      ctx.fillText(part.line, part.x + text * 1.4, y + part.down);
+    });
+    y += keyH;
+    ctx.font = font(400, text * 0.86, FONT.body);
+    ctx.fillStyle = C.ink2;
+    ctx.fillText(about.source, pad, y);
+    return canvas;
+  }
+
+  // Shares one picture (or downloads it on a computer). Call it straight
+  // from a tap: a phone opens the share sheet only then.
+  function shareStocksPicture(sizeName, about) {
+    var file = canvasToFile(drawStocksPicture(sizeName, about), 'purevesting-my-stocks-' + sizeName + '.png');
+    shareFile(file, 'Check my stocks', ShareCardWords.stocksWords(about).shareText);
+  }
+
   // What the tools' screen code may use.
   window.PurevestingShare = {
     canShareFiles: CAN_SHARE_FILES,
@@ -1289,6 +1438,8 @@ if (typeof module !== 'undefined' && module.exports) {
     drawDebtPicture: drawDebtPicture,
     shareDebtPicture: shareDebtPicture,
     drawScreenPicture: drawScreenPicture,
-    shareScreenPicture: shareScreenPicture
+    shareScreenPicture: shareScreenPicture,
+    drawStocksPicture: drawStocksPicture,
+    shareStocksPicture: shareStocksPicture
   };
 })();

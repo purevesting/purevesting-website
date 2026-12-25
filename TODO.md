@@ -701,6 +701,15 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       same 22.0% and 27.5%. In the menu, on /invest/ and /tools/, in the
       search box, and it works with no internet (`sw.js` v13). README.md,
       "How the company check works". What is left for MAS: section 0, item 63.
+- [x] **4.4 Check my stocks** — built 25 Dec 2026, on branch
+      claude/great-tesla-p1tslx; not live until MAS says "go live".
+      New: /check-my-stocks/. Paste names, or choose a CSV file from a
+      broker; the page says which are on NSE's Shariah list, as squares and
+      as a list. The matching is in `assets/calc/match.js`, with tests. The
+      place where the answers come from is kept apart, for our own screener
+      later. Nothing is sent when names are checked or a file is chosen, and
+      it works with no internet (`sw.js` v14). README.md, "How check my
+      stocks works". What is left for MAS: section 0, item 64.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -722,7 +731,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 25 December 2026, step 4.3 of the plan above: check a company
+Last updated: 25 December 2026, step 4.4 of the plan above: check my stocks
+(section 0, item 64). Before that, the same day, step 4.3: check a company
 yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
 numbers come from a script (section 0, item 62). Before that, 24 December
 2026, step 3.5 again: 21 more places
@@ -2422,6 +2432,17 @@ decision only he can make.
       new look.
 
 ---
+
+- [ ] **64. Step 4.4: check my stocks (added 25 Dec 2026).**
+      1. Say **"go live"**.
+      2. **Send the first line of a real holdings file.** Open your broker's
+         holdings file in Excel or Google Sheets and copy only the line with
+         the headings (like "Symbol, Quantity, Avg price"). No numbers, no
+         names. The page was tested with files made by hand, not with a real
+         one.
+      3. **Excel files: yes or no?** Zerodha and Angel One give an Excel
+         file, not a CSV. Today the page says "save it there as CSV". Say
+         **"read Excel too"** if you want that as a step of its own.
 
 - [ ] **63. Step 4.3: check a company yourself (added 25 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.

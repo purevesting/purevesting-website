@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — only these six lines differ from page to page.
+     ================================================================== -->
+
+<title>Check my stocks: which are on NSE's Shariah list?</title>
+<meta name="description" content="Paste your company names, or choose your holdings file. See how many are on NSE's Shariah list, one by one. Free.">
+<link rel="canonical" href="https://purevesting.com/check-my-stocks/">
+<meta property="og:title" content="Check my stocks">
+<meta property="og:description" content="Paste your company names. See which are on NSE's Shariah list.">
+<meta property="og:url" content="https://purevesting.com/check-my-stocks/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<!-- This page's preview image (1200x630), made from og-template.html. -->
+<meta property="og:image" content="https://purevesting.com/assets/og/check-my-stocks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of this page written for Google (JSON-LD).
+     Visitors never see it. When the page changes, change "dateModified" below to the same date (year-month-day). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://purevesting.com/check-my-stocks/#app",
+      "name": "Check my stocks",
+      "description": "Paste your company names, or choose your holdings file. See how many are on NSE's Shariah list, one by one. Free.",
+      "url": "https://purevesting.com/check-my-stocks/",
+      "image": "https://purevesting.com/assets/og/check-my-stocks.png",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://purevesting.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://purevesting.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://purevesting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://purevesting.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Check my stocks"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Fonts load before the stylesheet asks for them, so text doesn't flash.
+     crossorigin is required on font preloads even for your own files. -->
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<!-- Tells the stylesheet JavaScript is available, so section 14 may animate.
+     Without it nothing hides and nothing animates. Keep it in <head>. -->
+<script>document.documentElement.classList.add('js');</script>
+<!-- THE ONE BOX — this page's own short answer, in six parts: q = the question the page answers, a = the answer in 2 to 5 words (the page's own answer card), sign = yes, no, differ, open, note or none, room = riba, save, invest, zakat or help, words = other words people type. Visitors never see it. scripts/build_site.py reads it into assets/data/answers.json. Shows on: the answers that drop down from the search box, and /search/. -->
+<script type="application/json" id="pv-answer">{"q":"Which of my stocks are halal?","a":"Check your whole list","sign":"none","room":"invest","words":["my stocks","check my stocks","my shares","my companies","my portfolio","portfolio","holdings","holdings file","demat","csv","zerodha","groww","list of stocks","many stocks"]}</script>
+</head>
+
+<body>
+
+<!-- ==================================================================
+     HEADER — identical in every page. Never edit this per page.
+     ================================================================== -->
+
+<!-- HEADER START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="/">
+      <img src="/assets/img/logo.svg" width="28" height="28" alt="">
+      Purevesting
+    </a>
+    <!-- THE JOIN PILL for phones: the right end of the logo row. On a
+         phone the header is only the logo and this pill (MAS, step 2.2):
+         the way around the site is the bottom bar, and the four room chips
+         on /tools/ and /learn/. On a computer the pill hides, and its copy
+         in the menu below shows instead. Both go to /join/, the one place
+         to join the email list (MAS, 17 Nov 2026, step 0.3). -->
+    <a class="pill-phone" href="/join/">Join</a>
+    <!-- THE MENU, for a computer (736px and wider; MAS, step 2.2). Four
+         rooms, then Tools and Learn: Loans & riba · Save & bank · Invest ·
+         Zakat · Tools · Learn, and the Join button. Pointing at a word (or
+         tabbing to it) opens its list, the "nav-menu"; the word itself is a
+         link to the room's own page. A phone does not show this menu at all
+         (site.css, sections 7 and 15). Every link is plain HTML, so Google
+         reads them all.
+         site.js marks the word for the page you are on: the FIRST word
+         whose list holds the page. That is why the four rooms come before
+         Tools, and why a page that sits in two rooms (the purification
+         calculator, interest to give away) shows the first room listed.
+         To add a page: add one line to the right list in THIS file, and
+         add the page's tile to its room page (/riba/, /save/, /invest/,
+         /zakat/). Then run the page maker. -->
+    <nav class="site-nav" aria-label="Main">
+      <div class="nav-item">
+        <a href="/riba/">Loans &amp; riba</a>
+        <div class="nav-menu">
+          <a href="/loan-calculator/">What does my loan really cost?</a>
+          <a href="/interest-to-give-away/">How much interest did the bank give me?</a>
+          <a href="/debt-planner/">When will I be debt-free?</a>
+          <a href="/your-rights/">What may a loan recovery agent do?</a>
+          <a href="/riba-check/?from=menu">Riba Check: see the riba in my money</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/save/">Save &amp; bank</a>
+        <div class="nav-menu">
+          <a href="/instruments/epf/">Is EPF halal?</a>
+          <a href="/instruments/ppf/">Is PPF halal?</a>
+          <a href="/instruments/nps/">Is NPS halal?</a>
+          <a href="/instruments/sukanya-samriddhi/">Is Sukanya Samriddhi halal?</a>
+          <a href="/instruments/digital-gold/">Is digital gold halal?</a>
+          <a href="/instruments/">All of them, checked</a>
+          <a href="/map/">The halal map: places near you</a>
+          <a href="/halal-bank-india/">Is there a halal bank in India?</a>
+          <a href="/is-it-registered/">Is this "halal" scheme real?</a>
+          <a href="/save/how-a-cooperative-works/">How an interest-free cooperative works</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/invest/">Invest</a>
+        <div class="nav-menu">
+          <a href="/screener/">Is my stock halal?</a>
+          <a href="/check-my-stocks/">Check my stocks</a>
+          <a href="/halal-stocks/">How many Indian stocks are halal?</a>
+          <a href="/methodology/">How a stock is checked</a>
+          <a href="/check-a-stock/">Check a company yourself</a>
+          <a href="/compare/shariah-mutual-funds/">Halal mutual funds, compared</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/purification-calculator/">How much should I purify?</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/zakat/">Zakat</a>
+        <div class="nav-menu">
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/zakat/nisab-today/">Nisab today</a>
+          <a href="/zakat/gold/">Zakat on gold and jewellery</a>
+          <a href="/zakat/shares-mutual-funds/">Zakat on shares and mutual funds</a>
+          <a href="/zakat/pf-ppf-nps/">Zakat on PF, PPF and NPS</a>
+          <a href="/zakat/checklist/">Zakat checklist</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/purification-calculator/">Purification calculator</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/tools/">Tools</a>
+        <div class="nav-menu">
+          <a href="/screener/">Halal stock screener</a>
+          <a href="/check-my-stocks/">Check my stocks</a>
+          <a href="/check-a-stock/">Check a company yourself</a>
+          <a href="/sip-calculator/">SIP calculator</a>
+          <a href="/loan-calculator/">Loan calculator</a>
+          <a href="/purification-calculator/">Purification calculator</a>
+          <a href="/zakat-calculator/">Zakat calculator</a>
+          <a href="/interest-to-give-away/">Interest to give away</a>
+          <a href="/debt-planner/">Debt planner</a>
+          <a href="/map/">The halal map</a>
+          <a href="/app/">Install the app</a>
+          <a href="/tools/">All tools</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/learn/">Learn</a>
+        <div class="nav-menu">
+          <a href="/videos/">Videos</a>
+          <a href="/methodology/#disagree">Why halal stock lists disagree</a>
+          <a href="/newsletter/">HalalEdge, the weekly email</a>
+          <a href="/ask/">Ask me a question</a>
+          <a href="/about/">About Purevesting</a>
+          <a href="/corrections/">Corrections log</a>
+        </div>
+      </div>
+      <div class="nav-item nav-desktop nav-subscribe"><a href="/join/">Join</a></div>
+      <div class="nav-item nav-highlight"><a href="/stop-the-genocide/">Stop the genocide</a></div>
+    </nav>
+  </div>
+</header>
+<!-- HEADER END -->
+
+<!-- ======================= END HEADER =============================== -->
+
+
+<main>
+
+  <!-- WRITING RULES: read the top of README.md before writing a word.
+       The answers are the screener's own words: Halal, Not halal, Don't know
+       yet. This page compares a visitor's names with a list. It never says
+       what to do with a company. -->
+
+  <!-- ============================================================
+       THE TOOL (step 4.4). Shows on: /check-my-stocks/.
+       1. The box for names, and the button for a file.
+       2. The answer: one line, one square per company, then the list.
+       3. What people do instead, purifying, Save · Share · What next.
+       The screen code is /assets/tools/my-stocks-page.js; the matching is
+       /assets/calc/match.js; the answers come from
+       /assets/data/answers.json. The styles are in site.css, section 57.
+       The page makes no request at all when a name is checked or a file is
+       chosen. So its big line is NOT in the "a tool shows a result" list of
+       site.js, part 10: keep it out of there.
+       Without JavaScript: one line sends people to the screener's list.
+       ============================================================ -->
+
+  <section class="section calculator-page check-page mine-page">
+    <div class="wrap">
+
+      <!-- THE ROOM LINK: the room this page belongs to, a small blue line above the
+           heading (README.md, "Building blocks"). -->
+      <p class="eyebrow room-link"><a href="/invest/">Invest</a></p>
+
+      <div class="mine-start">
+        <div class="mine-words">
+          <h1>Check <span class="word-green">my stocks</span></h1>
+          <p class="standfirst">Which of your companies are on NSE's Shariah list?</p>
+        </div>
+
+        <!-- THE KITCHEN SHELF: a row of tins, one per company. A tick is on
+             the list, a cross is not, a dashed one is "don't know yet". -->
+        <svg class="art tin-shelf" viewBox="0 0 400 132" aria-hidden="true">
+          <rect class="fill-sky-field" width="400" height="132" rx="20"/>
+          <path class="fill-emerald" d="M32 46h46v60H32zM88 46h46v60H88zM256 46h46v60h-46z"/>
+          <path class="fill-white" d="M28 34h54v14H28zM84 34h54v14H84zM252 34h54v14h-54z"/>
+          <path class="fill-steel-light" d="M144 46h46v60h-46zM200 46h46v60h-46z"/>
+          <path class="fill-sky-ink" d="M140 34h54v14h-54zM196 34h54v14h-54z"/>
+          <path class="fill-white" d="M314 38h52v68h-52z"/><path class="line-tin-open" d="M316 40h48v64h-48z"/>
+          <path class="line-tick-white" d="M45 77l7 7 13-15M101 77l7 7 13-15M269 77l7 7 13-15"/>
+          <path class="line-tin-cross" d="M160 70l14 14M174 70l-14 14M216 70l14 14M230 70l-14 14"/>
+          <path class="line-ask" d="M333 65q2-6 8-6 8 0 8 6t-8 8v4M341 86h.01"/>
+          <path class="fill-clay" d="M16 106h368v9H16z"/><path class="fill-sky-ink" d="M46 115h8v10h-8zM346 115h8v10h-8z"/>
+        </svg>
+
+        <!-- 1. THE BOX AND THE FILE. -->
+        <form class="mine-form" id="stocks-form" novalidate>
+          <label class="step-label" for="stocks-box">Company names or symbols</label>
+          <p class="step-help" id="stocks-help">One per line, or with commas between.</p>
+          <textarea class="mine-box" id="stocks-box" rows="5" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="stocks-help" placeholder="Infosys&#10;TCS&#10;Zomato"></textarea>
+          <div class="mine-buttons">
+            <button type="submit" class="button" id="check-button">Check</button>
+            <label class="button button-quiet mine-file" for="stocks-file">Choose my holdings file</label>
+            <input class="visually-hidden" id="stocks-file" type="file" aria-describedby="file-help" accept=".csv,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel,text/plain">
+          </div>
+          <p class="step-help" id="file-help">The file is a CSV, saved from your broker's app.</p>
+          <p class="mine-status" id="stocks-status" role="status" aria-live="polite"></p>
+
+          <!-- WHICH COLUMN? Shows on: this page, only when the file's
+               headings are not clear. One button per column, filled in by
+               the script. -->
+          <div class="mine-columns" id="column-panel" hidden>
+            <p class="step-label" id="column-question">Which column has the companies?</p>
+            <ul class="pick-list" id="column-list" aria-labelledby="column-question"></ul>
+          </div>
+        </form>
+        <p class="no-js-only">The box needs JavaScript, which is switched off here. <a href="/screener/#list">See the whole list on the screener</a></p>
+      </div>
+
+      <!-- 2. THE ANSWER. Empty and hidden until something is checked. -->
+      <div class="mine-answer" id="stocks-answer" hidden>
+        <div class="mine-card">
+          <h2 class="mine-headline" id="stocks-headline" tabindex="-1"></h2>
+          <div class="mine-squares" id="stocks-squares" aria-hidden="true"></div>
+          <ul class="legend mine-legend" id="stocks-legend"></ul>
+          <p class="mine-source">Source: <span id="stocks-source">NSE's Nifty500 Shariah index</span>, <time datetime="2026-11-30" id="stocks-date" data-screener-date>30 November 2026</time>. Other lists can differ — <a href="/methodology/#disagree">see why</a>.</p>
+        </div>
+
+        <ul class="mine-list" id="stocks-list" aria-label="Your companies"></ul>
+
+        <!-- 3. WHAT PEOPLE DO INSTEAD: the screener's two cards. Shown only
+             when a company is not on the list. -->
+        <div class="do-instead" id="do-instead" hidden>
+          <h2 class="do-instead-title">What people do instead</h2>
+          <ul class="do-instead-list">
+            <li>
+              <a class="do-card" href="/methodology/#disagree">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13a2.5 2.5 0 0 0 5 0zM19 7.5 16.5 13a2.5 2.5 0 0 0 5 0z"/></svg></span>
+                <span class="do-card-words">Why lists disagree</span>
+                <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="do-card" href="/screener/#list">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
+                <span class="do-card-words">See the halal companies</span>
+                <svg class="do-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a class="tile next-tool mine-purify" href="/purification-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How much should I purify?</span>
+            <span class="tile-name">Purification calculator</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+
+        <!-- SAVE · SHARE · WHAT NEXT, always in this order. -->
+        <div class="check-actions">
+          <div class="tool-actions">
+            <button type="button" class="tool-action" id="save-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9.5L19.5 7.5V20a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M8.5 3.5V8h6V3.5M8.5 20.5v-6h7v6"/></svg>
+              Save
+            </button>
+            <button type="button" class="tool-action" id="share-button" aria-expanded="false" aria-controls="share-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>
+              Share
+            </button>
+            <button type="button" class="tool-action" id="next-button" aria-expanded="false" aria-controls="what-next">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              What next
+            </button>
+          </div>
+
+          <!-- THE SHARE PICTURE. Shows on: this page, when Share is tapped.
+               One line, the squares, our logo and
+               purevesting.com/check-my-stocks, drawn on the phone by
+               assets/share-card.js. Three sizes. It is given only the three
+               counts, so it can never show a company's name. -->
+          <div class="share-panel" id="share-panel" hidden>
+            <div class="share-preview"><img id="share-preview" src="data:," width="1200" height="630" alt="The picture: how many of my companies are on the list, as squares. purevesting.com/check-my-stocks"></div>
+            <fieldset class="share-sizes">
+              <legend>Size</legend>
+              <div class="choice-options">
+                <label class="pick"><input type="radio" name="share-size" value="wide" checked><span>Wide · WhatsApp</span></label>
+                <label class="pick"><input type="radio" name="share-size" value="square"><span>Square · Instagram</span></label>
+                <label class="pick"><input type="radio" name="share-size" value="story"><span>Tall · Status</span></label>
+              </div>
+            </fieldset>
+            <button type="button" class="button" id="share-picture">Share the picture</button>
+            <button type="button" class="link-button" id="share-link">Send the link only</button>
+          </div>
+
+          <p class="tool-note" id="tool-note" role="status" aria-live="polite"></p>
+          <p class="tool-clear"><button type="button" class="link-button" id="clear-button">Clear my list</button></p>
+
+          <ul class="what-next" id="what-next" hidden>
+            <li><a href="/check-a-stock/">Check a company yourself</a></li>
+            <li><a href="/zakat/shares-mutual-funds/">Zakat on shares and mutual funds</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="ask-line">Still have a doubt? <a href="/ask/">Ask me</a></p>
+      <p class="join-line">Get one answer like this every week. <a href="/join/">Join free &rarr;</a></p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOURCES — one closed list (README.md, rule 5). The dates marked
+       data-screener-date are kept current by scripts/update_screener.py.
+       ============================================================ -->
+
+  <section class="section">
+    <div class="wrap">
+      <details class="source sources" id="sources">
+        <summary>Sources</summary>
+        <div class="source-body">
+          <ul>
+            <li id="src-list">NSE Indices — the
+              <a href="https://www.niftyindices.com/indices/equity/thematic-indices/nifty500-shariah">Nifty500 Shariah index</a>
+              and the
+              <a href="https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv">Nifty 500 list of companies</a>
+              — as of <time datetime="2026-11-30" data-screener-date>30 November 2026</time>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ==================================================================
+     FOOTER — identical in every page. Never edit this per page.
+     The disclaimer is required on every page, including the home page.
+     ================================================================== -->
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+  <div class="wrap">
+
+    <!-- THE NEWSLETTER SIGN-UP. Signing up happens on /join/ (Beehiiv's own
+         box), so nobody types their email twice. The stylesheet hides this
+         one on the home page, which has a sign-up of its own, and on /join/
+         itself. -->
+    <div class="footer-news">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
+      <div>
+        <h2>HalalEdge, one email a week</h2>
+        <p>One real money question, worked through with its sources. Free.</p>
+      </div>
+      <a class="button" href="/join/">Join free</a>
+    </div>
+
+    <!-- THE RIBA CHECK LINE (22 Dec 2026): one line to /riba-check/ with
+         ?from=footer. site.js takes it off /riba-check/, /result/ and
+         /plan/, where people already have it. -->
+    <p class="footer-rck"><a href="/riba-check/?from=footer"><span>How much riba is in your money?</span> <span class="footer-rck-go">Find out for ₹49 &rarr;</span></a></p>
+
+    <!-- On a phone, the links marked in-bottom-bar step aside (the bottom bar
+         has them), and the email address shows as the word "Email". -->
+    <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
+         rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the
+         rest. "How we work" opens /how-we-work/: how the site earns its
+         trust, in six cards (MAS, step 2.8). "Official channels" opens
+         /official/: Purevesting's only official places, and what to do
+         about a fake (MAS, 17 Nov 2026, step 0.2). "Stop the genocide" stays here, where MAS put it back on
+         17 Nov 2026 (step 0.2 fix). -->
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/riba/">Loans &amp; riba</a>
+      <a href="/save/">Save &amp; bank</a>
+      <a href="/invest/">Invest</a>
+      <a href="/zakat/">Zakat &amp; giving</a>
+      <a class="in-bottom-bar" href="/tools/">Tools</a>
+      <a class="in-bottom-bar" href="/learn/">Learn</a>
+      <a href="/videos/">Videos</a>
+      <a class="in-bottom-bar" href="/ask/">Ask me</a>
+      <a href="/about/">About</a>
+      <a href="/how-we-work/">How we work</a>
+      <a href="/official/">Official channels</a>
+      <a href="/app/">Install the app</a>
+      <a href="/stop-the-genocide/">Stop the genocide</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+
+    <p class="footer-social">
+      <a href="https://www.youtube.com/channel/UCY_rjMlDGOAXyhC-aC_aQCA" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path class="solid" d="m10.2 9.3 4.6 2.7-4.6 2.7z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/purevesting/" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="solid" cx="17.3" cy="6.7" r="1"/></svg>Instagram</a>
+      <a href="mailto:salam@purevesting.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><span class="email-word">Email</span><span class="email-address">salam@purevesting.com</span></a>
+    </p>
+
+    <!-- What Purevesting is, in one line. The same words open the About
+         page and sit in the home page's structured data, so Google and
+         its AI answers describe the site the same way everywhere. It
+         covers all of finance, not only investing (MAS, 6 Nov 2026). -->
+    <p class="footer-about"><strong>Purevesting</strong> is a startup building
+       India's one-stop destination for halal finance: investing, saving and
+       borrowing.</p>
+
+    <!-- THE ONE DISCLAIMER LINE (MAS, 6 Nov 2026). Outside /disclaimer/,
+         this is the only place the site says it: never repeat it on a
+         page (README.md, writing rules). -->
+    <p class="disclaimer">Educational content, not investment advice.
+       <a href="/disclaimer/">Read the disclaimer</a></p>
+
+  </div>
+</footer>
+<!-- FOOTER END -->
+
+<!-- ======================= END FOOTER =============================== -->
+
+<script src="/assets/site.js"></script>
+<script src="/assets/share-card.js"></script>
+
+<!-- CHECK MY STOCKS: the matching first, then the screen code (a test in
+     tests/match.test.js checks this order). Shows on: /check-my-stocks/ only. -->
+<script src="/assets/calc/match.js"></script>
+<script src="/assets/tools/my-stocks-page.js"></script>
+
+<!-- Visitor counting: Cloudflare Web Analytics is switched on in the
+     Cloudflare dashboard ("automatic setup") and adds its script to every
+     page by itself. Nothing needs pasting here. -->
+
+<!-- BOTTOM BAR START -->
+<!-- THE BOTTOM BAR — the same on every page. It is made from
+     partials/bottom-bar.html by scripts/build_site.py (README.md, "The page
+     maker"). Never edit it inside a page: edit this file, then run
+     python3 scripts/build_site.py
+     Shows on: phones only (under 736px), at the bottom of every page, the
+     way around the site now that the phone's header holds only the logo and
+     Join (MAS, step 2.2). Five plain links, so it works without JavaScript.
+     site.js turns the tab of the page you are on green, and hides the bar
+     while a text box has the keyboard open (site.css, section 39).
+     SEARCH: the Search tab opens /search/, the page with the one box that
+     answers any money question (step 2.3).
+     The icons are from Lucide (https://lucide.dev), free under the ISC
+     licence: pasted in as they are, 24px, 2px lines, round ends. -->
+<nav class="bottom-bar" aria-label="Quick links">
+  <a class="bottom-tab" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="bottom-tab" href="/search/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span>Search</span>
+  </a>
+  <a class="bottom-tab" href="/tools/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+    <span>Tools</span>
+  </a>
+  <a class="bottom-tab" href="/learn/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+    <span>Learn</span>
+  </a>
+  <a class="bottom-tab" href="/ask/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
+    <span>Ask</span>
+  </a>
+</nav>
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>
