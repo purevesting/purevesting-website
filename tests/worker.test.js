@@ -489,7 +489,7 @@ check('the Riba Check counts keep the spot a visitor came from (22 Dec 2026)', a
   const env = newEnv();
   assert.equal((await post(env, '/api/count', { name: 'rck_visit', page: '/from/home-card' })).status, 204);
   assert.equal((await post(env, '/api/count', { name: 'rck_tap', page: '/from/home-card' })).status, 204);
-  assert.equal((await post(env, '/api/count', { name: 'rck_slide', page: '/from/slide-epf' })).status, 204);
+  assert.equal((await post(env, '/api/count', { name: 'rck_pop', page: '/from/popup' })).status, 204);
   assert.equal((await post(env, '/api/count', { name: 'rck_visit', page: '/from/?x=1' })).status, 400);
   assert.equal(env.DB.rows('SELECT * FROM counts').length, 3);
 });

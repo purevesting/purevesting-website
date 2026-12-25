@@ -104,7 +104,7 @@ like other finance sites.
 | `do-card` | pale green, an arrow | what people do instead |
 | gold block (`--sun`) | strong gold, dark words | the Riba Check and the full plan |
 
-No shadow, except under things that float (a menu, a slide-in, a report).
+No shadow, except under things that float (a menu, a popup, a report).
 No coloured stripe down one side of a box.
 
 ### The colours
@@ -420,7 +420,7 @@ purevesting.com/ask/.
 |---|---|
 | `assets/site.css` | The whole look: colours, fonts, cards, charts… in 58 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). Section 54: the Loans & riba room and the loans and banking guides, drawn (the story in drawings, the day as 24 squares; since 23 Dec 2026). Section 56: the company check (the nine boxes, a page of a report drawn, the two cards; since 25 Dec 2026). Section 57: check my stocks. Section 58: the star, "Me" in the menu, and /me/ (both since 25 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
-| `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
+| `assets/app-prompts.js` | **The Riba Check popup** (25 Dec 2026; see "How the Riba Check is advertised"), and **the install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". Since step 5.1 also `changes`: each company whose place on NSE's list changed, and the month, for /me/. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
@@ -1026,7 +1026,7 @@ ten lines:
 6. **`POST /api/count`** adds one to a counter, by day. It takes only a name
    from a fixed list (`tool_result`, `share_tap`, `join_tap`, `search_miss`,
    `want_this`, `ask_sent`; the cards' six; and since 22 Dec 2026 the Riba
-   Check's three, `rck_visit`, `rck_tap`, `rck_slide`) and the page's
+   Check's three, `rck_visit`, `rck_tap`, `rck_pop`) and the page's
    address. No person, no cookie.
    `assets/site.js` part 10 sends five of the names; the helper counts
    `ask_sent` itself when a question arrives.
@@ -2078,21 +2078,34 @@ to /riba-check/ (never straight to Topmate) with its own `?from=` word:
 |---|---|---|
 | Line under the home search box | `home-top` | `index.html` |
 | Card on the home page | `home-card` | `index.html`, "THE RIBA CHECK CARD" |
-| Box on a tool or at the end of an article | the page's name, like `loan-calculator`, `epf`, `zakat-gold` | "THE RIBA CHECK BOX" in that page |
+| Popup, a few seconds after a visit begins | `popup` | `assets/app-prompts.js`, part 7 |
+| Gold box on a tool, on /tools/, /save/ and /halal-bank-india/, or at the end of an article | the page's name, like `loan-calculator`, `tools`, `epf` | "THE RIBA CHECK BOX" in that page |
 | Tile on /riba/ | `riba-tile` | `riba/index.html` |
-| Slide-in on an article | `slide-` and the page's name, like `slide-epf` | `assets/site.js`, part 12 |
 | Footer line | `footer` | `partials/footer.html`, then run the page maker |
 | Menu on a computer | `menu` | `partials/header.html`, then run the page maker |
 
-**The slide-in** shows once per visitor, after half the page, on a page whose
-box has `data-rck-slide`. It never shows again after it was shown, or after
-the visitor opened /riba-check/. To stop it on one page, delete the word
-`data-rck-slide` there.
+**The popup** (MAS, 25 Dec 2026; it took the place of the slide-in). A gold
+card at the bottom of the screen. The page behind it stays in use.
+
+- It comes 8 seconds after a page opens, on the first visit. Then again after
+  4 days, so never more than twice in a week.
+- After the cross, "Not now", or a look at /riba-check/: again after 7 days.
+- Never to someone whose Riba Check result is on that phone: they have paid.
+- Never on forms, legal pages, /corrections/, /app/, the halal map,
+  /stop-the-genocide/, or the Riba Check's own pages. Never while someone
+  types, or while a gold Riba Check block is on the screen.
+- One thing a visit: the popup, or an install or notification card.
+
+To change the times: `ribaSeconds`, `ribaDaysBetween` and `ribaDaysAfterClose`
+in `assets/app-prompts.js`, part 1. To switch it off: delete the line
+`startRibaPopup();` near the end of that file. To see it again on your own
+phone: open the site in a private window.
 
 **To see which spot brings people:** open
 `/api/export?key=YOUR-KEY&table=counts`. The `page` column holds the spot, as
 `/from/home-card`. `rck_visit` = opened /riba-check/ from there; `rck_tap` =
-then tapped the Topmate button; `rck_slide` = the slide-in was shown.
+then tapped the Topmate button; `rck_pop` = the popup was shown
+(`rck_slide` and `slide-…` are the old slide-in, until 25 Dec 2026).
 `/from/direct` = came without a `?from=` word (Google, a shared link, the
 search box). A tap is not a payment: Topmate shows those.
 

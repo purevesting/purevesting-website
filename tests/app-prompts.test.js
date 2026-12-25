@@ -24,6 +24,9 @@
      9. The wiring: site.js catches the install offer early and loads this
         file; the helper knows the six counter names the cards send; the
         /app/ page has the box the script fills in.
+    10. The Riba Check popup: on the first visit, never more than twice in
+        any 7 days, never to someone who has their result, and never on the
+        pages where it does not belong.
    Not published on the site (tests/ is in .assetsignore).
    ========================================================================== */
 
@@ -216,7 +219,7 @@ test('every counter name the cards and sw.js send is one the helper accepts', ()
   const worker = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
   for (const source of [cards, worker]) {
     for (const found of source.matchAll(/count\('([a-z_]+)'\)|name: '([a-z_]+)'/g)) sent.add(found[1] || found[2]);
-    for (const found of source.matchAll(/'(install_shown|notify_shown)'/g)) sent.add(found[1]);
+    for (const found of source.matchAll(/'(install_shown|notify_shown|rck_pop)'/g)) sent.add(found[1]);
   }
   assert.ok(sent.size >= 5, 'found ' + [...sent].join(', '));
   for (const name of sent) assert.ok(allowed.includes('"' + name + '"'), name + ' is not in COUNT_NAMES');
@@ -240,4 +243,55 @@ test('sw.js shows a notification for every push, even one it cannot read', () =>
   assert.match(worker, /event\.waitUntil\(self\.registration\.showNotification/);
   // A tapped notification can only open a page of this site.
   assert.match(worker, /full\.origin === self\.location\.origin/);
+});
+
+
+/* 10. THE RIBA CHECK POPUP ================================================ */
+
+const popupFacts = (changes) => Object.assign({ blockedPage: false, hasResult: false, shownThisVisit: false, online: true }, changes || {});
+
+test('the Riba Check popup: yes on the first visit; then it waits for its date', () => {
+  assert.equal(AppPrompts.ribaPopupDue(popupFacts(), 0, NOW), true);
+  assert.equal(AppPrompts.ribaPopupDue(popupFacts(), NOW + 1, NOW), false);
+  assert.equal(AppPrompts.ribaPopupDue(popupFacts(), NOW, NOW), true);
+});
+
+test('the Riba Check popup: never offline, twice in a visit, on a blocked page, or to someone with a result', () => {
+  for (const changes of [{ blockedPage: true }, { hasResult: true }, { shownThisVisit: true }, { online: false }]) {
+    assert.equal(AppPrompts.ribaPopupDue(popupFacts(changes), 0, NOW), false, JSON.stringify(changes));
+  }
+});
+
+test('someone who opens the site every hour sees the popup at most twice in any 7 days', () => {
+  const HOUR = DAY / 24;
+  const wait = AppPrompts.SETTINGS.ribaDaysBetween * DAY;
+  const shown = [];
+  let until = 0;
+  for (let now = NOW; now < NOW + 60 * DAY; now += HOUR) {
+    if (AppPrompts.ribaPopupDue(popupFacts(), until, now)) { shown.push(now); until = now + wait; }
+  }
+  assert.ok(shown.length >= 8, 'it does come back');
+  for (const start of shown) {
+    assert.ok(shown.filter((t) => t >= start && t < start + 7 * DAY).length <= 2);
+  }
+  assert.ok(AppPrompts.SETTINGS.ribaDaysAfterClose >= 7, 'closed: once a week at most');
+});
+
+test('the Riba Check popup stays off forms, legal pages, its own pages, the map and /stop-the-genocide/', () => {
+  for (const address of ['/ask/', '/join/', '/privacy/', '/riba-check/', '/result/', '/plan/', '/map/', '/map/kerala/kochi/', '/stop-the-genocide/']) {
+    assert.equal(AppPrompts.isRibaBlocked(address), true, address);
+  }
+  for (const address of ['/', '/start/', '/loan-calculator/', '/instruments/epf/']) {
+    assert.equal(AppPrompts.isRibaBlocked(address), false, address);
+  }
+  for (const address of AppPrompts.RIBA_BLOCKED_PAGES) {
+    assert.ok(fs.existsSync(path.join(SITE, address.slice(1), 'index.html')), address + ' is not a page');
+  }
+});
+
+test('the popup looks for the same note that the result page keeps, and leads to /riba-check/', () => {
+  const source = fs.readFileSync(path.join(SITE, 'assets', 'app-prompts.js'), 'utf8');
+  const RibaMemory = require('../assets/tools/riba-memory.js');
+  assert.ok(source.includes("getItem('" + RibaMemory.KEY + "')"));
+  assert.ok(source.includes('href="/riba-check/?from=popup"'));
 });

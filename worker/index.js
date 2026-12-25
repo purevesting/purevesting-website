@@ -107,7 +107,8 @@ const COUNT_NAMES = [
   "install_shown", "install_yes", "notify_shown", "notify_on", "notify_off", "notify_open",
   // The Riba Check (22 Dec 2026). Sent by assets/site.js, part 12. Their
   // "page" is the spot that sent the visitor, like "/from/home-card".
-  "rck_visit", "rck_tap", "rck_slide",
+  "rck_visit", "rck_tap", "rck_pop",
+  "rck_slide",       // the old slide-in (until 25 Dec 2026): kept for phones with an older copy of the site
 ];
 
 // The plain messages a visitor may see. Each carries your email address.

@@ -4,8 +4,8 @@
    every page; nothing else needs to)
 
    The site works completely without it. This file only adds two small
-   cards that slide up at the bottom of the screen, and the "Notifications"
-   box on /app/. Seven parts:
+   cards that slide up at the bottom of the screen, the Riba Check popup,
+   and the "Notifications" box on /app/. Eight parts:
 
      1. The settings — every number you may want to change.
      2. What the phone remembers — in the phone's own storage, never sent.
@@ -14,7 +14,8 @@
         check (tests/app-prompts.test.js).
      5. Notifications — turning them on and off, in the phone.
      6. The cards — how each one looks and what its buttons do.
-     7. The good moment, the "Notifications" box on /app/, and the start.
+     7. The Riba Check popup — a few seconds after a visit begins.
+     8. The good moment, the "Notifications" box on /app/, and the start.
 
    THE THREE CARDS
      "install-android"  Android (and computers): a real Install button. It
@@ -28,6 +29,9 @@
                         because if someone says "Block" to the phone's box,
                         we can never ask again. If they say "Not now" to our
                         card, we only wait a while.
+
+   THE RIBA CHECK POPUP (MAS, 25 Dec 2026) follows its own times: part 7.
+   In one visit people see one thing: the popup or a card, never both.
 
    WHEN A CARD SHOWS ("a good moment", MAS, 9 Dec 2026)
      Never when the page opens. Only when the reader has been on the page
@@ -59,13 +63,25 @@ var AppPrompts = (function () {
     scrollPart: 0.6,            // ... and scrolled down past this part of it (0.6 = 60%)
     daysBetweenCards: 3,        // after any card, no other card for this long
     daysToWait: [14, 45],       // after the 1st "Not now": wait 14 days; after the 2nd: 45; after the 3rd: never
-    memoryName: 'pv-app-prompts'
+    memoryName: 'pv-app-prompts',
+
+    // The Riba Check popup (part 7).
+    ribaSeconds: 8,             // it comes this many seconds after a page opens
+    ribaDaysBetween: 4,         // after it was shown: again after 4 days, so never more than twice in a week
+    ribaDaysAfterClose: 7,      // after the cross or "Not now", or a look at /riba-check/: again after 7 days
+    ribaMemoryName: 'pv-riba-popup'
   };
 
   // Pages where a card never shows: forms (a card gets in the way of
   // typing), the legal pages, the page that explains the app itself (it has
   // its own buttons), the Riba Check result page, and the offline page.
   var BLOCKED_PAGES = ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/app/', '/offline/', '/result/', '/start/'];
+
+  // Pages where the Riba Check popup never shows: forms, the legal pages, the
+  // Riba Check's own pages, the halal map (people looking for help with
+  // money) and /stop-the-genocide/. Everything under an address counts too.
+  var RIBA_BLOCKED_PAGES = ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/corrections/', '/app/', '/offline/',
+                            '/riba-check/', '/result/', '/plan/', '/map/', '/stop-the-genocide/'];
 
   var NEVER = 8640000000000000;   // the furthest date a browser can count to: "never"
   var DAY = 24 * 60 * 60 * 1000;
@@ -100,6 +116,15 @@ var AppPrompts = (function () {
     return memory;
   }
 
+  // ONE THING A VISIT. A note that lasts only until the tab is closed: "a card
+  // or the popup was already shown in this visit".
+  function shownThisVisit() {
+    try { return !!sessionStorage.getItem('pv-card-shown'); } catch (problem) { return false; }
+  }
+  function markShownThisVisit() {
+    try { sessionStorage.setItem('pv-card-shown', 'yes'); } catch (problem) { /* no storage */ }
+  }
+
   function saveMemory(memory) {
     try { localStorage.setItem(SETTINGS.memoryName, JSON.stringify(memory)); } catch (problem) { /* no storage */ }
   }
@@ -125,7 +150,7 @@ var AppPrompts = (function () {
       permission: ('Notification' in window) ? Notification.permission : 'denied',
       pushReady: false,       // filled in later: does our helper have notifications switched on?
       subscribed: false,      // filled in later: has this phone already turned them on?
-      shownThisVisit: false
+      shownThisVisit: shownThisVisit()
     };
   }
 
@@ -391,6 +416,7 @@ var AppPrompts = (function () {
     // Remember that a card was shown: nothing else for a few days.
     memory.anyUntil = Date.now() + SETTINGS.daysBetweenCards * DAY;
     saveMemory(memory);
+    markShownThisVisit();
     count(kind === 'notify' ? 'notify_shown' : 'install_shown');
 
     var yes = element.querySelector('.app-card-yes');
@@ -471,7 +497,143 @@ var AppPrompts = (function () {
   }
 
 
-  /* 7. THE GOOD MOMENT, THE BOX ON /app/, AND THE START ====================*/
+  /* 7. THE RIBA CHECK POPUP ================================================
+     A small gold card for the ₹49 Riba Check (MAS, 25 Dec 2026). It slides
+     up at the bottom of the screen, a few seconds after a page opens. The
+     page behind it can still be read and scrolled.
+       - First visit: yes. Then again after 4 days, so never more than twice
+         in a week. Closed, or /riba-check/ opened: again after 7 days.
+       - Never to someone whose result is on this phone: they have paid.
+       - Never on RIBA_BLOCKED_PAGES, while typing, or while a gold Riba
+         Check block is already on the screen.
+     The phone remembers one date ("pv-riba-popup"). Without storage it
+     never shows. To change the times: part 1. To switch it off: delete the
+     line "startRibaPopup();" near the end of this file.
+     Shows on: every page except RIBA_BLOCKED_PAGES. */
+
+  // The one decision, as a plain function the tests check. `until` is the
+  // date the phone remembers (0 = never shown before).
+  function ribaPopupDue(facts, until, now) {
+    if (facts.blockedPage || facts.hasResult || facts.shownThisVisit || !facts.online) return false;
+    return now >= until;
+  }
+
+  function isRibaBlocked(path) {
+    return RIBA_BLOCKED_PAGES.some(function (address) { return path.indexOf(address) === 0; });
+  }
+
+  // The remembered date, or NEVER when this browser keeps nothing.
+  function ribaWaitsUntil() {
+    try { return Number(localStorage.getItem(SETTINGS.ribaMemoryName)) || 0; } catch (problem) { return NEVER; }
+  }
+
+  // "No popup for this many days." Gives false when nothing can be kept.
+  function ribaWait(days) {
+    try {
+      localStorage.setItem(SETTINGS.ribaMemoryName, String(Date.now() + days * DAY));
+      return true;
+    } catch (problem) { return false; }
+  }
+
+  // The family from the top of /riba-check/, leaning on the white part.
+  var RIBA_FAMILY =
+    '<svg class="art rck-pop-family" viewBox="0 0 360 124" aria-hidden="true">' +
+    '<path class="fill-green" d="M58 124V102q0-28 30-30h40q30 2 30 30v22z"/>' +
+    '<path class="fill-white" d="M78 50q0-34 30-34t30 34q0 20 12 48-18 14-42 12T66 98q12-24 12-48z"/>' +
+    '<path class="fill-skin-2" d="M92 50q0-20 17-20t17 20-17 23-17-23z"/>' +
+    '<path class="fill-sky-deep" d="M194 124V98q0-28 30-30h36q30 2 30 30v26z"/>' +
+    '<path class="fill-skin" d="M231 56h22v16q-11 8-22 0z"/>' +
+    '<circle class="fill-skin" cx="242" cy="40" r="24"/>' +
+    '<path class="fill-hair" d="M218 40q-3-30 24-30t25 30q-6-13-17-15-14 6-32 15z"/>' +
+    '<path class="fill-hair" d="M219 43q4 6 6 8 17 8 34 0 3-3 7-9 2 25-24 26-24-2-23-25z"/>' +
+    '<circle class="fill-skin" cx="324" cy="103" r="19"/>' +
+    '<path class="fill-hair" d="M305 105q-5-25 19-25t20 23q-11 0-23-6-4 7-16 8z"/>' +
+    '<path class="line-arm-green" d="M74 108L98 128"/>' +
+    '<path class="line-arm-green" d="M146 106L160 134"/>' +
+    '<circle class="fill-skin-2" cx="102" cy="129" r="8"/>' +
+    '<path class="fill-skin-2" d="M154 130l12-3 6 13q3 13-3 14t-6-10l-7-7z"/>' +
+    '<path class="line-arm-sky" d="M206 106L222 127M280 106L268 127"/>' +
+    '<circle class="fill-skin" cx="225" cy="128" r="8"/>' +
+    '<circle class="fill-skin" cx="265" cy="128" r="8"/>' +
+    '<circle class="fill-skin" cx="307" cy="125" r="6"/>' +
+    '<circle class="fill-skin" cx="341" cy="125" r="6"/>' +
+    '</svg>';
+
+  function showRibaPopup() {
+    if (!ribaWait(SETTINGS.ribaDaysBetween)) return;
+    markShownThisVisit();
+
+    var popup = document.createElement('aside');
+    popup.className = 'rck-pop';
+    popup.setAttribute('aria-label', 'Riba Check');
+    popup.innerHTML =
+      '<button type="button" class="app-card-close" aria-label="Close">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
+      '</button>' +
+      RIBA_FAMILY +
+      '<div class="rck-pop-words">' +
+        '<h2>How much riba is in your money?</h2>' +
+        '<p>The interest you pay and receive in a year.</p>' +
+        '<div class="rck-pop-actions">' +
+          '<a class="button" href="/riba-check/?from=popup">See what you get, ₹49</a>' +
+          '<button type="button" class="rck-pop-no">Not now</button>' +
+        '</div>' +
+      '</div>';
+
+    function close() {
+      document.removeEventListener('keydown', onKey);
+      popup.remove();
+      ribaWait(SETTINGS.ribaDaysAfterClose);
+    }
+    function onKey(event) { if (event.key === 'Escape') close(); }
+
+    popup.querySelector('.app-card-close').addEventListener('click', close);
+    popup.querySelector('.rck-pop-no').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(popup);
+    if (typeof window.pvCount === 'function') window.pvCount('rck_pop', '/from/popup');
+  }
+
+  function startRibaPopup() {
+    var path = location.pathname.replace(/index\.html$/, '');
+    if (path === '/riba-check/') { ribaWait(SETTINGS.ribaDaysAfterClose); return; }
+
+    function due() {
+      var result = '';
+      try { result = localStorage.getItem('purevesting-riba-answers') || ''; } catch (problem) { /* no storage */ }
+      return ribaPopupDue({
+        blockedPage: isRibaBlocked(path),
+        hasResult: result !== '',            // kept by assets/tools/riba-memory.js
+        shownThisVisit: shownThisVisit(),
+        online: navigator.onLine !== false
+      }, ribaWaitsUntil(), Date.now());
+    }
+
+    // Is a gold Riba Check block already on the screen?
+    function goldOnScreen() {
+      return Array.prototype.some.call(document.querySelectorAll('.rck-card, .rck-box'), function (block) {
+        var place = block.getBoundingClientRect();
+        return place.top < window.innerHeight && place.bottom > 0;
+      });
+    }
+
+    function tryNow() {
+      if (!due()) return;
+      if (document.hidden || typingNow() || openCard || goldOnScreen()) { setTimeout(tryNow, 2000); return; }
+      showRibaPopup();
+    }
+
+    if (due()) setTimeout(tryNow, SETTINGS.ribaSeconds * 1000);
+  }
+
+
+  /* 8. THE GOOD MOMENT, THE BOX ON /app/, AND THE START ====================*/
+
+  // Is the visitor in a box, typing?
+  function typingNow() {
+    var active = document.activeElement;
+    return !!(active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+  }
 
   // Calls `then` once, when the reader has been on the page a while and has
   // scrolled well down it, and is not typing.
@@ -479,11 +641,6 @@ var AppPrompts = (function () {
     var timePassed = false;
     var scrolledFar = false;
     var finished = false;
-
-    function typingNow() {
-      var active = document.activeElement;
-      return !!(active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
-    }
 
     function tryNow() {
       if (finished || !timePassed || !scrolledFar) return;
@@ -536,9 +693,9 @@ var AppPrompts = (function () {
 
     gathered.then(function () {
       var kind = chooseCard(facts, memory, Date.now());
-      // Never two cards at once: the Riba Check slide-in (site.js, part 12)
-      // may already be open.
-      if (kind && !openCard && !document.querySelector('.rck-slide')) showCard(kind, memory);
+      // Never in the same visit as the Riba Check popup (part 7), even if it
+      // opened while we were asking the helper.
+      if (kind && !openCard && !shownThisVisit()) showCard(kind, memory);
     });
   }
 
@@ -608,6 +765,7 @@ var AppPrompts = (function () {
     var memory = loadMemory();
     countThisPage(memory);
     startNotifyBox();
+    startRibaPopup();
     if (readFacts().blockedPage) return;
     waitForAGoodMoment(function () { decide(loadMemory()); });
   }
@@ -619,6 +777,9 @@ var AppPrompts = (function () {
   return {
     SETTINGS: SETTINGS,
     BLOCKED_PAGES: BLOCKED_PAGES,
+    RIBA_BLOCKED_PAGES: RIBA_BLOCKED_PAGES,
+    ribaPopupDue: ribaPopupDue,
+    isRibaBlocked: isRibaBlocked,
     NEVER: NEVER,
     newMemory: newMemory,
     chooseCard: chooseCard

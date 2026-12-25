@@ -321,7 +321,7 @@ Flat. Blocks are told apart by colour, not by shadow.
 
 - **Floating** (`--shadow`: `0 2px 4px rgba(11, 74, 111, 0.06), 0 14px 32px
   rgba(11, 74, 111, 0.12)`): only for things that float over the page, like a
-  menu, a slide-in or a report, and a card that is a link when you point at it.
+  menu, a popup or a report, and a card that is a link when you point at it.
 
 ### Named Rules
 
@@ -354,7 +354,7 @@ under its city box and its cards.
 | `answer` | pale blue, a sky line | the answer |
 | `answer-card` | pale gold, a gold line | an answer about zakat or giving (blue on the debt planner) |
 | `do-card` | pale green, an arrow | what people do instead |
-| `rck-card` | strong gold, dark words | the Riba Check |
+| `rck-card`, `rck-box`, `rck-pop` | strong gold, dark words, one emerald button | the Riba Check: the home card, the box inside a page, the popup |
 
 ### Buttons
 

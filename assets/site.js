@@ -677,9 +677,9 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
      search_miss   the search box says "We don't have this yet". Once for
                    each different thing typed, after the typing pauses.
      want_this     the visitor taps "Tell me when it exists".
-     rck_visit, rck_tap, rck_slide   the Riba Check (part 12, 22 Dec 2026):
+     rck_visit, rck_tap, rck_pop   the Riba Check (part 12, 22 Dec 2026):
                    someone arrives on /riba-check/, taps its Topmate button,
-                   or is shown the slide-in. Its "page" is the spot, like
+                   or is shown the popup. Its "page" is the spot, like
                    /from/home-card: the ?from= word of the link they came by.
 
    The message holds ONLY the name from that list and the page's address
@@ -887,53 +887,36 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
 
 
 /* 12. THE RIBA CHECK, ADVERTISED (22 Dec 2026) ============================
-   Shows on: the articles (the slide-in), every page (the footer line) and
-   /riba-check/ (the counting). Nothing here pops up when a page opens.
+   Shows on: every page (the footer line) and /riba-check/ (the counting
+   and the phone bar). The popup is in assets/app-prompts.js, part 7.
 
-   (a) THE SLIDE-IN. On a page with a box marked data-rck-slide (the end of
-       an article), once the reader is halfway down, a small gold bar
-       slides up: "How much riba is in your money? Find out for ₹49 →",
-       with × to close it. It shows ONCE per visitor: one note in the
-       phone's own storage ("pv-riba-check") says it was shown, and also
-       when the visitor has already seen /riba-check/. It never shows while
-       the install or notification card is open, nor when the box at the
-       end of the article is already on the screen. Without JavaScript, or
-       with storage switched off, it never shows.
-   (b) THE FOOTER LINE comes off /riba-check/, /result/ and /plan/.
-   (c) THE COUNT. On /riba-check/, the ?from= word (letters, digits and "-"
+   (a) THE FOOTER LINE comes off /riba-check/, /result/ and /plan/.
+   (b) THE COUNT. On /riba-check/, the ?from= word (letters, digits and "-"
        only, else "direct") is counted once as rck_visit, and again as
        rck_tap when the Topmate button is tapped. Only that word is sent:
        nothing about the person.
-   (d) THE PHONE BAR on /riba-check/: "Riba Check ₹49 · Get mine", above the
+   (c) THE PHONE BAR on /riba-check/: "Riba Check ₹49 · Get mine", above the
        bottom bar, only while no other gold button is on the screen.
    ========================================================================== */
 
 (function () {
 
-  var MEMORY = 'pv-riba-check';
   var path = location.pathname.replace(/index\.html$/, '');
 
-  function remembered() {
-    try { return !!localStorage.getItem(MEMORY); } catch (problem) { return true; }
-  }
-  function remember(what) {
-    try { localStorage.setItem(MEMORY, what); } catch (problem) { /* no storage */ }
-  }
   function countIt(name, from) {
     if (window.pvCount) window.pvCount(name, '/from/' + from);
   }
 
-  // (b) The footer line, where it is not needed.
+  // (a) The footer line, where it is not needed.
   if (path === '/riba-check/' || path.indexOf('/result/') === 0 || path.indexOf('/plan/') === 0) {
     var line = document.querySelector('.footer-rck');
     if (line) line.parentNode.removeChild(line);
   }
 
-  // (c) Counting on /riba-check/, and no slide-in ever after.
+  // (b) Counting on /riba-check/.
   if (path === '/riba-check/') {
     var match = /[?&]from=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
     var from = match ? match[1] : 'direct';
-    remember('seen');
     countIt('rck_visit', from);
     var buttons = document.querySelectorAll('.rck-button');
     var bar = document.getElementById('rck-bar');
@@ -942,7 +925,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
       buttons[i].addEventListener('click', function () { countIt('rck_tap', from); });
       if (bar && !bar.contains(buttons[i])) others.push(buttons[i]);
     }
-    // (d) The phone bar: shown only while none of those is on the screen.
+    // (c) The phone bar: shown only while none of those is on the screen.
     if (bar && 'IntersectionObserver' in window) {
       var onScreen = [];
       var watcher = new IntersectionObserver(function (entries) {
@@ -953,50 +936,6 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
       });
       others.forEach(function (button) { watcher.observe(button); });
     }
-    return;
   }
-
-  // (a) The slide-in.
-  var box = document.querySelector('.rck-box[data-rck-slide]');
-  if (!box || remembered()) return;
-  var boxLink = box.querySelector('a');
-  var tag = 'slide-' + ((/from=([a-z0-9-]+)/.exec(boxLink ? boxLink.getAttribute('href') : '') || [])[1] || 'article');
-
-  function boxOnScreen() {
-    var r = box.getBoundingClientRect();
-    return r.top < window.innerHeight && r.bottom > 0;
-  }
-
-  function show() {
-    var bar = document.createElement('div');
-    bar.className = 'rck-slide';
-    bar.setAttribute('role', 'complementary');
-    bar.setAttribute('aria-label', 'Riba Check');
-    bar.innerHTML = '<a href="/riba-check/?from=' + tag + '"><strong>How much riba is in your money?</strong><span>Find out for ₹49 &rarr;</span></a>' +
-                    '<button type="button" aria-label="Close">&times;</button>';
-    bar.querySelector('button').addEventListener('click', function () {
-      bar.parentNode.removeChild(bar);
-    });
-    document.body.appendChild(bar);
-    remember('shown');
-    countIt('rck_slide', tag);
-  }
-
-  function check() {
-    var scrolled = window.scrollY + window.innerHeight;
-    var halfway = document.documentElement.scrollHeight / 2;
-    if (scrolled < halfway) return;
-    if (document.querySelector('.app-card') || boxOnScreen()) return;   // try again on the next scroll
-    window.removeEventListener('scroll', onScroll);
-    show();
-  }
-
-  var waiting = false;
-  function onScroll() {
-    if (waiting) return;
-    waiting = true;
-    setTimeout(function () { waiting = false; check(); }, 200);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
 
 })();
