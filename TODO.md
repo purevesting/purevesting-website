@@ -2413,17 +2413,11 @@ decision only he can make.
 
 ---
 
-- [ ] **62. Step 4.2: the fund numbers (added 25 Dec 2026).**
-      1. Say **"go live"**.
-      2. **Quantum's Shariah board.** The page says a Shariah board checks
-         Quantum Ethical Fund. Its own paper (30 November 2026) names none: it
-         "shall seek to gain guidance from an ethical advisor". The page rests
-         on a published list of 8 April 2025. Keep it, or change it?
-      3. **The words "six Shariah funds"** are still in other places: the
-         page's title and Google text, its link picture, the home page's Google
-         text, the app's shortcut, and the links on 404, /halal-stocks/,
-         /methodology/, /sip-calculator/, EPF, PPF, NPS and digital gold. Change them to match
-         the new first line?
+- [x] ~~**62. Step 4.2: the fund numbers (added 25 Dec 2026).**~~ DONE by MAS,
+      25 Dec 2026: he said "go live". Four funds are marked Halal (Quantum is
+      one of them: its paper has a Shariah screen and it has no banks), two are
+      marked Not halal in red with the reason, and "six Shariah funds" is gone
+      from the whole site.
 
 - [ ] **61. Step 3.5: the Kerala places (added 24 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 24 Dec 2026.

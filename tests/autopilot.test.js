@@ -309,6 +309,12 @@ test('funds: every card on the page has the same end date, and no return is gree
   const page = fs.readFileSync(path.join(SITE, 'compare', 'shariah-mutual-funds', 'index.html'), 'utf8');
   const cards = page.split('<!-- FUND CARDS START -->')[1].split('<!-- FUND CARDS END -->')[0];
   assert.equal(cards.match(/<li class="fund-line/g).length, 6);
+  // Halal first, then Not halal, each fund that is not halal with its reason (MAS, 25 Dec 2026).
+  const [halal, not] = cards.split('fund-group-not');
+  assert.equal(halal.match(/chip-pass">&#10003; Halal</g).length, 4);
+  assert.doesNotMatch(halal, /chip-not-halal/);
+  assert.equal(not.match(/chip-not-halal">&#10007; Not halal</g).length, 2);
+  assert.equal(not.match(/class="fund-why"/g).length, 2);
   assert.equal(page.match(/Returns to [\w ]+;/g).length, 1);
   assert.doesNotMatch(cards, /class="bar[^"]*(green|red|pass|fail)/);
   const end = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'autopilot', 'funds.json'), 'utf8')).returns_to;

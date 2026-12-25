@@ -50,8 +50,8 @@ Title: What could your SIP grow to?
 Text:  Year by year. Starting from a real past return.
 Open:  /sip-calculator/
 
-Title: Six halal mutual funds, side by side.
-Text:  Which ones a Shariah board checks. And what each costs.
+Title: Four halal mutual funds, side by side.
+Text:  And two that sound halal but are not. See which.
 Open:  /compare/shariah-mutual-funds/
 
 Title: Zakat on shares and SIPs?

@@ -1231,7 +1231,7 @@ td:first-child { font-weight: 600; }
 }
 
 /* Fail is deliberately neutral, not red. "Fails a screening rule" is not
-   the same thing as "bad". Shows on: the fund cards ("✗ No") and the
+   the same thing as "bad". Shows on: the
    methodology page ("✗ Out", "✗ Over"). */
 .chip-fail {
   background: var(--mist);
@@ -1240,7 +1240,7 @@ td:first-child { font-weight: 600; }
 }
 
 /* "✗ Not halal" in red (MAS, 17 Nov 2026). Shows on: the screener's list
-   of companies and its "which one?" list. The ✗ and the words still say
+   of companies, its "which one?" list, and the funds that are not halal. The ✗ and the words still say
    it, so it never depends on colour alone. */
 .chip-not-halal {
   background: var(--danger-tint);
@@ -9241,7 +9241,8 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
 .bars-short .bar-value { grid-column: 3; text-align: right; }
 .bars-short .bar-label { font-size: var(--text-xs); }
 
-/* 8. THE SIX FUNDS IN ONE LIST. On a phone the three round buttons pick
+/* 8. THE FUNDS IN TWO GROUPS: Halal in green, then Not halal in red (MAS,
+   25 Dec 2026), each fund not halal with its reason. On a phone the three round buttons pick
    which return shows; a computer has room for all three. The buttons are
    plain radio buttons and the picking is done here, so it works without
    JavaScript. */
@@ -9259,7 +9260,11 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--line);
 }
 
-.fund-line h3 { margin: 0 0 var(--space-1); font-size: var(--text-base); line-height: 1.25; }
+.fund-compare .fund-group { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-lg); color: var(--green-deep); }
+.fund-compare .fund-group-not { margin-top: var(--space-6); color: var(--danger-ink); }
+.fund-why { margin: var(--space-1) 0 0; font-size: var(--text-sm); line-height: 1.4; color: var(--danger-ink); }
+.part-word-not { color: var(--danger-ink); }
+.fund-line h4 { margin: 0 0 var(--space-1); font-size: var(--text-base); line-height: 1.25; }
 .fund-about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; font-size: var(--text-xs); line-height: 1.4; color: var(--ink-2); }
 .fund-about .chip { padding: 0.1em 0.55em; font-size: var(--text-xs); }
 .fund-line > .source-panel { grid-column: 1 / -1; margin: var(--space-1) 0 0; }
@@ -9314,7 +9319,7 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
   .fund-head { padding: var(--space-2) 0; font-size: var(--text-sm); font-weight: 700; color: var(--sky-deep); text-align: right; border-bottom: 1px solid var(--line); }
   .fund-head span:first-child { text-align: left; }
   .fund-line { padding: var(--space-4) 0; }
-  .fund-line h3 { font-size: var(--text-md); }
+  .fund-line h4 { font-size: var(--text-md); }
   .fund-about { font-size: var(--text-sm); }
 }
 

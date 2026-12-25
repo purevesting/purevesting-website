@@ -65,6 +65,8 @@ def read_sheet():
     for row in rows:
         if not (float(row["size_crore"]) > 0 and 0.05 <= float(row["yearly_fee"]) <= 2.5):
             raise LooksWrong(f"The size or the fee of {row['name']} in data/funds.csv can't be right.")
+        if row["checked"] not in ("Halal", "Not halal") or (row["checked"] == "Not halal") != bool(row["why"]):
+            raise LooksWrong(f"{row['name']} in data/funds.csv must be Halal, or Not halal with the reason in 'why'.")
     return sorted(rows, key=lambda row: -float(row["size_crore"]))
 
 
@@ -209,17 +211,28 @@ def return_cell(years, number, scale):
 
 
 def fund_card(row, returns, scale):
-    """One fund's card: name, size, kind, who checks it, three returns."""
-    chip = ('<span class="chip chip-fail">&#10007; ' if row["checked"].startswith("No ") else
-            '<span class="chip chip-pass">&#10003; ') + row["checked"] + "</span>"
+    """One fund's card: name, Halal or Not halal (with the reason), size,
+    kind, three returns."""
+    halal = row["checked"] == "Halal"
+    chip = ('<span class="chip chip-pass">&#10003; Halal</span>' if halal else
+            '<span class="chip chip-not-halal">&#10007; Not halal</span>')
+    why = "" if halal else f'            <p class="fund-why">{row["why"]}</p>\n'
     return (f'        <li class="fund-line source-panel-here" data-src="src-returns">\n'
             f'          <div>\n'
-            f'            <h3>{row["name"]}</h3>\n'
+            f'            <h4>{row["name"]}</h4>\n'
             f'            <div class="fund-about"><span data-src="src-size"><span class="num">₹{commas(float(row["size_crore"]))}</span>'
-            f'&nbsp;cr</span> <span>{row["kind"]}</span> <span class="fund-board" data-src="src-boards">{chip}</span></div>\n'
+            f'&nbsp;cr</span> <span>{row["kind"]}</span> <span class="fund-board" data-src="src-boards">{chip}</span></div>\n{why}'
             f'          </div>\n'
             + "".join(return_cell(years, returns[years], scale) for years in PERIODS) +
             '        </li>\n')
+
+
+def fund_group(rows, title, extra, returns, scale):
+    """A heading with the count, then the funds under it."""
+    return (f'        <h3 class="fund-group{extra}">{title}: {len(rows)} funds</h3>\n'
+            f'        <ul class="fund-list">\n'
+            + "".join(fund_card(row, returns[row["name"]], scale) for row in rows) +
+            '        </ul>\n')
 
 
 def fund_cards(sheet, returns, navs):
@@ -231,9 +244,8 @@ def fund_cards(sheet, returns, navs):
             f'             The bars: −{scale}% at the left end, 0 in the middle, +{scale}% at the right, for every fund.\n'
             f'             The prices used (Direct plan, Growth; AMFI\'s number of the fund in brackets), newest first:\n'
             f'{prices}        -->\n'
-            f'        <ul class="fund-list">\n'
-            + "".join(fund_card(row, returns[row["name"]], scale) for row in sheet) +
-            '        </ul>\n')
+            + fund_group([row for row in sheet if row["checked"] == "Halal"], "&#10003; Halal", "", returns, scale)
+            + fund_group([row for row in sheet if row["checked"] != "Halal"], "&#10007; Not halal", " fund-group-not", returns, scale))
 
 
 def index_row(name, number, scale, second):
@@ -312,7 +324,7 @@ def compare_page(text, sheet, returns, navs, end, facts, finance):
     text = put(text, r'What does each fund cost\?</span>\s*<span class="fold-answer">([\d.]+)% to ([\d.]+)% a year',
                [min(fees), max(fees)], "the lowest and highest fee")
     text = put(text, r'<ul class="cost-list">\n(.*?)          </ul>',
-               "".join(f'            <li>{row["name"]} <span class="num">{fee}%</span></li>\n' for row, fee in zip(sheet, fees)),
+               "".join(f'            <li>{row["name"]}{"" if row["checked"] == "Halal" else " (not halal)"} <span class="num">{fee}%</span></li>\n' for row, fee in zip(sheet, fees)),
                "the list of fees")
 
     # The two indices: (Nifty 500, the Shariah index).

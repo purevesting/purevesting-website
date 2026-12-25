@@ -379,7 +379,7 @@ purevesting.com/ask/.
 | `halal-stocks/` | How many Indian stocks are halal: the big number, the squares (by companies or by market value), and two streets that show how much of each index is banks, insurers and lenders. The rest is folded. New look since 23 Dec 2026. |
 | `methodology/` | How a stock is checked: the two questions as two drawings, then the two steps (eight small drawings of what is out, three tanks for the three limits), "Try it", and the long parts folded. New look since 23 Dec 2026. |
 | `purification-calculator/` | How much to give away from share income. Three small drawings say why; "Your shares" (2 boxes), then "The company's year" (4 boxes, with "Where do I find these?"); one bar for each of the three methods. New look since 23 Dec 2026. |
-| `compare/shariah-mutual-funds/` | The funds with a Shariah or ethical name: six drawn plants for the answer (four, one and one), then one list. Its numbers are written by `scripts/update_funds.py` (step 4.2; see "How the fund numbers are made"). On a phone three buttons pick the return over 1, 3 or 5 years; a computer shows all three. New look since 23 Dec 2026. |
+| `compare/shariah-mutual-funds/` | The funds with a Shariah or ethical name: six drawn plants for the answer (four halal, two not halal), then the funds in those two groups. Its numbers are written by `scripts/update_funds.py` (step 4.2; see "How the fund numbers are made"). On a phone three buttons pick the return over 1, 3 or 5 years; a computer shows all three. New look since 23 Dec 2026. |
 | `sip-calculator/`, `loan-calculator/` | The two calculators. The loan: five drawn buttons with typical rates; "What do you want to find?" (EMI, interest, amount or years; since 24 Dec 2026): the visitor fills in the three numbers they know and gets the fourth, big, on top of the answer; and the interest as red houses beside the blue one you borrow. Its sums are in `assets/calc/loan.js`. The SIP: the amount and the years, three returns to tap, and a row of plants, one per year. Tables and rates are folded. New look since 23 Dec 2026. |
 | `instruments/` | EPF & more: a drawn cupboard with one shelf per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. Since 23 Dec 2026 `tools/` opens with a street stall drawing and lists the tools in three groups (Loans and interest, Shares and SIPs, Zakat); the app tile and the chips are under them. |
@@ -468,7 +468,7 @@ purevesting.com/ask/.
 | `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
 | `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
-| `data/funds.csv` | **The six funds** (step 4.2), one line each: name, AMFI's number, Active or Index, who checks it, size, fee, their dates and the factsheet's link. See "How the fund numbers are made". |
+| `data/funds.csv` | **The six funds** (step 4.2), one line each: name, AMFI's number, Active or Index, Halal or Not halal (and why), size, fee, their dates and the factsheet's link. See "How the fund numbers are made". |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
@@ -832,12 +832,18 @@ houses count the same way, so the figures match theirs. A fund younger than a
 period shows "—".
 
 **The sheet, `data/funds.csv`.** The one place to change a fund's name, kind,
-size or fee. `checked` is what the card says: `Shariah board` gets a green
-tick, and words that start with `No` get a cross. There are two fees, because
+size or fee. `checked` is `Halal` (green tick) or `Not halal` (red cross), and
+`why` is the short reason under a fund that is not halal. There are two fees, because
 some factsheets print only the base fee and others the total with taxes and
 trading costs. `yearly_fee` is the base fee for all six, so they can be
 compared: the page shows this one. `factsheet_fee` is what the factsheet
 prints, and `factsheet_fee_counts` says which kind that is.
+
+**Which fund is halal (MAS, 25 Dec 2026).** Halal: the fund's own papers say it
+follows a Shariah screen, and its list of shares has no banks or lenders. One
+of the two missing, or a paper that says "not Shariah compliant": Not halal,
+with the reason. The page shows the two groups apart, Halal first. Read from
+the papers and lists of 30 November 2026; no script changes it.
 
 **The page.** `scripts/update_funds.py` writes everything between the lines
 `FUND CARDS START` and `FUND CARDS END`; never edit there. It also changes the
@@ -2528,7 +2534,8 @@ sections after it then sit closer together:
 - **Short bars** (`methodology/`): `<div class="bars bars-short">`: the name,
   the bar and the figure on one line.
 - **The list of funds** (`compare/shariah-mutual-funds/`): one `<li
-  class="fund-line">` per fund, with three `fund-return` parts (`years-1`,
+  class="fund-line">` per fund, under a `fund-group` heading (Halal, then Not
+  halal with `fund-group-not` and a `fund-why` line), with three `fund-return` parts (`years-1`,
   `years-3`, `years-5`). Three plain radio buttons pick one on a phone, so
   it works without JavaScript.
 
