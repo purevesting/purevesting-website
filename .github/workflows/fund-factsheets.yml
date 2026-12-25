@@ -1,22 +1,22 @@
 # ==========================================================================
-# THE SIX FUNDS, EVERY QUARTER (step 1.6, 24 Dec 2026)
-# Shows on: /compare/shariah-mutual-funds/ and /sip-calculator/.
+# THE FUND SIZES AND FEES, EVERY 3 MONTHS (step 4.2, 25 Dec 2026)
+# Shows on: /compare/shariah-mutual-funds/.
 #
-# Every Sunday and Wednesday it looks whether a quarter ended 30 or more
-# days ago and is not on the site yet. Then returns, sizes, fees and the
-# SIP calculator's two rates change together.
-# How: scripts/autopilot/fund_quarter.py.
+# Every Monday it looks whether a fund's size is more than 100 days old.
+# Then it reads that fund house's newest factsheet: the size and the fee go
+# into data/funds.csv, and from there onto the page.
+# How: scripts/autopilot/fund_factsheets.py.
 #
 # The steps, and what happens when something goes wrong, are the same for
 # every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
 # tab runs it once by hand.
 # ==========================================================================
 
-name: Fund returns
+name: Fund sizes and fees
 
 on:
   schedule:
-    - cron: "11 15 * * 0,3"     # 15:11 UTC = 20:41 in India, Sunday and Wednesday
+    - cron: "23 16 * * 1"       # 16:23 UTC = 21:53 in India, Monday
   workflow_dispatch:           # the "Run workflow" button
 
 # What the run may do: save files to the repo, and open an issue.
@@ -26,7 +26,7 @@ permissions:
 
 # Never two of this job at once.
 concurrency:
-  group: autopilot-funds
+  group: autopilot-factsheets
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
         id: job
         uses: ./.github/actions/autopilot-job
         with:
-          job: funds
+          job: factsheets
           token: ${{ secrets.GITHUB_TOKEN }}
       # The watchman looks for this step.
       - name: It worked

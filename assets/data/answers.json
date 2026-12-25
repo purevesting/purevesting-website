@@ -8,7 +8,7 @@
 {"url":"/asked/example-epf/","q":"EXAMPLE — delete: Is the interest on my EPF halal?","a":"Scholars differ","sign":"differ","room":"save","words":["asked"]},
 {"url":"/asked/example-gold-coins/","q":"EXAMPLE — delete: Do I pay zakat on gold coins I keep?","a":"Counted for zakat","sign":"note","room":"zakat","words":["asked"]},
 {"url":"/asked/","q":"What did people ask?","a":"Questions people sent me","sign":"none","room":"help","words":["asked","people asked","questions","faq","sawal"]},
-{"url":"/compare/shariah-mutual-funds/","q":"Which halal mutual funds are there?","a":"Six Shariah funds in India","sign":"none","room":"invest","words":["mutual fund","mutual funds","mf","halal fund","shariah fund","etf","index fund","fund comparison"]},
+{"url":"/compare/shariah-mutual-funds/","q":"Which halal mutual funds are there?","a":"Four follow a Shariah screen","sign":"none","room":"invest","words":["mutual fund","mutual funds","mf","halal fund","shariah fund","etf","index fund","fund comparison"]},
 {"url":"/corrections/","q":"Where are mistakes fixed?","a":"Every fix, in public","sign":"none","room":"help","words":["correction","corrections","mistake","galti","error","wrong","fix"]},
 {"url":"/debt-planner/","q":"When will I be debt-free?","a":"Your debt-free month","sign":"none","room":"riba","words":["debt","debt free","debt-free","debt planner","loan payoff","pay off loans","pay off debt","close loans","many loans","multiple loans","credit card debt","qarz"]},
 {"url":"/disclaimer/","q":"Is this financial advice?","a":"Education, not advice","sign":"none","room":"help","words":["disclaimer","advice","investment advice","legal","terms"]},

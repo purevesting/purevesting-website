@@ -682,6 +682,16 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       yet" and "Check a place yourself" (CLAUDE.md, rule 10). **Same day,
       MAS:** the buildings took too much of a phone's screen. They now stand
       small in one row there.
+- [x] **4.2 The fund numbers come from a script** — built 25 Dec 2026, on
+      branch claude/wonderful-maxwell-ofqwum; not live until MAS says "go
+      live". `data/funds.csv`, `scripts/update_funds.py` and
+      `scripts/dates.py` (the 30-day rule, with tests) write the fund cards.
+      Every return now ends on 31 October 2026, and so do the two NSE indices
+      and the SIP calculator's two rates. The first line follows the funds'
+      own papers: four follow a Shariah screen, two more only carry the label
+      (logged in /corrections/). Two jobs in the autopilot: returns every
+      month, sizes and fees every 3 months. README.md, "How the fund numbers
+      are made". What is left for MAS: section 0, item 62.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -703,7 +713,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 24 December 2026, step 3.5 again: 21 more places
+Last updated: 25 December 2026, step 4.2 of the plan above: the fund
+numbers come from a script (section 0, item 62). Before that, 24 December
+2026, step 3.5 again: 21 more places
 (live; section 0, item 61). Before that, the same day, step 3.5 of the plan above:
 the researched places on the map (live). Before that, the same
 day: the halal map is shown (section 0a). Before that, the same day, step 3.6 of the plan above: a new look for the map.
@@ -2401,6 +2413,18 @@ decision only he can make.
 
 ---
 
+- [ ] **62. Step 4.2: the fund numbers (added 25 Dec 2026).**
+      1. Say **"go live"**.
+      2. **Quantum's Shariah board.** The page says a Shariah board checks
+         Quantum Ethical Fund. Its own paper (30 November 2026) names none: it
+         "shall seek to gain guidance from an ethical advisor". The page rests
+         on a published list of 8 April 2025. Keep it, or change it?
+      3. **The words "six Shariah funds"** are still in other places: the
+         page's title and Google text, its link picture, the home page's Google
+         text, the app's shortcut, and the links on 404, /halal-stocks/,
+         /methodology/, /sip-calculator/, EPF, PPF, NPS and digital gold. Change them to match
+         the new first line?
+
 - [ ] **61. Step 3.5: the Kerala places (added 24 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 24 Dec 2026.
       2. The small line on a place says "Found online 24 Dec 2026" (your
@@ -2475,7 +2499,8 @@ The last column is written by the watchman, every day.
 | The Ramadan banner, on and off | every day | GitHub, `season-switch.yml` | 24 December 2026 |
 | New YouTube videos | every day | GitHub, `new-videos.yml` | 25 December 2026 |
 | NSE's Shariah list and every figure from it | looks every day; NSE changes it once a month | GitHub, `nse-month.yml` | 25 December 2026 |
-| Fund returns, sizes and fees, and the SIP calculator's two rates | looks twice a week; changes every 3 months, 30 days after the quarter | GitHub, `fund-quarter.yml` | 24 December 2026 |
+| Fund returns, and the SIP calculator's two rates | looks twice a week; changes once a month, when a month-end is 30 days old | GitHub, `fund-returns.yml` | not yet |
+| Fund sizes and fees, from each fund house's factsheet | looks every week; reads each fund's factsheet every 3 months | GitHub, `fund-factsheets.yml` | not yet |
 | The Stop the genocide list | every week | GitHub, `boycott-list.yml` | 24 December 2026 |
 | Facts that change: PPF, EPF, post office and RBI rates, RBI's and NSE's rules, new halal products | every day | GitHub, `watch-facts.yml` | 25 December 2026 |
 | Broken links, and quotes that changed on their page | every week | GitHub, `check-links.yml` | 24 December 2026 |
@@ -3203,8 +3228,10 @@ date. These are the places that don't yet.
       "Shariah board ✓ Yes" (MAS, 17 Nov). When UTI replies, send their
       answer to the website chat.
 
-- [ ] **Compare page — ShariahCap Advisors for Taurus and Quantum (6 Oct).**
-      Restored as MAS set it on 17 Sep (the 2 Oct "None named" change was
+- [ ] **Compare page — ShariahCap Advisors for Quantum (6 Oct).**
+      **Taurus is settled (25 Dec 2026):** its own certificate of 7 July 2026
+      names the board, and the page's Sources link to it. Quantum is still
+      open (section 0, item 62). The old note: restored as MAS set it on 17 Sep (the 2 Oct "None named" change was
       undone; logged on /corrections/). It now rests on ShariahCap's own site
       (a Taurus CEO quote about the fund's launch) and Shariah Securities'
       list (8 Apr 2025). A stronger source would be a Taurus or Quantum
@@ -3260,7 +3287,9 @@ date. These are the places that don't yet.
       the fund house's own reason — no Shariah board and no purification at
       the fund level; the index itself is screened by TASIS for NSE. Still
       open: whether it ever had a board, and whether it changed over time.
-- [ ] **Compare page — The Wealth Company Ethical Fund's board.** Launch
+- [x] ~~**Compare page — The Wealth Company Ethical Fund's board.**~~ DONE
+      25 Dec 2026 (step 4.2): its scheme paper of 30 November 2026 names no
+      board; it "may appoint" an adviser. The old note: launch
       year confirmed 1 Oct: launched 14 October 2025, first NAV 17 October
       2025. Its own fund page says it follows "select Shariah principles",
       uses the Nifty 500 Shariah TRI as its benchmark, and names no board, so

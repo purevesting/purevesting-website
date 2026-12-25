@@ -1,5 +1,6 @@
 """
-READING NSE'S FILES (step 1.6) — used by nse_month.py and fund_quarter.py.
+READING NSE'S FILES (step 1.6) — used by nse_month.py and
+scripts/update_funds.py.
 Shows on: nothing you can see.
 
   read_sectors()    an index's sector file: every sector and company with

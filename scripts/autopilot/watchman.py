@@ -8,7 +8,7 @@ Every day it asks GitHub when each job of jobs.py last worked.
   - Too long ago (7 days for most), or its timer is switched off: MAS gets
     a message.
   - The numbers themselves are too old (the gold rate 7 days, NSE's list
-    45 days, the funds a quarter late), although the job says it works:
+    45 days, the fund returns 80), although the job says it works:
     MAS gets a message too.
   - Cloudflare's helper (notifications, questions) does not answer: the same.
   - It writes "last time it worked" into TODO.md's table. That daily save
@@ -38,7 +38,7 @@ START = datetime.date(2026, 12, 24)
 HELPER = "https://purevesting.com/api/push/key"
 
 # How old the newest numbers may be, in days.
-GOLD_DAYS, NSE_DAYS, FUND_DAYS = 7, 45, 140
+GOLD_DAYS, NSE_DAYS, FUND_DAYS = 7, 45, 80
 
 # The jobs Cloudflare's helper does. It has no list of runs GitHub can read.
 CLOUDFLARE_JOBS = [
@@ -97,7 +97,7 @@ def look_at_the_numbers():
     now = today()
     gold = datetime.date.fromisoformat(json.loads(read("assets/data/prices.json"))["as_of"])
     nse = datetime.date.fromisoformat(saved_months()[-1])
-    funds = read_state("funds").get("quarter_end")
+    funds = read_state("funds").get("returns_to")
     if (now - gold).days > GOLD_DAYS:
         tell(JOBS["gold"], f"The gold and silver rate on the site is from {date_words(gold)}, {(now - gold).days} days ago.")
     if (now - nse).days > NSE_DAYS:
@@ -105,7 +105,7 @@ def look_at_the_numbers():
                           f"new month, or the job can't see it.")
     if funds and (now - datetime.date.fromisoformat(funds)).days > FUND_DAYS:
         tell(JOBS["funds"], f"The fund returns on the site are from {date_words(datetime.date.fromisoformat(funds))}, and the "
-                            f"next quarter should be there by now.")
+                            f"next month should be there by now.")
 
 
 def look_at_the_helper():

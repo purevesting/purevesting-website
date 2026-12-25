@@ -1,0 +1,48 @@
+# ==========================================================================
+# THE FUND RETURNS, EVERY MONTH (step 4.2, 25 Dec 2026)
+# Shows on: /compare/shariah-mutual-funds/ and /sip-calculator/.
+#
+# Every Sunday and Wednesday it looks whether a newer month-end is 30 days
+# old. Then every fund's return, the two indices and the SIP calculator's
+# two rates move to that date together.
+# How: scripts/update_funds.py. The 30-day rule: scripts/dates.py.
+#
+# The steps, and what happens when something goes wrong, are the same for
+# every job: scripts/autopilot/run.py. "Run workflow" on GitHub's Actions
+# tab runs it once by hand.
+# ==========================================================================
+
+name: Fund returns
+
+on:
+  schedule:
+    - cron: "11 15 * * 0,3"     # 15:11 UTC = 20:41 in India, Sunday and Wednesday
+  workflow_dispatch:           # the "Run workflow" button
+
+# What the run may do: save files to the repo, and open an issue.
+permissions:
+  contents: write
+  issues: write
+
+# Never two of this job at once.
+concurrency:
+  group: autopilot-funds
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v5
+      - name: Run the job
+        id: job
+        uses: ./.github/actions/autopilot-job
+        with:
+          job: funds
+          token: ${{ secrets.GITHUB_TOKEN }}
+      # The watchman looks for this step.
+      - name: It worked
+        if: steps.job.outputs.worked == 'true'
+        run: echo "The job worked."

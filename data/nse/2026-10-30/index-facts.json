@@ -1,0 +1,13 @@
+{
+ "as_of": "2026-10-30",
+ "source": "NSE Indices, the Index Dashboard of October 2026 (total return)",
+ "link": "https://www.niftyindices.com/Index_Dashboard/Index_Dashboard_OCT2026.pdf",
+ "shariah": {
+  "one_year": "-6.37",
+  "five_years": "6.11"
+ },
+ "n500": {
+  "one_year": "-6.83",
+  "five_years": "8.81"
+ }
+}

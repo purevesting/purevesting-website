@@ -41,7 +41,7 @@
       "url": "https://purevesting.com/sip-calculator/",
       "image": "https://purevesting.com/assets/og/sip-calculator.jpg",
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-06",
+      "dateModified": "2026-12-25",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://purevesting.com/#website"
@@ -231,7 +231,7 @@
            screen of a phone (MAS, 6 Nov 2026, part 3). The boxes and the
            buttons need JavaScript, so they stay hidden without it; the
            answer, its chart and the year-by-year table are already written
-           out for the starting numbers (₹5,000 a month, 5.52%, 10 years),
+           out for the starting numbers (₹5,000 a month, 6.11%, 10 years),
            so the page reads correctly either way. The script at the bottom
            of this page does the sums. -->
       <div class="calculator-layout">
@@ -259,7 +259,7 @@
                  are the ones in the compare page's index chart
                  (/compare/shariah-mutual-funds/#index-returns), with the
                  same source and date. The autopilot changes them together
-                 (scripts/autopilot/fund_quarter.py): both buttons, the starting value of the "Return a year" box and
+                 (scripts/update_funds.py): both buttons, the starting value of the "Return a year" box and
                  its slider, the answer, its chart and the table written out
                  below, and the index line in Sources at the bottom of the
                  page.
@@ -268,14 +268,14 @@
             <div class="rate-picks">
               <p class="rate-picks-title" id="rate-picks-label">Return a year <span>(last 5 years)</span></p>
               <div class="grid-switch" role="group" aria-labelledby="rate-picks-label">
-                <button type="button" class="switch-button" data-rate="5.52" aria-pressed="true"><span class="num">5.52%</span> Nifty500 Shariah</button>
-                <button type="button" class="switch-button" data-rate="9.04" aria-pressed="false"><span class="num">9.04%</span> Nifty 500</button>
+                <button type="button" class="switch-button" data-rate="6.11" aria-pressed="true"><span class="num">6.11%</span> Nifty500 Shariah</button>
+                <button type="button" class="switch-button" data-rate="8.81" aria-pressed="false"><span class="num">8.81%</span> Nifty 500</button>
                 <button type="button" class="switch-button" data-rate="own" aria-pressed="false" aria-expanded="false" aria-controls="own-return"><span class="num">?</span> Your own guess</button>
               </div>
               <div class="own-return" id="own-return" hidden>
                 <label for="return-box">Return a year (%)</label>
-                <input id="return-box" type="number" value="5.52" min="0" max="50" step="0.01" inputmode="decimal" aria-describedby="rate-tag">
-                <input id="return-slider" type="range" value="5.5" min="1" max="30" step="0.5" aria-label="Return a year (%)">
+                <input id="return-box" type="number" value="6.11" min="0" max="50" step="0.01" inputmode="decimal" aria-describedby="rate-tag">
+                <input id="return-slider" type="range" value="6" min="1" max="30" step="0.5" aria-label="Return a year (%)">
               </div>
               <p class="calculator-tag" id="rate-tag">A past return</p>
             </div>
@@ -291,8 +291,8 @@
         <div class="calculator-answer" aria-live="polite">
           <div class="calculator-stat calculator-main">
             <span class="calculator-label" id="total-label">Estimated value after 10 years</span>
-            <span class="calculator-value num" id="answer-total" data-src="none">₹8,02,071</span>
-            <span class="calculator-words" id="answer-words">about ₹8.0 lakh</span>
+            <span class="calculator-value num" id="answer-total" data-src="none">₹8,28,504</span>
+            <span class="calculator-words" id="answer-words">about ₹8.3 lakh</span>
           </div>
           <div class="garden" id="garden" data-mode="sip">
           <svg class="art garden-can" viewBox="0 0 84 64" aria-hidden="true">
@@ -300,16 +300,16 @@
             <path class="fill-green" d="M18 24h36l4 38H14z"/><path class="line-can" d="M55 48L72 22"/><path class="fill-green" d="M64 14l16 11-5 6-16-11z"/>
           </svg>
           <div class="growth-chart" id="sip-chart" aria-hidden="true">
-            <span class="growth-year"><span class="growth-gain" style="--h: 0.2"></span><span class="growth-put" style="--h: 7.5"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 0.9"></span><span class="growth-put" style="--h: 15"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 2"></span><span class="growth-put" style="--h: 22.4"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 3.6"></span><span class="growth-put" style="--h: 29.9"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 5.8"></span><span class="growth-put" style="--h: 37.4"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 8.4"></span><span class="growth-put" style="--h: 44.9"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 11.7"></span><span class="growth-put" style="--h: 52.4"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 15.5"></span><span class="growth-put" style="--h: 59.8"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 20"></span><span class="growth-put" style="--h: 67.3"></span></span>
-            <span class="growth-year"><span class="growth-gain" style="--h: 25.2"></span><span class="growth-put" style="--h: 74.8"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 0.2"></span><span class="growth-put" style="--h: 7.2"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 1"></span><span class="growth-put" style="--h: 14.5"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 2.2"></span><span class="growth-put" style="--h: 21.7"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 3.9"></span><span class="growth-put" style="--h: 29"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 6.2"></span><span class="growth-put" style="--h: 36.2"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 9.1"></span><span class="growth-put" style="--h: 43.5"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 12.7"></span><span class="growth-put" style="--h: 50.7"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 16.9"></span><span class="growth-put" style="--h: 57.9"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 21.9"></span><span class="growth-put" style="--h: 65.2"></span></span>
+            <span class="growth-year"><span class="growth-gain" style="--h: 27.6"></span><span class="growth-put" style="--h: 72.4"></span></span>
           </div>
           </div>
           <p class="growth-axis" aria-hidden="true"><span>Year 1</span><span id="sip-chart-last-year">Year 10</span></p>
@@ -317,7 +317,7 @@
             <p><span class="calculator-label"><span class="key key-in"></span><span id="put-in-label">You put in</span></span>
                <span class="calculator-value num" id="answer-put-in" data-src="none">₹6,00,000</span></p>
             <p><span class="calculator-label"><span class="key key-gain"></span>Estimated growth</span>
-               <span class="calculator-value num" id="answer-growth" data-src="none">₹2,02,071</span></p>
+               <span class="calculator-value num" id="answer-growth" data-src="none">₹2,28,504</span></p>
           </div>
         </div>
 
@@ -344,16 +344,16 @@
                 </tr>
               </thead>
               <tbody id="year-rows">
-                <tr><td>Year 1</td><td class="num">₹60,000</td><td class="num">₹61,825</td></tr>
-                <tr><td>Year 2</td><td class="num">₹1,20,000</td><td class="num">₹1,27,150</td></tr>
-                <tr><td>Year 3</td><td class="num">₹1,80,000</td><td class="num">₹1,96,173</td></tr>
-                <tr><td>Year 4</td><td class="num">₹2,40,000</td><td class="num">₹2,69,105</td></tr>
-                <tr><td>Year 5</td><td class="num">₹3,00,000</td><td class="num">₹3,46,166</td></tr>
-                <tr><td>Year 6</td><td class="num">₹3,60,000</td><td class="num">₹4,27,590</td></tr>
-                <tr><td>Year 7</td><td class="num">₹4,20,000</td><td class="num">₹5,13,623</td></tr>
-                <tr><td>Year 8</td><td class="num">₹4,80,000</td><td class="num">₹6,04,529</td></tr>
-                <tr><td>Year 9</td><td class="num">₹5,40,000</td><td class="num">₹7,00,580</td></tr>
-                <tr><td>Year 10</td><td class="num">₹6,00,000</td><td class="num">₹8,02,071</td></tr>
+                <tr><td>Year 1</td><td class="num">₹60,000</td><td class="num">₹62,023</td></tr>
+                <tr><td>Year 2</td><td class="num">₹1,20,000</td><td class="num">₹1,27,944</td></tr>
+                <tr><td>Year 3</td><td class="num">₹1,80,000</td><td class="num">₹1,98,008</td></tr>
+                <tr><td>Year 4</td><td class="num">₹2,40,000</td><td class="num">₹2,72,474</td></tr>
+                <tr><td>Year 5</td><td class="num">₹3,00,000</td><td class="num">₹3,51,619</td></tr>
+                <tr><td>Year 6</td><td class="num">₹3,60,000</td><td class="num">₹4,35,739</td></tr>
+                <tr><td>Year 7</td><td class="num">₹4,20,000</td><td class="num">₹5,25,144</td></tr>
+                <tr><td>Year 8</td><td class="num">₹4,80,000</td><td class="num">₹6,20,167</td></tr>
+                <tr><td>Year 9</td><td class="num">₹5,40,000</td><td class="num">₹7,21,162</td></tr>
+                <tr><td>Year 10</td><td class="num">₹6,00,000</td><td class="num">₹8,28,504</td></tr>
               </tbody>
             </table>
           </div>
@@ -405,7 +405,7 @@
 
   <!-- SOURCES — one closed list (README.md, rule 5). The index line
        and the two buttons are changed by the autopilot
-       (scripts/autopilot/fund_quarter.py). -->
+       (scripts/update_funds.py). -->
   <section class="section">
     <div class="wrap">
       <details class="source sources" id="sources">
@@ -415,10 +415,8 @@
             <li id="src-sip-rates">The two index returns on the buttons: each
               index's total return a year over the last five years,
               dividends counted —
-              <a href="https://www.niftyindices.com/Factsheet/Factsheet_Nifty500_Shariah.pdf">Nifty500 Shariah factsheet</a>
-              and
-              <a href="https://www.niftyindices.com/Factsheet/ind_nifty_500.pdf">Nifty 500 factsheet</a>,
-              NSE Indices — as of <time datetime="2026-09-30">30 September 2026</time>,
+              <a href="https://www.niftyindices.com/Index_Dashboard/Index_Dashboard_OCT2026.pdf">NSE's Index Dashboard</a>,
+              NSE Indices — as of <time datetime="2026-10-31">31 October 2026</time>,
               as on the <a href="/compare/shariah-mutual-funds/#index-returns">fund comparison</a>.</li>
           </ul>
         </div>

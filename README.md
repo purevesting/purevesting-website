@@ -379,7 +379,7 @@ purevesting.com/ask/.
 | `halal-stocks/` | How many Indian stocks are halal: the big number, the squares (by companies or by market value), and two streets that show how much of each index is banks, insurers and lenders. The rest is folded. New look since 23 Dec 2026. |
 | `methodology/` | How a stock is checked: the two questions as two drawings, then the two steps (eight small drawings of what is out, three tanks for the three limits), "Try it", and the long parts folded. New look since 23 Dec 2026. |
 | `purification-calculator/` | How much to give away from share income. Three small drawings say why; "Your shares" (2 boxes), then "The company's year" (4 boxes, with "Where do I find these?"); one bar for each of the three methods. New look since 23 Dec 2026. |
-| `compare/shariah-mutual-funds/` | The six Shariah mutual funds: six drawn plants for the answer (four, one and one), then one list. On a phone three buttons pick the return over 1, 3 or 5 years; a computer shows all three. New look since 23 Dec 2026. |
+| `compare/shariah-mutual-funds/` | The funds with a Shariah or ethical name: six drawn plants for the answer (four, one and one), then one list. Its numbers are written by `scripts/update_funds.py` (step 4.2; see "How the fund numbers are made"). On a phone three buttons pick the return over 1, 3 or 5 years; a computer shows all three. New look since 23 Dec 2026. |
 | `sip-calculator/`, `loan-calculator/` | The two calculators. The loan: five drawn buttons with typical rates; "What do you want to find?" (EMI, interest, amount or years; since 24 Dec 2026): the visitor fills in the three numbers they know and gets the fourth, big, on top of the answer; and the interest as red houses beside the blue one you borrow. Its sums are in `assets/calc/loan.js`. The SIP: the amount and the years, three returns to tap, and a row of plants, one per year. Tables and rates are folded. New look since 23 Dec 2026. |
 | `instruments/` | EPF & more: a drawn cupboard with one shelf per instrument. Inside it, one folder per instrument: `epf/`, `ppf/`, `nps/`, `sukanya-samriddhi/`, `digital-gold/`. |
 | `tools/`, `learn/`, `videos/` | The hub pages. `tools/` and `learn/` carry the season banner in Ramadan, and (since step 2.2) four small chips, one for each room. Since 23 Dec 2026 `tools/` opens with a street stall drawing and lists the tools in three groups (Loans and interest, Shares and SIPs, Zakat); the app tile and the chips are under them. |
@@ -455,17 +455,20 @@ purevesting.com/ask/.
 | `scripts/make-push-keys.js` | Makes the pair of keys that prove a notification comes from purevesting.com. You run it **once**: `node scripts/make-push-keys.js`, and paste the two lines it prints into Cloudflare as secrets (TODO.md, item 48). Since 9 Dec 2026. |
 | `scripts/check_site.py` | The checker: run it before anything goes live (see "Before anything goes live: run the checker", below). Its lists of banned names and advice words are at the top of the file. Since step 2.1 it also asks the page maker whether running it would change a file. Since 9 Dec 2026 it also reads `worker/notifications.txt` (see "Install popup and notifications"). |
 | `scripts/update_screener.py` | The monthly screener update ("run the screener update"). It reads three NSE files: the Nifty 500 list, the Shariah index file and NSE's list of every company (EQUITY_L.csv, since 19 Nov 2026). Every run keeps all three in git, in `data/nse/<date of the data>/`. On a day NSE's site blocks it, upload the three files on github.com into `data/nse/<month-end date>/` and add `--from-folder data/nse/<month-end date>/`. It runs the page maker at its end (since step 2.1). |
+| `scripts/update_funds.py` | **The fund numbers** (step 4.2): reads `data/funds.csv`, gets each fund's prices, works out the returns, rewrites the fund cards and the SIP calculator's two rates, then runs the page maker. See "How the fund numbers are made". |
+| `scripts/dates.py` | The 30-day rule in one function (step 4.2): the latest month-end that is at least 30 days old. Its tests: `tests/test_dates.py`. |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
 | `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
 | `.github/workflows/check-places.yml` | Tells GitHub to look up every place on the halal map again every 3 months, hide one that has left its official list, and tell MAS with an issue. Since step 3.2. |
-| `.github/workflows/` (the other timers) | One small file for each job of the autopilot: `new-videos.yml`, `nse-month.yml`, `fund-quarter.yml`, `boycott-list.yml`, `watch-facts.yml`, `check-links.yml`, `next-notifications.yml` and `watchman.yml`. The steps they all share are in `.github/actions/autopilot-job/`. See "The autopilot". Since step 1.6. |
+| `.github/workflows/` (the other timers) | One small file for each job of the autopilot: `new-videos.yml`, `nse-month.yml`, `fund-returns.yml`, `fund-factsheets.yml`, `boycott-list.yml`, `watch-facts.yml`, `check-links.yml`, `next-notifications.yml` and `watchman.yml`. The steps they all share are in `.github/actions/autopilot-job/`. See "The autopilot". Since step 1.6. |
 | `scripts/autopilot/` | **The autopilot** (step 1.6): `jobs.py` (the list of every repeating job), `run.py` (runs one job safely, and tells MAS when it is stuck), `common.py` (the small tools they share) and one file for each job. See "The autopilot". |
 | `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
 | `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
 | `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
+| `data/funds.csv` | **The six funds** (step 4.2), one line each: name, AMFI's number, Active or Index, who checks it, size, fee, their dates and the factsheet's link. See "How the fund numbers are made". |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
 | `data/shariah-history.csv` | The history of NSE's Shariah list: one row per Nifty 500 company per month (month, date of NSE's data, symbol, company, and 1 or 0 for in or out of the Shariah index), from October 2026. The screener update adds each new month by itself. |
@@ -711,7 +714,8 @@ message is never opened twice.
 
 **Who notices when a job stops?** The watchman (`watchman.py`) looks every day
 at when each job last really worked, and at how old the numbers on the site
-are: more than 7 days for the gold rate, 45 for NSE's list. GitHub also
+are: more than 7 days for the gold rate, 45 for NSE's list, 80 for the fund
+returns. GitHub also
 switches timers off when nothing is saved for 60 days; the watchman's own
 daily save prevents that. And if GitHub stops altogether, Cloudflare's helper
 sees that the gold rate is old and emails MAS (`worker/watch.js`). The two
@@ -725,7 +729,8 @@ emails need the Resend key (TODO.md, item 46).
 | --- | --- |
 | Gold and silver | It moved more than 15% since the last one, until a second closing rate in a row agrees |
 | NSE's list | The number that pass moved by more than 12% in a month, more than 60 companies changed, or it does not match NSE's own factsheet |
-| Fund returns, sizes, fees | A fund is missing, a return moved by more than 30 points, a size by more than half, or a fee by more than 0.4 points |
+| Fund returns | A price is missing, a return is gone, or it moved by more than 30 points in a month |
+| Fund sizes and fees | A size moved by more than half, a fee by more than 0.4 points, or the factsheet can't be read. Only that fund waits; the others go on |
 | Videos | The title breaks a house rule (CLAUDE.md, "Never"): the video waits, and MAS is told |
 
 **Run one now:** github.com → **purevesting-website** → **Actions** → the job's
@@ -803,6 +808,53 @@ To put a nisab figure on another page: copy it from
 `<!-- NISAB START -->` and `<!-- NISAB END -->` around it. A rupee
 figure between the markers without `data-nisab`, or a `data-nisab`
 figure outside them, makes the script stop and say where.
+
+### How the fund numbers are made
+
+Since step 4.2 (25 Dec 2026). They are on /compare/shariah-mutual-funds/ and,
+for the two index returns, on /sip-calculator/. Nobody types them.
+
+| Number | Where it comes from | How often |
+| --- | --- | --- |
+| Returns over 1, 3 and 5 years | Each fund's price (NAV) from AMFI, through mfapi.in | Once a month |
+| The two NSE indices | NSE's factsheets, kept in `data/nse/<date>/index-facts.json` | Once a month |
+| Size | The fund house's own factsheet | Every 3 months |
+| Yearly fee | AMFI's list, the base fee | Every 3 months |
+
+**The end date.** `scripts/dates.py` gives the latest month-end that is at
+least 30 days old. Every fund and both indices end on that same day. The date
+is printed above the list. No script can show a newer one.
+
+**The method.** The price on the end date, divided by the price on the start
+date, as a yearly rate: (end ÷ start) ^ (365 ÷ days between) − 1, Direct plan,
+Growth. A Saturday or a holiday uses the last working day before it. The fund
+houses count the same way, so the figures match theirs. A fund younger than a
+period shows "—".
+
+**The sheet, `data/funds.csv`.** The one place to change a fund's name, kind,
+size or fee. `checked` is what the card says: `Shariah board` gets a green
+tick, and words that start with `No` get a cross. There are two fees, because
+some factsheets print only the base fee and others the total with taxes and
+trading costs. `yearly_fee` is the base fee for all six, so they can be
+compared: the page shows this one. `factsheet_fee` is what the factsheet
+prints, and `factsheet_fee_counts` says which kind that is.
+
+**The page.** `scripts/update_funds.py` writes everything between the lines
+`FUND CARDS START` and `FUND CARDS END`; never edit there. It also changes the
+fees, the index chart with its sentence, and the dates in Sources. All bars
+have one colour: a return is never green or red.
+
+**By hand:** `python3 scripts/update_funds.py`. It prints a table, so you can
+compare one fund with its fund house's page, and it ends with the page maker
+and the checker.
+
+**The two jobs** (see "The autopilot"): `funds` runs that script, and
+`factsheets` runs `scripts/autopilot/fund_factsheets.py`, which opens each
+fund house's newest factsheet. If one can't be read, that fund keeps its last
+good size and fee with their old date, and MAS gets a message.
+
+**A new fund?** Add a line to `data/funds.csv` and its factsheet to `HOUSES` in
+`fund_factsheets.py`. Then change the answer at the top of the page by hand.
 
 ### How the zakat calculator works
 

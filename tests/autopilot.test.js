@@ -10,7 +10,8 @@
      4. New videos: the right room, and a title that breaks a rule waits.
      5. The watch on facts: a changed rate tells MAS and changes no page.
      6. The next notifications: enough planned = nothing to do.
-     7. The SIP calculator's written-out answer comes out the same again.
+     7. The SIP calculator's written-out answer comes out the same again, and
+        the fund returns, their date, the factsheets and one bad fund.
      8. The watchman only counts runs that really worked.
      9. The words around each number the jobs change are still on the pages.
    Not published (tests/ is in .assetsignore).
@@ -25,12 +26,13 @@ const { execFileSync, spawnSync } = require('node:child_process');
 
 const SITE = path.join(__dirname, '..');
 const JOBS_FOLDER = path.join(SITE, 'scripts', 'autopilot');
+const SCRIPTS_FOLDER = path.join(SITE, 'scripts');
 const PYTHON = process.platform === 'win32' ? 'py' : 'python3';
 
 // Runs a few lines of Python that can use the autopilot's files, and gives
 // back what they print, read as JSON.
 function python(lines, extra, words) {
-  const code = 'import sys, json\nsys.path.insert(0, ' + JSON.stringify(JOBS_FOLDER) + ')\n' + lines;
+  const code = 'import sys, json\nsys.path[:0] = [' + JSON.stringify(JOBS_FOLDER) + ', ' + JSON.stringify(SCRIPTS_FOLDER) + ']\n' + lines;
   const out = execFileSync(PYTHON, ['-B', '-c', code, ...(words || [])], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ...extra } });
   return JSON.parse(out.trim().split('\n').pop());
 }
@@ -261,14 +263,89 @@ print(json.dumps(wrote))`, { AUTOPILOT_TODAY: '2030-01-01' });
 
 test('funds: the SIP page is rewritten by the same maths it shows today', () => {
   const got = python(`
-import re, fund_quarter as f
+import re, datetime, update_funds as f
 from common import read
 page = read(f.SIP)
 rates = [float(re.search(r'data-rate="([\\d.]+)"[^>]*><span class="num">[\\d.]+%</span> ' + name, page).group(1)) for name in ("Nifty500 Shariah", "Nifty 500<")]
 as_of = re.search(r'<li id="src-sip-rates">.*?as of <time datetime="([\\d-]+)">', page, re.S).group(1)
-again = f.sip_page(page, {"shariah": {"five_years": rates[0]}, "n500": {"five_years": rates[1]}, "as_of": as_of})
-print(json.dumps(again == page))`);
+end = datetime.date.fromisoformat(as_of)
+facts = {**f.index_facts(end), "shariah": {"five_years": rates[0]}, "n500": {"five_years": rates[1]}}
+print(json.dumps(f.sip_page(page, facts, end) == page))`);
   assert.equal(got, true);
+});
+
+// ---------- The fund numbers (scripts/update_funds.py, fund_factsheets.py) ----------
+
+test('funds: the growth a year is the one the fund houses print', () => {
+  const got = python(`
+import datetime, update_funds as f
+day = datetime.date
+print(json.dumps([f.yearly_growth(day(2025, 10, 31), "9.98", day(2026, 10, 30), "9.0819"),
+                  f.yearly_growth(day(2025, 10, 31), "10.02", day(2026, 10, 30), "9.63"),
+                  f.yearly_growth(day(2021, 10, 31), "100", day(2026, 10, 30), "161.051"),
+                  f.fund_returns("New fund", {day(2026, 2, 26): "10", day(2026, 10, 30): "11"}, day(2026, 10, 31))[0]]))`);
+  assert.equal(got[0], -9.02);                            // The Wealth Company's factsheet, 31 October 2026
+  assert.equal(got[1], -3.9);                             // Quantum's factsheet, 30 October 2026
+  assert.equal(got[2], 10);                               // 10% a year for five years
+  assert.deepEqual(got[3], { 1: null, 3: null, 5: null }); // younger than one year: "—"
+});
+
+test('funds: a jump is held back, and the sentence about the index follows the numbers', () => {
+  const got = python(`
+import update_funds as f
+from common import LooksWrong
+def held(now, was):
+    try: f.check_against_last({"A": {1: now}}, {"A": {"1": was}})
+    except LooksWrong: return True
+    return False
+print(json.dumps([held(5.0, -4.0), held(40.0, 2.0), held(None, 2.0), held(3.0, None),
+                  f.index_sentence((2.0, 1.0), (9.0, 6.0)), f.index_sentence((-6.83, -6.37), (8.81, 6.11))]))`);
+  assert.deepEqual(got.slice(0, 4), [false, true, true, false]);
+  assert.match(got[4], /both 1 year and 5 years[\s\S]*behind/);
+  assert.match(got[5], /Over 1 year,[\s\S]*ahead[\s\S]*Over 5 years, it is [\s\S]*behind/);
+});
+
+test('funds: every card on the page has the same end date, and no return is green or red', () => {
+  const page = fs.readFileSync(path.join(SITE, 'compare', 'shariah-mutual-funds', 'index.html'), 'utf8');
+  const cards = page.split('<!-- FUND CARDS START -->')[1].split('<!-- FUND CARDS END -->')[0];
+  assert.equal(cards.match(/<li class="fund-line/g).length, 6);
+  assert.equal(page.match(/Returns to [\w ]+;/g).length, 1);
+  assert.doesNotMatch(cards, /class="bar[^"]*(green|red|pass|fail)/);
+  const end = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'autopilot', 'funds.json'), 'utf8')).returns_to;
+  const day = page.match(/<li id="src-returns">[\s\S]*?datetime="([\d-]+)"/)[1];
+  assert.equal(day, end);
+  assert.ok((Date.now() - Date.parse(end)) / 864e5 >= 30, 'the returns are at least 30 days old');
+});
+
+test('factsheets: size, date and fee are read; a picture gives nothing; one bad fund never stops the others', () => {
+  const got = python(`
+import datetime, fund_factsheets as s
+paper = "\\fTata Ethical Fund\\n AUM as on November 30, 2026   \u20b9 3,917.07 Cr\\n Regular plan : BER 1.61%\\n Direct plan : BER  0.60%\\n"
+tata = s.HOUSES["Tata Ethical Fund"]
+size, day, fee = s.read_paper(paper, tata)
+told, wrote = [], []
+s.add_news = lambda title, words: told.append(title)
+s.write = lambda path, text: wrote.append(text)
+s.update_funds.main = lambda: None
+def new_numbers(row, paper):
+    if "Quantum" in row["name"]: raise s.LooksWrong("its page is a picture")
+    if "Nippon" in row["name"]: raise s.NotToday("closed")
+    return {**row, "size_crore": "999.00", "size_date": "2027-02-28"}
+s.new_numbers = new_numbers
+s.main()
+lines = wrote[0].splitlines()
+print(json.dumps([size, day.isoformat(), fee, s.read_paper("a picture", tata), str(s.day_from("30th Nov\u201826")), told, len(lines),
+                  sum("999.00" in line for line in lines)]))`, { AUTOPILOT_TODAY: '2027-03-20' });
+  assert.deepEqual(got.slice(0, 5), [3917.07, '2026-11-30', 0.6, null, '2026-11-30']);
+  assert.deepEqual(got[5], ['The size and fee of Quantum Ethical Fund could not be read']);
+  assert.deepEqual(got.slice(6), [7, 4]);
+});
+
+test('factsheets: every fund in data/funds.csv has its factsheet on the list', () => {
+  const got = python(`
+import fund_factsheets as s, update_funds as f
+print(json.dumps([sorted(row["name"] for row in f.read_sheet()), sorted(s.HOUSES)]))`);
+  assert.deepEqual(got[0], got[1]);
 });
 
 // ---------- 8. The watchman ----------
@@ -304,7 +381,7 @@ print(json.dumps([day, quiet, told]))`, { AUTOPILOT_TODAY: '2027-02-20' });
 test('landmarks: the monthly and quarterly jobs still find every number on the pages', () => {
   const got = python(`
 import datetime
-import fund_quarter as f, nse_month as n
+import update_funds as f, nse_month as n
 from common import read
 
 month = {"day": datetime.date(2031, 5, 30), "count": 199, "companies": 502, "by_count": "39.6", "by_value": "28.8", "infy_all": "1.11",
@@ -314,14 +391,14 @@ month = {"day": datetime.date(2031, 5, 30), "count": 199, "companies": 502, "by_
 pages = {page: change(read(page), month) for page, change in n.PAGES.items()}
 
 end = datetime.date(2031, 3, 31)
-funds = {name: {"returns": {"1": -4.44, "3": 5.55, "5": 6.66}, "size": 100 * place, "fee": 0.5 + place / 10}
-         for place, (name, *_) in enumerate(f.FUNDS, start=1)}
-navs = {name: [(end, "12.3400"), (end, "11.0000")] for name in funds}
-facts = {"as_of": "2031-03-31", "n500": {"one_year": 3.0, "five_years": 9.0, "financial_services": 31},
-         "shariah": {"one_year": 1.0, "five_years": 7.0, "financial_services": 0.2}}
-compare = f.compare_page(read(f.COMPARE), {"funds": funds}, end, facts, navs)
-sip = f.sip_page(read(f.SIP), facts)
+sheet = f.read_sheet()
+returns = {row["name"]: {1: -4.44, 3: 5.55, 5: None} for row in sheet}
+navs = {row["name"]: [(end, "12.3400"), (end, "11.0000")] for row in sheet}
+facts = {"as_of": "2031-03-31", "n500": {"one_year": 3.0, "five_years": 9.0, "financial_services": "31.40"},
+         "shariah": {"one_year": 1.0, "five_years": 7.0, "financial_services": "0.20"}}
+compare = f.compare_page(read(f.COMPARE), sheet, returns, navs, end, facts, facts)
+sip = f.sip_page(read(f.SIP), facts, end)
 print(json.dumps([all("2031" in pages[page] for page in ("halal-stocks/index.html", "methodology/index.html", "index.html")),
-                  "12.34 | 11 (31-03-2031)" in compare, "31 March 2031" in compare, 'data-rate="7.00"' in sip]))`);
+                  "12.34 (31-03-2031) | 11 (31-03-2031)" in compare, compare.count("31 March 2031") >= 6 and "2026</time>. Each" not in compare, 'data-rate="7.00"' in sip]))`);
   assert.deepEqual(got, [true, true, true, true]);
 });

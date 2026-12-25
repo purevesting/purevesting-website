@@ -24,8 +24,8 @@ When there is a new month:
      to the search.
 
 On any day it also saves the two indices' returns from NSE's factsheets,
-once per month, in data/nse/<date>/index-facts.json. The quarterly job
-(fund_quarter.py) reads them from there: NSE keeps only the newest
+once per month, in data/nse/<date>/index-facts.json. The funds' job
+(scripts/update_funds.py) reads them from there: NSE keeps only the newest
 factsheet on its site.
 """
 
