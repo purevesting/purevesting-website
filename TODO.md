@@ -711,7 +711,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       it works with no internet (`sw.js` v14). README.md, "How check my
       stocks works". What is left for MAS: section 0, item 64.
 - [x] **5.1 My Purevesting** — built 25 Dec 2026, on branch
-      claude/bold-dijkstra-dgqnh2; waits for MAS to say "go live".
+      claude/bold-dijkstra-dgqnh2; live since 25 Dec 2026.
       New: /me/. What a visitor saved, in one place: companies (a star on
       the screener's answer), zakat and the zakat date, the debt plan with a
       ring, interest to give away. Download, bring to another phone, clear.
@@ -2448,7 +2448,7 @@ decision only he can make.
 ---
 
 - [ ] **65. Step 5.1: My Purevesting (added 25 Dec 2026).**
-      1. **Say "go live"** if you like /me/ and the new bottom bar.
+      1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
       2. **Send the names of steps 5.2, 5.3 and 5.4**, so the plan above can
          show them.
 
