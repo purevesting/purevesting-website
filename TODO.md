@@ -693,7 +693,7 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       month, sizes and fees every 3 months. README.md, "How the fund numbers
       are made". What is left for MAS: section 0, item 62.
 - [x] **4.3 Check a company yourself (Part A)** — built 25 Dec 2026, on
-      branch claude/zen-johnson-pp5ra9; not live until MAS says "go live".
+      branch claude/zen-johnson-pp5ra9; live since 25 Dec 2026.
       New: /check-a-stock/. The business first, then nine numbers (each with
       a drawing of where it is), then six bars: three of NSE's limits, three
       of the international standard's. The sums are in
@@ -2424,7 +2424,7 @@ decision only he can make.
 ---
 
 - [ ] **63. Step 4.3: check a company yourself (added 25 Dec 2026).**
-      1. Say **"go live"**. The page is on branch claude/zen-johnson-pp5ra9.
+      1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
       2. **Exactly 5%: within or over?** /methodology/ says "under 5%" for the
          international standard, so the new page calls exactly 5.00% over.
          The paper we quote says "must remain below 5%" in its text, but
