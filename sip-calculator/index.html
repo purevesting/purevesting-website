@@ -113,7 +113,8 @@
     <a class="pill-phone" href="/join/">Join</a>
     <!-- THE MENU, for a computer (736px and wider; MAS, step 2.2). Four
          rooms, then Tools and Learn: Loans & riba · Save & bank · Invest ·
-         Zakat · Tools · Learn, and the Join button. Pointing at a word (or
+         Zakat · Tools · Learn, then a small "Me" (/me/, what a visitor
+         saved; step 5.1) and the Join button. Pointing at a word (or
          tabbing to it) opens its list, the "nav-menu"; the word itself is a
          link to the room's own page. A phone does not show this menu at all
          (site.css, sections 7 and 15). Every link is plain HTML, so Google
@@ -205,6 +206,7 @@
           <a href="/corrections/">Corrections log</a>
         </div>
       </div>
+      <div class="nav-item nav-me"><a href="/me/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Me</a></div>
       <div class="nav-item nav-desktop nav-subscribe"><a href="/join/">Join</a></div>
       <div class="nav-item nav-highlight"><a href="/stop-the-genocide/">Stop the genocide</a></div>
     </nav>
@@ -458,7 +460,8 @@
     <p class="footer-rck"><a href="/riba-check/?from=footer"><span>How much riba is in your money?</span> <span class="footer-rck-go">Find out for ₹49 &rarr;</span></a></p>
 
     <!-- On a phone, the links marked in-bottom-bar step aside (the bottom bar
-         has them), and the email address shows as the word "Email". -->
+         has them), and the email address shows as the word "Email". Learn
+         shows on a phone too, since Me took its tab (step 5.1). -->
     <!-- A FEW LINKS (MAS, 6 Nov 2026: a short, clean footer). The four
          rooms come first (MAS, step 2.2), then Tools, Learn, Videos and the
          rest. "How we work" opens /how-we-work/: how the site earns its
@@ -472,7 +475,7 @@
       <a href="/invest/">Invest</a>
       <a href="/zakat/">Zakat &amp; giving</a>
       <a class="in-bottom-bar" href="/tools/">Tools</a>
-      <a class="in-bottom-bar" href="/learn/">Learn</a>
+      <a href="/learn/">Learn</a>
       <a href="/videos/">Videos</a>
       <a class="in-bottom-bar" href="/ask/">Ask me</a>
       <a href="/about/">About</a>
@@ -687,6 +690,8 @@
      while a text box has the keyboard open (site.css, section 39).
      SEARCH: the Search tab opens /search/, the page with the one box that
      answers any money question (step 2.3).
+     ME: the Me tab opens /me/, what the visitor saved on this phone (step
+     5.1). It took the place of Learn, which is in the footer on a phone.
      The icons are from Lucide (https://lucide.dev), free under the ISC
      licence: pasted in as they are, 24px, 2px lines, round ends. -->
 <nav class="bottom-bar" aria-label="Quick links">
@@ -702,9 +707,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
     <span>Tools</span>
   </a>
-  <a class="bottom-tab" href="/learn/">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
-    <span>Learn</span>
+  <a class="bottom-tab" href="/me/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+    <span>Me</span>
   </a>
   <a class="bottom-tab" href="/ask/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>

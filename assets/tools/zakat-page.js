@@ -6,11 +6,11 @@
    It reads the boxes, hands them to the maths in /assets/calc/zakat.js,
    and draws the answer. It works nothing out itself: every rupee on the
    screen comes from zakat.js (which uses /assets/calc/nisab.js). The page
-   loads nisab.js, then zakat.js, then this file.
+   loads nisab.js, then zakat.js, then my-store.js, then this file.
 
-   Nothing typed leaves the phone. "Save" keeps the numbers in the phone's
-   own storage (localStorage), nowhere else; "Clear my numbers" deletes
-   them. The page works without internet once visited (see /sw.js).
+   Nothing typed leaves the phone. "Save" keeps the numbers with
+   /assets/tools/my-store.js, and /me/ shows the result; "Clear my
+   numbers" deletes them. The page works without internet once visited (see /sw.js).
 
    THE PARTS, TOP TO BOTTOM
      1.  Finding things on the page
@@ -41,7 +41,6 @@
      Every box has an id in the HTML; rows that can repeat have
      data-row="gold", "silver" or "loan". */
 
-  var SAVE_KEY = 'purevesting-zakat-v1';            // where Save keeps the numbers
   var PAGE_ADDRESS = 'https://purevesting.com/zakat-calculator/';
   var SHARE_WORDS = 'I worked out my zakat on Purevesting. Have you?';
   var COUNT_UP_TIME = 500;                          // milliseconds: half a second
@@ -469,6 +468,7 @@
 
   var countedUpOnce = false;    // the amount counts up only the first time
   var amountWords = '';         // the answer as written ("₹2,500"), for the share picture
+  var latestResult = null;      // the answer as numbers, for Save: { low, high }, the same when it is one number
   var countFrame = null;
 
   function rupees(amount) {
@@ -509,6 +509,9 @@
     card.classList.toggle('is-empty', !typedSomething);
     show('zakat-range', answer.isRange);
     amountLine.hidden = answer.isRange;
+    latestResult = !typedSomething ? null : answer.isRange
+      ? { low: Math.round(answer.low.zakat), high: Math.round(answer.high.zakat) }
+      : { low: Math.round(answer.zakat), high: Math.round(answer.zakat) };
 
     if (answer.isRange) {
       setText('range-low', rupees(answer.low.zakat));
@@ -815,7 +818,7 @@
   // never kept (they change every day); a rate the visitor typed is.
   function readState() {
     var state = {
-      version: 1,
+      result: latestResult,
       mode: isFull() ? 'full' : 'quick',
       group: currentGroup,
       rows: { gold: rowsOf('gold').length, silver: rowsOf('silver').length, loan: rowsOf('loan').length },
@@ -843,10 +846,8 @@
   }
 
   function save() {
-    try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify(readState()));
-    } catch (problem) {
-      showNote('This phone did not let the page save. Your numbers are still on the screen.', 0);
+    if (!MyStore.save('zakat', readState())) {
+      MyStore.turnOff(byId('save-button'));
       return;
     }
     showNote('Saved on this phone', SAVED_NOTE_TIME);
@@ -855,13 +856,8 @@
 
   // Puts saved numbers back. Gives back true if there were any.
   function restore() {
-    var state = null;
-    try {
-      state = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null');
-    } catch (problem) {
-      return false;
-    }
-    if (!state || state.version !== 1) return false;
+    var state = MyStore.read('zakat');
+    if (!state) return false;
     countedUpOnce = true;      // numbers already on screen never count up
 
     ['gold', 'silver', 'loan'].forEach(function (kind) {
@@ -896,9 +892,7 @@
 
   // Deletes the saved numbers and empties every box.
   function clearNumbers() {
-    try {
-      window.localStorage.removeItem(SAVE_KEY);
-    } catch (problem) { /* nothing was saved */ }
+    MyStore.remove('zakat');
     ['gold', 'silver', 'loan'].forEach(function (kind) {
       rowsOf(kind).slice(1).forEach(function (row) { row.remove(); });
     });
@@ -1049,6 +1043,7 @@
      Saved numbers first (a number already on screen never counts up),
      then the first answer, then fresh rates from prices.json. */
 
+  MyStore.checkButton(byId('save-button'));
   fillRateBoxes();
   restore();
   draw();

@@ -7,15 +7,15 @@
    /assets/calc/debt.js, and shows the answer: the month of being
    debt-free, the interest saved, the order to close the loans in, a row
    of squares, and the lines under each row. It works nothing out
-   itself. The page loads debt.js, then this file.
+   itself. The page loads debt.js, then my-store.js, then this file.
 
    It uses the shared tool blocks (site.css, section 34): the step
    fields, "Add another loan", the answer card, and Save · Share · What
    next, always in that order. Section 38 adds what the planner needs.
 
-   Nothing typed leaves the phone. "Save" keeps the rows in the phone's
-   own storage (localStorage), nowhere else; "Clear my numbers" deletes
-   them. The share picture has no amount in it, ever. The page works
+   Nothing typed leaves the phone. "Save" keeps the rows with
+   /assets/tools/my-store.js, and /me/ shows the debt-free month and how
+   much is paid; "Clear my numbers" deletes them. The share picture has no amount in it, ever. The page works
    without internet once visited (see /sw.js).
 
    THE PARTS, TOP TO BOTTOM
@@ -38,7 +38,6 @@
 
   /* 1. FINDING THINGS ON THE PAGE ======================================== */
 
-  var SAVE_KEY = 'purevesting-debt-v1';              // where Save keeps the rows
   var PAGE_ADDRESS = 'https://purevesting.com/debt-planner/';
   var SHARE_WORDS = 'I made my plan to be debt-free.';
   var MOST_ROWS = 20;                                // loans and cards on one page
@@ -160,6 +159,11 @@
     pay: 'Type what you pay each month.'
   };
 
+  // A loan is paid when its "still owed" box says 0.
+  function isPaid(row) {
+    return /^\s*₹?\s*0+(\.0*)?\s*$/.test(box(row, 'owed').value);
+  }
+
   function drawRowHints(read) {
     var notes = {};
     read.unfinished.forEach(function (item) {
@@ -177,7 +181,7 @@
     rows().forEach(function (row, index) {
       var hint = row.querySelector('[data-hint]');
       var item = notes[index];
-      hint.textContent = item ? item.words : '';
+      hint.textContent = isPaid(row) ? 'Paid.' : item ? item.words : '';
       hint.classList.toggle('is-never', !!(item && item.never));
     });
   }
@@ -189,9 +193,15 @@
 
   function drawAnswer(loans, plan, today) {
     var any = loans.length > 0;
-    show('debt-empty', !any);
+    // Every loan now says 0, after a saved plan: nothing left to work out,
+    // but it can be saved, so /me/ can show it.
+    var allPaid = !any && !!MyStore.read('debt') && rows().every(function (row) {
+      return isPaid(row) || box(row, 'owed').value.trim() === '';
+    }) && rows().some(isPaid);
+    show('debt-paid', allPaid);
+    show('debt-empty', !any && !allPaid);
     show('debt-result', any);
-    show('debt-actions', any);
+    show('debt-actions', any || allPaid);
     show('print-line', any);
     show('debt-label', true);
     if (!any) {
@@ -379,11 +389,14 @@
   /* 5. SAVE, CLEAR, SHARE, WHAT NEXT ===================================== */
 
   function save() {
-    var state = { version: 1, rows: typedRows(), extra: byId('debt-extra').value };
-    try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    } catch (problem) {
-      showNote('This phone did not let the page save. Your numbers are still on the screen.', 0);
+    var rowsNow = typedRows();
+    var state = {
+      rows: rowsNow,
+      extra: byId('debt-extra').value,
+      start: Debt.startOwed(MyStore.read('debt'), rowsNow)      // what the ring on /me/ measures from
+    };
+    if (!MyStore.save('debt', state)) {
+      MyStore.turnOff(byId('save-button'));
       return;
     }
     showNote('Saved on this phone', NOTE_TIME);
@@ -392,13 +405,8 @@
 
   // Puts saved rows back. Gives back true if there were any.
   function restore() {
-    var state = null;
-    try {
-      state = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null');
-    } catch (problem) {
-      return false;
-    }
-    if (!state || state.version !== 1 || !Array.isArray(state.rows) || state.rows.length === 0) return false;
+    var state = MyStore.read('debt');
+    if (!state || !Array.isArray(state.rows) || state.rows.length === 0) return false;
     var saved = state.rows.slice(0, MOST_ROWS);
     while (rows().length < saved.length) addRow(false);
     rows().forEach(function (row, index) {
@@ -418,9 +426,7 @@
 
   // Deletes the saved rows, and goes back to one empty row.
   function clearNumbers() {
-    try {
-      window.localStorage.removeItem(SAVE_KEY);
-    } catch (problem) { /* nothing was saved */ }
+    MyStore.remove('debt');
     rows().slice(1).forEach(function (row) { row.remove(); });
     form.reset();
     show('clear-line', false);
@@ -553,6 +559,7 @@
 
   /* 7. START ============================================================= */
 
+  MyStore.checkButton(byId('save-button'));
   restore();
   draw();
 

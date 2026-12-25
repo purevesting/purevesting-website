@@ -710,6 +710,19 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       later. Nothing is sent when names are checked or a file is chosen, and
       it works with no internet (`sw.js` v14). README.md, "How check my
       stocks works". What is left for MAS: section 0, item 64.
+- [x] **5.1 My Purevesting** — built 25 Dec 2026, on branch
+      claude/bold-dijkstra-dgqnh2; waits for MAS to say "go live".
+      New: /me/. What a visitor saved, in one place: companies (a star on
+      the screener's answer), zakat and the zakat date, the debt plan with a
+      ring, interest to give away. Download, bring to another phone, clear.
+      All tools save through one script, `assets/tools/my-store.js`; nothing
+      is sent, and what people saved before is kept. "Me" took Learn's place
+      in the phone's bottom bar (`sw.js` v15). README.md, "How saving works".
+      The star on company pages waits for step 4.1. What is left for MAS:
+      section 0, item 65.
+- [ ] **5.2** — its name comes with its prompt (section 0, item 65).
+- [ ] **5.3** — its name comes with its prompt (section 0, item 65).
+- [ ] **5.4** — its name comes with its prompt (section 0, item 65).
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -731,7 +744,8 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 25 December 2026, step 4.4 of the plan above: check my stocks
+Last updated: 25 December 2026, step 5.1 of the plan above: My Purevesting
+(section 0, item 65). Before that, the same day, step 4.4: check my stocks
 (section 0, item 64). Before that, the same day, step 4.3: check a company
 yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
 numbers come from a script (section 0, item 62). Before that, 24 December
@@ -2432,6 +2446,11 @@ decision only he can make.
       new look.
 
 ---
+
+- [ ] **65. Step 5.1: My Purevesting (added 25 Dec 2026).**
+      1. **Say "go live"** if you like /me/ and the new bottom bar.
+      2. **Send the names of steps 5.2, 5.3 and 5.4**, so the plan above can
+         show them.
 
 - [ ] **64. Step 4.4: check my stocks (added 25 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.

@@ -6,13 +6,13 @@
    It takes the names in the box, or from a holdings file, hands them to
    /assets/calc/match.js, and shows the answer: one line, one square per
    company, then the list. It finds nothing itself. The page loads
-   match.js, then this file.
+   match.js, then my-store.js, then this file.
 
    WHAT TRAVELS: when the page opens, it fetches the list of companies
    (/assets/data/answers.json) once. After that, checking names and choosing
    a file send no request at all. The file is read by the browser, only its
-   column of names is kept, and "Save" keeps those names in the phone's own
-   storage. The page works without internet once visited (see /sw.js).
+   column of names is kept, and "Save" keeps those names with
+   /assets/tools/my-store.js. The page works without internet once visited (see /sw.js).
 
    THE PARTS, TOP TO BOTTOM
      1. Finding things on the page
@@ -33,7 +33,6 @@
 
   /* 1. FINDING THINGS ON THE PAGE ======================================== */
 
-  var SAVE_KEY = 'purevesting-my-stocks-v1';         // where Save keeps the names
   var PAGE_ADDRESS = 'https://purevesting.com/check-my-stocks/';
   var SHARE_WORDS = 'See how many of your companies are on NSE\'s Shariah list.';
   var NOTE_TIME = 3000;                              // "Saved on this phone", 3 seconds
@@ -349,10 +348,8 @@
 
   // Only the names: there is nothing else to keep.
   function save() {
-    try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, names: names }));
-    } catch (problem) {
-      showNote('This phone did not let the page save. Your list is still on the screen.', 0);
+    if (!MyStore.save('stocks', { names: names })) {
+      MyStore.turnOff(byId('save-button'));
       return;
     }
     showNote('Saved on this phone', NOTE_TIME);
@@ -360,17 +357,13 @@
 
   // The saved names, or an empty list.
   function savedNames() {
-    try {
-      var state = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null');
-      if (state && state.version === 1 && Array.isArray(state.names)) return state.names.map(StockMatch.cleanLine).filter(Boolean);
-    } catch (problem) { /* nothing saved, or it can't be read */ }
-    return [];
+    var state = MyStore.read('stocks');
+    if (!state || !Array.isArray(state.names)) return [];
+    return state.names.map(function (name) { return StockMatch.cleanLine(String(name)); }).filter(Boolean);
   }
 
   function clearList() {
-    try {
-      window.localStorage.removeItem(SAVE_KEY);
-    } catch (problem) { /* nothing was saved */ }
+    MyStore.remove('stocks');
     setNames([]);
     check(false);
     say('Your list is cleared.');
@@ -465,6 +458,7 @@
   /* 7. START =============================================================
      Fetches the list. With names saved on this phone, their answer shows. */
 
+  MyStore.checkButton(byId('save-button'));
   var saved = savedNames();
   if (saved.length && !box.value) setNames(saved);
   loadList().then(function () { if (saved.length) check(false); }, function () { /* the next tap tries again */ });

@@ -321,17 +321,18 @@ the bottom bar:
   Join button, nothing else. The words live in the bottom bar and the
   footer instead.
 - **The bottom bar, on a phone only**: five plain links — Home · Search ·
-  Tools · Learn · Ask. Each is a 24px line icon over one small word, the
+  Tools · Me · Ask (Me took Learn's place in step 5.1, 25 December 2026;
+  Learn is on the home page and in the footer). Each is a 24px line icon over one small word, the
   bar is 56px tall (plus the phone's own safe area), white, with one thin
   line on top. The tab of the page you are on is green: only Home, Search
-  (the search page), Tools, Learn and Ask light up, so a room page, a
+  (the search page), Tools, Me and Ask light up, so a room page, a
   calculator or an answer page shows no green tab. The bar steps aside
   while a text box has the keyboard open, and comes back after. Every page
   keeps room at the bottom, so nothing hides behind it. Search leads to
   /search/, the page of the one box (since step 2.3).
 - **Every room is two taps from any page**: on a computer, one tap on the
-  menu; on a phone, Tools or Learn in the bottom bar, then one of the four
-  room chips on those pages (at the top of Learn, under the tools on Tools). The footer of every page lists the
+  menu; on a phone, Tools in the bottom bar, then one of the four room
+  chips under the tools (Learn has the same chips at its top). The footer of every page lists the
   four rooms too.
 
 Added by MAS for step 2.4 (6 December 2026):
@@ -401,6 +402,7 @@ purevesting.com/ask/.
 | `interest-to-give-away/` | "How much bank interest should I give away?": one row per "interest credited" line of a bank statement, and the total; a statement drawn, with its interest lines marked (folded, "How do I find these lines?"); where this money goes (drawn, with the two views as folds); Save · Share · What next. How it works: "How the interest tool works", below. In the Tools menu. Since 30 Nov 2026 (step 1.3). |
 | `debt-planner/` | "When will I be debt-free?" — the debt planner. One row per loan or card (a name from a short list, what is still owed, the yearly rate, the monthly payment) and one box, "Extra I can pay each month" (0 is fine). The answer: "Debt-free in [month year]" and how much less interest than paying only the monthly payments; "Close them in this order" (highest rate first, with the month each loan closes); a row of squares, one per month; Save · Share · What next; "Print my plan". Before anything is typed it shows the page's own example, drawn (since 23 Dec 2026). It only does arithmetic and never says to stop paying a loan. How it works: "How the debt planner works", below. In the Tools and Loans & riba lists of the menu, on /riba/ (one of the three "start" tiles), on /tools/ and on /loan-calculator/ ("Do this instead"). Since 6 Dec 2026 (step 2.5). |
 | `check-a-stock/` | "Check a company yourself". First the business (the list of /methodology/), then nine boxes, each with a drawing of where the number is in an annual report, then two cards, "NSE" and "International standard", with three bars each: "✓ Within" or "✗ Over". It only compares numbers with limits and never calls a company halal or haram. How it works: "How the company check works", below. In the Invest and Tools lists of the menu, on /invest/ and /tools/, and under "Try it" on /methodology/. Since 25 Dec 2026 (step 4.3). |
+| `me/` | "My Purevesting" (step 5.1, 25 Dec 2026): what a visitor saved, in one place. What changed on NSE's list first, then My companies, My zakat with the zakat date, My debt plan with a ring, My interest to give away. At the bottom: Download my data, Bring my data to this phone, Clear everything. "Me" in the bottom bar and in the menu leads here. See "How saving works". |
 | `check-my-stocks/` | "Check my stocks". A box for company names or symbols, and a button for a holdings file (CSV). The answer: "4 of your 10 companies are on NSE's Shariah list", one square per company, then the list with the screener's own words, each opening the screener's answer. How it works: "How check my stocks works", below. In the Invest and Tools lists of the menu, and on /invest/ and /tools/. Since 25 Dec 2026 (step 4.4). |
 | `your-rights/` | "What may a loan recovery agent do?" — the answer first, as two drawings (what an agent may and may not do), with three buttons beside it ("What do you need now?"). Then "If a rule is broken" (write it down, the lender's complaint desk, then RBI's complaint system), what an agent may not do, what an agent may do (with the day as 24 squares), loan apps, and "Nobody can waive your loan for a fee". Each rule is one line you tap: it opens the rest, with RBI's source and date. "In force now" or "Starts 1 Jan 2027" is written on the line. Which lenders are covered is said once above each list. A rule that could not be confirmed on RBI's own pages is left out. How it is kept right: "How /your-rights/ is kept right", below. In the Loans & riba list of the menu, on /riba/ (under "Also in this room"), and linked from the debt planner's What next. Since 6 Dec 2026 (step 2.5). |
 | `halal-bank-india/` | "Is there a halal bank in India?" — "No. Not yet." first, drawn, with "What exists instead" beside it: a current account (explained lower on the page), interest-free cooperatives, Shariah-screened funds. Then "Why not yet?" in three drawings (RBI's rule on interest, the law, RBI's 2017 decision). Its cooperatives card opens /map/, and a tile opens /map/missing/. Since 22 Dec 2026 (step 3.4). |
@@ -416,14 +418,14 @@ purevesting.com/ask/.
 
 | File or folder | What it is |
 |---|---|
-| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 56 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). Section 54: the Loans & riba room and the loans and banking guides, drawn (the story in drawings, the day as 24 squares; since 23 Dec 2026). Section 56: the company check (the nine boxes, a page of a report drawn, the two cards; since 25 Dec 2026). |
+| `assets/site.css` | The whole look: colours, fonts, cards, charts… in 58 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). Section 54: the Loans & riba room and the loans and banking guides, drawn (the story in drawings, the day as 24 squares; since 23 Dec 2026). Section 56: the company check (the nine boxes, a page of a report drawn, the two cards; since 25 Dec 2026). Section 57: check my stocks. Section 58: the star, "Me" in the menu, and /me/ (both since 25 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
 | `assets/riba-check.css` | The look of /result/ only (the Riba Check result page), linked after `site.css`. Every colour, font and gap comes from site.css section 2 by its name; no colour code in it. All its classes start with `rc-`. Since 8 Dec 2026. |
-| `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". |
+| `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". Since step 5.1 also `changes`: each company whose place on NSE's list changed, and the month, for /me/. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. `loan.js`: the loan calculator's sums: any three of the amount, the EMI, the interest and the time give the fourth, then the loan year by year. Since 24 Dec 2026. `screen.js`: the company check: the six limits, a number as a percentage of another, within or over, and the line above the cards. /methodology/ uses it too, for "Try it". Since 25 Dec 2026. `riba-settings.js`: **the one file of the Riba Check's rates and limits**, the plan link and the coupon: the file you edit. `riba-check.js`: the Riba Check's sums (reads the link, works out the riba paid and received, EMI pressure, the five areas, the saving and the steps). Both since the Riba Check (8 Dec 2026). `map.js`: the map's rules, no money in it (the words of the heading, how many places fit each building, which cities match what is typed). Since step 3.3, new in step 3.6. |
-| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `screen-page.js`: the company check's (since step 4.3). `my-stocks-page.js`: that of /check-my-stocks/ (since step 4.4). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-page.js`: the buildings, the city box and the soft movement of the cards, on /map/ and the city pages (step 3.6). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
+| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. **`my-store.js`: the one script that saves and reads for every tool** and `me-page.js`: the screen code of /me/ (both since step 5.1; see "How saving works"). `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `screen-page.js`: the company check's (since step 4.3). `my-stocks-page.js`: that of /check-my-stocks/ (since step 4.4). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-page.js`: the buildings, the city box and the soft movement of the cards, on /map/ and the city pages (step 3.6). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer (an answer with `data-no-share` gets no button), and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Since step 4.3 it also draws the company check's picture: the six bars and their limits, with no company name. Since step 4.4 also the picture of /check-my-stocks/: the line with the two numbers and the squares, never a company's name. The words are in section 0, tested by `tests/share-card.test.js`, `tests/debt.test.js`, `tests/screen.test.js` and `tests/match.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page, /start/ and /videos/). On /videos/ it shows the newest three, then all of them grouped by room. |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** One line each: the link, the title, and the room it belongs to (`riba`, `save`, `invest` or `zakat`). No room word? Then it shows under "More videos". |
@@ -431,7 +433,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. `rooftops.svg` (23 Dec 2026) is the street of rooftops on top of every footer, and, in a paler blue, behind the house on the home page. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages, since 24 Dec 2026 /map/ with its scripts, and since 25 Dec 2026 /check-a-stock/ and /check-my-stocks/ with their two each. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v14`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages, since 24 Dec 2026 /map/ with its scripts, and since 25 Dec 2026 /check-a-stock/ and /check-my-stocks/ with their two each, and /me/ with `my-store.js` and `me-page.js`. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v15`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -469,7 +471,7 @@ purevesting.com/ask/.
 | `scripts/autopilot/` | **The autopilot** (step 1.6): `jobs.py` (the list of every repeating job), `run.py` (runs one job safely, and tells MAS when it is stuck), `common.py` (the small tools they share) and one file for each job. See "The autopilot". |
 | `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
 | `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `screen.test.js` checks the company check: MAS's four examples, zeros and empty boxes, that the limits are the same on /methodology/, in `screen.js`, on /check-a-stock/ and in the share picture, and that /methodology/ still shows 22.0% and 27.5% (since step 4.3). `match.test.js` checks /check-my-stocks/: a symbol, a full name, an old name, a name with "Ltd", an unknown name, every one of the 501 companies, eight kinds of holdings file, and that the page sends nothing (since step 4.4). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `screen.test.js` checks the company check: MAS's four examples, zeros and empty boxes, that the limits are the same on /methodology/, in `screen.js`, on /check-a-stock/ and in the share picture, and that /methodology/ still shows 22.0% and 27.5% (since step 4.3). `match.test.js` checks /check-my-stocks/: a symbol, a full name, an old name, a name with "Ltd", an unknown name, every one of the 501 companies, eight kinds of holdings file, and that the page sends nothing (since step 4.4). `me.test.js` checks saving and /me/: one key, what people saved before is kept, saving switched off, no line in `my-store.js` that uses the internet, download then clear then bring back, a wrong file refused, the days to the zakat date, and the words when a company's answer changed (since step 5.1). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/funds.csv` | **The six funds** (step 4.2), one line each: name, AMFI's number, Active or Index, Halal or Not halal (and why), size, fee, their dates and the factsheet's link. See "How the fund numbers are made". |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
@@ -916,7 +918,7 @@ own 22K, 18K and 14K rates). A rate typed over them is used instead,
 and its karats are then 22, 18 or 14 parts of 24.
 
 **Saved, and offline.** Save keeps the numbers on the phone only
-(the browser's own storage, `purevesting-zakat-v1`); nothing is sent
+("How saving works", below), with the result and its date; nothing is sent
 anywhere. "Clear my numbers" deletes them. `sw.js` keeps the page, its
 two scripts and the rates, so it works with no internet after one
 visit.
@@ -947,7 +949,7 @@ calculator and /zakat/). Without JavaScript the rows hide and one plain
 line says how to add the lines up by hand.
 
 **Saved, and offline.** Save keeps the rows on the phone only
-(`purevesting-interest-v1`); "Clear my numbers" deletes them and goes
+("How saving works", below); "Clear my numbers" deletes them and goes
 back to three empty rows. `sw.js` keeps the page and its two scripts, so
 it works with no internet after one visit.
 
@@ -1619,7 +1621,9 @@ anyone to stop paying a loan; the page says "Keep paying every loan on
 time."
 
 **Saved, and offline.** Save keeps the rows on the phone only
-(`purevesting-debt-v1`); "Clear my numbers" deletes them. Nothing typed
+("How saving works", below), and the most ever owed, so /me/ can show how
+much is paid. A loan with 0 still owed counts as paid; when all are 0 the
+answer says "All paid". "Clear my numbers" deletes everything. Nothing typed
 ever leaves the phone. The share picture says "I made my plan to be
 debt-free." and never shows an amount. `sw.js` (v8) keeps the page and its
 two scripts, so it works in flight mode after one visit. Without
@@ -1660,7 +1664,7 @@ number typed takes it away.
 line above says "4 of 6 worked out" until all six are.
 
 **Saved, and offline.** Save keeps the boxes on the phone only
-(`purevesting-screen-v1`). `sw.js` keeps the page and its two scripts.
+("How saving works", below). `sw.js` keeps the page and its two scripts.
 
 ### How check my stocks works
 /check-my-stocks/ (step 4.4, 25 Dec 2026).
@@ -1696,7 +1700,7 @@ showed a result" count would send one. The weekly numbers show its visits,
 not how often it was used.
 
 **Saved, and offline.** Save keeps the names on the phone only
-(`purevesting-my-stocks-v1`). `sw.js` keeps the page and its two scripts.
+("How saving works", below). `sw.js` keeps the page and its two scripts.
 
 **To change the list later** (our own screener in place of NSE's), three
 places:
@@ -1711,6 +1715,50 @@ in `nseList()`.
 
 **Every month** the autopilot's screener job puts the new date on the page
 (`DATE_PAGES` in `scripts/update_screener.py`).
+
+### How saving works
+Step 5.1, 25 Dec 2026. Every Save button, and the star on the screener's
+answer, uses one small script: `assets/tools/my-store.js`. /me/ ("My
+Purevesting") shows what is there.
+
+**Where it is kept.** In the browser's own storage on the visitor's phone,
+under one name, `purevesting-my-store`. There is no account. The script has
+no line that uses the internet, and `tests/me.test.js` fails if one is added.
+The top of `my-store.js` shows what the saved text looks like.
+
+**The version number.** The saved text says `"version": 1`. Raise it only if
+its shape changes, and then add a step to `readAll()` that moves the old
+shape over.
+
+**What people saved before.** Until step 5.1 each tool had its own name in
+the storage (`OLD_KEYS`). The first page that reads moves it all into the
+one place, and deletes the old copy only after the new one is written.
+
+**If saving is off** (some private windows): the Save button and the star say
+"Saving is off in this browser". Everything else works.
+
+**The star.** `screener/index.html` saves the company's symbol, name, answer
+and the date of the list. When /me/ opens, it fetches the whole list
+(`assets/data/answers.json`, the same file for everyone, so nobody learns
+which company was looked up) and compares. A different answer goes first:
+"Changed: Infosys left NSE's Shariah list in November 2026." It stays for
+that day. The month comes from the `changes` line of `answers.json`, which
+the page maker works out from `data/shariah-history.csv`.
+
+**The ring.** The debt planner saves the most that was ever owed. When
+someone comes back, types what they owe now and taps Save, the ring shows
+the part that is paid (`percentPaid` in `assets/calc/debt.js`).
+
+**Download, bring, clear.** "Download my data" makes one file,
+`purevesting-my-data.json`, inside the browser. "Bring my data to this phone"
+reads that file and puts it in place of what is there; it asks first when
+something is there. "Clear everything" asks once. The Riba Check's own copy
+of its answers is not part of this: its page needs it for the paid plan.
+
+**To let a new tool save:** load `my-store.js` before the tool's own script,
+add its name to `TOOLS` at the top, then use `MyStore.checkButton(button)`
+when the page opens, `MyStore.save('name', { … })` on a tap and
+`MyStore.read('name')` to show it again. Then give it a place on /me/.
 
 ### How the Riba Check result page works
 
@@ -2587,6 +2635,12 @@ Added in step 2.5 (6 December 2026) — the debt planner and "Your rights":
 - **Buttons to pick one from** (`check-my-stocks/`): `<ul
   class="pick-list">`, one button per line ("Is it one of these?", "Which
   column has the companies?").
+- **The star** (`screener/`, since step 5.1): a `save-line` holding the
+  `save-star` button, with both its words ("Save", "Saved") inside;
+  `is-saved` on the line shows the second one and the link to /me/.
+- **The cards of /me/**: `me-card`, with `me-gold` (zakat and giving) or
+  `me-blue` (the plan); `me-ring` is the ring, a circle whose line is 100
+  long, so 40 of it is 40%. `me-news` holds what changed.
 - **"Do this instead" after a rule** (`your-rights/`): `<p
   class="rule-instead">`, pale green, inside a folded line;
   `rule-instead-wide` when it stands on its own.

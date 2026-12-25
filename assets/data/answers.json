@@ -143,6 +143,7 @@
 {"url":"/map/uttarakhand/dehradun/","q":"Halal money places in Dehradun","a":"2 places listed","sign":"none","room":"save","words":["dehradun","uttarakhand","near me","halal map"]},
 {"url":"/map/west-bengal/khalatpur/","q":"Halal money places in Khalatpur","a":"1 place listed","sign":"none","room":"save","words":["khalatpur","west bengal","near me","halal map"]},
 {"url":"/map/west-bengal/kolkata/","q":"Halal money places in Kolkata","a":"3 places listed","sign":"none","room":"save","words":["kolkata","west bengal","near me","halal map"]},
+{"url":"/me/","q":"Where is what I saved?","a":"On My Purevesting","sign":"none","room":"help","words":["me","my purevesting","saved","my saved","my data","download my data","zakat date","my zakat date","my zakat","my debt plan"]},
 {"url":"/methodology/","q":"How do I check if a stock is halal?","a":"Two questions: business, debt","sign":"none","room":"invest","words":["screen","screening","shariah screen","method","methodology","how to check","debt ratio","stock screen"]},
 {"url":"/newsletter/","q":"What is in HalalEdge?","a":"One real question each issue","sign":"none","room":"help","words":["halaledge","newsletter","weekly email","email","weekly","issue"]},
 {"url":"/official/","q":"Is it really Purevesting?","a":"Only these four channels","sign":"none","room":"help","words":["official","fake","fraud","scam","real","verify","channels"]},
@@ -675,5 +676,6 @@
 ["Zydus Lifesciences","ZYDUSLIFE",1],
 ["Zydus Wellness","ZYDUSWELL",0]
 ],
+"changes": [["DUMMYHEG","2026-11",-1],["HEGRAPHITE","2026-11",1]],
 "extra": {"byaj":"riba","sood":"riba","interest":"riba","karz":"loans","karza":"loans","loan":"loans","zakaat":"zakat","zakah":"zakat","pf":"epf","sone":"gold","sona":"gold","bima":"insurance"}
 }

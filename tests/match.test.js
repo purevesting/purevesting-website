@@ -234,8 +234,10 @@ test('checking names or choosing a file sends nothing', () => {
 });
 
 test('Save keeps the names and nothing else', () => {
-  assert.equal(screenCode.match(/setItem\(/g).length, 1);
-  assert.match(screenCode, /setItem\(SAVE_KEY, JSON\.stringify\(\{ version: 1, names: names \}\)\)/);
+  // Everything is saved through assets/tools/my-store.js (step 5.1).
+  assert.doesNotMatch(screenCode, /localStorage|setItem\(/);
+  assert.equal(screenCode.match(/MyStore\.save\(/g).length, 1);
+  assert.match(screenCode, /MyStore\.save\('stocks', \{ names: names \}\)/);
 });
 
 test('the share picture is given counts, never a company\'s name', () => {

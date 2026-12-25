@@ -1444,6 +1444,26 @@ def read_newest_companies():
     return newest, max(dates), companies
 
 
+def read_list_changes():
+    """Every change of NSE's Shariah list from one month to the next in
+    data/shariah-history.csv: [[symbol, month, what it is now]]. What it is
+    now: 1 = on the list, 0 = not on it, -1 = no longer in the Nifty 500.
+    The first month has nothing before it, so it has no changes. /me/ uses
+    this to say "Infosys left NSE's Shariah list in November 2026"."""
+    months = {}
+    for _, row in read_csv_table(HISTORY_FILE, ["month", "date_of_data", "symbol", "company", "on_list"]):
+        months.setdefault(row["month"], {})[row["symbol"]] = int(row["on_list"] == "1")
+    changes, before = [], None
+    for month in sorted(months):
+        now = months[month]
+        if before is not None:
+            for symbol in sorted(set(before) | set(now)):
+                if before.get(symbol) != now.get(symbol):
+                    changes.append([symbol, month, now.get(symbol, -1)])
+        before = now
+    return changes
+
+
 def short_company_name(name):
     """A company's name without its legal ending, for the box: "Infosys
     Ltd." -> "Infosys"."""
@@ -1527,6 +1547,7 @@ def work_out_answers(new_pages):
         '"companies": [',
         ",\n".join(company_lines),
         "],",
+        f'"changes": {line_of(read_list_changes())},',
         f'"extra": {line_of(extra)}',
         "}",
     ])

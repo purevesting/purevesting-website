@@ -302,10 +302,11 @@ test('the menu has the four rooms, then Tools and Learn, and the Join button', (
     ['/learn/', 'Learn'],
   ]);
   assert.deepEqual(words[6], ['/join/', 'Join'], 'the Join button comes after the six words');
+  assert.match(header, /<div class="nav-item nav-me">\s*<a href="\/me\/">[\s\S]*?<\/svg>Me<\/a>/, 'a small Me link with its icon (step 5.1)');
   assert.match(header, /<a class="pill-phone" href="\/join\/">Join<\/a>/, 'a phone gets the Join pill beside the logo');
 });
 
-test('the bottom bar has five plain links: Home, Search, Tools, Learn, Ask', () => {
+test('the bottom bar has five plain links: Home, Search, Tools, Me, Ask', () => {
   const bar = read(SITE, 'partials/bottom-bar.html');
   const tabs = [...bar.matchAll(/<a class="bottom-tab" href="([^"]+)">[\s\S]*?<span>([^<]+)<\/span>/g)]
     .map((match) => [match[1], match[2]]);
@@ -313,7 +314,7 @@ test('the bottom bar has five plain links: Home, Search, Tools, Learn, Ask', () 
     ['/', 'Home'],
     ['/search/', 'Search'],     // the one box (step 2.3)
     ['/tools/', 'Tools'],
-    ['/learn/', 'Learn'],
+    ['/me/', 'Me'],             // what the visitor saved (step 5.1)
     ['/ask/', 'Ask'],
   ]);
   assert.equal(count(bar, '<svg'), 5, 'each tab has one icon');
@@ -359,6 +360,16 @@ test('answers file: companies come from the NEWEST month only, with names tidied
   // Eternal is off the list in September and on it in October: October counts. "Ltd." is dropped.
   assert.deepEqual(made.companies[0], ['Eternal', 'ETERNAL', 1, [['Zomato', '']]]);
   assert.deepEqual(made.companies[1], ['Reliance Industries', 'RELIANCE', 0]);
+});
+
+test('answers file: "changes" lists each company whose answer moved, with the month (for /me/)', () => {
+  const folder = makeSite({ 'index.html': EMPTY_PAGE });
+  run(folder);
+  // ETERNAL joined the list. RELIANCE and TCS are new in the second month:
+  // one came in off the list, one came in on it.
+  assert.deepEqual(answers(folder).changes, [
+    ['ETERNAL', '2026-10', 1], ['RELIANCE', '2026-10', 0], ['TCS', '2026-10', 1]
+  ]);
 });
 
 test('answers file: extra search words are copied; an old name for a missing symbol is a note, not a stop', () => {

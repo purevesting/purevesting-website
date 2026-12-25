@@ -5,15 +5,15 @@
 
    It reads the rows, hands them to the maths in /assets/calc/interest.js,
    and shows the total. It works nothing out itself. The page loads
-   interest.js, then this file.
+   interest.js, then my-store.js, then this file.
 
    It uses the shared tool blocks of step 1.2 (site.css, section 34): the
    step fields, "Add another line", the answer card, and Save · Share ·
    What next, always in that order.
 
-   Nothing typed leaves the phone. "Save" keeps the rows in the phone's
-   own storage (localStorage), nowhere else; "Clear my numbers" deletes
-   them. The page works without internet once visited (see /sw.js).
+   Nothing typed leaves the phone. "Save" keeps the rows with
+   /assets/tools/my-store.js, and /me/ shows their total; "Clear my
+   numbers" deletes them. The page works without internet once visited (see /sw.js).
 
    THE PARTS, TOP TO BOTTOM
      1. Finding things on the page
@@ -33,7 +33,6 @@
 
   /* 1. FINDING THINGS ON THE PAGE ======================================== */
 
-  var SAVE_KEY = 'purevesting-interest-v1';          // where Save keeps the rows
   var PAGE_ADDRESS = 'https://purevesting.com/interest-to-give-away/';
   var SHARE_WORDS = 'How much bank interest should you give away? Add it up here.';
   var MOST_ROWS = 60;                                // a year of monthly lines, and then some
@@ -124,10 +123,8 @@
 
   function save() {
     var values = inputs().map(function (input) { return input.value; });
-    try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, rows: values }));
-    } catch (problem) {
-      showNote('This phone did not let the page save. Your numbers are still on the screen.', 0);
+    if (!MyStore.save('interest', { rows: values })) {
+      MyStore.turnOff(byId('save-button'));
       return;
     }
     showNote('Saved on this phone', NOTE_TIME);
@@ -136,13 +133,8 @@
 
   // Puts saved rows back. Gives back true if there were any.
   function restore() {
-    var state = null;
-    try {
-      state = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null');
-    } catch (problem) {
-      return false;
-    }
-    if (!state || state.version !== 1 || !Array.isArray(state.rows)) return false;
+    var state = MyStore.read('interest');
+    if (!state || !Array.isArray(state.rows)) return false;
     var saved = state.rows.slice(0, MOST_ROWS);
     while (rows().length < saved.length) addRow(false);
     inputs().forEach(function (input, index) {
@@ -154,9 +146,7 @@
 
   // Deletes the saved rows, and goes back to three empty rows.
   function clearNumbers() {
-    try {
-      window.localStorage.removeItem(SAVE_KEY);
-    } catch (problem) { /* nothing was saved */ }
+    MyStore.remove('interest');
     rows().slice(3).forEach(function (row) { row.remove(); });
     form.reset();
     show('clear-line', false);
@@ -197,6 +187,7 @@
 
   /* 5. START ============================================================= */
 
+  MyStore.checkButton(byId('save-button'));
   restore();
   draw();
 

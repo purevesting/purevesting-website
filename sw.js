@@ -43,6 +43,9 @@
      two scripts are saved the same way, so it works in flight mode too.
    - Check my stocks (since step 4.4: /check-my-stocks/): the page and its
      two scripts are saved the same way. Its list is the one box's answers.
+   - My Purevesting (since step 5.1: /me/): the page, its script and
+     my-store.js (which every Save button uses) are saved the same way. What
+     a visitor saves is not in here: it is in the browser's own storage.
    - The Riba Check result page (/result/, since the Riba Check): never
      saved and never touched. Its link carries the visitor's own answers, and
      a saved copy would keep them on the phone. The full plan (/plan/) is
@@ -70,7 +73,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v14';  // v14: check my stocks is saved too (25 Dec 2026)
+var VERSION = 'v15';  // v15: My Purevesting, and the script behind every Save button (25 Dec 2026)
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -81,6 +84,7 @@ var NISAB_URL = '/zakat/nisab-today/';         // Nisab today (step 1.5)
 var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
 var CHECK_URL = '/check-a-stock/';             // check a company yourself (step 4.3)
 var MINE_URL = '/check-my-stocks/';            // check my stocks (step 4.4)
+var ME_URL = '/me/';                           // My Purevesting (step 5.1)
 var MAP_URL = '/map/';                         // the halal map (steps 3.1 and 3.6)
 var ANSWERS_URL = '/assets/data/answers.json';  // what the one search box looks in (step 2.3)
 var SEARCH_URL = '/search/';                   // the Search page (step 2.3)
@@ -89,8 +93,8 @@ var START_URL = '/start/';                     // the page for the Instagram bio
 // Saved the moment the app is installed (or the site is first visited), so
 // the home page, the "you're offline" page, the four room pages, the zakat
 // calculator (with its scripts and the rates), the interest tool (with its
-// scripts), Nisab today, the debt planner, the company check and check my
-// stocks (with their scripts), and (since step 2.3) the Search page and the start page, with the
+// scripts), Nisab today, the debt planner, the company check, check my
+// stocks and My Purevesting (with their scripts), and (since step 2.3) the Search page and the start page, with the
 // one box's script and answers, open even with no internet.
 var PRECACHE = [
   '/',
@@ -105,6 +109,7 @@ var PRECACHE = [
   DEBT_URL,
   CHECK_URL,
   MINE_URL,
+  ME_URL,
   MAP_URL,
   SEARCH_URL,
   START_URL,
@@ -113,6 +118,8 @@ var PRECACHE = [
   '/assets/share-card.js',
   '/assets/calc/nisab.js',
   '/assets/calc/zakat.js',
+  '/assets/tools/my-store.js',
+  '/assets/tools/me-page.js',
   '/assets/tools/zakat-page.js',
   '/assets/calc/interest.js',
   '/assets/tools/interest-page.js',
@@ -137,7 +144,7 @@ var PRECACHE = [
 
 // The pages in that list; they go in the pages store.
 var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL,
-                      DEBT_URL, CHECK_URL, MINE_URL, MAP_URL, SEARCH_URL, START_URL];
+                      DEBT_URL, CHECK_URL, MINE_URL, ME_URL, MAP_URL, SEARCH_URL, START_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

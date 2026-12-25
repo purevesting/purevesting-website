@@ -2,7 +2,7 @@
    PUREVESTING — THE DEBT PLANNER MATHS
    Save at:  /assets/calc/debt.js
    Shows on: /debt-planner/ ("In what order do I close my loans, and when
-   am I debt-free?").
+   am I debt-free?"), and "My debt plan" on /me/.
 
    The visitor types one row per loan or card: what is still owed, the
    yearly rate in %, and what they pay each month. One more box: an extra
@@ -329,7 +329,35 @@ var Debt = (function () {
   }
 
 
-  /* 8. WRITING NUMBERS ===================================================== */
+  /* 8. HOW MUCH IS PAID ====================================================
+     For the ring on /me/. The first plan someone saves is the start. When
+     they come back, type what is owed now and save again, the difference
+     is what they paid. */
+
+  // What all the rows still owe together, finished rows or not.
+  function totalOwed(rows) {
+    return (Array.isArray(rows) ? rows : []).reduce(function (sum, row) {
+      return sum + amountIn(row && row.owed);
+    }, 0);
+  }
+
+  // The amount to measure from: the most ever owed in a saved plan. A new
+  // loan that takes the total higher moves the start up with it.
+  // saved: the plan saved before ({ rows, start }), or null.
+  function startOwed(saved, rowsNow) {
+    var before = saved ? Math.max(amountIn(saved.start), totalOwed(saved.rows)) : 0;
+    return Math.max(before, totalOwed(rowsNow));
+  }
+
+  // How many whole per cent are paid: startOwed 1,00,000 and 60,000 owed
+  // now → 40. Rounded down, so 100 means nothing is owed.
+  function percentPaid(start, owedNow) {
+    if (!(start > 0) || owedNow >= start) return 0;
+    return Math.floor((start - owedNow) / start * 100);
+  }
+
+
+  /* 9. WRITING NUMBERS ===================================================== */
 
   // Indian commas on a whole number: 1234567 → "12,34,567".
   function withIndianCommas(whole) {
@@ -353,7 +381,7 @@ var Debt = (function () {
   }
 
 
-  /* 9. WHAT OTHER FILES MAY USE ============================================ */
+  /* 10. WHAT OTHER FILES MAY USE ============================================ */
 
   return {
     MAX_MONTHS: MAX_MONTHS,
@@ -365,6 +393,9 @@ var Debt = (function () {
     neverEndsAlone: neverEndsAlone,
     monthName: monthName,
     monthSquares: monthSquares,
+    totalOwed: totalOwed,
+    startOwed: startOwed,
+    percentPaid: percentPaid,
     withIndianCommas: withIndianCommas,
     formatRupees: formatRupees,
     formatRate: formatRate

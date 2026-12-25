@@ -7,13 +7,13 @@
    /assets/calc/screen.js, and shows the answer: one line above two cards,
    and in the cards six bars, each with its limit as a dark line and a chip
    that says Within or Over. It works nothing out itself. The page loads
-   screen.js, then this file.
+   screen.js, then my-store.js, then this file.
 
    Before anything is typed, the page shows a made-up company, written in
    the HTML. The first number typed takes it away; clearing brings it back.
 
-   Nothing typed leaves the phone. "Save" keeps the boxes in the phone's own
-   storage (localStorage); "Clear my numbers" deletes them. The share
+   Nothing typed leaves the phone. "Save" keeps the boxes with
+   /assets/tools/my-store.js; "Clear my numbers" deletes them. The share
    picture has the six bars and no company name: the page never asks for
    one. The page works without internet once visited (see /sw.js).
 
@@ -35,7 +35,6 @@
 
   /* 1. FINDING THINGS ON THE PAGE ======================================== */
 
-  var SAVE_KEY = 'purevesting-screen-v1';            // where Save keeps the boxes
   var PAGE_ADDRESS = 'https://purevesting.com/check-a-stock/';
   var SHARE_WORDS = 'I checked a company against six Shariah limits.';
   var NOTE_TIME = 3000;                              // "Saved on this phone", 3 seconds
@@ -220,12 +219,10 @@
   /* 5. SAVE, CLEAR, SHARE, WHAT NEXT ===================================== */
 
   function save() {
-    var state = { version: 1, numbers: {} };
+    var state = { numbers: {} };
     boxes.forEach(function (box) { state.numbers[box.getAttribute('data-number')] = box.value; });
-    try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    } catch (problem) {
-      showNote('This phone did not let the page save. Your numbers are still on the screen.', 0);
+    if (!MyStore.save('screen', state)) {
+      MyStore.turnOff(byId('save-button'));
       return;
     }
     showNote('Saved on this phone', NOTE_TIME);
@@ -233,22 +230,15 @@
 
   // Puts saved numbers back.
   function restore() {
-    var state = null;
-    try {
-      state = JSON.parse(window.localStorage.getItem(SAVE_KEY) || 'null');
-    } catch (problem) {
-      return;
-    }
-    if (!state || state.version !== 1 || !state.numbers) return;
+    var state = MyStore.read('screen');
+    if (!state || !state.numbers) return;
     boxes.forEach(function (box) {
       box.value = String(state.numbers[box.getAttribute('data-number')] || '').slice(0, 20);
     });
   }
 
   function clearNumbers() {
-    try {
-      window.localStorage.removeItem(SAVE_KEY);
-    } catch (problem) { /* nothing was saved */ }
+    MyStore.remove('screen');
     form.reset();
     draw();
     showNote('Your numbers are cleared.', NOTE_TIME);
@@ -346,6 +336,7 @@
 
   /* 6. START ============================================================= */
 
+  MyStore.checkButton(byId('save-button'));
   restore();
   draw();
 

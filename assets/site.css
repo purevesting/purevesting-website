@@ -93,6 +93,8 @@
          drawn, the two cards of limits (step 4.3)
      57. Check my stocks — the box for names, one square per company, the
          list of companies (step 4.4)
+     58. My Purevesting — the star on the screener's answer, the small "Me"
+         in the menu, and /me/ (step 5.1)
    ========================================================================== */
 
 
@@ -1743,7 +1745,7 @@ td:first-child { font-weight: 600; }
 
   /* The lists near the right end open towards the left, so they never run
      off screen. */
-  .nav-item:nth-last-child(-n+4) .nav-menu { left: auto; right: -0.75rem; }
+  .nav-item:nth-last-child(-n+5) .nav-menu { left: auto; right: -0.75rem; }
 
   .nav-item:hover > .nav-menu,
   .nav-item:focus-within > .nav-menu { display: block; }
@@ -1765,7 +1767,7 @@ td:first-child { font-weight: 600; }
 /* In a window narrower than a laptop (736px to 1023px) the Zakat list, the
    widest, opens towards the left as well, so it never runs off screen. */
 @media (min-width: 46em) and (max-width: 63.99em) and (hover: hover) {
-  .nav-item:nth-last-child(5) .nav-menu { left: auto; right: -0.75rem; }
+  .nav-item:nth-last-child(6) .nav-menu { left: auto; right: -0.75rem; }
 }
 
 
@@ -5977,7 +5979,7 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
 /* 39. THE BOTTOM BAR =====================================================
    Shows on: every page, on a PHONE only (under 736px; MAS, step 2.2). Its
    five tabs come from partials/bottom-bar.html, put in by the page maker
-   just before </body>: Home · Search · Tools · Learn · Ask. They are plain
+   just before </body>: Home · Search · Tools · Me · Ask. They are plain
    links, so the bar works without JavaScript.
 
    1. THE BAR: fixed to the bottom of the screen, 56px tall plus the
@@ -7122,6 +7124,8 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
   display: grid;
   gap: var(--space-1);
 }
+
+.debt-headline[hidden] { display: none; }
 
 .debt-headline-words {
   font-size: var(--text-sm);
@@ -10182,4 +10186,151 @@ div.mine-row { grid-template-columns: minmax(0, 1fr) auto; }
   .mine-words { grid-column: 1; }
   .mine-form, .mine-start > .no-js-only { grid-column: 1; }
   .tin-shelf { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: none; }
+}
+
+
+/* 58. MY PUREVESTING =====================================================
+   Shows on: /me/, the screener's answer and every page's menu (step 5.1,
+   MAS, 25 Dec 2026). The company lines borrow section 57's, the chips are
+   section 11's.
+
+   1. THE STAR under the screener's answer.
+   2. "ME" IN THE MENU, on a computer.
+   3. /ME/: what changed, the companies, the three cards, the ring, my data.
+   ========================================================================== */
+
+/* 1. THE STAR. Both words are in the button; one of them shows. */
+.save-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.search-answer p.save-line { margin: var(--space-3) 0 0; max-width: none; }
+.save-line .if-saved,
+.save-line.is-saved .if-not-saved { display: none; }
+.save-line.is-saved .if-saved { display: inline-flex; align-items: center; }
+.save-line a { min-height: var(--tap); font-weight: 700; color: var(--green-ink); }
+.save-star {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font: 700 var(--text-base)/1.2 var(--font-body);
+  color: var(--green-deep);
+  background: var(--white);
+  border: 2px solid var(--green-deep);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms var(--ease);
+}
+.save-star:hover { background: var(--green-tint); }
+.save-star:active, .me-star:active { transform: scale(0.94); }
+.save-star svg, .me-star svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-line.is-saved svg, .me-star[aria-pressed="true"] svg { fill: var(--gold); stroke: var(--gold-deep); }
+
+/* A Save button in a browser that does not let the site save. */
+.save-star:disabled, .tool-action:disabled { color: var(--ink-2); background: var(--mist); border-color: var(--line); cursor: default; }
+
+/* 2. "ME" IN THE MENU. */
+.site-nav .nav-me svg { flex: none; width: 18px; height: 18px; margin-right: var(--space-1); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* On a small tablet the seven words, Join and the logo just fit on one line
+   when the small arrows and the icon step aside. */
+@media (min-width: 46em) and (max-width: 50.99em) {
+  .site-nav { gap: 0 var(--space-3); }
+  .nav-item > a:not(:only-child)::after, .site-nav .nav-me svg { display: none; }
+}
+
+/* 3. /ME/. */
+.line-pouch { fill: none; stroke: var(--gold-deep); stroke-width: 5; stroke-linecap: round; }
+.me-shelf [data-shelf] { transition: opacity 300ms ease; }
+.section.me-page { padding: var(--space-5) 0 var(--space-6); }
+html:not(.js) .js-only { display: none; }
+.me-page [hidden] { display: none; }
+.me-page h2 { margin: 0; font-size: var(--text-lg); }
+.me-page p { max-width: none; margin: 0; }
+
+.me-empty { max-width: 44rem; margin-bottom: var(--space-5); }
+.me-empty h2 { font-size: var(--text-xl); }
+.me-page .me-empty > p { margin: var(--space-1) 0 var(--space-4); }
+
+/* What changed: the first thing on the page. */
+.me-news { display: grid; gap: var(--space-3); max-width: 44rem; margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+.me-news li { margin: 0; padding: var(--space-4) var(--space-4) var(--space-1); background: var(--sky-tint); border: 2px solid var(--sky); border-radius: var(--radius); }
+.me-news p { font-size: var(--text-md); font-weight: 700; line-height: 1.35; }
+.me-news a, .me-link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--green-ink); }
+
+.me-grid { display: grid; gap: var(--space-5); }
+.me-grid > *, .me-cards > * { min-width: 0; }
+
+/* One line per company: the link, then the star. */
+.me-list { margin: var(--space-3) 0 0; }
+.me-list > li { display: grid; grid-template-columns: minmax(0, 1fr) var(--tap); align-items: center; gap: var(--space-1); }
+.me-company { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 3.5rem; padding: var(--space-2) 0; color: var(--ink); text-decoration: none; }
+.me-company:hover .mine-name { text-decoration: underline; text-underline-offset: 3px; }
+.me-company .chip { flex: none; }
+.me-star { display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; color: var(--ink-3); background: none; border: 0; border-radius: 50%; cursor: pointer; transition: transform 120ms var(--ease); }
+.me-star:hover { background: var(--gold-tint); }
+.me-page .link-button { width: auto; min-height: var(--tap); padding: 0 var(--space-2); font: 700 var(--text-base)/1.2 var(--font-body); color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; box-shadow: none; }
+.me-companies .link-button { padding-left: 0; }
+
+/* The three cards. */
+.me-cards { display: grid; align-content: start; gap: var(--space-3); }
+.me-card { position: relative; padding: var(--space-4); border-radius: var(--radius); }
+.me-gold { background: var(--gold-tint); }
+.me-blue { background: var(--sky-tint); }
+.me-spot { position: absolute; top: var(--space-4); right: var(--space-4); }
+.me-page .me-big { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+#me-zakat-result h2, #me-zakat-result .me-big { padding-right: 4.5rem; }
+.me-small { font-size: var(--text-sm); line-height: 1.45; color: var(--ink-2); }
+.me-card h2 + .me-big { margin-top: var(--space-1); }
+
+.me-date { display: grid; gap: var(--space-2); }
+#me-zakat-result:not([hidden]) + .me-date { margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--gold); }
+.me-date-label { font-weight: 700; line-height: 1.35; }
+#me-zakat-result[hidden] + .me-date { min-height: 3rem; }
+#me-zakat-result[hidden] + .me-date .me-date-label { padding-right: 4.5rem; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; }
+.me-date-box { width: 100%; max-width: 14rem; min-width: 0; min-height: var(--tap-main); padding: var(--space-2) var(--space-3); font: 600 var(--text-body)/1.2 var(--font-body); color: var(--ink); background: var(--white); border: 1px solid var(--ink-3); border-radius: var(--radius-sm); }
+.me-date-box:focus { outline: none; border-color: var(--sky-deep); box-shadow: 0 0 0 3px var(--sky-soft); }
+.me-days { font-weight: 700; color: var(--gold-ink); }
+
+/* The ring: a pale circle, and the green part that is paid. */
+.me-debt-line { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: var(--space-4); margin-top: var(--space-3); }
+.me-ring { position: relative; }
+.me-ring svg { display: block; width: 100%; transform: rotate(-90deg); }
+.me-ring circle { fill: none; stroke-width: 14; }
+.me-ring-track { stroke: var(--white); }
+.me-ring-paid { stroke: var(--green); stroke-linecap: round; animation: me-ring-fill 700ms var(--ease) backwards; }
+.me-ring p { position: absolute; inset: 0; display: grid; place-content: center; font-size: var(--text-xs); font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink-2); }
+.me-ring strong { display: block; font-size: var(--text-lg); line-height: 1.1; color: var(--ink); }
+@keyframes me-ring-fill { from { stroke-dasharray: 0 100; } }
+
+/* What else is saved, and what is not saved yet. */
+.me-more { display: grid; align-content: start; gap: var(--space-5); }
+.me-more:not(:has(> :not([hidden]))) { display: none; }
+
+/* My data. */
+.me-data { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.me-data-buttons { display: grid; gap: var(--space-2); }
+.me-page .me-data-buttons .link-button { justify-self: center; color: var(--ink-2); }
+.me-bring { position: relative; display: grid; }
+.me-bring input:focus-visible + label { outline: 3px solid var(--sky-deep); outline-offset: 2px; }
+.me-ask { padding: var(--space-4); background: var(--mist); border-radius: var(--radius); }
+.me-ask p { font-weight: 700; }
+.me-ask p:focus { outline: none; }
+.me-ask div { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+
+@media (min-width: 46em) {
+  /* The companies on the left with "Also saved" under them, the three cards
+     on the right. */
+  .me-grid:has(> .me-companies:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--space-5) var(--space-6); }
+  .me-companies:not([hidden]) ~ .me-cards { grid-column: 2; grid-row: 1 / span 2; }
+  .me-companies:not([hidden]) ~ .me-more { grid-column: 1; }
+  .me-grid:not(:has(> .me-companies:not([hidden]))) .me-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 56rem; }
+  .me-card { padding: var(--space-5); }
+  .me-also .near-rows { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+  .me-data-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .me-empty { max-width: none; }
+  .me-empty .room-asks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-ring-paid { animation: none; }
+  .me-shelf [data-shelf] { transition: none; }
 }

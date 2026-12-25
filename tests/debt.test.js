@@ -517,3 +517,26 @@ test('the page never uses an advice word', () => {
     assert.ok(!new RegExp('\\b' + word + '\\b', 'i').test(text), 'advice word on the page: ' + word);
   });
 });
+
+
+/* HOW MUCH IS PAID (step 5.1, the ring on /me/) =========================== */
+
+test('percentPaid: ₹1,00,000 at the start and ₹60,000 now is 40%', () => {
+  const saved = { rows: [{ owed: '1,00,000' }] };
+  const now = [{ owed: '60,000' }];
+  assert.equal(Debt.startOwed(saved, now), 100000);
+  assert.equal(Debt.percentPaid(100000, Debt.totalOwed(now)), 40);
+});
+
+test('percentPaid: rounded down, so 100 means nothing is owed; never below 0', () => {
+  assert.equal(Debt.percentPaid(100000, 1), 99);
+  assert.equal(Debt.percentPaid(100000, 0), 100);
+  assert.equal(Debt.percentPaid(100000, 120000), 0);
+  assert.equal(Debt.percentPaid(0, 0), 0);
+});
+
+test('startOwed: the start stays when a loan is paid down, and rises with a new loan', () => {
+  assert.equal(Debt.startOwed(null, [{ owed: '50,000' }]), 50000);
+  assert.equal(Debt.startOwed({ rows: [{ owed: '40,000' }], start: 50000 }, [{ owed: '10,000' }]), 50000);
+  assert.equal(Debt.startOwed({ rows: [{ owed: '40,000' }], start: 50000 }, [{ owed: '40,000' }, { owed: '30,000' }]), 70000);
+});
