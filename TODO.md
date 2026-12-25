@@ -1943,9 +1943,9 @@ decision only he can make.
       Since 25 Dec 2026 `rck_pop` = the popup was shown, and `/from/popup`
       = people it brought.
 
-- [ ] **45c. The Riba Check popup and the gold boxes (added 25 Dec): look,
-      then say "go live".** On the branch, not live yet. After it is live:
-      open purevesting.com in a **private window** and wait 8 seconds.
+- [x] **45c. The Riba Check popup and the gold boxes** — live since
+      26 Dec 2026 (MAS said "go live"). To see the popup: open
+      purevesting.com in a private window and wait 8 seconds.
 
 - [ ] **46. Step 2.7: set up the helper, then test it (added 8 Dec,
       step 2.7).** Seven jobs only you can do, in this order (job 7 is for the map, step 3.2). Each says what
