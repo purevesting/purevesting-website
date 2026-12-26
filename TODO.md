@@ -1845,7 +1845,8 @@ decision only he can make.
       in the message after booking) to **https://purevesting.com/plan/**.
       On the same phone they used for their result, they only type the
       code. On another phone, /plan/ asks them to paste their result link.
-      **C. Connect Tally.**
+      **C. Connect Tally: done** (MAS said so, 26 Dec 2026). The steps stay
+      here in case the form changes.
       1. Open your Riba Check form in Tally → its settings → **Redirect on
          completion**.
       2. Paste the **`#` link** from README.md (section "How the Riba Check
