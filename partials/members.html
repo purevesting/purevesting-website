@@ -1,0 +1,145 @@
+<!-- THE MEMBERSHIP'S WORDS (step 5.4). Shows on: /me/, /plan/ and /privacy/,
+     only while the membership is open (assets/tools/members-settings.js).
+     The page /members/ itself is templates/members.html.
+
+     HOW IT WORKS: like partials/login.html. Each part below holds one piece
+     of a page twice: how it reads while the membership is CLOSED, then how it
+     reads while it is OPEN. The page maker (python3 scripts/build_site.py)
+     puts the right one in the page. So change these words here, never in the
+     page, then run the page maker. -->
+
+
+<!-- ==================== /ME/ ==================== -->
+
+<!-- SWAP me/index.html -->
+<!-- (The look of the members' part goes here when the membership opens: partials/members.html.) -->
+<!-- WITH -->
+<link rel="stylesheet" href="/assets/members.css">
+<!-- END -->
+
+<!-- SWAP me/index.html -->
+      <!-- (The members' part goes here when the membership opens: partials/members.html.) -->
+<!-- WITH -->
+      <!-- THE MEMBERSHIP (step 5.4). Its words are in partials/members.html:
+           change them there. members-me.js decides what shows: the tile to
+           everybody who is not a member, the rest to a member. Someone whose
+           membership ended keeps what is there, and adds nothing new. -->
+      <a class="me-join js-only" id="me-join" href="/members/" hidden>
+        <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M16 16h64v52H16z"/><path class="fill-clay" d="M12 6h72v16H12z"/><path class="line-stitch" d="M20 14h56"/><path class="line-bill" d="M26 34h26M26 45h26M26 56h26M62 34h9M62 45h9M62 56h9"/></svg>
+        <span class="tile-text"><span class="tile-question">Keep a record of what you give</span><span class="tile-name">See what members get</span></span>
+        <svg class="me-join-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <div class="me-members js-only" id="me-members" hidden>
+        <div class="me-members-head" id="me-member-head">
+          <p id="me-member-line"></p>
+          <a class="me-link" id="me-renew" href="/members/" hidden>Be a member again &rarr;</a>
+          <label class="me-switch" id="me-news-row"><input type="checkbox" role="switch" id="me-news-switch"><span class="me-switch-track" aria-hidden="true"></span><span>Email me when a company I saved changes</span></label>
+        </div>
+
+        <!-- 1. WHAT I GAVE: a khata, the account book of an Indian shop. -->
+        <div class="khata" id="me-giving" hidden>
+          <svg class="khata-spine" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path class="fill-clay" d="M0 0h400v26H0z"/><path class="line-stitch" d="M12 13h376" vector-effect="non-scaling-stroke"/></svg>
+          <div class="khata-page">
+            <div class="khata-head">
+              <h2><label for="me-give-year">What I gave in</label></h2>
+              <select id="me-give-year"></select>
+            </div>
+            <p class="me-big khata-all" id="me-give-all"></p>
+
+            <ul class="khata-kinds">
+              <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-gold" d="M20 68q-13-34 13-46h30q26 12 13 46z"/><path class="fill-sun" d="M28 6h40l-9 17H37z"/><path class="line-pouch" d="M33 24h30"/></svg><span>Zakat</span><b id="me-give-zakat"></b></li>
+              <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M28 10h40l-5 56H33z"/><path class="fill-sky" d="M31 28h34l-4 35H35z"/><path class="line-tank" d="M28 10h40l-5 56H33z"/></svg><span>Purification</span><b id="me-give-purification"></b></li>
+              <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-red" d="M12 40q6-22 36-22t36 22q6 28-20 30H32Q6 68 12 40z"/><path class="fill-white" d="M38 26h20v5H38z"/><path class="fill-red" d="M40 6h16v10H40z"/></svg><span>Interest given away</span><b id="me-give-interest"></b></li>
+            </ul>
+
+            <ul class="khata-lines" id="me-give-lines"></ul>
+            <button type="button" class="link-button" id="me-give-more" hidden></button>
+
+            <form class="khata-add" id="me-give-form" novalidate>
+              <fieldset>
+                <legend>Write down what I gave</legend>
+                <div class="pick-group">
+                  <label class="pick"><input type="radio" name="give-what" value="zakat" checked><span>Zakat</span></label>
+                  <label class="pick"><input type="radio" name="give-what" value="purification"><span>Purification</span></label>
+                  <label class="pick"><input type="radio" name="give-what" value="interest"><span>Interest</span></label>
+                </div>
+                <div class="khata-boxes">
+                  <div class="step-field">
+                    <label class="step-label" for="me-give-amount">How much</label>
+                    <div class="unit-box"><span class="unit-chip" aria-hidden="true">₹</span><input id="me-give-amount" class="step-input" type="text" inputmode="decimal" autocomplete="off" aria-describedby="me-give-status"></div>
+                  </div>
+                  <div class="step-field">
+                    <label class="step-label" for="me-give-day">On which day</label>
+                    <input class="me-date-box" type="date" id="me-give-day" min="2000-01-01" aria-describedby="me-give-status">
+                  </div>
+                </div>
+                <button type="submit" class="button">Write it down</button>
+              </fieldset>
+            </form>
+            <p class="khata-status"><span id="me-give-status" role="status"></span> <button type="button" class="link-button" id="me-give-undo" hidden>Put it back</button></p>
+            <button type="button" class="button button-quiet" id="me-give-print" hidden>Print, or save as PDF</button>
+          </div>
+        </div>
+
+        <!-- 2. THE RIBA CHECK, kept. -->
+        <div class="me-card me-blue me-riba" id="me-riba" hidden>
+          <svg class="art spot me-spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M24 4h48v62l-8-5-8 5-8-5-8 5-8-5-8 5z"/><path class="fill-red" d="M24 4h48v13H24z"/><path class="line-red" d="M57 27L40 48"/><circle class="line-red" cx="40" cy="30" r="4"/><circle class="line-red" cx="57" cy="45" r="4"/></svg>
+          <h2>My Riba Check</h2>
+          <div id="me-riba-kept" hidden>
+            <p class="me-big" id="me-riba-total"></p>
+            <p class="me-small">Riba in a year, paid and received</p>
+            <p class="me-small" id="me-riba-when"></p>
+            <div class="me-riba-links">
+              <a class="me-link" id="me-riba-result" href="/result/">Open my result &rarr;</a>
+              <a class="me-link" id="me-riba-plan" href="/plan/">Open my full plan &rarr;</a>
+            </div>
+          </div>
+          <p class="me-small" id="me-riba-words"></p>
+          <button type="button" class="button" id="me-riba-keep" hidden></button>
+          <p id="me-riba-none"><a class="me-link" href="/riba-check/">See the Riba Check &rarr;</a></p>
+          <button type="button" class="link-button" id="me-riba-remove" hidden>Take it off my account</button>
+          <p class="khata-status" id="me-riba-status" role="status"></p>
+        </div>
+      </div>
+<!-- END -->
+
+<!-- SWAP me/index.html -->
+<!-- (The members' scripts go here when the membership opens: partials/members.html.) -->
+<!-- WITH -->
+<script src="/assets/calc/giving.js"></script>
+<script src="/assets/calc/riba-settings.js"></script>
+<script src="/assets/calc/riba-check.js"></script>
+<script src="/assets/tools/riba-memory.js"></script>
+<script src="/assets/tools/members-me.js"></script>
+<!-- END -->
+
+
+<!-- ==================== /PLAN/ ==================== -->
+
+<!-- SWAP plan/index.html -->
+<!-- (The membership's settings go here when it opens: partials/members.html.) -->
+<!-- WITH -->
+<script src="/assets/tools/members-settings.js"></script>
+<!-- END -->
+
+
+<!-- ==================== /PRIVACY/ ==================== -->
+
+<!-- SWAP privacy/index.html -->
+and a copy of your Riba Check answers.</span>
+<!-- WITH -->
+a copy of your Riba Check answers, and whether you opened the full plan.</span>
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+        <!-- (The card about members goes here when the membership opens: partials/members.html.) -->
+<!-- WITH -->
+        <!-- MEMBERS (step 5.4). Its words are in partials/members.html: change
+             them there. True to assets/tools/members-me.js, worker/members.js
+             and supabase/schema.sql. -->
+        <div class="fold fold-open" id="members">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M16 16h64v52H16z"/><path class="fill-clay" d="M12 6h72v16H12z"/><path class="line-stitch" d="M20 14h56"/><path class="line-bill" d="M26 34h26M26 45h26M26 56h26M62 34h9M62 45h9M62 56h9"/></svg>
+          <div class="fold-words"><h3 class="fold-question">If you are a member</h3><p class="fold-answer"><span>Your account also keeps the day your membership ends, what you write down as given, and your Riba Check answers if you tap Keep (without your name). When a company you saved changes, we email you through Resend, which keeps a record of the email for 30 days; the switch on <a href="/me/">My Purevesting</a> stops these. You pay on the payment page, not here: it tells us your name and email, and never your card number. If you pay before you sign in, we keep your email and the day your membership ends until you do, or until that day.</span></p></div>
+        </div>
+<!-- END -->

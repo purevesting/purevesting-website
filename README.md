@@ -451,6 +451,7 @@ purevesting.com/ask/.
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
 | `partials/login.html` | **The login's words** (step 5.3): how a piece of /me/ and /privacy/ reads while the login is closed, and while it is open. See "How the login works". |
+| `partials/members.html`, `templates/members.html` | **The membership's words** (step 5.4): the first for /me/ and /privacy/, the second is the page /members/. Both only while it is open. See "How membership works". |
 | `supabase/` | **The accounts' database** (step 5.3): `schema.sql` (its tables and rules) and `sign-in-email.html`. Both are pasted into Supabase by hand. See "How the login works". |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`, and since step 3.1 the halal map from `data/places.csv`. |
 | `scripts/check_places.py` | **The places checker** (step 3.1): looks up each place of `data/places.csv` in the official lists it can open, and sets its badge. With `--recheck` it also hides a place that has left its list (the 3-month check, step 3.2). See "The halal map". |
@@ -484,7 +485,7 @@ purevesting.com/ask/.
 | `data/india-cities.csv` | About 1,800 towns of India and where they are, for the map's location and its city box (24 Dec 2026). From GeoNames (CC BY 4.0), each compared with Wikidata (not yet Nuh, Diu and Kavaratti: Wikidata did not answer that day). |
 | `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "The missing list". |
 | `assets/data/map-cities.json` | The list of cities for the "Your city" box on the map (step 3.6). **Made by the page maker; never edit it.** |
-| `worker/` | **The helper** (step 2.7; `account.js`, for the login, since step 5.3): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
+| `worker/` | **The helper** (step 2.7; `account.js`, for the login, since step 5.3; `members.js`, for the membership, since step 5.4): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. Since 9 Dec 2026 `wrangler.jsonc` has a second timer, every minute, for the notification sender. |
 
@@ -545,7 +546,8 @@ of `python3`.) What it does, in seven lines:
 4. Writes `assets/data/answers.json`, what the one search box looks in
    (since step 2.3; see "How the one box works"). A page with no short
    answer (no `pv-answer` block) stops it.
-5. Opens and closes the login (since step 5.3; see "How to open the login").
+5. Opens and closes the login (since step 5.3; see "How to open the login")
+   and the membership (since step 5.4; see "How to open the membership").
 6. Changes only what needs changing: a second run changes nothing.
 7. Ends by running the checker.
 
@@ -1786,8 +1788,10 @@ in on.
 | `supabase/sign-in-email.html` | The sign-in email. Change it here, then paste it into Supabase. |
 
 **What the database holds.** `profiles`: the email, the day the person joined,
-the day they agreed, and `member_until` (empty). `saved`: one line for each
-saved thing. Both are in Mumbai.
+the day they agreed, `member_until` (the last day of a membership, or empty)
+and whether a member wants the emails. `saved`: one line for each saved thing.
+`members_waiting`: the email of someone who paid but has not signed in yet. All
+are in Mumbai.
 
 **The rules of the database, in plain English.** The database itself checks
 them, so a mistake in a page can't break them. `tests/account-rules.test.js`
@@ -1803,6 +1807,10 @@ tries to break each one.
 7. From Google we keep the email. The name and picture are thrown away.
 8. Only the secret key, which is in Cloudflare, can go past rules 1 to 4.
 9. No diary of sign-ins is kept: no internet address, no browser name.
+10. Only a member can add what they gave, or their Riba Check. When the
+    membership ends they can still read and delete it.
+11. Nobody can make themselves a member. Only MAS's page can (next part).
+12. You can switch your own emails on and off, and nobody else's.
 
 A PAN, or a long number in the pasted list of stocks, is stopped twice: on the
 phone, and in the database.
@@ -1832,6 +1840,57 @@ Say **"open login"** in a Claude Code chat. The chat does this:
 
 To close it again: `openSince: ''`, and run the page maker. The page maker
 stops if a value is missing, or if a secret key is in that file.
+
+### How membership works
+
+Step 5.4, 26 Dec 2026. **It is built and switched off.** While it is closed,
+/members/ does not exist and no page speaks of it. Nothing that was free
+became paid: a member gets three new things.
+
+| A member gets | How it works |
+|---|---|
+| **What I gave**, a khata on /me/ | They write down zakat, purification and interest given away. Each year adds itself up. "Print, or save as PDF" makes one plain page. The sums: `assets/calc/giving.js`. |
+| **An email when a saved company changes** | The helper looks nine times a day (`worker/members.js`). One email holds all the changes of that person, and no change is told twice. A switch on /me/ stops them. |
+| **My Riba Check**, kept | One tap keeps the answers in the account, without the name, and the way to the full plan if they opened it on that phone. |
+
+**The files**
+
+| File | What it does |
+|---|---|
+| `assets/tools/members-settings.js` | **The one switch**: `price` and `link`. Both empty = closed. |
+| `templates/members.html` | The page /members/. |
+| `partials/members.html` | The words on /me/ and /privacy/, only while it is open. |
+| `assets/members.css` | The look of both. |
+| `assets/tools/members-me.js` | The member's part of /me/. |
+| `worker/members.js` | MAS's page to switch a person on, and the emails. |
+
+**To switch a person on after they pay:** open
+`https://purevesting.com/api/members`. The first time, type the password (the
+`EXPORT_KEY` in Cloudflare); the phone then remembers it for 90 days. Type the
+email they gave when they paid → **Look** → **Switch on until …**. The person
+gets an email by itself. It works before they have signed in too (an email that
+never signs in is forgotten when its year is over). **One more
+year** adds a year after the day it ends. **Switch off** ends it.
+
+**When a membership ends**, nothing is deleted: the person can still read,
+print and delete what they kept, but adds nothing new.
+
+### How to open the membership
+
+The login must be open first ("How to open the login"). Then say **"open
+membership"** in a Claude Code chat, with the price and the payment link. The
+chat does this:
+
+1. Puts the price (only a number) and the link in
+   `assets/tools/members-settings.js`.
+2. Runs `python3 scripts/build_site.py`. It makes /members/, puts the member's
+   part on /me/ and the card on /privacy/ (with today's date).
+3. Runs the tests, publishes, and checks the live site.
+4. Changes the line in CLAUDE.md that calls the Riba Check the only paid
+   offer, after MAS says yes.
+
+To close it again: make both empty, and run the page maker. It takes
+/members/ away. The page maker stops if only one of the two is filled in.
 
 ### If data leaks
 

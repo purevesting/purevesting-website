@@ -730,7 +730,14 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       in `assets/tools/account-settings.js`. README.md, "How the login works",
       "How to open the login" and "If data leaks". What is left for MAS:
       section 0, item 66.
-- [ ] **5.4** — its name comes with its prompt (section 0, item 65).
+- [x] **5.4 Membership** — built 26 Dec 2026, on branch
+      claude/epic-sagan-5vrro5, and **switched off** until MAS says "open
+      membership". New for members: a khata of what they gave (print it), an
+      email when a saved company changes, and the Riba Check kept in the
+      account. /members/ shows it; /api/members is MAS's page to switch a
+      person on. Nothing free became paid. README.md, "How membership works"
+      and "How to open the membership". What is left for MAS: section 0,
+      item 67.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -752,8 +759,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 26 December 2026, step 5.3 of the plan above: the login, built
-and switched off (section 0, item 66). Before that, 25 December 2026, step 5.1:
+Last updated: 26 December 2026, step 5.4 of the plan above: the membership,
+built and switched off (section 0, item 67). Before that, the same day, step
+5.3: the login, built and switched off (section 0, item 66). Before that, 25 December 2026, step 5.1:
 My Purevesting (section 0, item 65). Before that, the same day, step 4.4: check my stocks
 (section 0, item 64). Before that, the same day, step 4.3: check a company
 yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
@@ -2462,6 +2470,21 @@ decision only he can make.
 
 ---
 
+- [ ] **67. Step 5.4: the membership (added 26 Dec 2026).** It is built and
+      switched off. Do item 66 first: members sign in.
+      1. **Say "go live"**, so the code is on the site. Nothing shows yet. (Do
+         it before job 3 of item 66: the rules you paste there now hold the
+         membership too.)
+      2. **Choose the price** for one year.
+      3. **Make the payment link**, like the Riba Check's: Topmate → a new
+         service → that price. Add one question to it: "The email you will
+         sign in with". Copy the link.
+      4. **Say "open membership"** in a chat, with the price and the link.
+      5. **When someone pays:** open purevesting.com/api/members. The first
+         time, type your `EXPORT_KEY` (item 46's secret in Cloudflare). Type
+         their email → **Look** → **Switch on**. The email to them goes by
+         itself.
+
 - [ ] **66. Step 5.3: the login (added 26 Dec 2026).** It is built and
       switched off. Do these jobs when you want it, in this order: about an
       hour. Supabase and Google sometimes rename a button; send me a
@@ -2548,8 +2571,7 @@ decision only he can make.
 
 - [ ] **65. Step 5.1: My Purevesting (added 25 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
-      2. **Send the names of steps 5.2 and 5.4**, so the plan above can
-         show them.
+      2. **Send the name of step 5.2**, so the plan above can show it.
 
 - [ ] **64. Step 4.4: check my stocks (added 25 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
@@ -2665,6 +2687,7 @@ The last column is written by the watchman, every day.
 | Deleting old questions | the 1st of the month | Cloudflare's helper, `worker/` | the helper answered on 26 December 2026 |
 | Is the autopilot alive? Did every question and notification go out? | every day | Cloudflare's helper, `worker/` | the helper answered on 26 December 2026 |
 | Keeping the accounts' database awake | every day, once it is set up (item 66) | Cloudflare's helper, `worker/` | not yet |
+| Emails to members when a company they saved changes | nine times a day, once the membership is open | Cloudflare's helper, `worker/` | not yet |
 <!-- AUTOPILOT TABLE END -->
 
 **A new job that repeats** is added to the autopilot in the same step

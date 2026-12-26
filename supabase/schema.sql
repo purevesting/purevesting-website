@@ -1,7 +1,8 @@
 -- ==========================================================================
--- THE ACCOUNTS' DATABASE — supabase/schema.sql (step 5.3)
--- Shows on: nothing a visitor sees. It makes the two tables behind the
--- sign-in on /me/, and the rules that keep each person's things apart.
+-- THE ACCOUNTS' DATABASE — supabase/schema.sql (steps 5.3 and 5.4)
+-- Shows on: nothing a visitor sees. It makes the tables behind the sign-in
+-- and the membership on /me/, and the rules that keep each person's things
+-- apart.
 --
 -- HOW TO USE IT: in Supabase open "SQL Editor", paste this whole file, press
 -- "Run" (TODO.md, section 0, item 66). Running it a second time changes
@@ -20,6 +21,11 @@
 --   7. From Google we keep the email. The name and picture are thrown away.
 --   8. Only the secret key (in Cloudflare) can go past rules 1 to 4.
 --   9. No diary of sign-ins: no internet address, no browser name.
+--  10. Only a member can add or change the members' things (what they gave,
+--      and their Riba Check). Someone whose membership ended can still read,
+--      download and delete theirs.
+--  11. Only the secret key can switch a member on or off, or see who paid.
+--  12. A person can switch their own emails on and off, and nobody else's.
 --
 -- tests/account-rules.test.js tries to break each rule.
 -- Not published on the site (supabase/ is in .assetsignore).
@@ -30,18 +36,30 @@
 
 -- One line for each person. "id" is the person's number in Supabase's own
 -- list of sign-ins (auth.users). "on delete cascade" is rule 6.
--- "member_until" is empty for now. Only the secret key can fill it.
+-- "member_until" is the last day of their membership; empty for everybody
+-- else. Only the secret key can fill it (part 9). "news_emails": a member
+-- wants an email when a saved company's answer changes.
 create table if not exists public.profiles (
   id           uuid primary key references auth.users (id) on delete cascade,
   email        text,
   created_at   timestamptz not null default now(),
   consent_at   timestamptz,
-  member_until date
+  member_until date,
+  news_emails  boolean not null default true
+);
+-- (For a database made before step 5.4.)
+alter table public.profiles add column if not exists news_emails boolean not null default true;
+
+-- Someone who paid, and has not signed in yet: their email and the last day of
+-- their membership. The line goes the moment they sign in (part 6).
+create table if not exists public.members_waiting (
+  email text primary key check (email = lower(email)),
+  until date not null
 );
 
 -- One line for each saved thing. "kind" is what it is, "key" tells two of the
--- same kind apart (a company's symbol; "one" for everything else), "data" is
--- the thing itself, as my-store.js keeps it.
+-- same kind apart (a company's symbol, a gift's number; "one" for everything
+-- else), "data" is the thing itself, as my-store.js keeps it.
 create table if not exists public.saved (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null default auth.uid() references public.profiles (id) on delete cascade,
@@ -53,8 +71,6 @@ create table if not exists public.saved (
   -- One person has one zakat, one debt plan, and each company once.
   constraint saved_once unique (user_id, kind, key),
 
-  -- Only the things /me/ knows. Anything else is refused.
-  constraint saved_kind check (kind in ('zakat', 'debt', 'interest', 'screen', 'stocks', 'zakatDate', 'company')),
   constraint saved_key check (key ~ '^[A-Za-z0-9&_-]{1,30}$'),
 
   -- A real saved thing is far smaller than 60,000 letters.
@@ -66,6 +82,12 @@ create table if not exists public.saved (
   constraint saved_no_long_number check (kind <> 'stocks' or data::text !~ '[0-9]([ -]?[0-9]){8,}')
 );
 
+-- Only the things /me/ knows. Anything else is refused. The last two are the
+-- members' (rule 10). It is made anew each time, so a new kind is one word here.
+alter table public.saved drop constraint if exists saved_kind;
+alter table public.saved add constraint saved_kind check
+  (kind in ('zakat', 'debt', 'interest', 'screen', 'stocks', 'zakatDate', 'company', 'gift', 'ribaCheck'));
+
 
 -- 2. WHO MAY KNOCK AT ALL ==================================================
 -- Supabase asks two questions. First: may this kind of visitor use this
@@ -74,15 +96,16 @@ create table if not exists public.saved (
 --   authenticated = someone who is signed in
 --   service_role  = the secret key
 
--- From here on, no line of either table can be read without a policy.
-alter table public.profiles enable row level security;
-alter table public.saved    enable row level security;
+-- From here on, no line of a table can be read without a policy.
+alter table public.profiles        enable row level security;
+alter table public.saved           enable row level security;
+alter table public.members_waiting enable row level security;
 
--- Take everything away, then give back only what is needed (rules 1 and 2).
-revoke all on table public.profiles, public.saved from anon, authenticated;
+-- Take everything away, then give back only what is needed (rules 1, 2 and 11).
+revoke all on table public.profiles, public.saved, public.members_waiting from anon, authenticated;
 grant select on table public.profiles to authenticated;
 grant select, insert, update, delete on table public.saved to authenticated;
-grant all on table public.profiles, public.saved to service_role;
+grant all on table public.profiles, public.saved, public.members_waiting to service_role;
 
 
 -- 3. WHICH LINES ===========================================================
@@ -94,6 +117,21 @@ create or replace function public.has_agreed()
 returns boolean language sql stable set search_path = '' as $$
   select exists (
     select 1 from public.profiles where id = (select auth.uid()) and consent_at is not null
+  );
+$$;
+
+-- Today in India. A membership ends at midnight there.
+create or replace function public.today_in_india()
+returns date language sql stable set search_path = '' as $$
+  select (now() at time zone 'Asia/Kolkata')::date;
+$$;
+
+-- Is this person a member today? (rule 10) Their own profile, their own rights.
+create or replace function public.is_member()
+returns boolean language sql stable set search_path = '' as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and member_until >= public.today_in_india()
   );
 $$;
 
@@ -109,18 +147,21 @@ create policy "Read your own saved things" on public.saved
   for select to authenticated
   using ((select auth.uid()) = user_id);
 
--- Rules 3 and 4, adding: only under your own number, and only after you agreed.
+-- Rules 3, 4 and 10, adding: only under your own number, only after you agreed,
+-- and a member's thing only while you are a member.
 drop policy if exists "Add your own saved things" on public.saved;
 create policy "Add your own saved things" on public.saved
   for insert to authenticated
-  with check ((select auth.uid()) = user_id and (select public.has_agreed()));
+  with check ((select auth.uid()) = user_id and (select public.has_agreed())
+    and (kind not in ('gift', 'ribaCheck') or (select public.is_member())));
 
--- Rules 3 and 4, changing: only your own, and you can't hand one to another person.
+-- Rules 3, 4 and 10, changing: only your own, and you can't hand one to another person.
 drop policy if exists "Change your own saved things" on public.saved;
 create policy "Change your own saved things" on public.saved
   for update to authenticated
   using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id and (select public.has_agreed()));
+  with check ((select auth.uid()) = user_id and (select public.has_agreed())
+    and (kind not in ('gift', 'ribaCheck') or (select public.is_member())));
 
 -- Rule 3, deleting: only your own.
 drop policy if exists "Delete your own saved things" on public.saved;
@@ -144,8 +185,18 @@ begin
 end;
 $$;
 
-revoke all on function public.agree(), public.has_agreed() from public, anon;
-grant execute on function public.agree(), public.has_agreed() to authenticated;
+-- The switch on /me/: "Email me when a saved company changes" (rule 12).
+create or replace function public.set_news_emails(wanted boolean)
+returns boolean language sql security definer set search_path = '' as $$
+  update public.profiles set news_emails = wanted where id = (select auth.uid())
+  returning news_emails;
+$$;
+
+revoke all on function public.agree(), public.has_agreed(), public.is_member(),
+  public.today_in_india(), public.set_news_emails(boolean) from public, anon;
+grant execute on function public.agree(), public.has_agreed(), public.is_member(),
+  public.today_in_india(), public.set_news_emails(boolean) to authenticated;
+grant execute on function public.today_in_india() to service_role;
 
 
 -- 5. THE NEWER COPY WINS (rule 5) ==========================================
@@ -160,8 +211,8 @@ begin
     return null;
   end if;
 
-  -- 400 things are more than /me/ can hold. It stops someone filling the disk.
-  if tg_op = 'INSERT' and (select count(*) from public.saved where user_id = new.user_id) >= 400 then
+  -- 800 things are more than /me/ can hold. It stops someone filling the disk.
+  if tg_op = 'INSERT' and (select count(*) from public.saved where user_id = new.user_id) >= 800 then
     raise exception 'Too many saved things';
   end if;
   return new;
@@ -175,12 +226,21 @@ create trigger keep_the_newer before insert or update on public.saved
 
 -- 6. A NEW SIGN-IN GETS ITS PROFILE ========================================
 -- Supabase adds the person to auth.users. This adds their line to profiles,
--- with the email, and follows the email if it ever changes.
+-- with the email, and follows the email if it ever changes. Did the person pay
+-- before they signed in? Then they are a member from the first moment.
 create or replace function public.make_profile()
 returns trigger language plpgsql security definer set search_path = '' as $$
+declare
+  paid_until date;
 begin
   insert into public.profiles (id, email) values (new.id, new.email)
     on conflict (id) do update set email = excluded.email;
+  if tg_op = 'INSERT' then
+    delete from public.members_waiting where email = lower(new.email) returning until into paid_until;
+    if paid_until is not null then
+      update public.profiles set member_until = paid_until where id = new.id;
+    end if;
+  end if;
   return new;
 end;
 $$;
@@ -253,3 +313,69 @@ revoke all on function public.keep_the_newer(), public.make_profile(),
   public.only_the_email_in_users(), public.only_the_email_in_identities(),
   public.keep_no_diary(), public.forget_the_device()
   from public, anon, authenticated;
+
+
+-- 9. SWITCHING A MEMBER ON (rule 11) =======================================
+-- MAS's own page, purevesting.com/api/members, uses these two
+-- (worker/members.js). Only the secret key may call them.
+
+-- What do we know about this email? { "account": true, "until": "2027-12-26" }
+create or replace function public.member_state(address text)
+returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object(
+    'account', exists (select 1 from public.profiles where lower(email) = lower(address)),
+    'until', coalesce(
+      (select max(member_until) from public.profiles where lower(email) = lower(address)),
+      (select until from public.members_waiting where email = lower(address))));
+$$;
+
+-- Makes this email a member until this day; an empty day switches it off.
+-- Calling it twice with the same day changes nothing the second time, and
+-- "changed" in the answer then says false.
+create or replace function public.set_member(address text, last_day date)
+returns jsonb language plpgsql set search_path = '' as $$
+declare
+  before jsonb := public.member_state(address);
+begin
+  delete from public.members_waiting where email = lower(address) or until < public.today_in_india();
+  if (before ->> 'account')::boolean then
+    update public.profiles set member_until = last_day where lower(email) = lower(address);
+  elsif last_day is not null then
+    insert into public.members_waiting (email, until) values (lower(address), last_day);
+  end if;
+  return public.member_state(address)
+    || jsonb_build_object('changed', (before ->> 'until')::date is distinct from last_day);
+end;
+$$;
+
+
+-- 10. THE EMAILS TO MEMBERS ================================================
+-- The helper looks each hour of the day (worker/members.js). Only the secret
+-- key may call these.
+
+-- The next few members with a saved company that was last compared with an
+-- older list than the one of "list_day".
+create or replace function public.members_to_tell(list_day date, most integer)
+returns table (person uuid, email text, companies jsonb)
+language sql stable set search_path = '' as $$
+  select p.id, p.email, jsonb_agg(s.data || jsonb_build_object('key', s.key) order by s.key)
+  from public.profiles p join public.saved s on s.user_id = p.id
+  where p.member_until >= public.today_in_india() and p.news_emails and p.email is not null
+    and s.kind = 'company' and coalesce(s.data ->> 'asOf', '') < list_day::text
+  group by p.id order by p.id limit most;
+$$;
+
+-- Writes down the answer each company has now, so nobody is told twice. The
+-- day it was saved stays, so no phone takes this for a newer copy.
+create or replace function public.mark_told(answers jsonb)
+returns void language sql set search_path = '' as $$
+  update public.saved s set data = s.data || jsonb_build_object('answer', a.answer, 'asOf', a.as_of)
+  from jsonb_to_recordset(answers) as a (person uuid, key text, answer text, as_of text)
+  where s.user_id = a.person and s.kind = 'company' and s.key = a.key;
+$$;
+
+revoke all on function public.member_state(text), public.set_member(text, date),
+  public.members_to_tell(date, integer), public.mark_told(jsonb)
+  from public, anon, authenticated;
+grant execute on function public.member_state(text), public.set_member(text, date),
+  public.members_to_tell(date, integer), public.mark_told(jsonb) to service_role;

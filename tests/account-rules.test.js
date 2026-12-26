@@ -5,7 +5,7 @@
    It starts a real, empty Postgres database on this computer (the kind
    Supabase uses), makes the few things Supabase would have made (the kinds of
    visitor, the list of sign-ins), runs supabase/schema.sql in it, and then
-   tries to break each of the nine rules at the top of that file.
+   tries to break each of the twelve rules at the top of that file.
    Aisha and Bilal are two people with an account.
 
    It needs Postgres 15 or newer on the computer. GitHub's computers have it.
@@ -159,9 +159,82 @@ check('no PAN, no long number in the pasted list, no unknown kind, nothing huge'
   assert.equal(add('stocks', '{"names":["TCS","INFY 50"]}').problem, '');
 });
 
-check('a person can hold 400 things, not more', () => {
-  const many = as(BILAL, "insert into saved (kind, key, data) select 'company', 'C' || n, '{}' from generate_series(1, 500) n;");
+check('a person can hold 800 things, not more', () => {
+  const many = as(BILAL, "insert into saved (kind, key, data) select 'company', 'C' || n, '{}' from generate_series(1, 900) n;");
   assert.match(many.problem, /Too many saved things/);
+});
+
+// ---------- The membership (step 5.4) ----------------------------------------
+
+const gift = (key) => `insert into saved (kind, key, data) values ('gift', '${key}', '{"day":"2026-03-12","what":"zakat","amount":2500}');`;
+const secret = (text) => sql(`set role service_role; ${text}`);
+const inDays = (n) => sql(`select today_in_india() + ${n}`).out;
+
+check('rule 10: only a member adds a gift or a Riba Check; after it ends they can read and delete, not add', () => {
+  refused(as(AISHA, gift('G1')), /row-level security/);
+  refused(as(AISHA, "insert into saved (kind, data) values ('ribaCheck', '{}');"), /row-level security/);
+  // Turning one of her own free things into a member's thing does not work either.
+  refused(as(AISHA, "update saved set kind = 'ribaCheck' where kind = 'zakat';"), /row-level security/);
+
+  secret(`select set_member('AISHA@example.com', '${inDays(0)}');`);
+  assert.equal(as(AISHA, gift('G1') + gift('G2')).problem, '', 'the last day still counts');
+  assert.equal(as(BILAL, "select count(*) from saved where kind = 'gift';").out, '0', 'Bilal does not see it');
+
+  secret(`select set_member('aisha@example.com', '${inDays(-1)}');`);
+  refused(as(AISHA, gift('G3')), /row-level security/);
+  refused(as(AISHA, "update saved set data = '{}' where kind = 'gift';"), /row-level security/);
+  assert.equal(as(AISHA, "select count(*) from saved where kind = 'gift';").out, '2');
+  assert.equal(as(AISHA, "delete from saved where kind = 'gift' and key = 'G2' returning key;").out, 'G2');
+  assert.equal(as(AISHA, save(300, '2026-12-05')).problem, '', 'what is free stays free');
+  as(AISHA, "delete from saved where kind = 'gift';");
+});
+
+check('rule 11: nobody but the secret key switches a member on, or sees who paid', () => {
+  [AISHA, 'anon'].forEach((person) => [
+    "select set_member('aisha@example.com', '2099-01-01');", "select member_state('bilal@example.com');", 'select * from members_waiting;',
+    "insert into members_waiting values ('aisha@example.com', '2099-01-01');", "select * from members_to_tell('2099-01-01', 10);", "select mark_told('[]');",
+  ].forEach((text) => refused(as(person, text), /permission denied/)));
+});
+
+check('switching on: twice is once, off is off, and someone who pays first is a member when they sign in', () => {
+  const on = (email, day) => JSON.parse(secret(`select set_member('${email}', ${day ? `'${day}'` : 'null'});`).out);
+  const year = inDays(365);
+  assert.deepEqual(on('bilal@example.com', year), { account: true, until: year, changed: true });
+  assert.deepEqual(on('bilal@example.com', year), { account: true, until: year, changed: false });
+  assert.deepEqual(on('bilal@example.com', ''), { account: true, until: null, changed: true });
+
+  assert.deepEqual(on('Farah@Example.com', year), { account: false, until: year, changed: true });
+  assert.deepEqual(on('farah@example.com', year), { account: false, until: year, changed: false });
+  const FARAH = '55555555-5555-4555-8555-555555555555';
+  sql(`insert into auth.users (id, email) values ('${FARAH}', 'farah@example.com');`);
+  assert.equal(as(FARAH, 'select member_until, is_member() from profiles;').out, year + '|t');
+  assert.equal(sql('select count(*) from members_waiting').out, '0', 'the waiting line is gone');
+});
+
+check('rule 12: a person switches only their own emails', () => {
+  assert.equal(as(AISHA, 'select set_news_emails(false);').out, 'f');
+  assert.equal(sql("select string_agg(email, ',') from profiles where not news_emails").out, 'aisha@example.com');
+  refused(as('anon', 'select set_news_emails(false);'), /permission denied/);
+  assert.equal(as(AISHA, 'select set_news_emails(true);').out, 't');
+});
+
+check('the emails: members with an older answer are found once, and no phone takes the mark for a newer copy', () => {
+  sql(`delete from saved where kind = 'company';`);
+  const company = `insert into saved (kind, key, data, updated_at) values ('company', 'INFY', '{"symbol":"INFY","name":"Infosys","answer":"in","asOf":"2026-10-30"}', '2026-11-02');`;
+  as(AISHA, company); as(BILAL, company);
+  const toTell = () => secret("select email, companies from members_to_tell('2026-11-30', 10);").out;
+  assert.equal(toTell(), '', 'neither is a member');
+  secret(`select set_member('aisha@example.com', '${inDays(30)}');`);
+  assert.equal(toTell(), 'aisha@example.com|[{"key": "INFY", "asOf": "2026-10-30", "name": "Infosys", "answer": "in", "symbol": "INFY"}]');
+  as(AISHA, 'select set_news_emails(false);');
+  assert.equal(toTell(), '', 'she switched the emails off');
+  as(AISHA, 'select set_news_emails(true);');
+
+  assert.equal(secret(`select mark_told('[{"person":"${AISHA}","key":"INFY","answer":"out","as_of":"2026-11-30"}]');`).problem, '');
+  assert.equal(toTell(), '');
+  assert.equal(sql(`select data->>'answer', updated_at::date from saved where user_id = '${AISHA}' and key = 'INFY'`).out, 'out|2026-11-02');
+  assert.equal(sql(`select data->>'answer' from saved where user_id = '${BILAL}' and key = 'INFY'`).out, 'in', 'his is untouched');
+  sql(`delete from saved where kind = 'company'; delete from auth.users where email = 'farah@example.com';`);
 });
 
 check('rules 7 and 9: no name, no picture, no diary of sign-ins, no internet address', () => {

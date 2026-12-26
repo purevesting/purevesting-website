@@ -162,10 +162,12 @@ test('notifications blocked by the phone: never asked; waiting or "never": not a
 
 /* 8. THE PAGES, THE SETTINGS, THE WORDS =================================== */
 
+// /members/ is made only while the membership is open (templates/members.html).
+const isPage = (address) => fs.existsSync(path.join(SITE, address.slice(1), 'index.html')) || address === '/members/';
+
 test('every blocked page is a real page of the site', () => {
   for (const address of AppPrompts.BLOCKED_PAGES) {
-    const file = path.join(SITE, address === '/' ? 'index.html' : address.slice(1) + 'index.html');
-    assert.ok(fs.existsSync(file), address + ' is not a page');
+    assert.ok(isPage(address), address + ' is not a page');
   }
   // The forms and legal pages are on the list.
   for (const address of ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/app/']) {
@@ -285,7 +287,7 @@ test('the Riba Check popup stays off forms, legal pages, its own pages, the map 
     assert.equal(AppPrompts.isRibaBlocked(address), false, address);
   }
   for (const address of AppPrompts.RIBA_BLOCKED_PAGES) {
-    assert.ok(fs.existsSync(path.join(SITE, address.slice(1), 'index.html')), address + ' is not a page');
+    assert.ok(isPage(address), address + ' is not a page');
   }
 });
 

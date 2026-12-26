@@ -28,15 +28,19 @@ const FROM = "Purevesting website <ask@purevesting.com>";
 const WAIT_MS = 10000;
 
 // Are the two public values and the secret key in place?
-function isSetUp(settings, env) {
+export function isSetUp(settings, env) {
   return /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(settings.projectUrl) &&
     /^sb_publishable_/.test(settings.publicKey) && /^sb_secret_/.test(env.SUPABASE_SECRET_KEY || "");
 }
 
 // Asks Supabase as the site's owner. The secret key goes in "apikey" only.
-function askWithSecret(settings, env, path, method) {
+// (worker/members.js uses these two as well.)
+export function askWithSecret(settings, env, path, method, body) {
+  const headers = { apikey: env.SUPABASE_SECRET_KEY };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
   return fetch(settings.projectUrl + path, {
-    method: method, headers: { apikey: env.SUPABASE_SECRET_KEY }, signal: AbortSignal.timeout(WAIT_MS),
+    method: method, headers: headers, signal: AbortSignal.timeout(WAIT_MS),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
 

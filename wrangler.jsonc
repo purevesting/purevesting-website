@@ -8,7 +8,7 @@
 //   2. THE HELPER (step 2.7). A small Worker in worker/index.js. It answers
 //      only addresses that start with /api/: the Ask form, the counter, the
 //      export, the notifications (9 Dec 2026), "Delete my account" (step
-//      5.3), a monthly clean-up and the notification sender that wakes every
+//      5.3), MAS's page for members (step 5.4), a monthly clean-up and the notification sender that wakes every
 //      minute. Every other address is a plain file
 //      and never wakes the helper, so if the helper is broken, switched off
 //      or not set up yet, every page still loads.
@@ -54,7 +54,7 @@
     }
   ],
 
-  // THE THREE TIMERS, run by Cloudflare (always in UTC):
+  // THE FOUR TIMERS, run by Cloudflare (always in UTC):
   //   "17 3 1 * *"  at 03:17 on the 1st of every month, the clean-up: it
   //                 deletes questions older than 11 months, so that a
   //                 question is never kept longer than the 12 months the
@@ -71,8 +71,11 @@
   //                 worker/watch.js): is the autopilot on GitHub still
   //                 running, and did every question reach MAS? Its text is
   //                 WATCH_CRON in worker/index.js.
+  //   "23 3-11 * * *"  nine times a day, the emails to members (step 5.4,
+  //                 worker/members.js). It does nothing while the membership
+  //                 is closed. Its text is MEMBERS_CRON in worker/index.js.
   "triggers": {
-    "crons": ["17 3 1 * *", "* * * * *", "47 5 * * *"]
+    "crons": ["17 3 1 * *", "* * * * *", "47 5 * * *", "23 3-11 * * *"]
   }
 
   // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY, and for the

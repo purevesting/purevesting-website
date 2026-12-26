@@ -75,13 +75,13 @@ var AppPrompts = (function () {
   // Pages where a card never shows: forms (a card gets in the way of
   // typing), the legal pages, the page that explains the app itself (it has
   // its own buttons), the Riba Check result page, and the offline page.
-  var BLOCKED_PAGES = ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/app/', '/offline/', '/result/', '/start/'];
+  var BLOCKED_PAGES = ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/app/', '/offline/', '/result/', '/start/', '/members/'];
 
   // Pages where the Riba Check popup never shows: forms, the legal pages, the
   // Riba Check's own pages, the halal map (people looking for help with
   // money) and /stop-the-genocide/. Everything under an address counts too.
   var RIBA_BLOCKED_PAGES = ['/ask/', '/join/', '/newsletter/', '/privacy/', '/disclaimer/', '/corrections/', '/app/', '/offline/',
-                            '/riba-check/', '/result/', '/plan/', '/map/', '/stop-the-genocide/'];
+                            '/riba-check/', '/result/', '/plan/', '/map/', '/stop-the-genocide/', '/members/'];
 
   var NEVER = 8640000000000000;   // the furthest date a browser can count to: "never"
   var DAY = 24 * 60 * 60 * 1000;

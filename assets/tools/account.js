@@ -14,9 +14,15 @@
    WHAT IT SENDS: the email someone signs in with, and what they saved
    (MyStore.things()). Nothing that was only typed.
 
+   MEMBERS (step 5.4): what they gave and their Riba Check travel only while
+   the membership lasts (part 3); the database refuses them otherwise. A
+   member's days are counted on the phone's own calendar here, and on India's
+   in the database.
+
    WHAT IT KEEPS IN THE BROWSER, next to my-store.js's own:
      purevesting-account      the sign-in: two passes from Supabase, the
-                              person's number and email
+                              person's number and email, and until when they
+                              are a member
      purevesting-signing-in   while someone is signing in: what they asked for
      purevesting-synced       whose account this browser last matched, and the
                               time of each thing at that moment
@@ -41,7 +47,7 @@
      6. Asking to sign in: the email link, Google
      7. Coming back signed in, and agreeing
      8. The sync
-     9. Sign out, clear, download, delete
+     9. Sign out, clear, download, a member's emails, delete
      10. Start, and what other files may use
    ========================================================================== */
 
@@ -127,8 +133,14 @@ var Account = (function () {
     return { kind: thing.kind, key: thing.key, data: data, updated_at: thing.at };
   }
 
+  // A member's own things stay on the phone when nobody is a member (any more).
+  var FOR_MEMBERS = ['gift', 'ribaCheck'];
+  function mayTravel(thing, isMember) {
+    return isMember || FOR_MEMBERS.indexOf(thing.kind) === -1;
+  }
+
   // Everything above, for the tests (Node), which have no page.
-  if (typeof document === 'undefined') return { planSync: planSync, readyToSend: readyToSend };
+  if (typeof document === 'undefined') return { planSync: planSync, readyToSend: readyToSend, mayTravel: mayTravel };
 
 
   /* 4. THE BROWSER'S STORAGE ============================================= */
@@ -151,6 +163,18 @@ var Account = (function () {
   function email() {
     var session = read(SESSION);
     return session ? session.email : '';
+  }
+
+  // The last day of this person's membership, like '2027-12-26', or ''.
+  function memberUntil() {
+    var session = read(SESSION);
+    return session && session.ready && session.memberUntil || '';
+  }
+  function isMember() { return memberUntil() >= MyStore.today(); }
+  // Does this member want the emails about their companies?
+  function wantsNews() {
+    var session = read(SESSION);
+    return !!session && session.newsEmails !== false;
   }
 
 
@@ -328,6 +352,7 @@ var Account = (function () {
     return goOn();
   }
 
+  // Writes something down beside the sign-in.
   function change(changes) {
     var session = read(SESSION);
     if (!session) return;
@@ -382,17 +407,21 @@ var Account = (function () {
       // The profile and its saved things, in one question. No profile: the
       // account was deleted on another phone. That is not the same as an empty
       // account, so nothing here may be taken off.
-      return askSignedIn('/rest/v1/profiles?select=id,saved(kind,key,data,updated_at)', 'GET').then(function (profiles) {
+      return askSignedIn('/rest/v1/profiles?select=id,member_until,news_emails,saved(kind,key,data,updated_at)', 'GET').then(function (profiles) {
         if (!profiles.length) { forgetSignIn(); throw new Error('signed-out'); }
+        var before = memberUntil() + wantsNews();
+        change({ memberUntil: profiles[0].member_until || '', newsEmails: profiles[0].news_emails });
+        var membershipChanged = memberUntil() + wantsNews() !== before;
         var there = profiles[0].saved.map(function (row) { return { kind: row.kind, key: row.key, data: row.data, at: row.updated_at }; });
         // The browser threw everything away by itself? Then nothing was
         // "taken off" here: fetch it all again.
         var times = MyStore.isThere() ? (read(SYNCED) || {}).times || {} : {};
         var plan = planSync(MyStore.things(), there, times);
-        var result = { changed: plan.fetch.length + plan.takeOffHere.length > 0, older: plan.older };
+        var somethingCame = plan.fetch.length + plan.takeOffHere.length > 0;
+        var result = { changed: somethingCame || membershipChanged, older: plan.older };
 
         if (plan.older.length) write(OLDER, (read(OLDER) || []).concat(plan.older));
-        if (result.changed && !MyStore.putThings(plan.fetch, plan.takeOffHere)) throw new Error('no-reach');
+        if (somethingCame && !MyStore.putThings(plan.fetch, plan.takeOffHere)) throw new Error('no-reach');
         remember(there, plan.takeOffThere);
 
         return send(plan.send).then(function (sent) {
@@ -425,7 +454,8 @@ var Account = (function () {
   }
 
   function send(things) {
-    var rows = things.map(readyToSend).filter(Boolean);
+    var member = isMember();
+    var rows = things.filter(function (thing) { return mayTravel(thing, member); }).map(readyToSend).filter(Boolean);
     if (!rows.length) return Promise.resolve([]);
     return askSignedIn('/rest/v1/saved?on_conflict=user_id,kind,key&select=kind,key,updated_at', 'POST', rows,
       { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function (answers) {
@@ -458,7 +488,7 @@ var Account = (function () {
   }
 
 
-  /* 9. SIGN OUT, CLEAR, DOWNLOAD, DELETE ================================= */
+  /* 9. SIGN OUT, CLEAR, DOWNLOAD, A MEMBER'S EMAILS, DELETE ============== */
 
   // Everything saved is sent first. "clearHere": also empty this browser, but
   // only when the account really has it all.
@@ -494,10 +524,17 @@ var Account = (function () {
   // For "Download my data": the profile, and every line of the account.
   function everything() {
     return Promise.all([
-      askSignedIn('/rest/v1/profiles?select=email,created_at,consent_at,member_until', 'GET'),
+      askSignedIn('/rest/v1/profiles?select=email,created_at,consent_at,member_until,news_emails', 'GET'),
       askSignedIn('/rest/v1/saved?select=kind,key,data,updated_at&order=kind,key&limit=1000', 'GET')
     ]).then(function (answers) {
       return { profile: answers[0][0], saved: answers[1], olderCopies: read(OLDER) || [] };
+    });
+  }
+
+  // The switch "Email me when a saved company changes".
+  function setNews(wanted) {
+    return askSignedIn('/rest/v1/rpc/set_news_emails', 'POST', { wanted: wanted }).then(function (now) {
+      change({ newsEmails: now });
     });
   }
 
@@ -536,6 +573,11 @@ var Account = (function () {
   return {
     planSync: planSync,
     readyToSend: readyToSend,
+    mayTravel: mayTravel,
+    memberUntil: memberUntil,
+    isMember: isMember,
+    wantsNews: wantsNews,
+    setNews: setNews,
     where: where,
     email: email,
     waitingFor: waitingFor,

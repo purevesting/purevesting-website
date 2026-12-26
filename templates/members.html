@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+{#
+  THE MEMBERSHIP (step 5.4). Made by scripts/build_site.py, only while the
+  membership is open: the price and the payment link come from
+  assets/tools/members-settings.js. While those are empty this page does not
+  exist. Never edit members/index.html by hand: change this template, then
+  run the page maker.
+  Shows on: /members/
+#}
+
+<!-- ==================================================================
+     PER-PAGE BLOCK — these six lines change on every page.
+     ================================================================== -->
+
+<title>Purevesting membership: ₹{{ price }} a year</title>
+<meta name="description" content="Your own record of zakat, purification and interest given away, an email when a saved company changes, and your Riba Check kept. ₹{{ price }} a year.">
+<link rel="canonical" href="https://purevesting.com/members/">
+<meta property="og:title" content="Purevesting membership">
+<meta property="og:description" content="Your own record of zakat, purification and interest given away, an email when a saved company changes, and your Riba Check kept. ₹{{ price }} a year.">
+<meta property="og:url" content="https://purevesting.com/members/">
+
+<!-- ================ END PER-PAGE BLOCK ============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purevesting">
+<meta property="og:image" content="https://purevesting.com/assets/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+
+<!-- STRUCTURED DATA — a summary of the page written for Google (JSON-LD). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://purevesting.com/members/#page",
+      "name": "Purevesting membership",
+      "description": "Your own record of zakat, purification and interest given away, an email when a saved company changes, and your Riba Check kept. ₹{{ price }} a year.",
+      "url": "https://purevesting.com/members/",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://purevesting.com/#website" },
+      "publisher": { "@id": "https://purevesting.com/#organization" }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/members.css">
+
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- THE APP — lets phones install the site from the browser (see /app/). -->
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purevesting">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- THE ONE BOX — this page's own short answer, so the search box finds it. -->
+<script type="application/json" id="pv-answer">{"q":"What do Purevesting members get?","a":"₹{{ price }} a year","sign":"none","room":"help","words":["membership","member","members","pay","yearly record","zakat record"]}</script>
+</head>
+
+<body>
+
+<!-- HEADER START -->
+<!-- HEADER END -->
+
+<main>
+
+  <!-- ============================================================
+       THE MEMBERSHIP. Shows on: /members/.
+       1. The top: the price, the button, and somebody writing in a khata.
+       2. The three things, each shown the way a member gets it.
+       3. How it starts, and the button again.
+       The look: assets/members.css. Works without JavaScript.
+       ============================================================ -->
+
+  <section class="room-door door-short members-door">
+    <div class="wrap">
+      <div class="room-door-words">
+        <h1>Purevesting <span class="word-green">membership</span></h1>
+        <p class="standfirst">What you give, written down. What changes, told to you. ₹{{ price }} a year.</p>
+        <a class="button" href="{{ link }}" target="_blank" rel="noopener">Become a member</a>
+      </div>
+      <svg class="art room-scene" viewBox="0 0 270 170" aria-hidden="true">
+        <!-- the shelf on the wall: the three vessels -->
+        <path class="fill-clay" d="M128 62h132v8H128z"/>
+        <g transform="translate(134 27) scale(0.5)"><path class="fill-gold" d="M20 68q-13-34 13-46h30q26 12 13 46z"/><path class="fill-sun" d="M28 6h40l-9 17H37z"/><path class="line-pouch" d="M33 24h30"/></g>
+        <g transform="translate(174 28) scale(0.5)"><path class="fill-white" d="M28 10h40l-5 58H33z"/><path class="fill-sky" d="M31 28h34l-4 37H35z"/></g>
+        <g transform="translate(212 28) scale(0.48)"><path class="fill-red" d="M12 40q6-22 36-22t36 22q6 28-20 30H32Q6 68 12 40z"/><path class="fill-white" d="M38 26h20v5H38z"/><path class="fill-red" d="M40 6h16v10H40z"/></g>
+        <!-- somebody sits on the floor and writes -->
+        <path class="fill-floor" d="M14 164h244v6H14z"/>
+        <path class="fill-sky-ink" d="M22 168q-6-26 26-30h44q30 4 26 30z"/>
+        <path class="fill-white" d="M38 150V104q0-28 32-28t32 28v46z"/>
+        <path class="fill-skin-2" d="M61 62h18v18q-9 9-18 0z"/>
+        <circle class="fill-skin-2" cx="70" cy="46" r="23"/>
+        <path class="fill-hair" d="M47 47q-3-28 23-28t24 29q-8-14-19-15-13 6-28 14z"/>
+        <!-- the low writing desk, and the open khata on it -->
+        <path class="fill-sky-deep" d="M136 128h116v12H136zM146 140h11v28h-11zM231 140h11v28h-11z"/>
+        <path class="fill-clay" d="M140 128l12-34h94l6 34z"/>
+        <path class="fill-white" d="M148 123l9-24h36l1 24zM198 123l-1-24h43l5 24z"/>
+        <path class="line-bill" d="M160 106h26M157 113h29M204 106h28M204 113h30"/>
+        <path class="line-arm-white" d="M92 100L122 122L150 116"/>
+        <circle class="fill-skin-2" cx="156" cy="114" r="8"/>
+        <path class="line-ink" d="M158 114L170 96"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- THE FIRST THING: the khata. The figures are made up. -->
+  <section class="section members-page">
+    <div class="wrap member-thing">
+      <div class="member-words">
+        <h2>Your own khata of giving</h2>
+        <p>Write down your zakat, your purification and the interest you gave away. Each year adds itself up. Print it, or save it as a PDF.</p>
+      </div>
+      <div class="khata">
+        <svg class="khata-spine" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path class="fill-clay" d="M0 0h400v26H0z"/><path class="line-stitch" d="M12 13h376" vector-effect="non-scaling-stroke"/></svg>
+        <div class="khata-page">
+          <div class="khata-head"><h3>What I gave in 2026</h3> <span class="chip">Example</span></div>
+          <p class="khata-all">₹20,836</p>
+          <ul class="khata-lines">
+            <li><span class="khata-what">Purification<small>30 June 2026</small></span><b>₹640</b></li>
+            <li><span class="khata-what">Interest given away<small>5 April 2026</small></span><b>₹1,696</b></li>
+            <li><span class="khata-what">Zakat<small>12 March 2026</small></span><b>₹18,500</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE SECOND: the email. The company is made up; the words are the real
+       email's (worker/members.js). -->
+  <section class="band members-page">
+    <div class="wrap member-thing">
+      <div class="member-words">
+        <h2>An email when your company changes</h2>
+        <p>Save a company with the star. When its answer changes, the email comes to you. You need not look.</p>
+      </div>
+      <div class="mail">
+        <div class="mail-out">
+          <svg class="art mail-flap" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><path class="fill-sky-ink" d="M0 90L180 0l180 90z"/></svg>
+          <div class="mail-sheet">
+            <div class="mail-from">
+              <img src="/assets/img/byline-96.webp" srcset="/assets/img/byline-96.webp 1x, /assets/img/byline-192.webp 2x" width="44" height="44" alt="">
+              <p><strong>Moin from Purevesting</strong><span>An example</span></p>
+            </div>
+            <p class="mail-subject">A company you saved changed</p>
+            <p>Example Textiles left NSE’s Shariah list in November 2026.</p>
+          </div>
+          <svg class="art mail-front" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true"><path class="fill-sky-deep" d="M0 0l180 60L360 0v96H0z"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE THIRD: the Riba Check on every phone. -->
+  <section class="section members-page">
+    <div class="wrap member-thing">
+      <div class="member-words">
+        <h2>Your Riba Check, kept</h2>
+        <p>Your result, and your full plan if you have it, open wherever you sign in. A new phone does not lose them.</p>
+      </div>
+      <svg class="art member-phones" viewBox="0 0 340 190" aria-hidden="true">
+        <!-- the same report on a laptop and on a phone -->
+        <path class="fill-ink" d="M96 20h204a8 8 0 0 1 8 8v128H88V28a8 8 0 0 1 8-8z"/><path class="fill-sky-field" d="M98 30h200v116H98z"/><path class="fill-ink" d="M66 156h264v8a10 10 0 0 1-10 10H76a10 10 0 0 1-10-10z"/>
+        <path class="fill-white" d="M150 40h98v106h-98z"/><path class="fill-red" d="M150 40h98v18h-98z"/>
+        <path class="fill-ink" d="M164 70h54v10h-54z"/><path class="fill-red" d="M164 90h70v9h-70z"/><path class="fill-amber" d="M164 104h34v9h-34z"/><path class="line-bill" d="M164 124h60M164 133h44"/>
+        <rect class="fill-ink" x="14" y="52" width="82" height="132" rx="13"/><rect class="fill-white" x="21" y="63" width="68" height="108" rx="4"/>
+        <path class="fill-red" d="M25 63h60a4 4 0 0 1 4 4v11H21V67a4 4 0 0 1 4-4z"/><path class="fill-ink" d="M29 90h38v8H29z"/><path class="fill-red" d="M29 107h50v8H29z"/><path class="fill-amber" d="M29 120h24v8H29z"/><path class="line-bill" d="M29 142h46M29 151h32"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- HOW IT STARTS. -->
+  <section class="section members-page members-start-part page-end">
+    <div class="wrap members-start">
+      <h2>How it starts</h2>
+      <ol class="do-steps">
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="3" width="42" height="66" rx="7"/><rect class="fill-white" x="33" y="10" width="32" height="51" rx="2"/><circle class="fill-sun" cx="49" cy="35" r="12"/><path class="line-coin" d="M44 30h10M44 34h10M46 30q8 0 5 5t-5 2l6 6"/></svg><p>Pay, and give the email you will sign in with.</p></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M10 14h76v48H10z"/><path class="fill-sky-soft" d="M10 14h76L48 42z"/><circle class="fill-green" cx="78" cy="56" r="13"/><path class="line-tick-white" d="M72 56l4 5 8-10"/></svg><p>I switch you on, and an email tells you so.</p></li>
+        <li><svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M16 16h64v52H16z"/><path class="fill-clay" d="M12 6h72v16H12z"/><path class="line-stitch" d="M20 14h56"/><path class="line-bill" d="M26 34h26M26 45h26M26 56h26M62 34h9M62 45h9M62 56h9"/></svg><p>Sign in on <a href="/me/">My Purevesting</a>. Your khata is there.</p></li>
+      </ol>
+      <div class="members-pay">
+        <p class="members-price">₹{{ price }} <small>for one year</small></p>
+        <a class="button" href="{{ link }}" target="_blank" rel="noopener">Become a member</a>
+      </div>
+      <p class="members-free">Every tool, every page and saving stay free for everyone.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER START -->
+<!-- FOOTER END -->
+
+<script src="/assets/site.js"></script>
+
+<!-- BOTTOM BAR START -->
+<!-- BOTTOM BAR END -->
+
+</body>
+</html>

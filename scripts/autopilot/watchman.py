@@ -47,6 +47,7 @@ CLOUDFLARE_JOBS = [
     ("Deleting old questions", "the 1st of the month"),
     ("Is the autopilot alive? Did every question and notification go out?", "every day"),
     ("Keeping the accounts' database awake", "every day, once it is set up (item 66)"),
+    ("Emails to members when a company they saved changes", "nine times a day, once the membership is open"),
 ]
 
 

@@ -22,8 +22,11 @@
        "stocks":    { "names": […], "savedOn": … },          Check my stocks
        "companies": [ { "symbol": "INFY", "name": "Infosys", "answer": "in", "asOf": "2026-11-30" } ],
        "zakatDate": "2027-02-20",
+       "gifts":     [ { "id": "g1a2b3", "day": "2026-03-12", "what": "zakat", "amount": 2500 } ],
+       "ribaCheck": { "answers": "sal=60000&…", "plan": true, "savedOn": … },
        "times":     { "zakat/one": "2026-12-26T09:30:00.000Z", "company/INFY": … }
      }
+   "gifts" and "ribaCheck" are the members' (step 5.4; members-me.js).
    A part that was never saved is simply not there. "times" says when each
    thing was saved, to the second (step 5.3). Only the login needs it: of two
    copies, the newer one wins.
@@ -43,7 +46,7 @@
      4. What people saved before this file existed
      5. Save, read and remove one part
      6. The Save button when saving is off
-     7. The saved companies (the star)
+     7. The saved companies (the star), and what a member gave
      8. Everything at once: download, bring back, clear
      9. For the login: every saved thing, one by one
      10. What other files may use
@@ -58,11 +61,21 @@ var MyStore = (function () {
   var FILE_MARK = 'My Purevesting';       // the first line of a downloaded file
   var OFF_WORDS = 'Saving is off in this browser';
   var MOST_COMPANIES = 200;
+  var MOST_GIFTS = 500;
 
-  // The parts that are one object each: a tool's own numbers.
-  var TOOLS = ['zakat', 'debt', 'interest', 'screen', 'stocks'];
+  // The parts that are one object each: a tool's own numbers, and a member's
+  // Riba Check.
+  var TOOLS = ['zakat', 'debt', 'interest', 'screen', 'stocks', 'ribaCheck'];
 
-  // Until 25 Dec 2026 each tool kept its own numbers under its own name.
+  // The parts that are lists. In the account each line is a thing of its own:
+  // its kind, where the list is, and what tells two lines apart.
+  var LISTS = {
+    company: { part: 'companies', key: 'symbol' },
+    gift: { part: 'gifts', key: 'id' }
+  };
+  var KINDS_OF_LIST = Object.keys(LISTS);
+
+  // Until 25 Dec 2026 each tool (not the Riba Check) kept its own numbers under its own name.
   var OLD_KEYS = {
     zakat: 'purevesting-zakat-v1',
     debt: 'purevesting-debt-v1',
@@ -156,6 +169,23 @@ var MyStore = (function () {
     }).slice(0, MOST_COMPANIES);
   }
 
+  // One gift: the day, what it was, and the rupees (assets/calc/giving.js).
+  function tidyGift(gift) {
+    if (!isObject(gift) || !/^[A-Za-z0-9]{1,30}$/.test(gift.id) || !isDay(gift.day)) return null;
+    if (['zakat', 'purification', 'interest'].indexOf(gift.what) === -1) return null;
+    if (typeof gift.amount !== 'number' || !(gift.amount > 0) || !isFinite(gift.amount)) return null;
+    return { id: gift.id, day: gift.day, what: gift.what, amount: gift.amount };
+  }
+
+  function tidyGifts(list) {
+    var seen = {};
+    return (Array.isArray(list) ? list : []).map(tidyGift).filter(function (gift) {
+      if (!gift || seen['$' + gift.id]) return false;
+      seen['$' + gift.id] = true;
+      return true;
+    }).slice(0, MOST_GIFTS);
+  }
+
   function tidy(found) {
     var all = { version: VERSION };
     if (!found) return all;
@@ -164,6 +194,8 @@ var MyStore = (function () {
     });
     var companies = tidyCompanies(found.companies);
     if (companies.length) all.companies = companies;
+    var gifts = tidyGifts(found.gifts);
+    if (gifts.length) all.gifts = gifts;
     if (isDay(found.zakatDate)) all.zakatDate = found.zakatDate;
     var times = tidyTimes(found.times, all);
     if (Object.keys(times).length) all.times = times;
@@ -171,16 +203,19 @@ var MyStore = (function () {
   }
 
   // The name of a thing in "times": its kind and its key, "company/INFY".
-  // Only a company has a key of its own; everything else is there once.
+  // Only a line of a list has a key of its own; everything else is there once.
   function timeName(kind, key) {
     return kind + '/' + (key || 'one');
   }
 
   // The names of everything that is saved in "all".
   function namesIn(all) {
-    return TOOLS.concat('zakatDate').filter(function (part) { return all[part] !== undefined; })
-      .map(function (part) { return timeName(part); })
-      .concat((all.companies || []).map(function (company) { return timeName('company', company.symbol); }));
+    var names = TOOLS.concat('zakatDate').filter(function (part) { return all[part] !== undefined; })
+      .map(function (part) { return timeName(part); });
+    KINDS_OF_LIST.forEach(function (kind) {
+      (all[LISTS[kind].part] || []).forEach(function (line) { names.push(timeName(kind, line[LISTS[kind].key])); });
+    });
+    return names;
   }
 
   // Keeps only real times, and only of things that are still saved.
@@ -207,7 +242,7 @@ var MyStore = (function () {
   function readAll() {
     var all = tidy(parse(readText(KEY)));
     var moved = [];
-    TOOLS.forEach(function (part) {
+    Object.keys(OLD_KEYS).forEach(function (part) {
       var old = parse(readText(OLD_KEYS[part]));
       if (!old || old.version !== 1) return;
       delete old.version;                 // the whole store has one version now
@@ -299,6 +334,35 @@ var MyStore = (function () {
   }
 
 
+  // What a member gave. A new gift gets a name of its own, so two phones that
+  // both add one never write over each other.
+  function gifts() {
+    return read('gifts') || [];
+  }
+
+  function changeGifts(change) {
+    var all = readAll();
+    all.gifts = change(all.gifts || [], all);
+    return tellOthers(writeAll(tidy(all)));
+  }
+
+  // MyStore.addGift({ day: '2026-03-12', what: 'zakat', amount: 2500 }) → true
+  // when it is saved. False too when the list is full.
+  function addGift(gift) {
+    if (gifts().length >= MOST_GIFTS) return false;
+    var line = tidyGift({ id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), day: gift.day, what: gift.what, amount: gift.amount });
+    if (!line) return false;
+    return changeGifts(function (list, all) {
+      stamp(all, timeName('gift', line.id));
+      return [line].concat(list);
+    });
+  }
+
+  function removeGift(id) {
+    return changeGifts(function (list) { return list.filter(function (gift) { return gift.id !== id; }); });
+  }
+
+
   /* 8. EVERYTHING AT ONCE ================================================ */
 
   function hasAnything() {
@@ -328,13 +392,13 @@ var MyStore = (function () {
     var tidied = tidy(all);
     if (asNew) namesIn(tidied).forEach(function (name) { stamp(tidied, name); });
     if (!writeAll(tidied)) return false;
-    TOOLS.forEach(function (part) { forget(OLD_KEYS[part]); });
+    Object.keys(OLD_KEYS).forEach(function (part) { forget(OLD_KEYS[part]); });
     return tellOthers(true);
   }
 
   function clearAll() {
     forget(KEY);
-    TOOLS.forEach(function (part) { forget(OLD_KEYS[part]); });
+    Object.keys(OLD_KEYS).forEach(function (part) { forget(OLD_KEYS[part]); });
   }
 
 
@@ -357,6 +421,9 @@ var MyStore = (function () {
       var data = { symbol: company.symbol, name: company.name, answer: company.answer, asOf: company.asOf };
       list.push({ kind: 'company', key: company.symbol, data: data, at: times[timeName('company', company.symbol)] || UNKNOWN_TIME });
     });
+    (all.gifts || []).forEach(function (gift) {
+      list.push({ kind: 'gift', key: gift.id, data: gift, at: times[timeName('gift', gift.id)] || UNKNOWN_TIME });
+    });
     return list;
   }
 
@@ -366,24 +433,24 @@ var MyStore = (function () {
   function putThings(coming, going) {
     var all = readAll();
     var times = all.times || {};
-    var companies = all.companies || [];
-    function without(key) { return companies.filter(function (one) { return one.symbol !== key; }); }
+    function takeOff(thing) {
+      var list = LISTS[thing.kind];
+      if (!list) { delete all[thing.kind]; return; }
+      all[list.part] = (all[list.part] || []).filter(function (line) { return line[list.key] !== thing.key; });
+    }
 
-    going.forEach(function (thing) {
-      if (thing.kind === 'company') companies = without(thing.key);
-      else delete all[thing.kind];
-    });
+    going.forEach(takeOff);
     coming.forEach(function (thing) {
-      if (thing.kind === 'company') companies = without(thing.key).concat(thing.data);
+      takeOff(thing);
+      if (LISTS[thing.kind]) all[LISTS[thing.kind].part].push(thing.data);
       else all[thing.kind] = thing.data;
       times[timeName(thing.kind, thing.key)] = thing.at;
     });
     // The newest star first, like on the phone it was tapped on.
     function starred(company) { return Date.parse(times[timeName('company', company.symbol)] || UNKNOWN_TIME); }
     if (coming.some(function (thing) { return thing.kind === 'company'; })) {
-      companies = companies.slice().sort(function (one, other) { return starred(other) - starred(one); });
+      all.companies.sort(function (one, other) { return starred(other) - starred(one); });
     }
-    all.companies = companies;
     all.times = times;
     return writeAll(tidy(all));
   }
@@ -411,6 +478,9 @@ var MyStore = (function () {
     companies: companies,
     isSaved: isSaved,
     toggleCompany: toggleCompany,
+    gifts: gifts,
+    addGift: addGift,
+    removeGift: removeGift,
     hasAnything: hasAnything,
     toFile: toFile,
     readFile: readFile,

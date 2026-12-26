@@ -5,7 +5,7 @@
    plain file and never wakes this code, so if this code is broken or not
    set up yet, every page still loads.
 
-   WHAT IT DOES, IN EIGHT PARTS
+   WHAT IT DOES, IN NINE PARTS
      1. POST /api/ask     The Ask form. Checks the visitor is human
                           (Cloudflare Turnstile) and that they wait a minute
                           between questions, saves the question in the
@@ -28,12 +28,17 @@
                           suggestions, reports, and one email a month.
      7. The login (step 5.3): POST /api/account/delete, in its own file,
                           account.js. "Not found" while the login is closed.
-     8. Everything else under /api/ answers "not found".
+     8. The membership (step 5.4): /api/members, MAS's page to switch a
+                          person on after they paid, and the emails to
+                          members, in its own file, members.js. "Not found"
+                          while the membership is closed.
+     9. Everything else under /api/ answers "not found".
 
    THE THREE SECRETS (set in the Cloudflare dashboard, never in this file):
      RESEND_API_KEY     lets this code send email through Resend
      TURNSTILE_SECRET   lets this code ask Cloudflare "was that a human?"
-     EXPORT_KEY         the password for /api/export (at least 16 letters)
+     EXPORT_KEY         the password for /api/export and /api/members (at
+                        least 16 letters)
    TWO MORE SECRETS FOR NOTIFICATIONS (9 Dec 2026): VAPID_PUBLIC_KEY and
    VAPID_PRIVATE_KEY, made by  node scripts/make-push-keys.js
    ONE MORE FOR THE MAP (step 3.2): MAP_KEY, the password of the map's
@@ -63,6 +68,8 @@ import notificationsFile from "./notifications.txt";
 import { checkAutopilot, checkSender, sendMissedQuestions } from "./watch.js";
 // The login (step 5.3): deleting an account, and keeping its database awake.
 import { handleDelete, checkAccounts } from "./account.js";
+// The membership (step 5.4): switching a person on, and the emails to members.
+import { handleMembers, tellMembers } from "./members.js";
 import { handleSuggest, handleReport, handleHidden, handleWork, sendMonthlySummary, cleanUpPlaces } from "./places.js";
 
 
@@ -140,6 +147,10 @@ const SEND_CRON = "* * * * *";
 // The timer of the second watchman (worker/watch.js), once a day. The same
 // text is in wrangler.jsonc: change it in both places or in neither.
 const WATCH_CRON = "47 5 * * *";
+
+// The timer of the emails to members (worker/members.js), once an hour from
+// 9 in the morning to 5 in the afternoon in India. Also in wrangler.jsonc.
+const MEMBERS_CRON = "23 3-11 * * *";
 
 // The note a person gets the moment they turn notifications on. It proves
 // to them (and to you) that it works. It is sent once per phone.
@@ -691,6 +702,7 @@ export default {
       if (path === "/api/place/hidden") return await handleHidden(request, env, TOOLS);
       if (path === "/api/place/work") return await handleWork(request, env, TOOLS);
       if (path === "/api/account/delete") return await handleDelete(request, env, TOOLS);
+      if (path === "/api/members") return await handleMembers(request, env, TOOLS);
     } catch (problem) {
       console.error("The helper stopped on a problem");
       if (path === "/api/ask") return refuse(SAY.failed, 500);
@@ -702,7 +714,8 @@ export default {
   },
 
   // Cloudflare calls this on the schedules in wrangler.jsonc: every minute
-  // for the notification sender, once a day for the second watchman, once a
+  // for the notification sender, once a day for the second watchman, nine
+  // times a day for the emails to members, once a
   // month for the clean-up and the map's email.
   async scheduled(controller, env, ctx) {
     if (controller && controller.cron === SEND_CRON) {
@@ -721,6 +734,10 @@ export default {
       }));
       ctx.waitUntil(checkAccounts(env, TOOLS).catch(function (problem) {
         console.error("The accounts' database could not be looked at");
+      }));
+    } else if (controller && controller.cron === MEMBERS_CRON) {
+      ctx.waitUntil(tellMembers(env, TOOLS).catch(function (problem) {
+        console.error("The emails to members stopped on a problem");
       }));
     } else {
       ctx.waitUntil(cleanUp(env));

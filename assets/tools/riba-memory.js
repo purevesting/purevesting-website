@@ -1,7 +1,9 @@
 /* ==========================================================================
    PUREVESTING — REMEMBERING THE RIBA CHECK ANSWERS ON THE VISITOR'S PHONE
    Save at:  /assets/tools/riba-memory.js
-   Shows on: /result/ (remembers the answers) and /plan/ (uses them).
+   Shows on: /result/ (remembers the answers), /plan/ (uses them) and, while
+             the membership is open (step 5.4), /me/ (a member can keep them
+             in their account).
 
    WHY: after paying on Topmate, people land straight on purevesting.com/plan/
    and only type their plan code. /plan/ needs their answers to make the
@@ -12,7 +14,9 @@
 
    What is kept: only the answers text from the result link (the same text
    that is already in the visitor's link), under one name, KEY below. No
-   plan code. "forget" deletes it.
+   plan code. "forget" deletes it. While the membership is open, /plan/ also
+   writes down that the full plan was opened here (KEY_PLAN), so that /me/
+   can keep the way to it.
 
    If the browser does not allow storage (some private windows), every part
    here quietly does nothing, and the pages work as before.
@@ -21,6 +25,7 @@
 var RibaMemory = (function () {
 
   var KEY = 'purevesting-riba-answers';
+  var KEY_PLAN = 'purevesting-riba-plan';
 
   // Keeps the answers text, without any "code=" part.
   function save(text) {
@@ -36,11 +41,19 @@ var RibaMemory = (function () {
     try { return window.localStorage.getItem(KEY) || ''; } catch (e) { return ''; }
   }
 
+  // The full plan was opened on this phone with a right code.
+  function rememberPlan() {
+    try { window.localStorage.setItem(KEY_PLAN, 'opened'); } catch (e) { /* storage not allowed */ }
+  }
+  function hadPlan() {
+    try { return window.localStorage.getItem(KEY_PLAN) === 'opened'; } catch (e) { return false; }
+  }
+
   function forget() {
     try { window.localStorage.removeItem(KEY); } catch (e) { /* nothing to do */ }
   }
 
-  return { KEY: KEY, save: save, load: load, forget: forget };
+  return { KEY: KEY, save: save, load: load, rememberPlan: rememberPlan, hadPlan: hadPlan, forget: forget };
 
 })();
 

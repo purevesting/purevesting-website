@@ -26,6 +26,7 @@
      8. Download, bring back, clear
      9. The sign-in card, and the account (only while the login is open)
      10. Start
+   The members' part of the page is in members-me.js (step 5.4).
    ========================================================================== */
 
 var MePage = (function () {
@@ -125,7 +126,9 @@ var MePage = (function () {
   // Everything above, for the tests (Node), which have no page.
   var sums = {
     longDate: longDate, daysBetween: daysBetween, daysWords: daysWords,
-    prepareList: prepareList, checkCompany: checkCompany, newsWords: newsWords
+    prepareList: prepareList, checkCompany: checkCompany, newsWords: newsWords,
+    // Runs after each drawing. The members' part puts its own work here (members-me.js).
+    afterDraw: function () {}
   };
   if (typeof document === 'undefined') return sums;
 
@@ -372,6 +375,7 @@ var MePage = (function () {
     show('me-download', anything);
     show('me-clear', anything);
     if (hasLogin && Account.isSignedIn()) show('me-download', true);     // the account holds an email too
+    sums.afterDraw();
   }
 
   function drawEverything() {
@@ -575,7 +579,7 @@ var MePage = (function () {
     }
 
     byId('me-delete').addEventListener('click', function () {
-      ask('Delete your account and everything in it? What is saved here stays until you clear it.', 'Yes, delete it', 'Keep it', function () {
+      ask('Delete your account' + (Account.isMember() ? ', your membership' : '') + ' and everything in it? What is saved here stays until you clear it.', 'Yes, delete it', 'Keep it', function () {
         say('Deleting\u2026');
         Account.deleteAccount().then(function () {
           drawLogin();

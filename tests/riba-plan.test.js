@@ -335,11 +335,12 @@ test('page: the only boxes are the plan code and the pasted result link, and not
   assert.match(main.match(/id="rp-empty"[\s\S]*?<\/section>/)[0], /salam@purevesting\.com/);
 });
 
-test('memory: the answers are kept only on the phone, under one name, never the code, never sent', () => {
+test('memory: the answers are kept only on the phone, never the code, never sent', () => {
   const code = codeOf('assets/tools/riba-memory.js');
   assert.equal(/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|document\.cookie|sessionStorage|indexedDB/.test(code), false);
   const uses = [...code.matchAll(/localStorage\.(\w+)\(/g)].map((match) => match[1]).sort();
-  assert.deepEqual(uses, ['getItem', 'removeItem', 'setItem']);
+  // Twice: the answers, and (step 5.4) that the full plan was opened here.
+  assert.deepEqual(uses, ['getItem', 'getItem', 'removeItem', 'setItem', 'setItem']);
   assert.match(code, /indexOf\('code='\) !== 0/);
   // The pages only reach storage through riba-memory.js.
   ['assets/tools/riba-check-page.js', 'assets/tools/riba-plan-page.js'].forEach((file) => {

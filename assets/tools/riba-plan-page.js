@@ -533,6 +533,9 @@
   function openPlan(answers) {
     if (opened) return;
     opened = true;
+    // Only while the membership is open (the page maker loads its settings
+    // here then): /me/ can keep this plan for a member.
+    if (typeof MembersSettings !== 'undefined') RibaMemory.rememberPlan();
     loadRates().then(function (rates) {
       var today = new Date();
       var report = RibaCheck.analyse(answers, RibaSettings, today);

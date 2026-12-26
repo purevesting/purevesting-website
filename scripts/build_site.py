@@ -113,6 +113,11 @@ PAGES_FROM_DATA = [
     # the lines make one page, /map/missing/. (README.md, "The missing list".)
     ("templates/map-missing.html", "data/missing.csv", "map/missing/index.html"),
 
+    # THE MEMBERSHIP (step 5.4). The price and the link make one page,
+    # /members/. While they are empty the page is not made, and one that was
+    # made before is taken away (TAKEN_AWAY_WHEN_EMPTY).
+    ("templates/members.html", "assets/tools/members-settings.js", "members/index.html"),
+
     # EXAMPLE of a JSON data file. The line below is a comment, so it does
     # nothing. Take the "#" off to use it:
     #
@@ -168,6 +173,9 @@ ANSWERS_FILE = "assets/data/answers.json"
 LOGIN_SETTINGS = "assets/tools/account-settings.js"   # the switch and the two public values
 LOGIN_WORDS = "partials/login.html"                   # what changes in a page when the login opens
 LOGIN_PRIVACY_PAGE = "privacy/index.html"             # its date moves to the day the login opened
+# THE MEMBERSHIP (step 5.4).
+MEMBERS_SETTINGS = "assets/tools/members-settings.js"  # the switch: the price and the link
+MEMBERS_WORDS = "partials/members.html"                # what changes in a page when the membership opens
 SAVING_SCRIPT = '<script src="/assets/tools/my-store.js"></script>'       # a page with this line has a Save button
 LOGIN_SCRIPTS = ('<script src="/assets/tools/account-settings.js"></script>\n'
                  '<script src="/assets/tools/account.js"></script>')     # they come right after it
@@ -231,7 +239,8 @@ PLACE_SERVICES_COLUMNS = ["database_id", "service", "need", "name", "who_can_joi
                           "largest_amount", "fee", "papers_needed", "how_to_join", "link"]
 ALL_INDIA = "all India"                         # in "works_in": the place is on /map/all-india/, not on a city
 ALL_INDIA_PAGE = "/map/all-india/"
-NOT_WHEN_EMPTY = ("map/all-india/index.html",)  # a page that is not made when it would hold nothing
+NOT_WHEN_EMPTY = ("map/all-india/index.html", "members/index.html")  # pages that are not made when they would hold nothing
+TAKEN_AWAY_WHEN_EMPTY = ("members/index.html",)         # and the page maker also deletes the one it made before
 # THE MAP'S TWO FORMS, "Suggest a place" and "Report a problem" (step 3.2).
 # False: the map pages show a plain link to /ask/ instead. Turn it to True
 # only when the helper is set up (TODO.md, section 0, item 46, job 7).
@@ -1253,9 +1262,9 @@ def missing_answers():
 # address with no {slug}) is given on top of `items`.
 DATA_READERS = {ASKED_FILE: read_asked_rows, PLACES_FILE: read_places, PLACES_BY_CITY: read_place_cities,
                 PLACES_ALL_INDIA: read_all_india,
-                MISSING_FILE: read_missing_rows}
+                MISSING_FILE: read_missing_rows, MEMBERS_SETTINGS: lambda: read_membership()}
 LIST_PAGE_EXTRAS = {ASKED_FILE: asked_rooms, PLACES_BY_CITY: map_extras, PLACES_ALL_INDIA: all_india_extras,
-                    MISSING_FILE: missing_extras}
+                    MISSING_FILE: missing_extras, MEMBERS_SETTINGS: lambda items: items[0]}
 
 
 # ==========================================================================
@@ -1572,7 +1581,7 @@ def work_out_answers(new_pages):
 # login is open. README.md, "How to open the login".
 # ==========================================================================
 
-LOGIN_SWAP = re.compile(r"^<!-- SWAP (\S+) -->\n(.*?)\n<!-- WITH -->\n(.*?)\n<!-- END -->$", re.S | re.M)
+SWAP = re.compile(r"^<!-- SWAP (\S+) -->\n(.*?)\n<!-- WITH -->\n(.*?)\n<!-- END -->$", re.S | re.M)
 
 
 def read_login():
@@ -1609,29 +1618,41 @@ def read_login():
             raise Stop(f"{LOGIN_SETTINGS}: the login can't open yet. publicKey must start with "
                        f"sb_publishable_ (TODO.md, item 66).")
 
-    if not (SITE / LOGIN_WORDS).is_file():
-        raise Stop(f"{LOGIN_WORDS} is missing. It holds the login's words.")
-    words, _ = read_page(SITE / LOGIN_WORDS)
+    return since, read_swaps(LOGIN_WORDS)
+
+
+def read_swaps(words_file):
+    """The two versions of each piece in partials/login.html or
+    partials/members.html: {page: [(closed words, open words)]}."""
+    if not (SITE / words_file).is_file():
+        raise Stop(f"{words_file} is missing. It holds the words of a part that can open and close.")
+    words, _ = read_page(SITE / words_file)
     swaps = {}
-    for page, closed, opened in LOGIN_SWAP.findall(words):
+    for page, closed, opened in SWAP.findall(words):
         if closed in opened or opened in closed:
-            raise Stop(f'{LOGIN_WORDS}: in a part for {page}, one version holds the other whole, so the page maker '
+            raise Stop(f'{words_file}: in a part for {page}, one version holds the other whole, so the page maker '
                        f'could not tell them apart. It starts with "{closed.strip()[:60]}".')
         swaps.setdefault(page, []).append((closed, opened))
     if words.count("<!-- SWAP ") != sum(len(parts) for parts in swaps.values()):
-        raise Stop(f"{LOGIN_WORDS}: a part is not whole. Each needs the lines SWAP, WITH and END.")
-    return since, swaps
+        raise Stop(f"{words_file}: a part is not whole. Each needs the lines SWAP, WITH and END.")
+    return swaps
+
+
+def put_swaps_in(text, rel_path, swaps, is_open, words_file):
+    """The page's text with the open or the closed version of each piece."""
+    for closed, opened in swaps.get(rel_path, []):
+        wanted, other = (opened, closed) if is_open else (closed, opened)
+        if wanted not in text and other not in text:
+            raise Stop(f'{rel_path} has neither version of the part of {words_file} that starts with '
+                       f'"{closed.strip()[:60]}". Put one of the two back in the page.')
+        text = text.replace(other, wanted)
+    return text
 
 
 def put_login_in(text, rel_path, login):
     """The page's text as it should be now that the login is open or closed."""
     since, swaps = login
-    for closed, opened in swaps.get(rel_path, []):
-        wanted, other = (opened, closed) if since else (closed, opened)
-        if wanted not in text and other not in text:
-            raise Stop(f'{rel_path} has neither version of the part of {LOGIN_WORDS} that starts with '
-                       f'"{closed.strip()[:60]}". Put one of the two back in the page.')
-        text = text.replace(other, wanted)
+    text = put_swaps_in(text, rel_path, swaps, bool(since), LOGIN_WORDS)
 
     # The two scripts of the login, right after the script that saves.
     text = text.replace("\n" + LOGIN_SCRIPTS, "")
@@ -1640,13 +1661,72 @@ def put_login_in(text, rel_path, login):
 
     # The privacy page prints the day its words changed.
     if since and rel_path == LOGIN_PRIVACY_PAGE:
-        printed = re.search(r'Last updated <time datetime="([0-9-]+)">', text)
-        if not printed:
-            raise Stop(f'{rel_path} has no line "Last updated" with a date.')
-        if printed.group(1) < since:
-            text = re.sub(r'Last updated <time datetime="[^"]*">[^<]*</time>',
-                          f'Last updated <time datetime="{since}">{day_in_words(datetime.date.fromisoformat(since))}</time>', text)
-            text = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{since}"', text)
+        text = put_privacy_date(text, rel_path, since)
+    return text
+
+
+def put_privacy_date(text, rel_path, day):
+    """Moves "Last updated" on /privacy/ to this day, never back."""
+    printed = re.search(r'Last updated <time datetime="([0-9-]+)">', text)
+    if not printed:
+        raise Stop(f'{rel_path} has no line "Last updated" with a date.')
+    if printed.group(1) < day:
+        text = re.sub(r'Last updated <time datetime="[^"]*">[^<]*</time>',
+                      f'Last updated <time datetime="{day}">{day_in_words(datetime.date.fromisoformat(day))}</time>', text)
+        text = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{day}"', text)
+    return text
+
+
+# ==========================================================================
+# THE MEMBERSHIP: OPEN OR CLOSED (step 5.4).
+# Shows on: /members/, /me/, /plan/ and /privacy/, only while it is open.
+# README.md, "How to open the membership".
+# ==========================================================================
+
+def read_membership():
+    """[{"price": "1,200", "link": "https://…"}] while the membership is open,
+    and [] while it is closed (both lines empty). Half filled in stops
+    everything: a page with no price or no way to pay must never go live."""
+    path = SITE / MEMBERS_SETTINGS
+    if not path.is_file():
+        return []
+    text, _ = read_page(path)
+    values = {}
+    for name in ("price", "link"):
+        found = re.search(rf"^\s*{name}:\s*(['\"])(.*?)\1", text, re.M)
+        if not found:
+            raise Stop(f"{MEMBERS_SETTINGS} has no line that starts with {name}: and has its value between quotes.")
+        values[name] = found.group(2)
+    if not values["price"] and not values["link"]:
+        return []
+    if not re.fullmatch(r"[1-9][0-9]{0,5}", values["price"]):
+        raise Stop(f'{MEMBERS_SETTINGS}: price must be only a number of rupees, like 365. It is "{values["price"]}".')
+    if not re.fullmatch(r"https://[^\s\"<>]+", values["link"]):
+        raise Stop(f'{MEMBERS_SETTINGS}: link must be the payment page, starting with https://. It is "{values["link"]}".')
+    if not read_login()[0]:
+        raise Stop(f"{MEMBERS_SETTINGS}: the membership can't open before the login. Members sign in, so open the "
+                   f"login first (TODO.md, item 66).")
+    price = values["price"]
+    if len(price) > 3:      # Indian commas: 1200 -> 1,200 and 100000 -> 1,00,000
+        price = re.sub(r"\B(?=(\d{2})+(?!\d))", ",", price[:-3]) + "," + price[-3:]
+    return [{"price": price, "link": values["link"]}]
+
+
+def put_members_in(text, rel_path, login, membership, swaps, today=None):
+    """The page's text with the login and the membership as they should be. The
+    members' words sit on top of the login's, so they come off first and go
+    back on last."""
+    before = text
+    if rel_path in swaps:
+        for closed, opened in swaps[rel_path]:
+            text = text.replace(opened, closed)
+    text = put_login_in(text, rel_path, login)
+    text = put_swaps_in(text, rel_path, swaps, bool(membership), MEMBERS_WORDS)
+    # A change in the members' words is a change of /privacy/ too: today.
+    if rel_path == LOGIN_PRIVACY_PAGE and text != before and rel_path in swaps:
+        for closed, opened in swaps[rel_path]:
+            if (opened in before) != (opened in text):
+                return put_privacy_date(text, rel_path, today or datetime.date.today().isoformat())
     return text
 
 
@@ -1669,11 +1749,13 @@ def work_out_everything():
     new_words = set()  # the made pages that are new, or whose own words change
     hand_written = 0
     login = read_login()
+    membership = read_membership()
+    member_words = read_swaps(MEMBERS_WORDS) if (SITE / MEMBERS_SETTINGS).is_file() else {}
 
     # The pages written by hand: every page that goes live, and _template.html.
     # The page maker changes only their header, footer and bottom bar, so it
-    # never moves their date in sitemap.xml. (The one exception: the login
-    # opens or closes, and with it the words of /me/ and /privacy/.)
+    # never moves their date in sitemap.xml. (The one exception: the login or
+    # the membership opens or closes, and with it the words of /me/ and /privacy/.)
     names = set(check_site.published_pages())
     if (SITE / "_template.html").is_file():
         names.add("_template.html")
@@ -1681,15 +1763,18 @@ def work_out_everything():
         if rel_path in made:
             continue
         text, line_break = read_page(SITE / rel_path)
+        if text.startswith(MADE_BY) and rel_path in TAKEN_AWAY_WHEN_EMPTY:
+            changes[rel_path] = (None, line_break)      # None: the file is deleted
+            continue
         if text.startswith(MADE_BY):
             notes.append(f"{rel_path} says it was made by the page maker, but nothing in PAGES_FROM_DATA "
                          f"makes it now. It is still live. Delete the file to take it off the site.")
         try:
-            new_text = put_login_in(put_partials_in(text, partials, rel_path), rel_path, login)
+            new_text = put_members_in(put_partials_in(text, partials, rel_path), rel_path, login, membership, member_words)
         except Stop as problem:
             problems.append(str(problem))
             continue
-        if rel_path in login[1] and without_shared_parts(new_text) != without_shared_parts(text):
+        if (rel_path in login[1] or rel_path in member_words) and without_shared_parts(new_text) != without_shared_parts(text):
             new_words.add(rel_path)
         hand_written += 1
         new_pages[rel_path] = new_text
@@ -1810,6 +1895,9 @@ def main():
 
     # A real run: write what is different, then report.
     for rel_path, (text, line_break) in changes.items():
+        if text is None:
+            (SITE / rel_path).unlink()
+            continue
         write_page(SITE / rel_path, text, line_break)
 
     print("THE PAGE MAKER")
