@@ -722,8 +722,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       section 0, item 65.
 - [ ] **5.2** — its name comes with its prompt (section 0, item 65).
 - [x] **5.3 Optional login** — built 26 Dec 2026, on branch
-      claude/practical-planck-0zq2zh, and **switched off**: the site is as
-      before until MAS says "open login". New: sign in on /me/ with an email
+      claude/practical-planck-0zq2zh; live since 26 Dec 2026, but **switched
+      off**: the site is as before until MAS says "open login". New: sign in on /me/ with an email
       link or Google, and what you save is on every phone and laptop.
       Download everything, delete the account. The database is Supabase, in
       Mumbai; each person reaches only their own rows. One switch, `openSince`
@@ -2467,8 +2467,8 @@ decision only he can make.
       hour. Supabase and Google sometimes rename a button; send me a
       screenshot if you can't find one.
 
-      **1. Say "go live".** The site looks the same after it. The login stays
-      closed.
+      **1. ~~Say "go live".~~** DONE by MAS, 26 Dec 2026. The site looks the
+      same; the login stays closed.
 
       **2. Make the project, in Mumbai.**
       1. Open supabase.com → **Start your project** → sign in.
