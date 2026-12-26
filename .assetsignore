@@ -42,6 +42,8 @@ partials/
 templates/
 tests/
 worker/
+# The accounts' database: its rules and the sign-in email (step 5.3).
+supabase/
 
 # Settings files the live site has no reason to show anyone.
 wrangler.jsonc

@@ -12,7 +12,8 @@
    WHAT TRAVELS: the page fetches the list of companies
    (/assets/data/answers.json) when a company is saved, to see if an answer
    changed. It asks for the whole list, never for one company. Nothing the
-   visitor saved is sent. It works without internet once visited (/sw.js).
+   visitor saved is sent, unless they sign in (part 9): then account.js
+   sends it to their account. It works without internet once visited (/sw.js).
 
    THE PARTS, TOP TO BOTTOM
      1. Small sums and words (tests/me.test.js checks each one)
@@ -23,7 +24,8 @@
      6. My interest to give away
      7. What else is saved, and what is not yet
      8. Download, bring back, clear
-     9. Start
+     9. The sign-in card, and the account (only while the login is open)
+     10. Start
    ========================================================================== */
 
 var MePage = (function () {
@@ -129,6 +131,10 @@ var MePage = (function () {
 
 
   /* 2. FINDING AND MAKING THINGS ON THE PAGE ============================= */
+
+  // The page maker loads account.js, and puts its card in, only while the
+  // login is open (step 5.3).
+  var hasLogin = typeof Account !== 'undefined';
 
   var LIST_ADDRESS = '/assets/data/answers.json';
   var FILE_NAME = 'purevesting-my-data.json';
@@ -365,6 +371,7 @@ var MePage = (function () {
     show('me-add', anything && missing);
     show('me-download', anything);
     show('me-clear', anything);
+    if (hasLogin && Account.isSignedIn()) show('me-download', true);     // the account holds an email too
   }
 
   function drawEverything() {
@@ -397,9 +404,18 @@ var MePage = (function () {
   byId('me-ask-yes').addEventListener('click', function () { show('me-ask', false); onYes(); });
   byId('me-ask-no').addEventListener('click', function () { show('me-ask', false); });
 
-  // Makes the file here and hands it to the browser's own "save a file".
   byId('me-download').addEventListener('click', function () {
-    var address = URL.createObjectURL(new Blob([MyStore.toFile()], { type: 'application/json' }));
+    if (!hasLogin || !Account.isSignedIn()) { giveFile(); return; }
+    // Signed in: the file also holds what the account keeps.
+    ask('Download everything your account keeps?', 'Yes, download it', 'Not now', function () {
+      say('Getting it\u2026');
+      Account.everything().then(giveFile).catch(loginProblem(say));
+    });
+  });
+
+  // Makes the file here and hands it to the browser's own "save a file".
+  function giveFile(account) {
+    var address = URL.createObjectURL(new Blob([MyStore.toFile(account)], { type: 'application/json' }));
     var made = link(address, '');
     made.download = FILE_NAME;
     document.body.appendChild(made);
@@ -407,10 +423,10 @@ var MePage = (function () {
     made.remove();
     setTimeout(function () { URL.revokeObjectURL(address); }, 10000);
     say('Your file is called ' + FILE_NAME + '.');
-  });
+  }
 
   function useFile(all) {
-    if (!MyStore.bringBack(all)) { say(MyStore.OFF_WORDS + '.'); return; }
+    if (!MyStore.bringBack(all, hasLogin && Account.isSignedIn())) { say(MyStore.OFF_WORDS + '.'); return; }
     drawEverything();
     lookForChanges();
     say('Your data is here.');
@@ -434,8 +450,9 @@ var MePage = (function () {
   });
 
   byId('me-clear').addEventListener('click', function () {
+    if (hasLogin && Account.isSignedIn()) { clearEverywhere(); return; }
     ask('Clear everything on this page?', 'Yes, clear it', 'Keep it', function () {
-      MyStore.clearAll();
+      if (hasLogin) Account.clearHere(); else MyStore.clearAll();
       drawEverything();
       say('Everything is cleared.');
     });
@@ -449,7 +466,149 @@ var MePage = (function () {
   });
 
 
-  /* 9. START =============================================================
+  /* 9. THE SIGN-IN CARD, AND THE ACCOUNT ================================
+     Only while the login is open. The words are in the page
+     (partials/login.html); the work is in account.js. The card shows one
+     part at a time: drawLogin('form') shows every element whose data-login
+     holds the word "form". */
+
+  // What to say when something did not work.
+  function loginProblem(where) {
+    return function (problem) {
+      if (problem.message === 'signed-out') { drawLogin(); where('You are signed out now. Sign in again.'); }
+      else if (problem.message === 'too-many') where('An email may already be on its way. Look in your inbox, or try again in a few minutes.');
+      else if (problem.message === 'refused') where('That did not work. Try again.');
+      else where('No answer. Check your internet and try again.');
+    };
+  }
+
+  function tell(words) { setText('me-account-status', words); }
+
+  // Shows one part of the card. Without a word, the part that fits now. When
+  // the visitor caused it ("tapped"), the reading point moves there too.
+  function drawLogin(part, tapped) {
+    var now = part || Account.where(), first = null;
+    document.querySelectorAll('[data-login]').forEach(function (piece) {
+      piece.hidden = piece.getAttribute('data-login').split(' ').indexOf(now) === -1;
+      if (!piece.hidden && !first) first = piece;
+    });
+    document.querySelectorAll('[data-login-email]').forEach(function (spot) {
+      spot.textContent = Account.email() || Account.waitingFor();
+    });
+    byId('me-account').classList.toggle('is-in', now === 'in');
+    show('me-account', true);
+    show('me-delete', Account.isSignedIn());
+    drawFrame();
+    tell('');
+    if (tapped && first) {
+      var start = first.hasAttribute('tabindex') ? first : first.querySelector('[tabindex]') || first.querySelector('button');
+      start.focus();
+    }
+  }
+
+  // Runs one job of account.js from a button: the card can't be tapped twice,
+  // and when it is done the part that fits shows.
+  function work(words, job) {
+    var buttons = byId('me-account').querySelectorAll('button');
+    buttons.forEach(function (button) { button.disabled = true; });
+    tell(words);
+    function free() { buttons.forEach(function (button) { button.disabled = false; }); }
+    return job().then(function (result) { free(); drawLogin('', true); return result; }, function (problem) { free(); throw problem; });
+  }
+
+  // "Clear everything" while signed in: the account and every phone.
+  function clearEverywhere() {
+    ask('Clear everything here, in your account and on your other phones?', 'Yes, clear it', 'Keep it', function () {
+      Account.clearEverywhere().then(function () {
+        drawEverything();
+        say('Everything is cleared.');
+      }).catch(loginProblem(say));
+    });
+  }
+
+  function startLogin() {
+    // Something came from the account, or was taken off on another phone.
+    Account.whenChanged(function (result) {
+      drawEverything();
+      lookForChanges();
+      if (result.older.length) say('Your account had newer copies. The older ones from here are in \u201cDownload my data\u201d.');
+    });
+
+    byId('me-sign-in').addEventListener('click', function () { drawLogin('form', true); });
+    document.querySelectorAll('[data-login-to]').forEach(function (button) {
+      button.addEventListener('click', function () { drawLogin(button.getAttribute('data-login-to'), true); });
+    });
+
+    // While the email box is in use, the bottom bar steps aside (site.css). A
+    // tap on a button must not bring the bar back under the finger first.
+    byId('me-account').addEventListener('mousedown', function (event) {
+      if (event.target.closest('button')) event.preventDefault();
+    });
+
+    byId('me-email-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var box = byId('me-email');
+      if (!box.value.trim() || !box.checkValidity()) { tell('Type your email, like name@example.com.'); box.focus(); return; }
+      work('Sending\u2026', function () { return Account.askForLink(box.value); }).catch(loginProblem(tell));
+    });
+    byId('me-google').addEventListener('click', function () {
+      tell('Opening Google\u2026');
+      Account.goToGoogle();
+    });
+    byId('me-again').addEventListener('click', function () { Account.stopWaiting(); drawLogin('form', true); });
+
+    byId('me-use-link').addEventListener('click', function () { work('Signing in\u2026', Account.useLink).catch(linkProblem); });
+    byId('me-agree').addEventListener('click', function () { work('Signing in\u2026', Account.agree).catch(loginProblem(tell)); });
+    byId('me-mix').addEventListener('click', function () { work('Adding\u2026', Account.getReady).catch(loginProblem(tell)); });
+
+    // Signing out. In the first two cases nothing of the account is here yet.
+    document.querySelectorAll('[data-login-leave]').forEach(function (button) {
+      button.addEventListener('click', function () { leave(false); });
+    });
+    byId('me-leave-keep').addEventListener('click', function () { leave(false); });
+    byId('me-leave-clear').addEventListener('click', function () { leave(true); });
+    function leave(clearHere) {
+      work('Signing out\u2026', function () { return Account.signOut(clearHere); }).then(function () {
+        drawEverything();
+        tell('You are signed out.');
+      }).catch(loginProblem(tell));
+    }
+
+    byId('me-delete').addEventListener('click', function () {
+      ask('Delete your account and everything in it? What is saved here stays until you clear it.', 'Yes, delete it', 'Keep it', function () {
+        say('Deleting\u2026');
+        Account.deleteAccount().then(function () {
+          drawLogin();
+          say('Your account is deleted.');
+        }).catch(function (problem) {
+          if (problem.message === 'refused') say('Your account is not deleted. Try again, or email salam@purevesting.com and I will do it.');
+          else loginProblem(say)(problem);
+        });
+      });
+    });
+
+    // Someone may be coming back from the email or from Google. Otherwise:
+    // is there something new in the account?
+    drawLogin();
+    var before = Account.where();
+    Account.comeBack().then(function () {
+      drawLogin('', Account.where() !== before);
+      if (Account.isSignedIn()) return Account.sync();
+    }).catch(function (problem) {
+      if (problem.message === 'refused' || problem.message === 'google') linkProblem(problem);
+      else if (Account.where() !== 'in' || problem.message === 'signed-out') { drawLogin(); loginProblem(tell)(problem); }
+    });
+  }
+
+  function linkProblem(problem) {
+    if (problem.message !== 'refused' && problem.message !== 'google') { drawLogin(); loginProblem(tell)(problem); return; }
+    drawLogin('form');
+    tell(problem.message === 'google' ? 'Google did not sign you in. Try again, or use your email.' :
+      'That link was used already, or is too old. Ask for a new one.');
+  }
+
+
+  /* 10. START ============================================================
      A browser that does not let the site save gets one line that says so. */
 
   if (!MyStore.isOn()) {
@@ -459,10 +618,11 @@ var MePage = (function () {
   }
   drawEverything();
   lookForChanges();
+  if (hasLogin && MyStore.isOn()) startLogin();
 
   // Coming back with the Back button: draw again, a tool may have saved.
   window.addEventListener('pageshow', function (event) {
-    if (event.persisted) { drawEverything(); lookForChanges(); }
+    if (event.persisted) { drawEverything(); lookForChanges(); if (hasLogin && MyStore.isOn()) drawLogin(); }
   });
 
   return sums;

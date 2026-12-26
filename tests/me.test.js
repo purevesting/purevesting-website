@@ -245,7 +245,8 @@ test('an older copy of the list, read offline, changes nothing', () => {
 /* 9. THE PAGES ============================================================ */
 
 test('/me/ loads the sums, the store, then its own code; every tool loads the store first', () => {
-  const order = [...read('me/index.html').matchAll(/<script src="\/assets\/(calc|tools)\/([^"]+)"/g)].map((one) => one[2]);
+  const order = [...read('me/index.html').matchAll(/<script src="\/assets\/(calc|tools)\/([^"]+)"/g)].map((one) => one[2])
+    .filter((file) => !/^account/.test(file));      // the login's two files, while it is open (tests/account.test.js)
   assert.deepEqual(order, ['debt.js', 'interest.js', 'my-store.js', 'me-page.js']);
   [['zakat-calculator', 'zakat-page'], ['debt-planner', 'debt-page'], ['interest-to-give-away', 'interest-page'],
     ['check-a-stock', 'screen-page'], ['check-my-stocks', 'my-stocks-page']].forEach(([folder, script]) => {

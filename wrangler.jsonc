@@ -7,8 +7,9 @@
 //   1. THE SITE. Every page is a plain file, served as it is ("assets").
 //   2. THE HELPER (step 2.7). A small Worker in worker/index.js. It answers
 //      only addresses that start with /api/: the Ask form, the counter, the
-//      export, the notifications (9 Dec 2026), a monthly clean-up and the
-//      notification sender that wakes every minute. Every other address is a plain file
+//      export, the notifications (9 Dec 2026), "Delete my account" (step
+//      5.3), a monthly clean-up and the notification sender that wakes every
+//      minute. Every other address is a plain file
 //      and never wakes the helper, so if the helper is broken, switched off
 //      or not set up yet, every page still loads.
 //
@@ -75,7 +76,8 @@
   }
 
   // THE SECRETS (RESEND_API_KEY, TURNSTILE_SECRET, EXPORT_KEY, and for the
-  // notifications VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY) are NOT here,
+  // notifications VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY, and for the login
+  // (step 5.3) SUPABASE_SECRET_KEY) are NOT here,
   // on purpose: they are put in the Cloudflare dashboard (TODO.md, step 4). Do
   // not add a "vars" block with those names: a variable with the same name
   // would delete the secret the next time the site is published.

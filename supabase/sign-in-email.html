@@ -1,0 +1,16 @@
+<!-- THE SIGN-IN EMAIL — supabase/sign-in-email.html (step 5.3).
+     Someone gets it after typing their email on /me/. Change the words here,
+     then copy everything BELOW this comment into Supabase: Authentication →
+     Emails → Templates → "Magic link or OTP", and the same into "Confirm sign up" (that
+     one goes to a person who signs in for the first time).
+     The subject for both:   Your link to sign in to Purevesting
+     Keep the address inside href exactly as it is: Supabase puts the
+     person's own code in the part between the curly brackets.
+     Not published on the site (supabase/ is in .assetsignore). -->
+<div style="max-width:480px;font-family:Arial,sans-serif;font-size:17px;line-height:1.5;color:#12222D">
+  <p>Assalamu alaikum.</p>
+  <p>Here is your link to sign in to Purevesting. It works once, for one hour.</p>
+  <p><a href="{{ .SiteURL }}/me/#token_hash={{ .TokenHash }}&amp;type=email" style="display:inline-block;padding:14px 24px;border-radius:999px;background:#08805A;color:#ffffff;font-weight:bold;text-decoration:none">Sign in</a></p>
+  <p>Open it on the phone or computer where you asked for it.</p>
+  <p>— Moin, Purevesting</p>
+</div>

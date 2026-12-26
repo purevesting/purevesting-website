@@ -1,0 +1,183 @@
+<!-- THE LOGIN'S WORDS (step 5.3). Shows on: /me/ and /privacy/, only while the
+     login is open (assets/tools/account-settings.js, "openSince").
+
+     HOW IT WORKS: each part below holds one piece of a page twice. First how
+     it reads while the login is CLOSED, then how it reads while it is OPEN.
+     The page maker (python3 scripts/build_site.py) puts the right one in the
+     page. So never change one of these pieces inside the page itself: change
+     it here, then run the page maker. A piece that stands in the page more
+     than once is changed everywhere.
+
+     A part looks like this:   SWAP me/index.html   closed words   WITH
+     open words   END   (each of the three words in a comment line). -->
+
+
+<!-- ==================== /ME/ ==================== -->
+
+<!-- SWAP me/index.html -->
+in one place. No account.
+<!-- WITH -->
+in one place, and on every phone you sign in on.
+<!-- END -->
+
+<!-- SWAP me/index.html -->
+"my debt plan"]}
+<!-- WITH -->
+"my debt plan","sign in","login","my account","delete my account"]}
+<!-- END -->
+
+<!-- SWAP me/index.html -->
+      <!-- (The sign-in card goes here when the login opens: partials/login.html.) -->
+<!-- WITH -->
+      <!-- THE SIGN-IN CARD (step 5.3). Its words are in partials/login.html:
+           change them there. One of the parts below shows at a time;
+           me-page.js, part 9, decides which. -->
+      <div class="me-card me-blue me-account js-only" id="me-account" hidden>
+
+        <!-- Not signed in: one line and a button. -->
+        <div class="me-account-out" data-login="out" hidden>
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-ink" d="M36 14h52v38H36z"/><path class="fill-sky-field" d="M41 19h42v28H41z"/><path class="fill-ink" d="M28 54h66v6a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z"/><path class="fill-gold" d="M62 22l3.5 7 7.8 1.1-5.6 5.5 1.3 7.7-7-3.7-7 3.7 1.3-7.7-5.6-5.5 7.8-1.1z"/><rect class="fill-ink" x="4" y="22" width="28" height="46" rx="5"/><rect class="fill-white" x="8" y="28" width="20" height="33" rx="2"/><path class="fill-gold" d="M18 34l2.6 5.300 5.900.9-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.9z"/></svg>
+          <h2>Keep this on every phone and laptop</h2>
+          <button type="button" class="button" id="me-sign-in">Sign in</button>
+        </div>
+
+        <!-- The consent, then the two ways in. The buttons say "Agree". The
+             list also shows to someone who signed in without having seen it. -->
+        <h2 data-login="form" tabindex="-1" hidden>Sign in</h2>
+        <h2 data-login="agree" tabindex="-1" hidden>Hello, <span data-login-email></span></h2>
+        <div data-login="form agree" hidden>
+          <dl class="me-terms">
+            <div><dt>We keep</dt><dd>Your email, what you save here, and the day you agreed</dd></div>
+            <div><dt>Why</dt><dd>So your things are there wherever you sign in</dd></div>
+            <div><dt>How long</dt><dd>Until you delete your account</dd></div>
+            <div><dt>To delete</dt><dd>One tap at the bottom of this page</dd></div>
+            <div><dt>Write to</dt><dd><a href="mailto:salam@purevesting.com">salam@purevesting.com</a></dd></div>
+          </dl>
+          <p><a class="me-link" href="/privacy/#account">More about your account &rarr;</a></p>
+        </div>
+        <div data-login="form" hidden>
+          <form id="me-email-form" novalidate>
+            <label class="me-date-label" for="me-email">Your email</label>
+            <input class="me-email-box" type="email" id="me-email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" aria-describedby="me-account-status">
+            <button type="submit" class="button">Agree, email me a link</button>
+          </form>
+          <div class="me-account-buttons">
+            <button type="button" class="button button-quiet" id="me-google">Agree, use Google</button>
+            <button type="button" class="link-button" data-login-to="out">Not now</button>
+          </div>
+        </div>
+        <div class="me-account-buttons" data-login="agree" hidden>
+          <button type="button" class="button" id="me-agree">Agree and go on</button>
+          <button type="button" class="button button-quiet" data-login-leave>Sign out</button>
+        </div>
+
+        <!-- The email is on its way. -->
+        <div data-login="waiting" hidden>
+          <h2 tabindex="-1">Open your email</h2>
+          <p class="me-account-words">A link is on its way to <b data-login-email></b>. Tap it here, on this phone or computer. It can take a minute, and it may sit in spam.</p>
+          <button type="button" class="button button-quiet" id="me-again">Use another email</button>
+        </div>
+
+        <!-- The link was opened in a browser that did not ask for it. -->
+        <div data-login="link" hidden>
+          <h2 tabindex="-1">Sign in here?</h2>
+          <button type="button" class="button" id="me-use-link">Yes, sign in</button>
+        </div>
+
+        <!-- What is saved here may be another person's. -->
+        <div data-login="mix" hidden>
+          <h2 tabindex="-1">Add what is saved here to <span data-login-email></span>?</h2>
+          <div class="me-account-buttons">
+            <button type="button" class="button" id="me-mix">Yes, add it</button>
+            <button type="button" class="button button-quiet" data-login-leave>No, sign out</button>
+          </div>
+        </div>
+
+        <!-- Signed in. -->
+        <div data-login="in" class="me-account-in" hidden>
+          <p tabindex="-1">Signed in as <b data-login-email></b></p>
+          <button type="button" class="link-button" data-login-to="leaving">Sign out</button>
+        </div>
+
+        <!-- Signing out: is this your own phone, or a shared computer? -->
+        <div data-login="leaving" hidden>
+          <h2 tabindex="-1">Keep your saved things on this phone or computer?</h2>
+          <div class="me-account-buttons">
+            <button type="button" class="button" id="me-leave-keep">Keep them, sign out</button>
+            <button type="button" class="button button-quiet" id="me-leave-clear">Clear them, sign out</button>
+            <button type="button" class="link-button" data-login-to="in">Stay signed in</button>
+          </div>
+        </div>
+
+        <p class="me-account-status" id="me-account-status" role="status" aria-live="polite"></p>
+      </div>
+<!-- END -->
+
+<!-- SWAP me/index.html -->
+          <!-- ("Delete my account" goes here when the login opens: partials/login.html.) -->
+<!-- WITH -->
+          <button type="button" class="link-button" id="me-delete" hidden>Delete my account</button>
+<!-- END -->
+
+
+<!-- ==================== /PRIVACY/ ==================== -->
+
+<!-- SWAP privacy/index.html -->
+why: the ask forms, the Riba Check
+<!-- WITH -->
+why: accounts, questions, the Riba Check
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+content="No accounts, no adverts, no cookies
+<!-- WITH -->
+content="No adverts, no cookies
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+"a":"No accounts, no adverts"
+<!-- WITH -->
+"a":"No adverts, nothing is sold"
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+Purevesting has no accounts and no adverts, the
+<!-- WITH -->
+Purevesting has no adverts, an account only if you want one, the
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+What you type in the calculators, where you are
+<!-- WITH -->
+What you type in the calculators and do not save, where you are
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+keeps it in this browser. Nothing you save is sent to us.
+<!-- WITH -->
+keeps it in this browser. If you are signed in, it also goes to your account. If you are not, nothing you save is sent to us.
+<!-- END -->
+
+<!-- SWAP privacy/index.html -->
+        <!-- (The three cards about accounts go here when the login opens: partials/login.html.) -->
+<!-- WITH -->
+        <!-- ACCOUNTS (step 5.3): three cards. Their words are in
+             partials/login.html: change them there. True to
+             assets/tools/account.js, worker/account.js and
+             supabase/schema.sql. They follow India's data protection law:
+             what, why, how long, your rights, and whom to complain to. -->
+        <div class="fold fold-open" id="account">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="fill-sky-deep" cx="48" cy="24" r="16"/><path class="fill-sky-deep" d="M16 70q0-26 32-26t32 26z"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Your account, if you sign in</h3><p class="fold-answer"><span>We keep your email address, what you saved, the day you joined and the day you agreed. They do one job: your saved things are there wherever you sign in. We keep no name, no picture and no password. An account is for people aged 18 or more.</span></p></div>
+        </div>
+
+        <div class="fold fold-open" id="account-where">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-red" d="M48 70Q24 44 24 27a24 24 0 0 1 48 0q0 17-24 43z"/><circle class="fill-white" cx="48" cy="27" r="10"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Where your account is, and for how long</h3><p class="fold-answer"><span>In a database in Mumbai, run for us by <a href="https://supabase.com/privacy">Supabase</a>, until you delete it. Supabase also sees your internet address. Resend sends the sign-in email and keeps a record of it for 30 days. If you use Google, <a href="https://policies.google.com/privacy">Google</a> gives us your email address, and knows that you signed in here.</span></p></div>
+        </div>
+
+        <div class="fold fold-open" id="account-rights">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><circle class="line-gold-ring" cx="26" cy="36" r="15" stroke-width="9"/><path class="line-gold-ring" d="M41 36h45M72 36v15M84 36v12" stroke-width="9"/></svg>
+          <div class="fold-words"><h3 class="fold-question">Your account is yours</h3><p class="fold-answer"><span>On <a href="/me/">My Purevesting</a>, “Download my data” gives you everything we keep. “Delete my account” deletes it at once and takes back your agreement. What is saved on your phone stays there until you clear it. To correct something, to name a person who may ask in your place, or to complain, email <a href="mailto:salam@purevesting.com">salam@purevesting.com</a>. If our answer does not settle it, you can complain to the Data Protection Board of India.</span></p></div>
+        </div>
+<!-- END -->

@@ -46,6 +46,7 @@ CLOUDFLARE_JOBS = [
     ("Map suggestions and reports, as one email", "the 1st of the month, only if there are any"),
     ("Deleting old questions", "the 1st of the month"),
     ("Is the autopilot alive? Did every question and notification go out?", "every day"),
+    ("Keeping the accounts' database awake", "every day, once it is set up (item 66)"),
 ]
 
 

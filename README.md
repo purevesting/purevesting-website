@@ -425,7 +425,7 @@ purevesting.com/ask/.
 | `assets/data/answers.json` | **What the one box looks in** (step 2.3): every page's short answer, every Nifty 500 company from the newest month, old company names and extra search words. Written by the page maker; never edit it by hand. See "How the one box works". Since step 5.1 also `changes`: each company whose place on NSE's list changed, and the month, for /me/. |
 | `assets/data/prices.json` | **The gold and silver rates**: IBJA's gold 999 (24K) and silver 999 rates for 1 gram, and their date. One small file any page can read. Rewritten by itself every morning after a working day (see "The gold and silver rate updates itself", below). Since step 1.1. |
 | `assets/calc/` | The money maths, as small functions that only work out an answer (CLAUDE.md, "Always" rule 7), each with its tests in `tests/`. `nisab.js`: the nisab from a silver or gold rate, tola to grams, the value of 24K, 22K, 18K or 14K gold, and how figures are written (₹1,11,366). Since step 1.1. `zakat.js`: the zakat for one person, from the boxes and the answers to the questions where scholars differ, with the lowest and the highest number for "Not sure". Since step 1.2. `interest.js`: adds up the interest lines and writes the total (₹1,696). Since step 1.3. `debt.js`: the debt planner's sum, month by month (the interest, the payments, the extra going to the loan with the highest rate), the closing order and months, and the same loans on their own payments only. Since step 2.5. `loan.js`: the loan calculator's sums: any three of the amount, the EMI, the interest and the time give the fourth, then the loan year by year. Since 24 Dec 2026. `screen.js`: the company check: the six limits, a number as a percentage of another, within or over, and the line above the cards. /methodology/ uses it too, for "Try it". Since 25 Dec 2026. `riba-settings.js`: **the one file of the Riba Check's rates and limits**, the plan link and the coupon: the file you edit. `riba-check.js`: the Riba Check's sums (reads the link, works out the riba paid and received, EMI pressure, the five areas, the saving and the steps). Both since the Riba Check (8 Dec 2026). `map.js`: the map's rules, no money in it (the words of the heading, how many places fit each building, which cities match what is typed). Since step 3.3, new in step 3.6. |
-| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. **`my-store.js`: the one script that saves and reads for every tool** and `me-page.js`: the screen code of /me/ (both since step 5.1; see "How saving works"). `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `screen-page.js`: the company check's (since step 4.3). `my-stocks-page.js`: that of /check-my-stocks/ (since step 4.4). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-page.js`: the buildings, the city box and the soft movement of the cards, on /map/ and the city pages (step 3.6). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
+| `assets/tools/` | `answer-box.js` is the one box (step 2.3): see "How the one box works". The rest is the screen code of a tool page: it reads the boxes, calls the maths in `assets/calc/` and draws the answer, and works nothing out itself. **`my-store.js`: the one script that saves and reads for every tool** and `me-page.js`: the screen code of /me/ (both since step 5.1; see "How saving works"). `account.js` and `account-settings.js`: the login and its switch (step 5.3; see "How the login works"); no page loads them while it is closed. `zakat-page.js`: the zakat calculator's (since step 1.2). `interest-page.js`: the interest tool's (since step 1.3). `debt-page.js`: the debt planner's (since step 2.5). `screen-page.js`: the company check's (since step 4.3). `my-stocks-page.js`: that of /check-my-stocks/ (since step 4.4). `riba-words.js`: the Riba Check's sentences, made from its numbers. `riba-check-page.js`: its screen code (reads the link, the analysing screen, fills the page). `riba-check-pdf.js`: draws its one-page PDF (all three since the Riba Check, 8 Dec 2026). `map-page.js`: the buildings, the city box and the soft movement of the cards, on /map/ and the city pages (step 3.6). `map-forms.js` (the map's two forms) and `map-hidden.js` (takes a reported place off the map): on the pages only while the forms are on (step 3.2). |
 | `assets/share-card.js` | The "Share as image" button under an article's answer (an answer with `data-no-share` gets no button), and (since step 1.4) the zakat calculator's share picture: "I worked out my zakat. Have you?", the logo, a few squares and purevesting.com/zakat, in 1200 × 630, 1080 × 1080 and 1080 × 1920. No amount unless the visitor turns on "Show my amount". Since step 2.5 it also draws the debt planner's picture: "I made my plan to be debt-free.", the logo, a row of squares and purevesting.com/debt-planner, in the same three sizes, with no amount in it ever. Since step 4.3 it also draws the company check's picture: the six bars and their limits, with no company name. Since step 4.4 also the picture of /check-my-stocks/: the line with the two numbers and the squares, never a company's name. The words are in section 0, tested by `tests/share-card.test.js`, `tests/debt.test.js`, `tests/screen.test.js` and `tests/match.test.js`. |
 | `assets/videos.js` | Turns `videos/list.js` into video cards (home page, /start/ and /videos/). On /videos/ it shows the newest three, then all of them grouped by room. |
 | `videos/list.js` | **The list of videos — the one file to edit for a new video.** One line each: the link, the title, and the room it belongs to (`riba`, `save`, `invest` or `zakat`). No room word? Then it shows under "More videos". |
@@ -450,6 +450,8 @@ purevesting.com/ask/.
 | `TODO.md` | The plan's steps, what is left to do, the table of the autopilot's jobs (section 0b), and what MAS has to do himself. |
 | `_template.html` | The starting point for a new page, with every building block in it and the marker lines for the header, the footer and the bottom bar. |
 | `partials/header.html`, `partials/footer.html`, `partials/bottom-bar.html` | **The one copy of the header (with the menu), of the footer and of the phone's bottom bar.** Edit these, never a page. The page maker copies them into every page, between that page's marker comments. See "How to change the menu". The header and footer since step 2.1; the bottom bar (five tabs, phones only) since step 2.2. Since step 2.8 the footer has "How we work", right after About. |
+| `partials/login.html` | **The login's words** (step 5.3): how a piece of /me/ and /privacy/ reads while the login is closed, and while it is open. See "How the login works". |
+| `supabase/` | **The accounts' database** (step 5.3): `schema.sql` (its tables and rules) and `sign-in-email.html`. Both are pasted into Supabase by hand. See "How the login works". |
 | `scripts/build_site.py` | **The page maker.** Copies the three partials into every page, makes pages from data, rewrites `sitemap.xml`, writes `assets/data/answers.json` (since step 2.3), then runs the checker. See "The page maker", below. Since step 2.1. Since step 2.7 it also makes the People asked pages from `data/asked.csv`, and since step 3.1 the halal map from `data/places.csv`. |
 | `scripts/check_places.py` | **The places checker** (step 3.1): looks up each place of `data/places.csv` in the official lists it can open, and sets its badge. With `--recheck` it also hides a place that has left its list (the 3-month check, step 3.2). See "The halal map". |
 | `scripts/import_places.py` | **The import** (step 3.5): copies the ready places from the private database into `data/places.csv` and `data/place-services.csv`, and shows what is new. See "The import". |
@@ -482,7 +484,7 @@ purevesting.com/ask/.
 | `data/india-cities.csv` | About 1,800 towns of India and where they are, for the map's location and its city box (24 Dec 2026). From GeoNames (CC BY 4.0), each compared with Wikidata (not yet Nuh, Diu and Kavaratti: Wikidata did not answer that day). |
 | `data/missing.csv` | **The things India does not have yet — the one file to edit for /map/missing/** (step 3.3). One line makes one folded line on the page and one answer in the search box. See "The missing list". |
 | `assets/data/map-cities.json` | The list of cities for the "Your city" box on the map (step 3.6). **Made by the page maker; never edit it.** |
-| `worker/` | **The helper** (step 2.7): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
+| `worker/` | **The helper** (step 2.7; `account.js`, for the login, since step 5.3): `index.js` (the Cloudflare Worker), `auto-reply.txt` (the automatic reply: change the words there) and `schema.sql` (the three database tables, pasted once into D1). See "The helper". `.assetsignore` keeps the folder off the site. Since 9 Dec 2026 also the notifications: `notifications.txt` (**your messages and when they go out: the one file you edit**), `schedule.js` (reads it), `sender.js` (sends a message every minute it is due, 35 phones at a time) and `push.js` (the encryption and the signed note a phone's maker requires). `schema.sql` has two more tables (`push_subscriptions`, `push_sends`). Since step 3.2 also `places.js` (the halal map's suggestions, reports and monthly email) and its three tables (`place_suggestions`, `place_reports`, `place_news`). |
 | `plan/`, `data/` | Folders for planning and data. `.assetsignore` lists them, and `partials/`, `templates/`, `tests/` and `worker/` too, so nothing put in them can go live by mistake. It lists `data/` as `/data/`, the top folder only, so `assets/data/` (the rates the pages read) still goes live (since step 1.1). |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare's settings: what is published, the 404 page, and (since step 2.7) the helper: only `/api/*` runs the Worker, the database block (switched off with comment marks until the database exists, see TODO.md) and the monthly timer. `.assetsignore` also keeps `.dev.vars`, `.wrangler/` and `node_modules/` off the site: secrets and test copies must never go live. Since 9 Dec 2026 `wrangler.jsonc` has a second timer, every minute, for the notification sender. |
 
@@ -531,7 +533,7 @@ and type:
     python3 scripts/build_site.py
 
 (On Windows, if it says Python isn't found, type `python` or `py` instead
-of `python3`.) What it does, in six lines:
+of `python3`.) What it does, in seven lines:
 
 1. Copies `partials/header.html`, `partials/footer.html` and (since step
    2.2) `partials/bottom-bar.html` into every page, between that page's
@@ -543,8 +545,9 @@ of `python3`.) What it does, in six lines:
 4. Writes `assets/data/answers.json`, what the one search box looks in
    (since step 2.3; see "How the one box works"). A page with no short
    answer (no `pv-answer` block) stops it.
-5. Changes only what needs changing: a second run changes nothing.
-6. Ends by running the checker.
+5. Opens and closes the login (since step 5.3; see "How to open the login").
+6. Changes only what needs changing: a second run changes nothing.
+7. Ends by running the checker.
 
 A new page gets today's date in `sitemap.xml`. So does a page made from
 data when its own words change. Every other page keeps the date it has,
@@ -1722,9 +1725,12 @@ answer, uses one small script: `assets/tools/my-store.js`. /me/ ("My
 Purevesting") shows what is there.
 
 **Where it is kept.** In the browser's own storage on the visitor's phone,
-under one name, `purevesting-my-store`. There is no account. The script has
-no line that uses the internet, and `tests/me.test.js` fails if one is added.
+under one name, `purevesting-my-store`. The script has
+no line that uses the internet (the login has its own: "How the login works"), and `tests/me.test.js` fails if one is added.
 The top of `my-store.js` shows what the saved text looks like.
+
+**The times.** Next to the saved things, `times` says when each one was saved.
+Nothing shows it. The login needs it, to know which of two copies is newer.
 
 **The version number.** The saved text says `"version": 1`. Raise it only if
 its shape changes, and then add a step to `readAll()` that moves the old
@@ -1759,6 +1765,81 @@ of its answers is not part of this: its page needs it for the paid plan.
 add its name to `TOOLS` at the top, then use `MyStore.checkButton(button)`
 when the page opens, `MyStore.save('name', { … })` on a tap and
 `MyStore.read('name')` to show it again. Then give it a place on /me/.
+
+### How the login works
+
+Step 5.3, 26 Dec 2026. **It is built and switched off.** Nobody needs it: a
+visitor who never signs in uses the site exactly as before. Someone who signs
+in on /me/ finds the things they saved on every phone and computer they sign
+in on.
+
+**The files**
+
+| File | What it does |
+|---|---|
+| `assets/tools/account-settings.js` | **The one switch** (`openSince`) and the two public values from Supabase. |
+| `partials/login.html` | **Every word a visitor sees**: the sign-in card, the consent, the three cards on /privacy/. Change them here, then run the page maker. |
+| `assets/tools/account.js` | Signs in and out, and keeps the phone and the account the same. |
+| `assets/tools/me-page.js`, part 9 | Shows the right part of the card. |
+| `worker/account.js` | "Delete my account", and a small daily visit so that Supabase does not put the free database to sleep. |
+| `supabase/schema.sql` | The two tables and the rules of the database. |
+| `supabase/sign-in-email.html` | The sign-in email. Change it here, then paste it into Supabase. |
+
+**What the database holds.** `profiles`: the email, the day the person joined,
+the day they agreed, and `member_until` (empty). `saved`: one line for each
+saved thing. Both are in Mumbai.
+
+**The rules of the database, in plain English.** The database itself checks
+them, so a mistake in a page can't break them. `tests/account-rules.test.js`
+tries to break each one.
+
+1. Someone who is not signed in can read nothing and change nothing.
+2. You can read your own profile. You can't change it, not even your dates.
+3. You can read, add, change and delete your own saved things. Other people's
+   look to you as if they do not exist.
+4. Nothing is saved before you agreed. The date is kept once.
+5. An older copy never writes over a newer one.
+6. When a sign-in is deleted, everything that belongs to it goes with it.
+7. From Google we keep the email. The name and picture are thrown away.
+8. Only the secret key, which is in Cloudflare, can go past rules 1 to 4.
+9. No diary of sign-ins is kept: no internet address, no browser name.
+
+A PAN, or a long number in the pasted list of stocks, is stopped twice: on the
+phone, and in the database.
+
+**How two phones stay the same.** When a page with a Save button opens, and
+after each save, the phone compares its things with the account. Of two copies
+the newer wins. A thing taken off on one phone goes from the other. At the
+first sign-in nothing is ever taken off: both sides are put together, and if a
+newer copy takes the place of an older one, the older one is kept for
+"Download my data". No internet? The next page tries again.
+
+**Three times it asks first.** A link that is opened in a browser that did not
+ask for it needs one tap. If things of another person are saved on the phone,
+it asks before adding them. Signing out asks if the saved things stay on this
+phone (your own) or go (a shared computer).
+
+### How to open the login
+
+Say **"open login"** in a Claude Code chat. The chat does this:
+
+1. In `assets/tools/account-settings.js`: puts in the two public values, and
+   today's date in `openSince`, like `'2027-01-15'`.
+2. Runs `python3 scripts/build_site.py`. It puts the card on /me/, the new
+   words on /privacy/ (with that date), and the login's scripts on every page
+   with a Save button.
+3. Runs the tests, publishes, and checks the live site.
+
+To close it again: `openSince: ''`, and run the page maker. The page maker
+stops if a value is missing, or if a secret key is in that file.
+
+### If data leaks
+
+1. **At once:** write down the time you noticed. Open a chat, say "data leak", and make a new secret key in Supabase (Settings → API Keys), so the old one stops working.
+2. **Within 6 hours:** tell CERT-In, the government's cyber team: incident@cert-in.org.in, or phone 1800-11-4949. Say what happened, when, and what you did.
+3. **The same day:** email every person it touches: what happened and when, what it can mean for them, what I did, what they can do, and salam@purevesting.com for questions.
+4. **At once, then in full within 72 hours:** tell the Data Protection Board of India, on its website. (The law asks this from about 13 May 2027. Do it earlier too, if the Board takes reports.)
+5. **For one year:** keep the notes: what leaked, whose, why, and what is changed so that it can't happen again.
 
 ### How the Riba Check result page works
 

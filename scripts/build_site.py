@@ -34,6 +34,10 @@ WHAT IT DOES, IN SIX LINES
      nothing the second time. It never deletes a file.
   6. It ends by running scripts/check_site.py (the checker).
 
+  7. It opens and closes the login (since step 5.3). The switch is
+     "openSince" in assets/tools/account-settings.js; the words that change
+     are in partials/login.html. README.md, "How to open the login".
+
 THE MARKERS. Every page has three pairs of comment lines, each on a line of
 its own, with the header, the footer and the bottom bar between them: a
 HEADER START and a HEADER END line around the header, a FOOTER START and a
@@ -159,6 +163,14 @@ SITEMAP_COMMENT = """<!-- SITEMAP — the list of pages Google should read on pu
 
 # THE ANSWERS FILE (step 2.3). The one search box reads it.
 ANSWERS_FILE = "assets/data/answers.json"
+
+# THE LOGIN (step 5.3).
+LOGIN_SETTINGS = "assets/tools/account-settings.js"   # the switch and the two public values
+LOGIN_WORDS = "partials/login.html"                   # what changes in a page when the login opens
+LOGIN_PRIVACY_PAGE = "privacy/index.html"             # its date moves to the day the login opened
+SAVING_SCRIPT = '<script src="/assets/tools/my-store.js"></script>'       # a page with this line has a Save button
+LOGIN_SCRIPTS = ('<script src="/assets/tools/account-settings.js"></script>\n'
+                 '<script src="/assets/tools/account.js"></script>')     # they come right after it
 HISTORY_FILE = "data/shariah-history.csv"      # every Nifty 500 company, month by month
 STOCK_NAMES_FILE = "data/stock-names.csv"      # old company names: old_name, symbol, note
 SEARCH_WORDS_FILE = "data/search-words.csv"    # extra search words: word, means
@@ -1555,6 +1567,90 @@ def work_out_answers(new_pages):
 
 
 # ==========================================================================
+# THE LOGIN: OPEN OR CLOSED (step 5.3).
+# Shows on: /me/, /privacy/ and every page with a Save button, only while the
+# login is open. README.md, "How to open the login".
+# ==========================================================================
+
+LOGIN_SWAP = re.compile(r"^<!-- SWAP (\S+) -->\n(.*?)\n<!-- WITH -->\n(.*?)\n<!-- END -->$", re.S | re.M)
+
+
+def read_login():
+    """The switch and the words: (since, swaps). since is '' while the login
+    is closed, or the day it opened. swaps is {page: [(closed words, open
+    words)]}. A wrong value in the settings goes into the list of problems."""
+    path = SITE / LOGIN_SETTINGS
+    if not path.is_file():
+        return "", {}
+    text, _ = read_page(path)
+    values = {}
+    for name in ("openSince", "projectUrl", "publicKey"):
+        found = re.search(rf"^\s*{name}:\s*(['\"])(.*?)\1", text, re.M)
+        if not found:
+            raise Stop(f"{LOGIN_SETTINGS} has no line that starts with {name}: and has its value between quotes.")
+        values[name] = found.group(2).strip()
+
+    # The secret key opens everybody's saved things. It must never be in a file
+    # everybody can read, whether the login is open or not.
+    if re.search(r"sb_secret_[A-Za-z0-9]{6}|eyJ[A-Za-z0-9_-]{20}", text):
+        raise Stop(f"{LOGIN_SETTINGS} holds a SECRET key. Take it out at once, make a new one in Supabase "
+                   f"(Settings, API Keys), and put that one in Cloudflare only (TODO.md, item 66).")
+
+    since = values["openSince"]
+    if since:
+        try:
+            datetime.date.fromisoformat(since)
+        except ValueError:
+            raise Stop(f'{LOGIN_SETTINGS}: openSince must be empty or a day like 2027-01-15; it is "{since}".')
+        if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", values["projectUrl"]):
+            raise Stop(f"{LOGIN_SETTINGS}: the login can't open yet. projectUrl must look like "
+                       f"https://abcdefgh.supabase.co (TODO.md, item 66).")
+        if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", values["publicKey"]):
+            raise Stop(f"{LOGIN_SETTINGS}: the login can't open yet. publicKey must start with "
+                       f"sb_publishable_ (TODO.md, item 66).")
+
+    if not (SITE / LOGIN_WORDS).is_file():
+        raise Stop(f"{LOGIN_WORDS} is missing. It holds the login's words.")
+    words, _ = read_page(SITE / LOGIN_WORDS)
+    swaps = {}
+    for page, closed, opened in LOGIN_SWAP.findall(words):
+        if closed in opened or opened in closed:
+            raise Stop(f'{LOGIN_WORDS}: in a part for {page}, one version holds the other whole, so the page maker '
+                       f'could not tell them apart. It starts with "{closed.strip()[:60]}".')
+        swaps.setdefault(page, []).append((closed, opened))
+    if words.count("<!-- SWAP ") != sum(len(parts) for parts in swaps.values()):
+        raise Stop(f"{LOGIN_WORDS}: a part is not whole. Each needs the lines SWAP, WITH and END.")
+    return since, swaps
+
+
+def put_login_in(text, rel_path, login):
+    """The page's text as it should be now that the login is open or closed."""
+    since, swaps = login
+    for closed, opened in swaps.get(rel_path, []):
+        wanted, other = (opened, closed) if since else (closed, opened)
+        if wanted not in text and other not in text:
+            raise Stop(f'{rel_path} has neither version of the part of {LOGIN_WORDS} that starts with '
+                       f'"{closed.strip()[:60]}". Put one of the two back in the page.')
+        text = text.replace(other, wanted)
+
+    # The two scripts of the login, right after the script that saves.
+    text = text.replace("\n" + LOGIN_SCRIPTS, "")
+    if since:
+        text = text.replace(SAVING_SCRIPT, SAVING_SCRIPT + "\n" + LOGIN_SCRIPTS)
+
+    # The privacy page prints the day its words changed.
+    if since and rel_path == LOGIN_PRIVACY_PAGE:
+        printed = re.search(r'Last updated <time datetime="([0-9-]+)">', text)
+        if not printed:
+            raise Stop(f'{rel_path} has no line "Last updated" with a date.')
+        if printed.group(1) < since:
+            text = re.sub(r'Last updated <time datetime="[^"]*">[^<]*</time>',
+                          f'Last updated <time datetime="{since}">{day_in_words(datetime.date.fromisoformat(since))}</time>', text)
+            text = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{since}"', text)
+    return text
+
+
+# ==========================================================================
 # WORKING IT ALL OUT — in memory first. Nothing is written until everything
 # is known to be fine.
 # Shows on: every page, and sitemap.xml.
@@ -1572,10 +1668,12 @@ def work_out_everything():
     changes = {}       # every file that needs writing: (text, line break)
     new_words = set()  # the made pages that are new, or whose own words change
     hand_written = 0
+    login = read_login()
 
     # The pages written by hand: every page that goes live, and _template.html.
     # The page maker changes only their header, footer and bottom bar, so it
-    # never moves their date in sitemap.xml.
+    # never moves their date in sitemap.xml. (The one exception: the login
+    # opens or closes, and with it the words of /me/ and /privacy/.)
     names = set(check_site.published_pages())
     if (SITE / "_template.html").is_file():
         names.add("_template.html")
@@ -1587,10 +1685,12 @@ def work_out_everything():
             notes.append(f"{rel_path} says it was made by the page maker, but nothing in PAGES_FROM_DATA "
                          f"makes it now. It is still live. Delete the file to take it off the site.")
         try:
-            new_text = put_partials_in(text, partials, rel_path)
+            new_text = put_login_in(put_partials_in(text, partials, rel_path), rel_path, login)
         except Stop as problem:
             problems.append(str(problem))
             continue
+        if rel_path in login[1] and without_shared_parts(new_text) != without_shared_parts(text):
+            new_words.add(rel_path)
         hand_written += 1
         new_pages[rel_path] = new_text
         if new_text != text:

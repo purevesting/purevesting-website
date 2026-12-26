@@ -21,9 +21,16 @@
        "screen":    { "numbers": {…}, "savedOn": … },        Check a company yourself
        "stocks":    { "names": […], "savedOn": … },          Check my stocks
        "companies": [ { "symbol": "INFY", "name": "Infosys", "answer": "in", "asOf": "2026-11-30" } ],
-       "zakatDate": "2027-02-20"
+       "zakatDate": "2027-02-20",
+       "times":     { "zakat/one": "2026-12-26T09:30:00.000Z", "company/INFY": … }
      }
-   A part that was never saved is simply not there.
+   A part that was never saved is simply not there. "times" says when each
+   thing was saved, to the second (step 5.3). Only the login needs it: of two
+   copies, the newer one wins.
+
+   THE LOGIN (step 5.3) is in account.js. This file knows nothing about it:
+   account.js asks for everything with things(), puts things here with
+   putThings(), and is told about every save through onSave().
 
    IF SAVING IS OFF (some private windows): reading gives nothing, saving
    gives back false, and the Save button says "Saving is off in this
@@ -38,7 +45,8 @@
      6. The Save button when saving is off
      7. The saved companies (the star)
      8. Everything at once: download, bring back, clear
-     9. What other files may use
+     9. For the login: every saved thing, one by one
+     10. What other files may use
    ========================================================================== */
 
 var MyStore = (function () {
@@ -157,7 +165,37 @@ var MyStore = (function () {
     var companies = tidyCompanies(found.companies);
     if (companies.length) all.companies = companies;
     if (isDay(found.zakatDate)) all.zakatDate = found.zakatDate;
+    var times = tidyTimes(found.times, all);
+    if (Object.keys(times).length) all.times = times;
     return all;
+  }
+
+  // The name of a thing in "times": its kind and its key, "company/INFY".
+  // Only a company has a key of its own; everything else is there once.
+  function timeName(kind, key) {
+    return kind + '/' + (key || 'one');
+  }
+
+  // The names of everything that is saved in "all".
+  function namesIn(all) {
+    return TOOLS.concat('zakatDate').filter(function (part) { return all[part] !== undefined; })
+      .map(function (part) { return timeName(part); })
+      .concat((all.companies || []).map(function (company) { return timeName('company', company.symbol); }));
+  }
+
+  // Keeps only real times, and only of things that are still saved.
+  function tidyTimes(times, all) {
+    var kept = {};
+    if (!isObject(times)) return kept;
+    namesIn(all).forEach(function (name) {
+      if (typeof times[name] === 'string' && !isNaN(Date.parse(times[name]))) kept[name] = times[name];
+    });
+    return kept;
+  }
+
+  function stamp(all, name) {
+    if (!isObject(all.times)) all.times = {};
+    all.times[name] = new Date().toISOString();
   }
 
 
@@ -198,14 +236,33 @@ var MyStore = (function () {
   function save(part, value) {
     var all = readAll();
     if (TOOLS.indexOf(part) !== -1) value.savedOn = today();
+    if (part === 'companies') {
+      // Only a new company gets a new time. /me/ saves the whole list again
+      // when it has newer answers: that is not the visitor saving something.
+      var before = namesIn(all);
+      tidyCompanies(value).forEach(function (company) {
+        var name = timeName('company', company.symbol);
+        if (before.indexOf(name) === -1) stamp(all, name);
+      });
+    } else {
+      stamp(all, timeName(part));
+    }
     all[part] = value;
-    return writeAll(tidy(all));
+    return tellOthers(writeAll(tidy(all)));
   }
 
   function remove(part) {
     var all = readAll();
     delete all[part];
-    return writeAll(all);
+    return tellOthers(writeAll(tidy(all)));
+  }
+
+  // Runs what onSave() was given, after something was really saved or removed.
+  var listeners = [];
+  function onSave(listener) { listeners.push(listener); }
+  function tellOthers(saved) {
+    if (saved) listeners.forEach(function (listener) { listener(); });
+    return saved;
   }
 
 
@@ -245,13 +302,15 @@ var MyStore = (function () {
   /* 8. EVERYTHING AT ONCE ================================================ */
 
   function hasAnything() {
-    return Object.keys(readAll()).length > 1;         // more than its version number
+    return namesIn(readAll()).length > 0;
   }
 
-  // The words inside the file of "Download my data".
-  function toFile() {
-    var all = readAll();
-    return JSON.stringify({ file: FILE_MARK, madeOn: today(), saved: all }, null, 2);
+  // The words inside the file of "Download my data". Someone who is signed in
+  // gets what their account holds too ("account").
+  function toFile(account) {
+    var file = { file: FILE_MARK, madeOn: today(), saved: readAll() };
+    if (account) file.account = account;
+    return JSON.stringify(file, null, 2);
   }
 
   // What a chosen file holds, or null when it is not one of ours.
@@ -259,14 +318,18 @@ var MyStore = (function () {
     var file = parse(text);
     if (!file || file.file !== FILE_MARK || !isObject(file.saved) || file.saved.version !== VERSION) return null;
     var all = tidy(file.saved);
-    return Object.keys(all).length > 1 ? all : null;
+    return namesIn(all).length ? all : null;
   }
 
   // Puts a file's data here, in place of what was here. True when saved.
-  function bringBack(all) {
-    if (!writeAll(tidy(all))) return false;
+  // "asNew" (someone is signed in): everything in the file counts as saved
+  // now, so that it wins over the copies in the account.
+  function bringBack(all, asNew) {
+    var tidied = tidy(all);
+    if (asNew) namesIn(tidied).forEach(function (name) { stamp(tidied, name); });
+    if (!writeAll(tidied)) return false;
     TOOLS.forEach(function (part) { forget(OLD_KEYS[part]); });
-    return true;
+    return tellOthers(true);
   }
 
   function clearAll() {
@@ -275,7 +338,64 @@ var MyStore = (function () {
   }
 
 
-  /* 9. WHAT OTHER FILES MAY USE ========================================== */
+  /* 9. FOR THE LOGIN: EVERY SAVED THING, ONE BY ONE ======================
+     A thing is { kind, key, data, at }. "at" is when it was saved. For a
+     thing from before the times were kept, it is the start of the day it was
+     saved, or 1970 when even that is not known: the oldest copy there is. */
+
+  var UNKNOWN_TIME = '1970-01-01T00:00:00.000Z';
+
+  function things() {
+    var all = readAll();
+    var times = all.times || {};
+    var list = TOOLS.concat('zakatDate').filter(function (part) { return all[part] !== undefined; }).map(function (part) {
+      var day = isObject(all[part]) && isDay(all[part].savedOn) ? all[part].savedOn + 'T00:00:00.000Z' : UNKNOWN_TIME;
+      return { kind: part, key: 'one', data: all[part], at: times[timeName(part)] || day };
+    });
+    (all.companies || []).forEach(function (company) {
+      // "news" is what /me/ on this phone is showing today. It stays here.
+      var data = { symbol: company.symbol, name: company.name, answer: company.answer, asOf: company.asOf };
+      list.push({ kind: 'company', key: company.symbol, data: data, at: times[timeName('company', company.symbol)] || UNKNOWN_TIME });
+    });
+    return list;
+  }
+
+  // Puts things here that came from the account, with their own times, and
+  // takes away the ones that were taken off on another phone. It tells nobody:
+  // this is not the visitor saving something. True when it is written.
+  function putThings(coming, going) {
+    var all = readAll();
+    var times = all.times || {};
+    var companies = all.companies || [];
+    function without(key) { return companies.filter(function (one) { return one.symbol !== key; }); }
+
+    going.forEach(function (thing) {
+      if (thing.kind === 'company') companies = without(thing.key);
+      else delete all[thing.kind];
+    });
+    coming.forEach(function (thing) {
+      if (thing.kind === 'company') companies = without(thing.key).concat(thing.data);
+      else all[thing.kind] = thing.data;
+      times[timeName(thing.kind, thing.key)] = thing.at;
+    });
+    // The newest star first, like on the phone it was tapped on.
+    function starred(company) { return Date.parse(times[timeName('company', company.symbol)] || UNKNOWN_TIME); }
+    if (coming.some(function (thing) { return thing.kind === 'company'; })) {
+      companies = companies.slice().sort(function (one, other) { return starred(other) - starred(one); });
+    }
+    all.companies = companies;
+    all.times = times;
+    return writeAll(tidy(all));
+  }
+
+  // False when the browser has thrown everything away by itself, or nothing
+  // was ever saved. (Taking off the last company leaves an empty store.)
+  function isThere() {
+    return parse(readText(KEY)) !== null;
+  }
+
+
+  /* 10. WHAT OTHER FILES MAY USE ========================================= */
 
   return {
     KEY: KEY,
@@ -295,7 +415,11 @@ var MyStore = (function () {
     toFile: toFile,
     readFile: readFile,
     bringBack: bringBack,
-    clearAll: clearAll
+    clearAll: clearAll,
+    onSave: onSave,
+    things: things,
+    putThings: putThings,
+    isThere: isThere
   };
 
 })();

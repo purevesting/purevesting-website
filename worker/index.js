@@ -5,7 +5,7 @@
    plain file and never wakes this code, so if this code is broken or not
    set up yet, every page still loads.
 
-   WHAT IT DOES, IN SEVEN PARTS
+   WHAT IT DOES, IN EIGHT PARTS
      1. POST /api/ask     The Ask form. Checks the visitor is human
                           (Cloudflare Turnstile) and that they wait a minute
                           between questions, saves the question in the
@@ -26,7 +26,9 @@
                           the message-list reader in schedule.js.
      6. The halal map (step 3.2): /api/place/…, in its own file, places.js:
                           suggestions, reports, and one email a month.
-     7. Everything else under /api/ answers "not found".
+     7. The login (step 5.3): POST /api/account/delete, in its own file,
+                          account.js. "Not found" while the login is closed.
+     8. Everything else under /api/ answers "not found".
 
    THE THREE SECRETS (set in the Cloudflare dashboard, never in this file):
      RESEND_API_KEY     lets this code send email through Resend
@@ -36,6 +38,8 @@
    VAPID_PRIVATE_KEY, made by  node scripts/make-push-keys.js
    ONE MORE FOR THE MAP (step 3.2): MAP_KEY, the password of the map's
    3-month check and, later, the autopilot.
+   ONE MORE FOR THE LOGIN (step 5.3): SUPABASE_SECRET_KEY, the key that can
+   delete an account. It opens everybody's saved things: only in Cloudflare.
    THE DATABASE: DB, a Cloudflare D1 database (worker/schema.sql makes the
    tables). THE AUTOMATIC REPLY: worker/auto-reply.txt — change the words there.
 
@@ -57,6 +61,8 @@ import notificationsFile from "./notifications.txt";
 // The halal map (step 3.2): suggestions, reports, and the monthly email.
 // The second watchman (step 1.6): is the autopilot on GitHub still running?
 import { checkAutopilot, checkSender, sendMissedQuestions } from "./watch.js";
+// The login (step 5.3): deleting an account, and keeping its database awake.
+import { handleDelete, checkAccounts } from "./account.js";
 import { handleSuggest, handleReport, handleHidden, handleWork, sendMonthlySummary, cleanUpPlaces } from "./places.js";
 
 
@@ -684,11 +690,12 @@ export default {
       if (path === "/api/place/report") return await handleReport(request, env, TOOLS);
       if (path === "/api/place/hidden") return await handleHidden(request, env, TOOLS);
       if (path === "/api/place/work") return await handleWork(request, env, TOOLS);
+      if (path === "/api/account/delete") return await handleDelete(request, env, TOOLS);
     } catch (problem) {
       console.error("The helper stopped on a problem");
       if (path === "/api/ask") return refuse(SAY.failed, 500);
       if (path.indexOf("/api/place/") === 0) return refuse("Sorry, that did not go through. Please email me at " + OUR_EMAIL + ".", 500);
-      if (path.indexOf("/api/push/") === 0) return answerJson({ ok: false }, 500);
+      if (path.indexOf("/api/push/") === 0 || path.indexOf("/api/account/") === 0) return answerJson({ ok: false }, 500);
       return new Response(null, { status: 500 });
     }
     return answerJson({ ok: false, message: "Not found" }, 404);
@@ -711,6 +718,9 @@ export default {
       }));
       ctx.waitUntil(sendMissedQuestions(env, TOOLS).catch(function (problem) {
         console.error("The missed questions could not be sent");
+      }));
+      ctx.waitUntil(checkAccounts(env, TOOLS).catch(function (problem) {
+        console.error("The accounts' database could not be looked at");
       }));
     } else {
       ctx.waitUntil(cleanUp(env));

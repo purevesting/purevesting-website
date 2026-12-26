@@ -721,7 +721,15 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       The star on company pages waits for step 4.1. What is left for MAS:
       section 0, item 65.
 - [ ] **5.2** — its name comes with its prompt (section 0, item 65).
-- [ ] **5.3** — its name comes with its prompt (section 0, item 65).
+- [x] **5.3 Optional login** — built 26 Dec 2026, on branch
+      claude/practical-planck-0zq2zh, and **switched off**: the site is as
+      before until MAS says "open login". New: sign in on /me/ with an email
+      link or Google, and what you save is on every phone and laptop.
+      Download everything, delete the account. The database is Supabase, in
+      Mumbai; each person reaches only their own rows. One switch, `openSince`
+      in `assets/tools/account-settings.js`. README.md, "How the login works",
+      "How to open the login" and "If data leaks". What is left for MAS:
+      section 0, item 66.
 - [ ] **5.4** — its name comes with its prompt (section 0, item 65).
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
@@ -744,8 +752,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 25 December 2026, step 5.1 of the plan above: My Purevesting
-(section 0, item 65). Before that, the same day, step 4.4: check my stocks
+Last updated: 26 December 2026, step 5.3 of the plan above: the login, built
+and switched off (section 0, item 66). Before that, 25 December 2026, step 5.1:
+My Purevesting (section 0, item 65). Before that, the same day, step 4.4: check my stocks
 (section 0, item 64). Before that, the same day, step 4.3: check a company
 yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
 numbers come from a script (section 0, item 62). Before that, 24 December
@@ -2453,9 +2462,93 @@ decision only he can make.
 
 ---
 
+- [ ] **66. Step 5.3: the login (added 26 Dec 2026).** It is built and
+      switched off. Do these jobs when you want it, in this order: about an
+      hour. Supabase and Google sometimes rename a button; send me a
+      screenshot if you can't find one.
+
+      **1. Say "go live".** The site looks the same after it. The login stays
+      closed.
+
+      **2. Make the project, in Mumbai.**
+      1. Open supabase.com → **Start your project** → sign in.
+      2. **New project**. Name: **purevesting**. Database password: press
+         **Generate a password** and keep it in your password manager.
+      3. Region: choose **South Asia (Mumbai)**, `ap-south-1`. Not the general
+         "Asia-Pacific". *It can never be changed later.*
+      4. Leave the other boxes as they are. **Create new project**. Wait about
+         two minutes.
+
+      **3. Put the rules in.**
+      1. On github.com open `supabase/schema.sql` → the **copy** button.
+      2. In Supabase, left menu → **SQL Editor** → paste → **Run**. If it warns
+         about a "destructive" step, press **Run this query**. *It says
+         "Success. No rows returned".*
+
+      **4. Say where the site is.** Left menu → **Authentication** → **URL
+      Configuration**. Site URL: `https://purevesting.com` (no "/" at the end)
+      → **Save**. Redirect URLs → **Add URL** → `https://purevesting.com/me/`.
+
+      **5. Let Resend carry the emails.**
+      1. Resend → **API Keys** → **Create API Key**. Name: **supabase**.
+         Permission: **Sending access**. Domain: purevesting.com. Copy it.
+      2. Resend → **Domains** → purevesting.com: **Click tracking** and **Open
+         tracking** must be off.
+      3. Supabase → **Authentication** → **Emails** → **SMTP Settings** →
+         switch on **custom SMTP**. Sender email: `salam@purevesting.com`.
+         Sender name: `Moin from Purevesting`. Host: `smtp.resend.com`. Port:
+         `465`. Username: `resend`. Password: the key you copied. **Save**.
+      4. On github.com open `supabase/sign-in-email.html`. Copy everything
+         below the first comment (from `<div` to the end).
+      5. Supabase → **Authentication** → **Emails** → **Templates** → **Magic
+         link or OTP**. Subject: `Your link to sign in to Purevesting`. Body:
+         paste. **Save**. Then the same in **Confirm sign up**.
+      6. **Authentication** → **Sign In / Providers** → **Email** must be on,
+         with **Confirm email** on.
+
+      **6. Switch on Google.**
+      1. Open console.cloud.google.com → the list of projects at the top →
+         **New project** → name **Purevesting** → **Create**, then select it.
+      2. Search **Google Auth Platform** → **Get started**. App name:
+         Purevesting. Support email: yours. Audience: **External**. **Create**.
+      3. **Branding**: home page `https://purevesting.com`, privacy page
+         `https://purevesting.com/privacy/`. **Save**.
+      4. **Audience** → **Publish app**. (Without it, only test people can
+         sign in.)
+      5. In Supabase: **Authentication** → **Sign In / Providers** →
+         **Google**. Copy the **Callback URL** there.
+      6. Google → **Clients** → **Create client** → **Web application**.
+         Authorized JavaScript origins: `https://purevesting.com`. Authorized
+         redirect URIs: the Callback URL. **Create**.
+      7. Copy the **Client ID** and the **Client secret** into the Google page
+         in Supabase, switch it on, **Save**.
+
+      **7. The two public values.** Supabase → **Settings** → **API Keys**: copy
+      the **Publishable key** (`sb_publishable_…`). The **Project URL**
+      (`https://….supabase.co`) is behind **Connect**, at the top. Send both to
+      the chat, or paste them yourself in
+      `assets/tools/account-settings.js` on github.com. Leave `openSince`
+      empty. Everybody may see these two.
+
+      **8. The secret key, only in Cloudflare.** The same Supabase page → **Secret
+      keys** → copy the one that starts with `sb_secret_`. Cloudflare →
+      **Workers & Pages** → **purevesting-website** → **Settings** → **Variables
+      and Secrets** → **Add**. Type: **Secret**. Name: `SUPABASE_SECRET_KEY`.
+      Paste. **Deploy**. Never send this key to a chat.
+
+      **9. Say "open login".**
+
+      **10. Try it.** On your phone: save a company with the star, open /me/,
+      **Sign in** with your email, open the email on the phone, tap **Sign
+      in**. On your laptop: open purevesting.com/me/, sign in with the same
+      email or with Google. *The company is there.*
+
+      **11. Your lawyer's answers.** The questions are in Notion, under this
+      chat's name. The law's main part starts about 13 May 2027.
+
 - [ ] **65. Step 5.1: My Purevesting (added 25 Dec 2026).**
       1. ~~Say "go live".~~ DONE by MAS, 25 Dec 2026.
-      2. **Send the names of steps 5.2, 5.3 and 5.4**, so the plan above can
+      2. **Send the names of steps 5.2 and 5.4**, so the plan above can
          show them.
 
 - [ ] **64. Step 4.4: check my stocks (added 25 Dec 2026).**
@@ -2571,6 +2664,7 @@ The last column is written by the watchman, every day.
 | Map suggestions and reports, as one email | the 1st of the month, only if there are any | Cloudflare's helper, `worker/` | the helper answered on 26 December 2026 |
 | Deleting old questions | the 1st of the month | Cloudflare's helper, `worker/` | the helper answered on 26 December 2026 |
 | Is the autopilot alive? Did every question and notification go out? | every day | Cloudflare's helper, `worker/` | the helper answered on 26 December 2026 |
+| Keeping the accounts' database awake | every day, once it is set up (item 66) | Cloudflare's helper, `worker/` | not yet |
 <!-- AUTOPILOT TABLE END -->
 
 **A new job that repeats** is added to the autopilot in the same step
