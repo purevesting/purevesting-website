@@ -732,8 +732,8 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       section 0, item 66.
 - [ ] **5.4** — its name comes with its prompt (section 0, item 65).
 - [x] **6.1 Like an app, fast, and easy for everyone** — built 27 Dec 2026,
-      on branch claude/gallant-wright-ni57a3; not live until MAS says "go
-      live". **Offline:** every tool works with no internet after one visit,
+      on branch claude/gallant-wright-ni57a3; live since 27 Dec 2026.
+      **Offline:** every tool works with no internet after one visit,
       and /offline/ lists them (`sw.js` v16). **Install card:** only after
       the second tool result; three drawings on iPhone; closed, it stays away
       30 days. **Pages** fade softly into each other on a phone. **The app:**
@@ -2479,11 +2479,11 @@ decision only he can make.
 ---
 
 - [ ] **67. Step 6.1: like an app (added 27 Dec 2026).**
-      **1. Say "go live".**
-      **2. Try it on your phone** (5 minutes, after it is live). Open
+      It is live.
+      **1. Try it on your phone** (5 minutes). Open
       purevesting.com, wait 10 seconds, switch flight mode on, then open
       Tools and use two of them. Switch flight mode off again.
-      **3. See the install card.** Use the loan calculator, then the SIP
+      **2. See the install card.** Use the loan calculator, then the SIP
       calculator. The card comes about 2 seconds after the second answer. (If
       the Riba Check popup showed in the same visit, or the app is already
       installed, it does not come.) A real phone could not be tried here.
