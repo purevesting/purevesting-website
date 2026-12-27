@@ -7,7 +7,8 @@
    function, chooseCard(), which only reads facts about the phone and the
    page, and what the phone remembers. Here it is tried in every situation.
    What is checked:
-     1. Never at the start: a reader who has opened only one page sees no card.
+     1. The install card: never on arrival, never after the first tool result;
+        only after the second one (step 6.1). Notifications: after 3 pages.
      2. Android: the Install card, once the browser has offered the install
         (and never without that offer).
      3. iPhone in Safari: the steps card, never the notification card.
@@ -20,7 +21,8 @@
      7. Never to someone who already installed, already turned notifications
         on, or whose phone has blocked them.
      8. The pages, the settings and the words: the blocked pages are real
-        pages, "Not now" waits 14 days, then 45, then never.
+        pages; a closed install card stays away 30 days, every time; the
+        notification card 14 days, then 45, then never.
      9. The wiring: site.js catches the install offer early and loads this
         file; the helper knows the six counter names the cards send; the
         /app/ page has the box the script fills in.
@@ -46,6 +48,7 @@ function facts(changes) {
     installed: false, ios: false, inApp: false, online: true, blockedPage: false,
     installOffer: false, canPush: true, permission: 'default',
     pushReady: true, subscribed: false, shownThisVisit: false,
+    afterToolResult: false,
   }, changes || {});
 }
 
@@ -55,6 +58,11 @@ function memory(changes) {
 }
 
 const choose = (f, m) => AppPrompts.chooseCard(f, m, NOW);
+
+// The same phone, a moment after a tool showed its answer; and a visitor who
+// has now seen two answers.
+const afterResult = (changes) => facts(Object.assign({ afterToolResult: true }, changes || {}));
+const twoResults = (changes) => memory(Object.assign({ results: 2 }, changes || {}));
 
 
 /* 1. NEVER AT THE START =================================================== */
@@ -67,38 +75,41 @@ test('a reader who has opened one page sees no card, on any kind of phone', () =
   assert.equal(choose(facts({}), first), null);
 });
 
-test('the install card waits for 2 pages, the notification card for 3', () => {
-  assert.equal(AppPrompts.SETTINGS.pagesBeforeInstall, 2);
+test('the install card comes after the second tool result, never on arrival', () => {
+  assert.equal(AppPrompts.SETTINGS.resultsBeforeInstall, 2);
+  for (const phone of [{ installOffer: true }, { ios: true, canPush: false }]) {
+    const card = phone.ios ? 'install-ios' : 'install-android';
+    // Arrival: pages opened, even many of them, are not a reason.
+    assert.notEqual(choose(facts(phone), memory({ pages: 50, results: 9 })), card, 'not while only reading');
+    assert.equal(choose(afterResult(phone), memory({ results: 1 })), null, 'not after the first result');
+    assert.equal(choose(afterResult(phone), memory({ results: 2 })), card, 'after the second');
+    assert.equal(choose(afterResult(phone), memory({ results: 7 })), card, 'and after a later one');
+  }
+});
+
+test('the notification card waits for 3 pages, and never comes straight after a result', () => {
   assert.equal(AppPrompts.SETTINGS.pagesBeforeNotify, 3);
-  assert.equal(choose(facts({ installOffer: true }), memory({ pages: 2 })), 'install-android');
   assert.equal(choose(facts({ installed: true }), memory({ pages: 2 })), null);
   assert.equal(choose(facts({ installed: true }), memory({ pages: 3 })), 'notify');
+  assert.equal(choose(afterResult({ installed: true }), twoResults()), null);
 });
 
 
 /* 2. ANDROID ============================================================== */
 
 test('Android: the Install card, but only once the browser has made its install offer', () => {
-  assert.equal(choose(facts({ installOffer: true }), memory()), 'install-android');
-  assert.equal(choose(facts({ installOffer: false }), memory()), 'notify', 'no offer: nothing to install; notifications may be offered');
-});
-
-test('Android: the install card comes before the notification card', () => {
-  assert.equal(choose(facts({ installOffer: true }), memory({ pages: 9 })), 'install-android');
-  // After "Not now" on the install card (waiting), notifications may be offered.
-  const waiting = memory({ pages: 9, installNo: 1, installUntil: NOW + 14 * DAY });
-  assert.equal(choose(facts({ installOffer: true }), waiting), 'notify');
+  assert.equal(choose(afterResult({ installOffer: true }), twoResults()), 'install-android');
+  assert.equal(choose(afterResult({ installOffer: false }), twoResults()), null, 'no offer: nothing to install');
 });
 
 
 /* 3. IPHONE =============================================================== */
 
 test('iPhone in Safari: the steps card; notifications are never offered there', () => {
-  assert.equal(choose(facts({ ios: true, canPush: false }), memory()), 'install-ios');
+  assert.equal(choose(afterResult({ ios: true, canPush: false }), twoResults()), 'install-ios');
   // Even if the phone claimed it could, Apple allows notifications only from the Home Screen.
-  assert.equal(choose(facts({ ios: true, canPush: true }), memory()), 'install-ios');
-  const waiting = memory({ installNo: 1, installUntil: NOW + 14 * DAY });
-  assert.equal(choose(facts({ ios: true }), waiting), null);
+  assert.equal(choose(afterResult({ ios: true, canPush: true }), twoResults()), 'install-ios');
+  assert.equal(choose(facts({ ios: true, canPush: true }), twoResults()), null);
 });
 
 test('iPhone, installed: only the notification card', () => {
@@ -114,7 +125,7 @@ test('installed app: the notification card needs the helper switched on, and no 
   assert.equal(choose(facts({ installed: true, pushReady: false }), memory()), null, 'helper not set up: no card at all');
   assert.equal(choose(facts({ installed: true, subscribed: true }), memory()), null, 'already on');
   assert.equal(choose(facts({ installed: true, canPush: false }), memory()), null, 'this browser cannot');
-  assert.equal(choose(facts({ installed: true, installOffer: true }), memory()), 'notify', 'never an install card inside the app');
+  assert.equal(choose(afterResult({ installed: true, installOffer: true }), twoResults()), null, 'never an install card inside the app');
 });
 
 
@@ -131,25 +142,25 @@ test('a browser with no install offer gets the notification card; with the helpe
 
 test('never inside another app\'s browser, offline, on a form page, or twice in a visit', () => {
   for (const changes of [{ inApp: true }, { online: false }, { blockedPage: true }, { shownThisVisit: true }]) {
-    assert.equal(choose(facts({ installOffer: true, ...changes }), memory()), null, JSON.stringify(changes));
+    assert.equal(choose(afterResult({ installOffer: true, ...changes }), twoResults()), null, JSON.stringify(changes));
     assert.equal(choose(facts({ installed: true, ...changes }), memory()), null, JSON.stringify(changes));
-    assert.equal(choose(facts({ ios: true, ...changes }), memory()), null, JSON.stringify(changes));
+    assert.equal(choose(afterResult({ ios: true, ...changes }), twoResults()), null, JSON.stringify(changes));
   }
 });
 
 test('after any card, none for 3 days', () => {
   assert.equal(AppPrompts.SETTINGS.daysBetweenCards, 3);
-  const justShown = memory({ anyUntil: NOW + 3 * DAY });
-  assert.equal(choose(facts({ installOffer: true }), justShown), null);
-  assert.equal(AppPrompts.chooseCard(facts({ installOffer: true }), justShown, NOW + 3 * DAY), 'install-android');
+  const justShown = twoResults({ anyUntil: NOW + 3 * DAY });
+  assert.equal(choose(afterResult({ installOffer: true }), justShown), null);
+  assert.equal(AppPrompts.chooseCard(afterResult({ installOffer: true }), justShown, NOW + 3 * DAY), 'install-android');
 });
 
 
 /* 7. NEVER TO SOMEONE WHO ALREADY ANSWERED ================================ */
 
 test('already installed: no install card, ever', () => {
-  assert.equal(choose(facts({ installOffer: true }), memory({ installDone: true })), 'notify');
-  assert.equal(choose(facts({ ios: true }), memory({ installDone: true })), null);
+  assert.equal(choose(afterResult({ installOffer: true }), twoResults({ installDone: true })), null);
+  assert.equal(choose(afterResult({ ios: true }), twoResults({ installDone: true })), null);
 });
 
 test('notifications blocked by the phone: never asked; waiting or "never": not asked', () => {
@@ -173,14 +184,24 @@ test('every blocked page is a real page of the site', () => {
   }
 });
 
-test('"Not now" waits 14 days, then 45, then never', () => {
+test('the install card, closed: away for 30 days, however often it is closed', () => {
+  assert.equal(AppPrompts.SETTINGS.daysToWaitInstall, 30);
+  const closed = twoResults({ installNo: 4, installUntil: NOW + 30 * DAY });
+  const offer = afterResult({ installOffer: true });
+  assert.equal(AppPrompts.chooseCard(offer, closed, NOW + 30 * DAY - 1), null);
+  assert.equal(AppPrompts.chooseCard(offer, closed, NOW + 30 * DAY), 'install-android');
+  const source = fs.readFileSync(path.join(SITE, 'assets', 'app-prompts.js'), 'utf8');
+  assert.match(source, /memory\.installUntil = Date\.now\(\) \+ SETTINGS\.daysToWaitInstall \* DAY;/);
+});
+
+test('the notification card, closed: 14 days, then 45, then never', () => {
   assert.deepEqual(AppPrompts.SETTINGS.daysToWait, [14, 45]);
   const source = fs.readFileSync(path.join(SITE, 'assets', 'app-prompts.js'), 'utf8');
-  assert.match(source, /SETTINGS\.daysToWait\[memory\[name \+ 'No'\] - 1\]/);
+  assert.match(source, /SETTINGS\.daysToWait\[memory\.notifyNo - 1\]/);
   assert.match(source, /: NEVER;/);
 });
 
-test('the reader must stay a while and scroll before any card shows', () => {
+test('the reader must stay a while and scroll before the notification card shows', () => {
   assert.ok(AppPrompts.SETTINGS.secondsOnPage >= 8, 'a few seconds at least');
   assert.ok(AppPrompts.SETTINGS.scrollPart >= 0.5 && AppPrompts.SETTINGS.scrollPart < 1, 'well down the page');
 });
@@ -209,6 +230,9 @@ test('site.js catches the install offer early, loads the cards, and shares its c
   assert.match(site, /window\.installOffer = event/);
   assert.match(site, /script\.src = '\/assets\/app-prompts\.js'/);
   assert.match(site, /window\.pvCount = count/);
+  // The tools tell the install card that a result is on the screen (step 6.1).
+  assert.match(site, /new CustomEvent\('tool-result'\)|new Event\('tool-result'\)/);
+  assert.match(fs.readFileSync(path.join(SITE, 'assets', 'app-prompts.js'), 'utf8'), /addEventListener\('tool-result'/);
 });
 
 test('every counter name the cards and sw.js send is one the helper accepts', () => {

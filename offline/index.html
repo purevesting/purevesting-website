@@ -33,7 +33,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.min.css">
 
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,6 +56,11 @@
      ================================================================== -->
 
 <!-- HEADER START -->
+<!-- SKIP THE MENU (step 6.1): the first thing the Tab key reaches. Nobody
+     sees it until then. It jumps past the menu to the line under the
+     header, so a keyboard or a screen reader need not go through every
+     link of the menu on every page. -->
+<a class="skip-link" href="#after-menu">Skip the menu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -170,6 +175,7 @@
     </nav>
   </div>
 </header>
+<div id="after-menu" tabindex="-1"></div>
 <!-- HEADER END -->
 
 <!-- ======================= END HEADER =============================== -->
@@ -206,19 +212,132 @@
     </div>
   </section>
 
-  <section class="section plain-page">
+  <!-- ============================================================
+       WHAT WORKS OFFLINE (step 6.1). Every tool: sw.js saves them all the
+       first time anyone visits the site. The tiles are the ones on /tools/.
+       A new tool? Copy its tile here too (tests/offline.test.js checks).
+       ============================================================ -->
+
+  <section class="section plain-page tool-shelf offline-tools">
     <div class="wrap" id="offline-page">
 
-      <h2>Saved on this phone</h2>
+      <h2>These work without internet</h2>
 
-      <p>Pages you've opened before still work without internet:</p>
+      <h3>Zakat</h3>
+      <div class="room-asks">
+        <a class="tile" href="/zakat-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M8 24h22v34H8zM66 24h22v34H66z"/><path class="fill-sky-deep" d="M6 16h26v10H6zM64 16h26v10H64z"/><path class="fill-gold" d="M37 24h22v34H37z"/><path class="fill-gold-deep" d="M35 16h26v10H35z"/><path class="fill-sky-ink" d="M2 58h92v7H2z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How much zakat do I owe?</span>
+            <span class="tile-name">Zakat calculator</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/zakat/nisab-today/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-steel-light" d="M4 60l8-22h28l8 22z"/><path class="line-shine" d="M15 45h22"/><path class="fill-gold" d="M50 60l8-22h28l8 22z"/><path class="line-shine" d="M61 45h22"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">What is the nisab today?</span>
+            <span class="tile-name">From the gold and silver rates</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
-      <!-- Filled in by the script at the bottom of this page, from the
-           pages the app has saved. -->
+      <h3>Loans and interest</h3>
+      <div class="room-asks">
+        <a class="tile" href="/loan-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M8 60V32h30v28z"/><path class="fill-sky-deep" d="M4 26h38v7H4z"/><path class="fill-white" d="M18 42h10v18H18z"/><path class="fill-red" d="M56 60V32h30v28z"/><path class="fill-red" d="M52 26h38v7H52z"/><path class="line-white" d="M64 54l14-14"/><circle class="fill-white" cx="65" cy="41" r="4"/><circle class="fill-white" cx="77" cy="53" r="4"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">What does my loan really cost?</span>
+            <span class="tile-name">Loan and EMI calculator</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/debt-planner/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M26 64q-14-34 12-44h20q26 10 12 44z"/><path class="fill-clay" d="M36 6h24l-5 14H41z"/><path class="line-clay" d="M39 21h18"/><path class="line-tick-white" d="M38 44l7 8 14-16"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">When will I be debt-free?</span>
+            <span class="tile-name">Debt planner</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/interest-to-give-away/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M8 14h54v42H8z"/><path class="fill-sky-soft" d="M8 14h54L35 38z"/><circle class="fill-sun" cx="35" cy="38" r="8"/><path class="line-go" d="M66 35h22M79 25l10 10-10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How much bank interest should I give away?</span>
+            <span class="tile-name">Interest to give away</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <h3>Shares and SIPs</h3>
+      <div class="room-asks">
+        <a class="tile" href="/screener/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M10 12h58v46H10z"/><path class="line-bill" d="M18 24h20M18 34h30M18 44h16"/><circle class="fill-sky-field" cx="60" cy="38" r="15"/><circle class="line-lens" cx="60" cy="38" r="15"/><path class="line-lens-hand" d="M71 50l13 13"/><path class="line-tick-small" d="M53 38l5 5 9-10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is my stock halal?</span>
+            <span class="tile-name">Halal stock screener</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/check-my-stocks/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-green" d="M8 14h24v24H8zM36 14h24v24H36z"/><path class="fill-steel-light" d="M64 14h24v24H64z"/><path class="line-white" d="M14 26l5 5 8-9M42 26l5 5 8-9"/><path class="fill-steel-light" d="M8 46h12v12H8z"/><path class="fill-green" d="M36 46h24v12H36zM64 46h24v12H64z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Which of my stocks are halal?</span>
+            <span class="tile-name">Check my stocks</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/check-a-stock/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-white" d="M12 4h72v64H12z"/><path class="fill-sky-soft" d="M20 14h56v9H20zM20 32h56v9H20zM20 50h56v9H20z"/><path class="fill-sky" d="M20 14h42v9H20zM20 32h16v9H20zM20 50h28v9H20z"/><path class="line-ink" d="M52 10v17M52 28v17M66 46v17"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">Is this company within the limits?</span>
+            <span class="tile-name">Check a company yourself</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/sip-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-clay" d="M8 52h22l-3 14H11zM37 52h22l-3 14H40zM66 52h22l-3 14H69z"/><path class="line-stem" d="M19 52v-8M48 52V36M77 52V24"/><path class="fill-leaf" d="M19 46q-10-1-9-11 9 1 9 11 0-10 9-11 1 10-9 11zM48 40q-12-1-11-14 11 1 11 14 0-13 11-14 1 13-11 14zM77 30Q62 29 63 12q14 1 14 18 0-17 14-18 1 17-14 18z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">What could my SIP grow to?</span>
+            <span class="tile-name">SIP and lump-sum calculator</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="tile" href="/purification-calculator/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky" d="M48 4s22 24 22 40a22 22 0 0 1-44 0c0-16 22-40 22-40z"/><path class="line-white" d="M38 46a11 11 0 0 0 10 10"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">How much should I purify?</span>
+            <span class="tile-name">Purification calculator</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <h3>What you saved</h3>
+      <div class="room-asks">
+        <a class="tile" href="/me/">
+          <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><path class="fill-sky-deep" d="M18 6h60v60H18z"/><path class="fill-white" d="M24 12h22v48H24zM50 12h22v48H50z"/><circle class="fill-gold" cx="42" cy="36" r="2.5"/><circle class="fill-gold" cx="54" cy="36" r="2.5"/><path class="fill-leaf" d="M35 28q-8-1-7-11 7 1 7 11 0-10 7-11 1 10-7 11z"/><path class="fill-sky-ink" d="M22 66h10v4H22zM64 66h10v4H64z"/></svg>
+          <span class="tile-text">
+            <span class="tile-question">What did I save?</span>
+            <span class="tile-name">My Purevesting</span>
+          </span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGES YOU OPENED BEFORE. Filled in by the script at the bottom of this
+       page, from the pages the app has saved. Hidden when there are none. -->
+  <section class="section band plain-page" id="saved-part" hidden>
+    <div class="wrap">
+
+      <h2>Pages saved on this phone</h2>
+
       <ul class="route-list saved-pages" id="saved-pages"></ul>
-
-      <p class="meta" id="saved-none">None yet. Once you're back online,
-        every page you open is saved here for next time.</p>
 
     </div>
   </section>
@@ -311,16 +430,16 @@
 
 <!-- ==================================================================
      SAVED PAGES SCRIPT — used on this page only.
-     Lists the pages the app has saved on this phone, by their titles, and
-     reloads the page as soon as the internet is back.
+     Lists the other pages the app has saved on this phone, by their titles,
+     and reloads the page as soon as the internet is back.
      ================================================================== -->
 <script>
 (function () {
   window.addEventListener('online', function () { location.reload(); });
 
   var list = document.getElementById('saved-pages');
-  var none = document.getElementById('saved-none');
-  if (!list || !none || !('caches' in window)) return;
+  var part = document.getElementById('saved-part');
+  if (!list || !part || !('caches' in window)) return;
 
   function decode(text) {                  // turns &amp; back into &
     var box = document.createElement('textarea');
@@ -348,6 +467,8 @@
   }).then(function (groups) {
     var seen = {};
     var pages = [];
+    // The tools have their own tiles above, so they are not listed again.
+    document.querySelectorAll('.offline-tools .tile').forEach(function (tile) { seen[tile.getAttribute('href')] = true; });
     groups.forEach(function (group) {
       group.forEach(function (p) {
         if (p.path === '/offline/' || seen[p.path]) return;
@@ -365,7 +486,7 @@
       li.appendChild(a);
       list.appendChild(li);
     });
-    none.hidden = true;
+    part.hidden = false;
   }).catch(function () {});
 })();
 </script>

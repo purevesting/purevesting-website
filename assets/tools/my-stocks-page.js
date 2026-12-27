@@ -154,6 +154,7 @@
     drawAnswer();
     if (moveThere) {
       byId('stocks-headline').focus({ preventScroll: true });      // a screen reader reads the line out
+      if (window.pvToolResult) window.pvToolResult();              // for the install card; nothing is sent (site.js, part 10)
       byId('stocks-headline').parentNode.scrollIntoView({ block: 'start' });
     }
   }

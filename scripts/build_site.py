@@ -38,6 +38,10 @@ WHAT IT DOES, IN SIX LINES
      "openSince" in assets/tools/account-settings.js; the words that change
      are in partials/login.html. README.md, "How to open the login".
 
+  8. It writes assets/site.min.css (since step 6.1): site.css without its
+     comments, which are half of the file. That copy is what a phone
+     downloads. Always edit site.css, never the copy, then run this script.
+
 THE MARKERS. Every page has three pairs of comment lines, each on a line of
 its own, with the header, the footer and the bottom bar between them: a
 HEADER START and a HEADER END line around the header, a FOOTER START and a
@@ -160,6 +164,15 @@ SITEMAP_COMMENT = """<!-- SITEMAP — the list of pages Google should read on pu
      page keeps its date here. A new page gets today's date, and so does a
      page made from data when its own words change. A new header, footer or
      bottom bar moves no date. A date you change by hand is kept. -->"""
+
+# THE LIGHT STYLESHEET (step 6.1). You edit the first file; the page maker
+# writes the second from it, and every page links to the second.
+CSS_FILE = "assets/site.css"
+LIGHT_CSS_FILE = "assets/site.min.css"
+CSS_LINK = '<link rel="stylesheet" href="/assets/site.css">'
+LIGHT_CSS_LINK = '<link rel="stylesheet" href="/assets/site.min.css">'
+LIGHT_CSS_TOP = ("/* MADE BY scripts/build_site.py from assets/site.css. Never edit this copy:\n"
+                 "   edit site.css, then run  python3 scripts/build_site.py */\n")
 
 # THE ANSWERS FILE (step 2.3). The one search box reads it.
 ANSWERS_FILE = "assets/data/answers.json"
@@ -381,7 +394,17 @@ def without_shared_parts(text):
         ends = [i for i, line in enumerate(lines) if line.strip() == end_line(name)]
         if len(starts) == 1 and len(ends) == 1 and starts[0] < ends[0]:
             del lines[starts[0] + 1:ends[0]]
-    return "\n".join(lines)
+    # Which stylesheet a page links to is not one of its words either.
+    return "\n".join(lines).replace(CSS_LINK, LIGHT_CSS_LINK)
+
+
+def light_css(css):
+    """site.css without its comments, the spaces in front of its lines and
+    its empty lines. Not one rule changes. (The first half of the pattern
+    keeps anything in quotes as it is, even if it looks like a comment.)"""
+    css = re.sub(r"""("[^"\n]*"|'[^'\n]*')|/\*.*?\*/""", lambda found: found.group(1) or "", css, flags=re.S)
+    lines = [line.strip() for line in css.split("\n")]
+    return LIGHT_CSS_TOP + "\n".join(line for line in lines if line) + "\n"
 
 
 def put_partials_in(text, partials, rel_path):
@@ -398,7 +421,9 @@ def put_partials_in(text, partials, rel_path):
                        f"{name.lower()} (see _template.html). It has {len(starts)} START "
                        f"line{'s' if len(starts) != 1 else ''} and {len(ends)} END line{'s' if len(ends) != 1 else ''}.")
         lines[starts[0] + 1:ends[0]] = partials[name].split("\n")
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    # Every page links to the light stylesheet (step 6.1).
+    return text.replace(CSS_LINK, LIGHT_CSS_LINK) if (SITE / CSS_FILE).is_file() else text
 
 
 # ==========================================================================
@@ -1740,6 +1765,13 @@ def work_out_everything():
     new_cities = work_out_cities()
     if new_cities != old_cities:
         changes[CITIES_FILE] = (new_cities, cities_break)
+
+    # The light stylesheet, made from site.css (step 6.1).
+    if (SITE / CSS_FILE).is_file():
+        css, css_break = read_page(SITE / CSS_FILE)
+        old_light = read_page(SITE / LIGHT_CSS_FILE)[0] if (SITE / LIGHT_CSS_FILE).is_file() else None
+        if light_css(css) != old_light:
+            changes[LIGHT_CSS_FILE] = (light_css(css), css_break)
 
     counts = {
         "hand_written": hand_written,

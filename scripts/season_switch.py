@@ -18,6 +18,11 @@ removes those two lines: it never changes a word of the block. If a
 block is already as wanted, it is left alone, so running it twice
 changes nothing.
 
+THE APP'S FOUR SHORTCUTS (step 6.1). A long press on the app's icon offers
+four pages. SHORTCUTS below holds two lists: one for Ramadan (zakat first)
+and one for the rest of the year. The script writes the right one into
+manifest.json.
+
 WHEN. SEASONS below: for each Ramadan, the day to switch on (about two
 weeks before it starts) and the day to switch off (two days after the
 expected Eid, because India often sees the moon a day later). The dates
@@ -30,6 +35,8 @@ site (scripts/ is in .assetsignore).
 
 import argparse
 import datetime
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -62,6 +69,22 @@ BLOCKS = [
 ]
 
 # The folder of the site: the folder above scripts/.
+# The app's four shortcuts: (the long name, the short name, the page).
+SHORTCUTS = {
+    "ramadan": [
+        ("How much zakat do I owe? The zakat calculator", "Zakat calculator", "/zakat-calculator/"),
+        ("Do I have to pay zakat? Nisab today", "Nisab today", "/zakat/nisab-today/"),
+        ("How much bank interest should I give away?", "Interest to give away", "/interest-to-give-away/"),
+        ("Is my stock halal? The stock screener", "Stock screener", "/screener/"),
+    ],
+    "all year": [
+        ("Is my stock halal? The stock screener", "Stock screener", "/screener/"),
+        ("How much zakat do I owe? The zakat calculator", "Zakat calculator", "/zakat-calculator/"),
+        ("What does my loan really cost? The loan calculator", "Loan calculator", "/loan-calculator/"),
+        ("SIP calculator", "SIP calculator", "/sip-calculator/"),
+    ],
+}
+
 SITE = Path(__file__).resolve().parent.parent
 
 # India's time, so "today" is India's today (GitHub's clock is UTC).
@@ -103,6 +126,24 @@ def switch_block(text, name, on):
     return "\n".join(lines)
 
 
+def put_shortcuts(text, on):
+    """manifest.json's text with the four shortcuts of the season."""
+    entries = [
+        '    {\n'
+        f'      "name": {json.dumps(name, ensure_ascii=False)},\n'
+        f'      "short_name": {json.dumps(short, ensure_ascii=False)},\n'
+        f'      "url": "{page}",\n'
+        '      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]\n'
+        '    }'
+        for name, short, page in SHORTCUTS["ramadan" if on else "all year"]]
+    new_list = '  "shortcuts": [\n' + ",\n".join(entries) + '\n  ]'
+    new_text, found = re.subn(r'  "shortcuts": \[\n.*?\n  \]', lambda _: new_list, text, count=1, flags=re.S)
+    if not found:
+        raise SystemExit('Could not find the "shortcuts" list in manifest.json.')
+    json.loads(new_text)      # stops here if the file would be broken
+    return new_text
+
+
 def switch_all(on, site=SITE):
     """Switches every block on or off. Gives back the pages it changed."""
     changed = []
@@ -114,6 +155,13 @@ def switch_all(on, site=SITE):
             path.write_text(after, encoding="utf-8")
             if page not in changed:
                 changed.append(page)
+
+    manifest = Path(site) / "manifest.json"
+    before = manifest.read_text(encoding="utf-8")
+    after = put_shortcuts(before, on)
+    if after != before:
+        manifest.write_text(after, encoding="utf-8")
+        changed.append("manifest.json")
     return changed
 
 

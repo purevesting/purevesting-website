@@ -731,6 +731,20 @@ MAS says "go live" (CLAUDE.md, "How to hand over").
       "How to open the login" and "If data leaks". What is left for MAS:
       section 0, item 66.
 - [ ] **5.4** — its name comes with its prompt (section 0, item 65).
+- [x] **6.1 Like an app, fast, and easy for everyone** — built 27 Dec 2026,
+      on branch claude/gallant-wright-ni57a3; not live until MAS says "go
+      live". **Offline:** every tool works with no internet after one visit,
+      and /offline/ lists them (`sw.js` v16). **Install card:** only after
+      the second tool result; three drawings on iPhone; closed, it stays away
+      30 days. **Pages** fade softly into each other on a phone. **The app:**
+      new pictures, and shortcuts that change by themselves for Ramadan.
+      **Speed**, on a slow phone, before → after: home 234 → 191 KB, 2.51 →
+      2.14 s; screener 233 → 191 KB, 2.37 → 2.09 s; zakat 257 → 198 KB, 2.40 →
+      2.04 s, its scripts 71 → 56 KB; EPF 221 → 179 KB, 2.40 → 2.23 s. Nothing
+      jumps on the four. **Easy for everyone:** "Skip the menu" for the
+      keyboard, and the place you are at is never behind the bottom bar.
+      README.md, "How to make a new tool work offline", "The app's pictures",
+      "Speed". What is left for MAS: section 0, item 67.
 - [x] **Extra, 24 Dec 2026: the loan calculator finds any missing number**
       — MAS asked. Built on branch claude/sharp-cerf-sg80d1; live since
       24 Dec 2026. "What do you want to find?" has four buttons: EMI,
@@ -752,8 +766,9 @@ section 0d.
 Everything the site still needs. Add to this file whenever something gets
 parked. Delete a line when it's actually done.
 
-Last updated: 26 December 2026, step 5.3 of the plan above: the login, built
-and switched off (section 0, item 66). Before that, 25 December 2026, step 5.1:
+Last updated: 27 December 2026, step 6.1 of the plan above: like an app, fast,
+and easy for everyone (section 0, item 67). Before that, 26 December 2026, step
+5.3: the login, built and switched off (section 0, item 66). Before that, 25 December 2026, step 5.1:
 My Purevesting (section 0, item 65). Before that, the same day, step 4.4: check my stocks
 (section 0, item 64). Before that, the same day, step 4.3: check a company
 yourself (section 0, item 63). Before that, the same day, step 4.2: the fund
@@ -2382,7 +2397,8 @@ decision only he can make.
       Apple and Mozilla: no code from them loads on any page, but the phone
       makers do deliver the notes. I did not edit CLAUDE.md; say if you want
       the list changed. (g) The 12-second and 60%-scroll "good moment", the
-      14 and 45 day waits and the 3-day gap are my choices: they are
+      14 and 45 day waits and the 3-day gap are my choices (for the
+      notification card; the install card has its own rule since step 6.1): they are
       `SETTINGS` at the top of `assets/app-prompts.js`. (h) **Not tested
       here:** a real delivery through Google's, Apple's or Mozilla's push
       service, and the real install on a real phone. That is job 3.
@@ -2462,6 +2478,15 @@ decision only he can make.
 
 ---
 
+- [ ] **67. Step 6.1: like an app (added 27 Dec 2026).**
+      **1. Say "go live".**
+      **2. Try it on your phone** (5 minutes, after it is live). Open
+      purevesting.com, wait 10 seconds, switch flight mode on, then open
+      Tools and use two of them. Switch flight mode off again.
+      **3. See the install card.** Use the loan calculator, then the SIP
+      calculator. The card comes about 2 seconds after the second answer. (If
+      the Riba Check popup showed in the same visit, or the app is already
+      installed, it does not come.) A real phone could not be tried here.
 - [ ] **66. Step 5.3: the login (added 26 Dec 2026).** It is built and
       switched off. Do these jobs when you want it, in this order: about an
       hour. Supabase and Google sometimes rename a button; send me a
@@ -2649,7 +2674,7 @@ The last column is written by the watchman, every day.
 | Job | How often | Who does it | Last time it worked |
 |---|---|---|---|
 | The gold and silver rate | Tuesday to Saturday | GitHub, `update-prices.yml` | 26 December 2026 |
-| The Ramadan banner, on and off | every day | GitHub, `season-switch.yml` | 26 December 2026 |
+| The Ramadan banner and the app's four shortcuts, on and off | every day | GitHub, `season-switch.yml` | 26 December 2026 |
 | New YouTube videos | every day | GitHub, `new-videos.yml` | 27 December 2026 |
 | NSE's Shariah list and every figure from it | looks every day; NSE changes it once a month | GitHub, `nse-month.yml` | 27 December 2026 |
 | Fund returns, and the SIP calculator's two rates | looks twice a week; changes once a month, when a month-end is 30 days old | GitHub, `fund-returns.yml` | not yet |

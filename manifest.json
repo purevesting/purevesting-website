@@ -49,21 +49,28 @@
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "The home page: check if your stock is halal, or tap your question"
+      "label": "The home page: one box for any money question, and the four rooms"
     },
     {
-      "src": "/assets/img/app/screen-compare.jpg",
+      "src": "/assets/img/app/screen-screener.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Which mutual funds are halal and which are not, side by side, every figure sourced"
+      "label": "Is my stock halal? The answer for one company"
     },
     {
-      "src": "/assets/img/app/screen-epf.jpg",
+      "src": "/assets/img/app/screen-zakat.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Is EPF halal? The answer first, then every ruling with its source"
+      "label": "The zakat calculator, with an example worked out"
+    },
+    {
+      "src": "/assets/img/app/screen-loan.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "What a loan really costs, with an example"
     },
     {
       "src": "/assets/img/app/screen-wide.jpg",

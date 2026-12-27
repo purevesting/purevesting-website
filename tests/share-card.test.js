@@ -12,7 +12,7 @@
      3. With the switch on, the amount exactly as the page writes it.
      4. The three sizes: 1200 × 630, 1080 × 1080, 1080 × 1920.
      5. The page: the switch is off at the start, Save never keeps it,
-        and the page loads share-card.js before its screen code.
+        and share-card.js is fetched only when it is needed (step 6.1).
    Not published on the site (tests/ is in .assetsignore).
    ========================================================================== */
 
@@ -87,7 +87,8 @@ test('the calculator page: "Show my amount" is off at the start, and Save never 
   assert.ok(screen.includes("amountSwitch.checked = false"), 'the screen code turns it off when the page opens');
   assert.ok(screen.includes("input.closest('.share-panel')"), 'Save skips the share picture\'s choices');
 
-  const shareAt = page.indexOf('<script src="/assets/share-card.js">');
-  const screenAt = page.indexOf('<script src="/assets/tools/zakat-page.js">');
-  assert.ok(shareAt > 0 && screenAt > shareAt, 'share-card.js loads before zakat-page.js');
+  // Since step 6.1 the drawing code is not in the first load: the screen code
+  // fetches it when the visitor starts filling in, or taps Share.
+  assert.ok(!page.includes('<script src="/assets/share-card.js">'), 'share-card.js is not in the first load');
+  assert.ok(screen.includes("'/assets/share-card.js'"), 'the screen code fetches share-card.js when it is needed');
 });

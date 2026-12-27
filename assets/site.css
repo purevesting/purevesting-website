@@ -2,8 +2,10 @@
    PUREVESTING — SITE STYLES
    Save at:  /assets/site.css
 
-   Every page links to this one file. There is no build step: this is plain
-   CSS the browser reads directly.
+   THIS IS THE FILE TO EDIT. Pages load a copy of it without these comments,
+   assets/site.min.css, which is half the size (step 6.1). The page maker
+   writes that copy: after a change here, run  python3 scripts/build_site.py
+   (the checker says so if you forget).
 
    THE LOOK (MAS, 23 Dec 2026 — the rules are in README.md): a white page,
    sky blue, bright emerald and the logo's gold. No dark green. Fewer words,
@@ -769,7 +771,7 @@ input:focus-visible {
 
 /* A page that ends with a blue band (/instruments/, the hub pages): the
    rooftops stand on the band itself, with no white strip between. */
-body:has(main > .band:last-child) .site-footer { margin-top: 0; }
+body:has(main > .band:last-child:not([hidden])) .site-footer { margin-top: 0; }
 main > .band:last-child { padding-bottom: calc(var(--section) + 4.5rem); }
 
 /* The footer's button keeps its button colours: the general footer-link
@@ -1507,6 +1509,26 @@ td:first-child { font-weight: 600; }
   font-weight: 700;
 }
 
+/* .skip-link — "Skip the menu". Out of sight until the Tab key reaches it
+   (step 6.1). Shows on: every page, from partials/header.html. */
+.skip-link {
+  position: fixed;
+  left: var(--space-3);
+  top: -6rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--green-deep);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-2); }
+#after-menu:focus { outline: none; }        /* a place to land, not a button */
+
 /* .visually-hidden — text only a screen reader hears. */
 .visually-hidden {
   position: absolute;
@@ -1586,6 +1608,8 @@ td:first-child { font-weight: 600; }
    - Bars and squares fill in when they scroll into view (section 17).
    - Numbers marked data-count count up (site.js).
    - Buttons give way a little when tapped (section 6).
+   - On a phone, one page fades softly into the next (step 6.1). Only a
+     phone whose browser can do it by itself; no script.
    All of it switches off when the phone asks for less motion.
    ========================================================================== */
 
@@ -1616,6 +1640,13 @@ td:first-child { font-weight: 600; }
 /* Once risen, a tile lifts on hover without waiting for its delay. */
 .js .reveal.is-visible .tile:hover { transform: translateY(-2px); transition-delay: 0s; }
 .js .reveal.is-visible .tile:active { transform: scale(0.97); transition-delay: 0s; }
+
+/* From page to page: a short cross-fade, like an app (step 6.1). */
+@media (max-width: 45.99em) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 180ms; }
+}
 
 /* Some people set their phone to reduce motion. Honour it everywhere. */
 @media (prefers-reduced-motion: reduce) {
@@ -2473,6 +2504,14 @@ td:first-child { font-weight: 600; }
 
 /* Tuck it up closer under an answer box, which has a big margin of its own. */
 .answer + .share-row { margin-top: -0.75rem; }
+
+/* The button comes a moment after the page. Until then its place is kept
+   free, so nothing under it jumps (step 6.1): the answer's own gap, less
+   the 0.75rem above, plus the button and the gap under it. A page without
+   the button has data-no-share on its answer; /asked/ has none either. */
+.js .answer:not([data-no-share], .asked-answer):not(:has(+ .share-row)) {
+  margin-bottom: calc(var(--space-5) - 0.75rem + var(--tap) + var(--space-5));
+}
 
 .share-button {
   display: inline-flex;
@@ -6014,6 +6053,12 @@ tr:has(+ .source-panel-row) td { border-bottom-color: transparent; }
   .bottom-bar { display: none; }
 }
 
+/* When the Tab key moves to a link lower down, the page scrolls until the
+   link stands clear of the bar, never behind it (step 6.1). */
+@media (max-width: 45.99em) {
+  html { scroll-padding-bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + var(--space-4)); }
+}
+
 /* 2. A TAB. Five of the same width; each is the full 56px tall. */
 .bottom-tab {
   display: flex;
@@ -7380,10 +7425,11 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 /* ==========================================================================
    46. THE INSTALL AND NOTIFICATION CARDS (9 Dec 2026)
-   Shows on: any page except the forms, the legal pages and /app/, once the
-   reader has been on it a few seconds and scrolled well down it
-   (assets/app-prompts.js). One card: "Install the Purevesting app", the
-   three steps for an iPhone, or the offer of notifications. Also: the
+   Shows on: any page except the forms, the legal pages and /app/
+   (assets/app-prompts.js). One card: "Keep Purevesting on your home
+   screen", after a visitor's second tool result (step 6.1), with three
+   drawings on an iPhone; or, after a good while of reading, the offer of
+   notifications. Also: the
    Notifications box on /app/.
    Phones: a white card above the bottom bar. Computers: in the bottom
    right corner. It steps aside while the keyboard is open, and never
@@ -7473,22 +7519,15 @@ a.do-card:hover .do-card-arrow { transform: translateX(3px); }
 
 .app-card-more a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2); font-weight: 700; }
 
-/* The iPhone's three steps. */
-.app-card-steps { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
-.app-card-steps li { margin-bottom: var(--space-1); }
-.app-card-steps strong { color: var(--ink); }
-
-/* The little Share drawing inside the first step. */
-.app-card-share {
-  width: 1.15em;
-  height: 1.15em;
-  vertical-align: -0.2em;
-  fill: none;
-  stroke: var(--sky-deep);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* The iPhone's three steps (step 6.1): three small drawings side by side,
+   the same phone and the same numbers as the steps on /app/ (section 55). */
+.app-card-drawn .app-card-body { width: 100%; }
+.app-card .app-card-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0 var(--space-2); }
+.app-card-steps li { font-size: var(--text-xs); line-height: 1.35; }
+.app-card-steps li::before { top: var(--space-1); left: var(--space-1); width: 1.375rem; height: 1.375rem; font-size: var(--text-xs); }
+.app-card-steps .phone-step { margin-bottom: var(--space-1); }
+.app-card strong { color: var(--ink); }
+.app-card .app-card-hint { font-size: var(--text-xs); }
 
 /* Phones: above the bottom bar, and away while the keyboard is open. */
 @media screen and (max-width: 45.99em) {
@@ -9112,6 +9151,12 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
   border-bottom: 8px solid var(--green);
 }
 
+/* The script draws each shop and its answer a moment after the page shows.
+   Until then this keeps exactly their space free, so nothing below jumps down
+   (step 6.1, 27 Dec 2026). */
+.stock-street .shop-place:empty::before { content: ""; display: block; max-width: 9rem; margin: 0 auto; aspect-ratio: 120 / 108; }
+.stock-street button:not(:has(.chip))::after { content: "\00a0"; margin-top: var(--space-1); padding: 0.25em 0; font-size: var(--text-xs); }
+
 .stock-street .shop { max-width: 9rem; margin: 0 auto; transition: transform 150ms var(--ease); transform-origin: bottom; }
 .stock-street .chip { margin-top: var(--space-1); }
 .stock-street button:active .shop { transform: scale(0.97); }
@@ -9296,7 +9341,7 @@ dd > .place-steps, dd > p:last-child { margin-bottom: 0; }
 
 @media (min-width: 46em) {
   .stocks-page ~ .section { padding-top: var(--space-7); padding-bottom: var(--space-7); }
-  .stock-street .shop { max-width: 10rem; }
+  .stock-street .shop, .stock-street .shop-place:empty::before { max-width: 10rem; }
   .stocks-page .search-verdict .shop { width: 9rem; }
   .stocks-page .search-verdict { font-size: var(--text-3xl); }
 
@@ -9936,7 +9981,16 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
 .fold-tile .tile-arrow { top: calc(50% - 0.625rem); }
 .fold-tile .tile-name { margin-top: var(--space-1); }
 
+/* What it looks like, on /app/: four screens, two by two on a phone. */
+.app-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.app-shots li { margin: 0; font-size: var(--text-sm); font-weight: 700; text-align: center; color: var(--ink); }
+.app-shots img { width: 100%; height: auto; margin-bottom: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.section.app-looks { padding-top: 0; }
+
 /* 10. OFFLINE, 404, STOP THE GENOCIDE. */
+.offline-tools h3 { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-lg); }
+.tool-shelf.offline-tools h2 { margin-bottom: 0; font-size: var(--heading); }
+.band .saved-pages a { background: var(--white); }
 .saved-pages { display: grid; gap: var(--space-2); }
 .saved-pages li { border: 0; }
 .saved-pages a { min-height: var(--tap-main); padding: var(--space-3) var(--space-4); color: var(--ink); background: var(--sky-tint); border-radius: var(--radius-sm); text-decoration: none; }
@@ -9954,6 +10008,7 @@ body:has(.search-heading:not([hidden])) .door-search .room-scene { display: none
   .do-steps.mail-points-tall.logged-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .do-steps.mail-points-tall.app-get { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .phone-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 52rem; }
   .phone-list .fold[open] { grid-column: 1 / -1; }
   .saved-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

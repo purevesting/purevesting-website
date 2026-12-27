@@ -1,3 +1,8 @@
+<!-- SKIP THE MENU (step 6.1): the first thing the Tab key reaches. Nobody
+     sees it until then. It jumps past the menu to the line under the
+     header, so a keyboard or a screen reader need not go through every
+     link of the menu on every page. -->
+<a class="skip-link" href="#after-menu">Skip the menu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -112,3 +117,4 @@
     </nav>
   </div>
 </header>
+<div id="after-menu" tabindex="-1"></div>

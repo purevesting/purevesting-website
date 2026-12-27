@@ -43,7 +43,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.min.css">
 <!-- This page's own styles (class names start with "rp-"). -->
 <link rel="stylesheet" href="/assets/riba-plan.css">
 
@@ -68,6 +68,11 @@
      ================================================================== -->
 
 <!-- HEADER START -->
+<!-- SKIP THE MENU (step 6.1): the first thing the Tab key reaches. Nobody
+     sees it until then. It jumps past the menu to the line under the
+     header, so a keyboard or a screen reader need not go through every
+     link of the menu on every page. -->
+<a class="skip-link" href="#after-menu">Skip the menu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -182,6 +187,7 @@
     </nav>
   </div>
 </header>
+<div id="after-menu" tabindex="-1"></div>
 <!-- HEADER END -->
 
 <!-- ======================= END HEADER =============================== -->

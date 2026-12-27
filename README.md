@@ -412,12 +412,13 @@ purevesting.com/ask/.
 | `riba-check/` | **The Riba Check, ₹49** (20 Dec 2026; new look 22 Dec 2026): a product page, so it looks different from the articles on purpose. A gold top with the question, the green button and an example report, with a family looking at it and the five areas as drawings; four lines you tap for the rest of the report; how it works, with a picture of the PDF; four questions you tap; a last box. (Made shorter on 23 Dec 2026.) The example is the made-up person of "The test link", worked out on 22 Dec 2026: if the report's look, words or rates change, change the example in the page and the PDF picture (`assets/img/riba-check-report.webp`) too. The button is there three times (top, last box, and a bar on phones), always to the same address as `checkLink` in `assets/calc/riba-settings.js`: change them all together. Works without JavaScript (only the phone bar needs it: `assets/site.js`, part 12). In the Loans & riba menu list, a tile on /riba/, and one small line under the search box on the home page. Its look: `assets/riba-check-page.css`. |
 | `result/` | **The Riba Check result page** (8 Dec 2026): where people land after they pay ₹49 and fill in the Tally form. Tally puts their answers in the link; the page reads them, works out their riba on the phone, shows a short "analysing" screen and then the result: the total and its two parts, EMI pressure, five areas with a light each (a tap shows why), "Where scholars differ", one big saving number, three steps, a one-page PDF, and the full plan with its two prices. Nothing is saved or sent anywhere. **Not in the menu, not in `sitemap.xml`, marked noindex.** How it works: "How the Riba Check result page works", below. |
 | `404.html` | "This page doesn't exist", for any wrong address. |
-| `offline/` | What the app shows for a page never opened before, with no internet. |
+| `offline/` | What the app shows for a page never opened before, with no internet: a tile for each tool that works offline (since step 6.1), then the other pages saved on this phone. |
 
 **The shared files** — every page uses these.
 
 | File or folder | What it is |
 |---|---|
+| `assets/site.min.css` | The stylesheet the pages load (step 6.1): `site.css` without its comments, half the size to download. The page maker writes it. **Never edit it: edit `site.css`, then run the page maker.** |
 | `assets/site.css` | The whole look: colours, fonts, cards, charts… in 58 numbered sections, listed at the top of the file. Section 34, "Tools: shared blocks", holds the boxes, questions and answer card later calculators reuse (since step 1.2). Section 36: the zakat answer pages and the interest tool (two views the same size, "Where should I give?", the interest rows, a bank statement drawn; since step 1.3). Section 37: the Ramadan switch (the season banner and tile, the share picture's panel, the checklist; since step 1.4). Section 38: the four rooms (the room pages, the small blue room link, the four chips; since step 2.2). Section 39: the bottom bar and the things that sit above it (since step 2.2). Section 40: the one box (the round bar and the answers under it). Section 41: the home page (the house, its colours and what moves in it, the road with 3 milestones, the three promises; new on 23 Dec 2026). Section 42: the search page. Section 43: the start page (all since step 2.3). Section 44: "What people do instead", the small pale green cards right under an answer (since step 2.4). Section 45: the debt planner (its rows, the blue answer, the order cards, the month squares, the printed plan) and the cards of /your-rights/ (since step 2.5). Each section says where it shows on the site. Since 9 Dec 2026, section 46: the install and notification cards, and the Notifications box on /app/. Section 49: the zakat pages, drawn (since 23 Dec 2026). Section 50: the two sign-up pages, drawn (the envelope, the example email; since 23 Dec 2026). Section 51: the calculators and the tools list, drawn (since 23 Dec 2026). Section 52: the stock and fund pages, drawn (the street of shops, the count, the two streets, the three tanks, the list of funds; since 23 Dec 2026). Section 53: the Save & bank room and the savings pages, drawn (the money's walk, the years as squares, the cupboard; since 23 Dec 2026). Section 54: the Loans & riba room and the loans and banking guides, drawn (the story in drawings, the day as 24 squares; since 23 Dec 2026). Section 56: the company check (the nine boxes, a page of a report drawn, the two cards; since 25 Dec 2026). Section 57: check my stocks. Section 58: the star, "Me" in the menu, and /me/ (both since 25 Dec 2026). |
 | `assets/site.js` | The polish: the menu word for the page you are on, rising cards, filling charts, tap a figure to see its source, numbers counting up, the app, the offline note, and the bottom bar (the green tab, and stepping aside while the keyboard is open; since step 2.2). Since step 2.7 (part 10) it also adds one to a plain counter when a tool shows a result, Share or Join is tapped, the one box finds nothing, or "Tell me when it exists" is tapped (see "The helper"). The site works without it. Since 9 Dec 2026 (part 11) it catches the browser's install offer early and loads `assets/app-prompts.js`. |
 | `assets/app-prompts.js` | **The Riba Check popup** (25 Dec 2026; see "How the Riba Check is advertised"), and **the install popup and the notification card** (9 Dec 2026): the small card that slides up at a good moment (Install on Android, three steps on iPhone, an offer of notifications), and the "Notifications" box on /app/. All its numbers are in `SETTINGS` at the top. Loaded by `site.js` part 11. See "Install popup and notifications". |
@@ -433,7 +434,7 @@ purevesting.com/ask/.
 | `assets/img/` | The logo, MAS's photo, the app's icons and screenshots. `rooftops.svg` (23 Dec 2026) is the street of rooftops on top of every footer, and, in a paler blue, behind the house on the home page. |
 | `assets/og/` | The picture WhatsApp and others show for each page's link (1200 × 630). |
 | `favicon…`, `apple-touch-icon.png` | The little icons in a browser tab and on a phone. |
-| `manifest.json`, `sw.js` | The app: its name and icons, and the part that keeps pages for reading offline. `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, so those four tools work in flight mode (step 1.5; the debt planner since step 2.5). Since step 2.2 it also saves the four room pages, since 24 Dec 2026 /map/ with its scripts, and since 25 Dec 2026 /check-a-stock/ and /check-my-stocks/ with their two each, and /me/ with `my-store.js` and `me-page.js`. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v15`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator (since step 1.4). |
+| `manifest.json`, `sw.js` | The app: its name, icons and pictures, and the part that keeps pages for reading offline. **Since step 6.1 every tool works in flight mode after one visit to any page**; see "How to make a new tool work offline". `sw.js` saves the home page, the offline page, the zakat calculator, the interest tool, Nisab today and the debt planner (with their scripts, the rates and the fonts) on the first visit to any page, (step 1.5; the debt planner since step 2.5), and since step 6.1 the loan, SIP and purification calculators, the screener and /tools/. Since step 2.2 it also saves the four room pages, since 24 Dec 2026 /map/ with its scripts, and since 25 Dec 2026 /check-a-stock/ and /check-my-stocks/ with their two each, and /me/ with `my-store.js` and `me-page.js`. Since step 2.3 it also saves /search/, /start/, the one box's script and its answers (`answers.json`, fetched fresh while online, the last copy offline). It never saves or answers for `/result/` (the Riba Check result page), because that link holds a visitor's own answers. Raise VERSION by one whenever its PRECACHE list changes: it is now `v16`. A long press on the app's icon offers four shortcuts: Stock screener · Zakat calculator · Loan calculator · SIP calculator; around Ramadan they change by themselves (see "The Ramadan switch"). |
 | `sitemap.xml`, `robots.txt` | The list of pages for Google. `sitemap.xml` is written by the page maker (see "The page maker"); don't add lines to it by hand. |
 
 **Not published** (`.assetsignore` keeps them off the site):
@@ -465,7 +466,7 @@ purevesting.com/ask/.
 | `scripts/dates.py` | The 30-day rule in one function (step 4.2): the latest month-end that is at least 30 days old. Its tests: `tests/test_dates.py`. |
 | `scripts/update_boycott.py` | The boycott list update ("run the boycott update"). |
 | `scripts/update_prices.py` | The gold and silver rate: reads IBJA, rewrites `assets/data/prices.json` and every nisab figure on every page. GitHub runs it by itself (see "The gold and silver rate updates itself", below). Since step 1.1. It runs the page maker at its end (since step 2.1). |
-| `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
+| `scripts/season_switch.py` | The Ramadan switch: turns the season banner and tile on and off, and changes the app's four shortcuts, by the dates at its top (see "The Ramadan switch"). GitHub runs it every morning. Since step 1.4. |
 | `.github/workflows/season-switch.yml` | Tells GitHub to run that script every morning (9:37 in India), check the site, and publish if anything was switched. Since step 1.4. Since step 2.7 it installs Python and Jinja2 first, because the checker asks the page maker. |
 | `.github/workflows/update-prices.yml` | Tells GitHub to run that script every morning after a working day, check the site, and publish the new rates. Since step 1.1. Since step 2.7 it installs Python and Jinja2 first, like the other one. |
 | `.github/workflows/check-places.yml` | Tells GitHub to look up every place on the halal map again every 3 months, hide one that has left its official list, and tell MAS with an issue. Since step 3.2. |
@@ -473,7 +474,7 @@ purevesting.com/ask/.
 | `scripts/autopilot/` | **The autopilot** (step 1.6): `jobs.py` (the list of every repeating job), `run.py` (runs one job safely, and tells MAS when it is stuck), `common.py` (the small tools they share) and one file for each job. See "The autopilot". |
 | `data/autopilot/` | What the autopilot remembers from last time, one small file for each job. Never published. |
 | `data/notification-pool.txt` | Notifications that are written but have no date yet. The autopilot plans the next ones from here. See "Install popup and notifications". |
-| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `screen.test.js` checks the company check: MAS's four examples, zeros and empty boxes, that the limits are the same on /methodology/, in `screen.js`, on /check-a-stock/ and in the share picture, and that /methodology/ still shows 22.0% and 27.5% (since step 4.3). `match.test.js` checks /check-my-stocks/: a symbol, a full name, an old name, a name with "Ltd", an unknown name, every one of the 501 companies, eight kinds of holdings file, and that the page sends nothing (since step 4.4). `me.test.js` checks saving and /me/: one key, what people saved before is kept, saving switched off, no line in `my-store.js` that uses the internet, download then clear then bring back, a wrong file refused, the days to the zakat date, and the words when a company's answer changed (since step 5.1). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
+| `tests/` | The tests for the money maths in `assets/calc/` (CLAUDE.md, "Always" rule 7). Run them all with `node --test tests/` (Node 18 or newer, nothing to install). `nisab.test.js` checks the nisab maths, that the page shows the figures `prices.json` gives, that the update script works out the same figures, and that it reads IBJA's page. `zakat.test.js` checks the zakat maths: cases A to R (not K) and the seven families of MAS's zakat rules, the loan maths, "Not sure", and that the update script rewrites the calculator page too (since step 1.2). `interest.test.js` checks the interest maths: 412 + 398 + 455 + 431 = 1,696, commas, paise, empty rows, and that the page loads its two scripts in order (since step 1.3). `season-switch.test.js` checks the Ramadan switch on a copy of the pages: on from 25 Jan 2027, off after Eid, the pages byte for byte as before. `share-card.test.js` checks the zakat share picture: its words, no amount unless "Show my amount" is on, the three sizes, and that the switch is off when the page opens (since step 1.4). `build-site.test.js` checks the page maker on copies of the pages: nothing waiting, all three parts filled, a second run changes nothing, all or nothing on a broken marker, Windows line endings kept, a bad partial refused, and that the menu has the six words, the bottom bar the five tabs and the footer the four rooms first (since step 2.2). `debt.test.js` checks the debt planner: MAS's three loans (₹5,000 extra: 22 months, ₹55,857 interest, closing in months 9, 21 and 22; own payments only: 37 months, ₹1,08,638; so 15 months sooner and ₹52,781 less), a payment smaller than the interest ("this does not end"), the 600-month stop, ties, the share picture's words with no amount, and that the page loads its two scripts in order (since step 2.5). `loan.test.js` checks the loan calculator: any three numbers give back the fourth, an EMI rounded by a bank, loans with no interest, a message for each wrong number, and that the page shows what the maths gives (since 24 Dec 2026). `screen.test.js` checks the company check: MAS's four examples, zeros and empty boxes, that the limits are the same on /methodology/, in `screen.js`, on /check-a-stock/ and in the share picture, and that /methodology/ still shows 22.0% and 27.5% (since step 4.3). `match.test.js` checks /check-my-stocks/: a symbol, a full name, an old name, a name with "Ltd", an unknown name, every one of the 501 companies, eight kinds of holdings file, and that the page sends nothing (since step 4.4). `me.test.js` checks saving and /me/: one key, what people saved before is kept, saving switched off, no line in `my-store.js` that uses the internet, download then clear then bring back, a wrong file refused, the days to the zakat date, and the words when a company's answer changed (since step 5.1). `worker.test.js` checks the helper (step 2.7) on a real small database: the form's checks, the one-a-minute limit, the two emails, the failure messages, the counts, the export key, and the monthly clean-up. `build-site.test.js` also checks the People asked pages (a good line, a bad line, the list, the example rows). `import-places.test.js` proves that the import never copies anything private (since step 3.5). `index.js` only makes the command work on newer Node. Since step 1.1. `offline.test.js` (step 6.1) checks that every tool is saved on the phone with all its files and is listed on /offline/, that `site.min.css` has every rule of `site.css`, and the app's pictures. Since 9 Dec 2026: `push.test.js` (the encryption matches the standard's own example byte for byte, a phone can open a message, the signed note is valid, addresses are checked), `notifications.test.js` (the message list, turning on and off, the sender's rounds and the free limit of 50 calls, the timers, the export), `check-notifications.test.js` (the checker's rules for the message list) `app-prompts.test.js` (when a card shows, and when it never does) and `sw-push.test.js` (the app's background file always shows a note when a push arrives, and opens the right page on a tap). |
 | `data/funds.csv` | **The six funds** (step 4.2), one line each: name, AMFI's number, Active or Index, Halal or Not halal (and why), size, fee, their dates and the factsheet's link. See "How the fund numbers are made". |
 | `data/stock-names.csv` | Old names of companies, for the one box (step 2.3): `old_name,symbol,note`. "Zomato,ETERNAL," makes "zomato" find Eternal. A note of "is now part of" says "Mindtree is now part of LTM". Add a line when NSE renames a company. |
 | `data/search-words.csv` | Extra search words for the one box (step 2.3): `word,means`. "byaj,riba" makes "byaj" find the riba pages. See "How the one box works". |
@@ -533,7 +534,7 @@ and type:
     python3 scripts/build_site.py
 
 (On Windows, if it says Python isn't found, type `python` or `py` instead
-of `python3`.) What it does, in seven lines:
+of `python3`.) What it does, in eight lines:
 
 1. Copies `partials/header.html`, `partials/footer.html` and (since step
    2.2) `partials/bottom-bar.html` into every page, between that page's
@@ -546,8 +547,10 @@ of `python3`.) What it does, in seven lines:
    (since step 2.3; see "How the one box works"). A page with no short
    answer (no `pv-answer` block) stops it.
 5. Opens and closes the login (since step 5.3; see "How to open the login").
-6. Changes only what needs changing: a second run changes nothing.
-7. Ends by running the checker.
+6. Writes `assets/site.min.css`, the light copy of `site.css` that the
+   pages load (since step 6.1).
+7. Changes only what needs changing: a second run changes nothing.
+8. Ends by running the checker.
 
 A new page gets today's date in `sitemap.xml`. So does a page made from
 data when its own words change. Every other page keeps the date it has,
@@ -555,8 +558,8 @@ and a date you change by hand is kept. A new header or footer moves no
 date, because those dates say when a page's own words changed. The same
 holds for a new bottom bar. The page maker never deletes a file.
 
-**Run it every time** you change a partial, a template or a data file, or
-add or remove a page. `scripts/update_screener.py` and
+**Run it every time** you change `assets/site.css`, a partial, a template or
+a data file, or add or remove a page. `scripts/update_screener.py` and
 `scripts/update_prices.py` run it by themselves at their end.
 `python3 scripts/build_site.py --check` changes nothing and only lists
 the files it would change (the checker uses it).
@@ -658,8 +661,46 @@ a page's own words changed.)
 Every colour has a name, set once in `assets/site.css`, section 2
 ("TOKENS"), and used everywhere else by that name. Change the code next
 to the name — for example `--sky: #1C96E3;` — and every place that uses
-it changes. Never type a colour code anywhere else (the table under "The
-colours" above says what each name is for).
+it changes. Then run the page maker (`python3 scripts/build_site.py`): the
+pages load its light copy, `site.min.css`. Never type a colour code anywhere
+else (the table under "The colours" above says what each name is for).
+
+### How to make a new tool work offline
+
+Since step 6.1 every tool works with no internet. For a new one, three
+places; `tests/offline.test.js` fails until all three are done:
+
+1. `sw.js`: its page in `PRECACHE` and in `PRECACHE_PAGES`, its scripts in
+   `PRECACHE`. Raise `VERSION` by one.
+2. `offline/index.html`: copy its tile from /tools/.
+3. `tests/offline.test.js`: its address in `TOOLS`.
+
+The halal map is not on the list: it gets each city's places from the
+internet.
+
+### The app's pictures
+
+In `assets/img/app/`, taken on 27 Dec 2026 (step 6.1). When the look changes,
+ask the website chat: "Take the app's pictures again". What it needs to know:
+
+- **The install sheet on Android** (`manifest.json`, "screenshots"):
+  `screen-home.jpg`, `screen-screener.jpg`, `screen-zakat.jpg` and
+  `screen-loan.jpg`, a 390 × 844 phone at double size (780 × 1688), and
+  `screen-wide.jpg`, 1280 × 800.
+- **/app/, "What it looks like":** the same four phone pictures, smaller
+  (468 × 1013): `shot-….webp`.
+- The screener shows the answer for Infosys, the zakat calculator ₹5,00,000 in
+  the bank, the loan calculator its own example. Never a picture with a
+  fund's return in it (CLAUDE.md, "Never" rule 3: it would grow old).
+
+### Speed: the marks every page should meet
+
+Set by MAS in step 6.1, on a slow phone (slow 4G, a slow processor): the
+first load under about 250 KB, scripts under about 60 KB, the main thing on
+the screen in under 2.5 seconds, and nothing jumps. A script that is needed
+only after a tap is fetched at that tap (the zakat calculator does this with
+`share-card.js`). What a script adds later has its space kept free from the
+start (the screener's three shops, the Share button under an answer).
 
 ### How to change a number
 
@@ -1148,21 +1189,25 @@ item 48).
 **In ten lines**
 
 1. A small card slides up at the bottom of the screen at a *good moment*,
-   never when a page opens. The reader must have opened two pages before,
-   stayed on this one for 12 seconds and scrolled past 60% of it. Never on
-   a form or a legal page, never while typing, never two in one visit,
-   never within 3 days of the last one.
+   never when a page opens. **The install card** (since step 6.1) comes only
+   after the visitor's **second tool result**, counted over all visits.
+   **The notification card** comes after three pages, 12 seconds on this one
+   and 60% of it scrolled. Never on a form or a legal page, never while
+   typing, never two in one visit (the Riba Check popup counts too), never
+   within 3 days of the last one.
 2. **On Android** (and computers) the card has a real **Install** button. It
    uses the browser's own install offer, which `site.js` caught early.
 3. **On iPhone** Safari has no install button, so the card shows the three
-   taps (Share → Add to Home Screen → Add) with a link to /app/.
+   taps as three small drawings (Share → Add to Home Screen → Add) with a
+   link to /app/.
 4. **Notifications.** A second card (in the installed app, or in a browser
    that cannot install) offers "a short note when there is something to
    read, no more than one a day". It is *our* card first, then the phone's
    own permission box only after a tap on **Turn on**. Why: if someone says
    "Block" to the phone's own box, we can never ask again; if they say "Not
    now" to our card, we only wait.
-5. "Not now" or the cross waits 14 days; the second time 45; the third time
+5. "Not now" or the cross: the install card stays away for 30 days, each
+   time. The notification card waits 14 days; the second time 45; the third time
    never. Turning notifications off from /app/ means the site never offers
    them again by itself.
 6. **iPhone:** Apple lets a website send notifications only from the
@@ -1297,6 +1342,7 @@ Cloudflare's paid plan ($5 a month) lifts the limit: then change
 |---|---|
 | The card, when it shows, and the /app/ box | `assets/app-prompts.js`: every number in `SETTINGS` at the top, the words in `CARDS`, the pages with no card in `BLOCKED_PAGES` |
 | Catching the install offer early | `assets/site.js`, part 11 |
+| Saying "a tool showed a result" | `pvToolResult()` in `assets/site.js`, part 10. A new tool that is not in its list calls it once, when its answer shows |
 | Receiving, showing and opening a notification | `sw.js`, section 5 |
 | Turning on and off at the helper | `worker/index.js`, Part 5: `/api/push/key`, `/api/push/subscribe`, `/api/push/unsubscribe` |
 | Sending, in rounds | `worker/sender.js` |
@@ -1313,10 +1359,12 @@ the sentence on /app/ ("no more than one a day"), and `NOTIFY_PER_DAY_MAX`
 in `scripts/check_site.py`.
 
 **Things you may want to change.** All in `SETTINGS` at the top of
-`assets/app-prompts.js`: how many pages before a card (`pagesBeforeInstall`,
-`pagesBeforeNotify`), the seconds on the page and the part scrolled
-(`secondsOnPage`, `scrollPart`), the gap between cards (`daysBetweenCards`)
-and the "Not now" waits (`daysToWait`). The welcome note's words are
+`assets/app-prompts.js`: how many tool results before the install card
+(`resultsBeforeInstall`) and how long it stays away (`daysToWaitInstall`);
+how many pages before the notification card (`pagesBeforeNotify`), the
+seconds on the page and the part scrolled (`secondsOnPage`, `scrollPart`) and
+its "Not now" waits (`daysToWait`); the gap between cards
+(`daysBetweenCards`). The welcome note's words are
 `WELCOME` in `worker/index.js`.
 
 **What cannot be tested here.** The real push services (Google, Apple,
@@ -2438,8 +2486,15 @@ so next Ramadan it shows again by itself. While the banner shows, the
 gaps at the top of the home page are a little smaller on a phone, so the
 banner and the house both start on the first screen of a 360px phone. Without JavaScript the banner shows, without its ✕.
 
-What stays all year: the app's four shortcuts, the zakat share picture
-and /zakat/checklist/.
+**The app's four shortcuts** (a long press on the icon; since step 6.1) change
+with the same switch. In the season: Zakat calculator · Nisab today ·
+Interest to give away · Stock screener. The rest of the year: Stock screener ·
+Zakat calculator · Loan calculator · SIP calculator. Both lists are
+`SHORTCUTS` at the top of the script, which writes them into `manifest.json`.
+A phone that already has the app takes the new list from its browser within
+a day or so.
+
+What stays all year: the zakat share picture and /zakat/checklist/.
 
 ### The launch check (step 1.5)
 

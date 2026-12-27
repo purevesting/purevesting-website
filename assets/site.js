@@ -718,6 +718,15 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
   // the same small message, so they borrow this function.
   window.pvCount = count;
 
+  // "A tool showed a result": says so to the install card (part 11), on this
+  // phone only, once per page visit. Nothing is sent by this. A page that is
+  // not counted (/check-my-stocks/) calls it by itself.
+  window.pvToolResult = function () {
+    if (window.toolResultShown) return;
+    window.toolResultShown = true;
+    document.dispatchEvent(new Event('tool-result'));
+  };
+
   // Looks up the tapped thing and its parents for a link or button.
   function closestTo(target, selector) {
     return target && target.closest ? target.closest(selector) : null;
@@ -802,6 +811,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
           resultCounted = true;
           watcher.disconnect();
           count('tool_result');
+          window.pvToolResult();
           return;
         }
       }
@@ -854,10 +864,11 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
 
 
 /* 11. THE INSTALL AND NOTIFICATION CARDS ===================================
-   Shows on: nothing at first. At a good moment (README.md, "Install popup
-   and notifications") a small card slides up at the bottom of the screen:
-   an Install button on Android, three steps on iPhone, or an offer of
-   notifications. The cards themselves live in /assets/app-prompts.js; this
+   Shows on: nothing at first. After a visitor's second tool result a small
+   card slides up at the bottom of the screen: an Install button on Android,
+   three drawn steps on iPhone (step 6.1). At a good moment of reading there
+   can be an offer of notifications instead (README.md, "Install popup and
+   notifications"). The cards themselves live in /assets/app-prompts.js; this
    part only does the two jobs that cannot wait for that file:
 
      1. The browser's install offer ("beforeinstallprompt") can arrive
@@ -866,8 +877,7 @@ var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion
         /app/'s own button uses too), and "install-offer-ready" is announced.
      2. It loads app-prompts.js, once, without holding the page up.
 
-   Nothing is shown until the reader has been on the page a while and
-   scrolled well down it, and nothing is ever shown without JavaScript.
+   Nothing is ever shown when a page opens, or without JavaScript.
    ========================================================================== */
 
 (function () {

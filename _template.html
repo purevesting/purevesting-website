@@ -92,7 +92,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.min.css">
 
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -132,6 +132,11 @@
      ================================================================== -->
 
 <!-- HEADER START -->
+<!-- SKIP THE MENU (step 6.1): the first thing the Tab key reaches. Nobody
+     sees it until then. It jumps past the menu to the line under the
+     header, so a keyboard or a screen reader need not go through every
+     link of the menu on every page. -->
+<a class="skip-link" href="#after-menu">Skip the menu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -246,6 +251,7 @@
     </nav>
   </div>
 </header>
+<div id="after-menu" tabindex="-1"></div>
 <!-- HEADER END -->
 
 <!-- ======================= END HEADER =============================== -->

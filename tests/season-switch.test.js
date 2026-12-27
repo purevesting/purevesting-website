@@ -11,6 +11,8 @@
      3. After Eid it switches off, and the pages are byte for byte as
         they were.
      4. Running it twice changes nothing the second time.
+     5. (Step 6.1) The app's four shortcuts change with it, in manifest.json:
+        zakat first in the season, and back after Eid.
    Not published on the site (tests/ is in .assetsignore).
    ========================================================================== */
 
@@ -23,9 +25,9 @@ const { execFileSync } = require('node:child_process');
 
 const SITE = path.join(__dirname, '..');
 const SCRIPT = path.join(SITE, 'scripts', 'season_switch.py');
-const PAGES = ['index.html', 'tools/index.html', 'learn/index.html', 'join/index.html'];
+const PAGES = ['index.html', 'tools/index.html', 'learn/index.html', 'join/index.html', 'manifest.json'];
 
-// A fresh copy of the four pages in a temporary folder.
+// A fresh copy of the four pages and manifest.json in a temporary folder.
 function copySite() {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'season-'));
   PAGES.forEach((page) => {
@@ -81,4 +83,18 @@ test('on 25 Jan 2027 it switches on; after Eid it switches off, exactly as befor
 test('the day before switching on, it stays off', () => {
   const folder = copySite();
   assert.match(run(folder, '--today', '2027-01-24'), /already OFF/);
+});
+
+test('the app\'s four shortcuts: zakat first in the season, the usual four after it', () => {
+  const folder = copySite();
+  const shortcuts = () => JSON.parse(read(folder, 'manifest.json')).shortcuts.map((one) => one.url);
+  const usual = ['/screener/', '/zakat-calculator/', '/loan-calculator/', '/sip-calculator/'];
+
+  run(folder, '--today', '2026-12-27');
+  assert.deepEqual(shortcuts(), usual);
+  run(folder, '--today', '2027-01-25');
+  assert.deepEqual(shortcuts(), ['/zakat-calculator/', '/zakat/nisab-today/', '/interest-to-give-away/', '/screener/']);
+  shortcuts().forEach((page) => assert.ok(fs.existsSync(path.join(SITE, page, 'index.html')), page + ' is a real page'));
+  run(folder, '--today', '2027-03-12');
+  assert.deepEqual(shortcuts(), usual);
 });

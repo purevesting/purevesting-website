@@ -33,13 +33,16 @@
    THE RIBA CHECK POPUP (MAS, 25 Dec 2026) follows its own times: part 7.
    In one visit people see one thing: the popup or a card, never both.
 
-   WHEN A CARD SHOWS ("a good moment", MAS, 9 Dec 2026)
-     Never when the page opens. Only when the reader has been on the page
-     for a few seconds AND has scrolled well down it: they are reading, and
-     we have already given them something. Never on /ask/, /join/ and the
-     other pages in BLOCKED_PAGES. Never while typing. Never two in one
-     visit. Never within 3 days of the last one. "Not now" or the cross
-     means: wait 14 days; the second time, 45 days; the third time, never.
+   WHEN THE INSTALL CARD SHOWS (MAS, step 6.1, 27 Dec 2026)
+     Never when a page opens. Only after the visitor's SECOND tool result
+     (a zakat, a loan, a company checked…), counted over all visits, a
+     moment after they stop typing. Closed: not again for 30 days.
+   WHEN THE NOTIFICATION CARD SHOWS ("a good moment", MAS, 9 Dec 2026)
+     Only when the reader has been on the page for a few seconds AND has
+     scrolled well down it. "Not now" or the cross means: wait 14 days; the
+     second time, 45 days; the third time, never.
+   BOTH: never on /ask/, /join/ and the other pages in BLOCKED_PAGES. Never
+     while typing. Never two in one visit. Never within 3 days of the last.
    The notification card shows only in the installed app, or (when the
    browser cannot install) in the browser. On an iPhone it can show only in
    the installed app, because Apple allows notifications nowhere else.
@@ -57,12 +60,15 @@ var AppPrompts = (function () {
      Change a number here, and only here. */
 
   var SETTINGS = {
-    pagesBeforeInstall: 2,      // the reader has opened this many different pages (over time) before the install card
-    pagesBeforeNotify: 3,       // ... and this many before the notification card
+    resultsBeforeInstall: 2,    // the install card comes after this many tool results (over all visits)
+    secondsAfterResult: 2,      // ... and this long after the result, so it is seen first
+    daysToWaitInstall: 30,      // the install card was closed: not again for this long
+
+    pagesBeforeNotify: 3,       // the reader has opened this many different pages before the notification card
     secondsOnPage: 12,          // they have stayed on the page this long ...
     scrollPart: 0.6,            // ... and scrolled down past this part of it (0.6 = 60%)
     daysBetweenCards: 3,        // after any card, no other card for this long
-    daysToWait: [14, 45],       // after the 1st "Not now": wait 14 days; after the 2nd: 45; after the 3rd: never
+    daysToWait: [14, 45],       // the notification card: after the 1st "Not now" wait 14 days; the 2nd: 45; the 3rd: never
     memoryName: 'pv-app-prompts',
 
     // The Riba Check popup (part 7).
@@ -96,6 +102,7 @@ var AppPrompts = (function () {
   function newMemory() {
     return {
       pages: 0,            // different pages opened, over all visits
+      results: 0,          // tool results seen, over all visits (once per page visit)
       installNo: 0,        // times "Not now" was chosen on an install card
       installUntil: 0,     // no install card before this moment
       installDone: false,  // installed: never ask again
@@ -137,6 +144,7 @@ var AppPrompts = (function () {
     var ua = navigator.userAgent || '';
     var path = location.pathname.replace(/index\.html$/, '');
     return {
+      afterToolResult: false, // filled in later: are we asking because a tool just showed a result?
       installed: (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
                  window.navigator.standalone === true,
       ios: /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -165,9 +173,9 @@ var AppPrompts = (function () {
     if (facts.shownThisVisit || facts.blockedPage || facts.inApp || !facts.online) return null;
     if (now < memory.anyUntil) return null;
 
-    var installOk = !memory.installDone && now >= memory.installUntil &&
-                    memory.pages >= SETTINGS.pagesBeforeInstall;
-    var notifyOk = facts.canPush && facts.pushReady && facts.permission !== 'denied' && !facts.subscribed &&
+    var installOk = facts.afterToolResult && memory.results >= SETTINGS.resultsBeforeInstall &&
+                    !memory.installDone && now >= memory.installUntil;
+    var notifyOk = !facts.afterToolResult && facts.canPush && facts.pushReady && facts.permission !== 'denied' && !facts.subscribed &&
                    now >= memory.notifyUntil && memory.pages >= SETTINGS.pagesBeforeNotify;
 
     // The installed app: only notifications are left to offer.
@@ -318,16 +326,32 @@ var AppPrompts = (function () {
     if (typeof window.pvCount === 'function') window.pvCount(name);
   }
 
-  // Three small line drawings (README.md, "Icons": 24 pixels, 2px lines).
+  // Two small line drawings (README.md, "Icons": 24 pixels, 2px lines).
   var ICONS = {
     phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    bell: '<path d="M6 16.5h12l-1.4-1.6V11a4.6 4.6 0 0 0-9.2 0v3.9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
-    share: '<path d="M12 15V4.5M8.5 8 12 4.5 15.5 8"/><path d="M7 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 17.5 11H17"/>'
+    bell: '<path d="M6 16.5h12l-1.4-1.6V11a4.6 4.6 0 0 0-9.2 0v3.9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>'
   };
 
   function drawing(name, extraClass) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (extraClass ? ' class="' + extraClass + '"' : '') + '>' + ICONS[name] + '</svg>';
   }
+
+  // The iPhone's three steps as drawings: the same phone as on /app/, with
+  // what to tap in yellow.
+  function stepDrawing(shapes) {
+    return '<svg class="art phone-step" viewBox="0 0 120 96" aria-hidden="true">' +
+      '<rect class="fill-sky-soft" width="120" height="96" rx="8"/>' +
+      '<path class="fill-ink" d="M22 96V20a10 10 0 0 1 10-10h56a10 10 0 0 1 10 10v76z"/>' +
+      '<path class="fill-white" d="M28 96V20a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v76z"/>' + shapes + '</svg>';
+  }
+  var STEP_DRAWINGS = {
+    share: stepDrawing('<path class="line-bill" d="M36 46h40M36 56h48"/><path class="fill-sky-soft" d="M28 68h64v28H28z"/>' +
+      '<circle class="fill-sun" cx="60" cy="81" r="13"/><path class="line-tag" d="M55 79h-2v10h14V79h-2M60 83V72M56 76l4-4 4 4"/>'),
+    add: stepDrawing('<path class="fill-steel-light" d="M28 38a6 6 0 0 1 6-6h52a6 6 0 0 1 6 6v58H28z"/><path class="line-bill" d="M36 46h34"/>' +
+      '<rect class="fill-sun" x="28" y="58" width="64" height="22"/><path class="line-tag" d="M36 69h30M82 65v8M78 69h8"/>'),
+    done: stepDrawing('<path class="fill-sky" d="M28 16h64v80H28z"/><circle class="fill-sky-field" cx="60" cy="56" r="26"/>' +
+      '<rect class="fill-white" x="42" y="38" width="36" height="36" rx="9"/><image href="/assets/img/logo.svg" x="46" y="42" width="28" height="28"/>')
+  };
 
   // What each card says. Plain words, short sentences (README.md, "Writing rules").
   // The cards promise "no more than one a day": the checker keeps that true
@@ -335,19 +359,20 @@ var AppPrompts = (function () {
   var CARDS = {
     'install-android': {
       icon: 'phone',
-      title: 'Get the Purevesting app',
+      title: 'Keep Purevesting on your home screen',
+      titleComputer: 'Keep Purevesting on your computer',
       text: 'No app store. Free.',
       yes: 'Install',
       no: 'Not now'
     },
     'install-ios': {
-      icon: 'phone',
-      title: 'Add to Home Screen',
-      steps: '<ol class="app-card-steps">' +
-               '<li>Tap <strong>Share</strong> ' + drawing('share', 'app-card-share') + '. Not there? Tap <strong>···</strong> first.</li>' +
-               '<li>Tap <strong>Add to Home Screen</strong>.</li>' +
-               '<li>Tap <strong>Add</strong>.</li>' +
-             '</ol>',
+      title: 'Keep Purevesting on your home screen',
+      steps: '<ol class="phone-steps app-card-steps">' +
+               '<li>' + STEP_DRAWINGS.share + '<span>Tap <strong>Share</strong></span></li>' +
+               '<li>' + STEP_DRAWINGS.add + '<span>Tap <strong>Add to Home Screen</strong></span></li>' +
+               '<li>' + STEP_DRAWINGS.done + '<span>Tap <strong>Add</strong></span></li>' +
+             '</ol>' +
+             '<p class="app-card-hint">No Share button? Tap <strong>···</strong> first.</p>',
       more: '<a href="/app/#iphone">More help</a>',
       no: 'Got it'
     },
@@ -370,21 +395,31 @@ var AppPrompts = (function () {
     openCard = null;
   }
 
-  // "Not now": wait a while (2nd time longer; the third time, never).
+  // "Not now" or the cross. The install card stays away for 30 days, each
+  // time. The notification card waits longer the second time, and after the
+  // third it never comes back.
   function snooze(memory, kind) {
-    var name = kind === 'notify' ? 'notify' : 'install';
-    memory[name + 'No'] += 1;
-    var days = SETTINGS.daysToWait[memory[name + 'No'] - 1];
-    memory[name + 'Until'] = days ? Date.now() + days * DAY : NEVER;
+    if (kind === 'notify') {
+      memory.notifyNo += 1;
+      var days = SETTINGS.daysToWait[memory.notifyNo - 1];
+      memory.notifyUntil = days ? Date.now() + days * DAY : NEVER;
+    } else {
+      memory.installNo += 1;
+      memory.installUntil = Date.now() + SETTINGS.daysToWaitInstall * DAY;
+    }
     saveMemory(memory);
   }
 
   // Puts a card on the screen. `kind` is one of the three above.
   function showCard(kind, memory) {
     var words = CARDS[kind];
+    var onPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || kind === 'install-ios';
+    var title = !onPhone && words.titleComputer ? words.titleComputer : words.title;
     var element = document.createElement('aside');
-    element.className = 'app-card';
-    element.setAttribute('role', 'dialog');
+    element.className = 'app-card' + (words.steps ? ' app-card-drawn' : '');
+    // The notification card takes the keyboard's focus. The install card does
+    // not: it comes while someone is using a tool, so their place stays.
+    element.setAttribute('role', kind === 'notify' ? 'dialog' : 'region');
     element.setAttribute('aria-labelledby', 'app-card-title');
     element.tabIndex = -1;
 
@@ -394,9 +429,9 @@ var AppPrompts = (function () {
       '<button type="button" class="app-card-close" aria-label="Close">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
       '</button>' +
-      '<span class="icon" aria-hidden="true">' + drawing(words.icon) + '</span>' +
+      (words.icon ? '<span class="icon" aria-hidden="true">' + drawing(words.icon) + '</span>' : '') +
       '<div class="app-card-body">' +
-        '<h2 id="app-card-title">' + words.title + '</h2>' +
+        '<h2 id="app-card-title">' + title + '</h2>' +
         (words.text ? '<p class="app-card-text" aria-live="polite">' + words.text + '</p>' : '') +
         (words.steps || '') +
         '<div class="app-card-actions">' +
@@ -411,7 +446,9 @@ var AppPrompts = (function () {
     document.addEventListener('keydown', card.onKey);
     openCard = card;
     document.body.appendChild(element);
-    try { element.focus({ preventScroll: true }); } catch (problem) { /* older browsers */ }
+    if (kind === 'notify') {
+      try { element.focus({ preventScroll: true }); } catch (problem) { /* older browsers */ }
+    }
 
     // Remember that a card was shown: nothing else for a few days.
     memory.anyUntil = Date.now() + SETTINGS.daysBetweenCards * DAY;
@@ -677,12 +714,14 @@ var AppPrompts = (function () {
     saveMemory(memory);
   }
 
-  // Decides, and shows the card.
-  function decide(memory) {
+  // Decides, and shows the card. `afterToolResult` is true when a tool has
+  // just shown a result: only then can it be the install card.
+  function decide(memory, afterToolResult) {
     var facts = readFacts();
+    facts.afterToolResult = afterToolResult === true;
     // The helper is asked about notifications only when that card could
     // actually be chosen, so most visits make no extra request.
-    var couldNotify = facts.canPush && facts.permission !== 'denied' &&
+    var couldNotify = !facts.afterToolResult && facts.canPush && facts.permission !== 'denied' &&
                       Date.now() >= memory.notifyUntil && memory.pages >= SETTINGS.pagesBeforeNotify;
     var gathered = couldNotify
       ? Promise.all([getPushKey(), isOn()]).then(function (answers) {
@@ -697,6 +736,25 @@ var AppPrompts = (function () {
       // opened while we were asking the helper.
       if (kind && !openCard && !shownThisVisit()) showCard(kind, memory);
     });
+  }
+
+  // THE INSTALL CARD'S MOMENT (step 6.1). A tool showed a result: count it on
+  // this phone. From the second one on, wait until the visitor has seen it and
+  // is not typing, then decide.
+  function countResults() {
+    function gotResult() {
+      var memory = loadMemory();
+      memory.results += 1;
+      saveMemory(memory);
+      if (memory.results < SETTINGS.resultsBeforeInstall) return;
+      setTimeout(function tryNow() {
+        if (document.hidden || typingNow()) { setTimeout(tryNow, 1000); return; }
+        decide(loadMemory(), true);
+      }, SETTINGS.secondsAfterResult * 1000);
+    }
+    // site.js part 10 says so once per page visit; perhaps before this file arrived.
+    if (window.toolResultShown) gotResult();
+    else document.addEventListener('tool-result', gotResult, { once: true });
   }
 
   // THE "NOTIFICATIONS" BOX ON /app/. The page holds the words and an empty
@@ -766,6 +824,7 @@ var AppPrompts = (function () {
     countThisPage(memory);
     startNotifyBox();
     startRibaPopup();
+    countResults();
     if (readFacts().blockedPage) return;
     waitForAGoodMoment(function () { decide(loadMemory()); });
   }

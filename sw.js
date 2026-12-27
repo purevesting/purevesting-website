@@ -46,6 +46,12 @@
    - My Purevesting (since step 5.1: /me/): the page, its script and
      my-store.js (which every Save button uses) are saved the same way. What
      a visitor saves is not in here: it is in the browser's own storage.
+   - The last four tools (since step 6.1): the loan calculator, the SIP
+     calculator, the purification calculator and the stock screener (with
+     its list of the other companies on NSE), and /tools/ itself. So EVERY
+     tool works in flight mode after one visit. A new tool? Add its page and
+     its scripts to PRECACHE, its page to PRECACHE_PAGES, and a line to the
+     list on /offline/ (tests/offline.test.js checks all three).
    - The Riba Check result page (/result/, since the Riba Check): never
      saved and never touched. Its link carries the visitor's own answers, and
      a saved copy would keep them on the phone. The full plan (/plan/) is
@@ -73,7 +79,7 @@
    v2), so phones that already have the app replace their saved copies.
    ========================================================================== */
 
-var VERSION = 'v15';  // v15: My Purevesting, and the script behind every Save button (25 Dec 2026)
+var VERSION = 'v16';  // v16: every tool offline, and the light stylesheet (step 6.1, 27 Dec 2026)
 var STATIC = 'pv-static-' + VERSION;   // the stylesheet, scripts, fonts, images
 var PAGES  = 'pv-pages-' + VERSION;    // pages, saved as people open them
 var OFFLINE_URL = '/offline/';
@@ -85,6 +91,11 @@ var DEBT_URL = '/debt-planner/';               // the debt planner (step 2.5)
 var CHECK_URL = '/check-a-stock/';             // check a company yourself (step 4.3)
 var MINE_URL = '/check-my-stocks/';            // check my stocks (step 4.4)
 var ME_URL = '/me/';                           // My Purevesting (step 5.1)
+var LOAN_URL = '/loan-calculator/';            // the loan calculator (saved since step 6.1)
+var SIP_URL = '/sip-calculator/';              // the SIP calculator (saved since step 6.1)
+var PURIFY_URL = '/purification-calculator/';  // the purification calculator (saved since step 6.1)
+var SCREENER_URL = '/screener/';               // the stock screener (saved since step 6.1)
+var TOOLS_URL = '/tools/';                     // the list of every tool (saved since step 6.1)
 var MAP_URL = '/map/';                         // the halal map (steps 3.1 and 3.6)
 var ANSWERS_URL = '/assets/data/answers.json';  // what the one search box looks in (step 2.3)
 var SEARCH_URL = '/search/';                   // the Search page (step 2.3)
@@ -92,10 +103,10 @@ var START_URL = '/start/';                     // the page for the Instagram bio
 
 // Saved the moment the app is installed (or the site is first visited), so
 // the home page, the "you're offline" page, the four room pages, the zakat
-// calculator (with its scripts and the rates), the interest tool (with its
-// scripts), Nisab today, the debt planner, the company check, check my
-// stocks and My Purevesting (with their scripts), and (since step 2.3) the Search page and the start page, with the
-// one box's script and answers, open even with no internet.
+// calculator (with its scripts and the rates), every other tool (with its
+// scripts), My Purevesting, and (since step 2.3) the Search page and the
+// start page, with the one box's script and answers, open even with no
+// internet.
 var PRECACHE = [
   '/',
   OFFLINE_URL,
@@ -110,10 +121,15 @@ var PRECACHE = [
   CHECK_URL,
   MINE_URL,
   ME_URL,
+  LOAN_URL,
+  SIP_URL,
+  PURIFY_URL,
+  SCREENER_URL,
+  TOOLS_URL,
   MAP_URL,
   SEARCH_URL,
   START_URL,
-  '/assets/site.css',
+  '/assets/site.min.css',
   '/assets/site.js',
   '/assets/share-card.js',
   '/assets/calc/nisab.js',
@@ -127,6 +143,8 @@ var PRECACHE = [
   '/assets/tools/debt-page.js',
   '/assets/calc/screen.js',
   '/assets/tools/screen-page.js',
+  '/assets/calc/loan.js',
+  '/screener/outside-nifty500.js',
   '/assets/calc/match.js',
   '/assets/tools/my-stocks-page.js',
   '/assets/calc/map.js',
@@ -139,12 +157,13 @@ var PRECACHE = [
   '/assets/fonts/bricolage-grotesque-rupee-wght.woff2',
   '/assets/fonts/plus-jakarta-sans-rupee-wght.woff2',
   '/assets/img/logo.svg',
-  '/assets/img/byline-96.webp'
+  '/assets/img/byline-96.webp',
+  '/assets/img/rooftops.svg'
 ];
 
 // The pages in that list; they go in the pages store.
 var PRECACHE_PAGES = ['/', OFFLINE_URL, '/riba/', '/save/', '/invest/', '/zakat/', ZAKAT_URL, INTEREST_URL, NISAB_URL,
-                      DEBT_URL, CHECK_URL, MINE_URL, ME_URL, MAP_URL, SEARCH_URL, START_URL];
+                      DEBT_URL, CHECK_URL, MINE_URL, ME_URL, LOAN_URL, SIP_URL, PURIFY_URL, SCREENER_URL, TOOLS_URL, MAP_URL, SEARCH_URL, START_URL];
 
 
 /* 1. INSTALL — save the list above ======================================= */

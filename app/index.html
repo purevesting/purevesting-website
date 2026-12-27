@@ -60,7 +60,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.min.css">
 
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -95,6 +95,11 @@ window.addEventListener('beforeinstallprompt', function (event) {
      ================================================================== -->
 
 <!-- HEADER START -->
+<!-- SKIP THE MENU (step 6.1): the first thing the Tab key reaches. Nobody
+     sees it until then. It jumps past the menu to the line under the
+     header, so a keyboard or a screen reader need not go through every
+     link of the menu on every page. -->
+<a class="skip-link" href="#after-menu">Skip the menu</a>
 <header class="site-header">
   <div class="wrap">
     <a class="site-logo" href="/">
@@ -209,6 +214,7 @@ window.addEventListener('beforeinstallprompt', function (event) {
     </nav>
   </div>
 </header>
+<div id="after-menu" tabindex="-1"></div>
 <!-- HEADER END -->
 
 <!-- ======================= END HEADER =============================== -->
@@ -375,6 +381,27 @@ window.addEventListener('beforeinstallprompt', function (event) {
 
 
   <!-- ============================================================
+       WHAT IT LOOKS LIKE — four real screens of the app (step 6.1, taken 27
+       Dec 2026). New ones: README.md, "The app's pictures".
+       ============================================================ -->
+
+  <section class="section plain-page app-looks">
+    <div class="wrap">
+
+      <h2>What it looks like</h2>
+
+      <ul class="app-shots">
+        <li><img src="/assets/img/app/shot-home.webp" width="390" height="844" alt="The home page: the search box and the house with its four rooms" loading="lazy"><span>Home</span></li>
+        <li><img src="/assets/img/app/shot-screener.webp" width="390" height="844" alt="The stock screener with its answer for one company" loading="lazy"><span>Is my stock halal?</span></li>
+        <li><img src="/assets/img/app/shot-zakat.webp" width="390" height="844" alt="The zakat calculator with an example worked out" loading="lazy"><span>Zakat calculator</span></li>
+        <li><img src="/assets/img/app/shot-loan.webp" width="390" height="844" alt="The loan calculator with what an example loan costs" loading="lazy"><span>Loan calculator</span></li>
+      </ul>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
        NOTIFICATIONS (9 Dec 2026) — where a reader turns them on and,
        just as easily, off. Hidden until assets/app-prompts.js knows that
        notifications can work on this phone and that the helper has them
@@ -422,8 +449,9 @@ window.addEventListener('beforeinstallprompt', function (event) {
         </li>
         <li>
           <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-ink" x="28" y="3" width="42" height="66" rx="7"/><rect class="fill-sky-field" x="33" y="10" width="32" height="51" rx="2"/><path class="line-go" d="M49 18v22M39 32l10 10 10-10"/><path class="line-go" d="M39 52h20"/></svg>
-          <div><h3>Pages you've opened work offline</h3>
-          <p>Even with no internet.</p></div>
+          <div><h3>It works offline</h3>
+          <p>The calculators, the stock checks and every page you've opened
+             before.</p></div>
         </li>
         <li>
           <svg class="art spot" viewBox="0 0 96 72" aria-hidden="true"><rect class="fill-white" x="20" y="10" width="56" height="54" rx="6"/><path class="fill-sky-deep" d="M26 10h44a6 6 0 0 1 6 6v10H20V16a6 6 0 0 1 6-6z"/><path class="fill-steel-light" d="M28 33h9v8h-9zM43 33h9v8h-9zM58 33h9v8h-9zM28 47h9v8h-9z"/><path class="fill-green" d="M43 46h24v11H43z"/></svg>

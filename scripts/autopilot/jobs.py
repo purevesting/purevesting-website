@@ -33,11 +33,11 @@ JOBS = {
         "days": 7,
     },
     "ramadan": {
-        "name": "The Ramadan banner, on and off",
+        "name": "The Ramadan banner and the app's four shortcuts, on and off",
         "often": "every day",
         "workflow": "season-switch.yml",
         "command": [PYTHON, "scripts/season_switch.py"],
-        "saves": ["*.html"],
+        "saves": ["*.html", "manifest.json"],
         "message": "The Ramadan switch",
         "shows": "The banner stays as it was.",
         "problem": "The Ramadan switch did not run",

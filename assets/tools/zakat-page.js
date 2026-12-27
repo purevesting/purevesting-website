@@ -934,7 +934,38 @@
   // preview, its three sizes, "Show my amount" (off at the start) and the
   // Share button. assets/share-card.js draws it. Without it (an old
   // browser), Share sends the link, as before.
-  var sharer = window.PurevestingShare;
+  // That file is big, so it is fetched only when someone starts to use the
+  // page (step 6.1): by the time they tap Share it is there. sw.js keeps a
+  // copy, so it works with no internet too.
+  var sharer = null;
+  var sharerState = '';          // '', then 'asked', then 'here'
+  var waitingForSharer = [];     // what to do when it has arrived (or failed)
+
+  function getSharer(then) {
+    if (then) waitingForSharer.push(then);
+    if (sharerState === 'here') tellWaiting();
+    if (sharerState !== '') return;
+    sharerState = 'asked';
+    var script = document.createElement('script');
+    script.src = '/assets/share-card.js';
+    script.onload = function () {
+      sharerState = 'here';
+      sharer = window.PurevestingShare || null;
+      if (sharer) byId('share-picture').textContent = sharer.canShareFiles ? 'Share the picture' : 'Download the picture';
+      tellWaiting();
+    };
+    script.onerror = function () { sharerState = ''; tellWaiting(); };   // try again at the next tap
+    document.head.appendChild(script);
+  }
+
+  function tellWaiting() {
+    waitingForSharer.splice(0).forEach(function (then) { then(); });
+  }
+
+  ['pointerdown', 'focusin'].forEach(function (kind) {
+    form.addEventListener(kind, function () { getSharer(); }, { once: true });
+  });
+
   var sharePanel = byId('share-panel');
   var amountSwitch = byId('share-amount');
 
@@ -957,9 +988,13 @@
 
   function toggleSharePanel() {
     if (!sharer) {
-      shareLink();
+      getSharer(function () { if (sharer) openOrCloseSharePanel(); else shareLink(); });
       return;
     }
+    openOrCloseSharePanel();
+  }
+
+  function openOrCloseSharePanel() {
     var button = byId('share-button');
     var open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -971,9 +1006,6 @@
     sharer.shareZakatPicture(shareSize(), amountWords, amountSwitch.checked);
   }
 
-  if (sharer) {
-    byId('share-picture').textContent = sharer.canShareFiles ? 'Share the picture' : 'Download the picture';
-  }
   amountSwitch.checked = false;       // off every time the page opens
 
   function toggleWhatNext() {

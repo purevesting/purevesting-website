@@ -82,7 +82,9 @@ def undo():
 def save(job):
     """Checks, tests and saves the job's changes. Gives back (did it save
     something, why it could not)."""
-    shell(["git", "add", "-A", "--"] + [path for path in job["saves"]
+    # Every job may save the light stylesheet: if somebody changed site.css and
+    # forgot the page maker, the next job that runs it puts that right.
+    shell(["git", "add", "-A", "--"] + [path for path in job["saves"] + ["assets/site.min.css"]
                                          if "*" in path or (SITE / path).exists()])
     _, left_over = shell(["git", "status", "--porcelain"])
     strange = [line[3:] for line in left_over.splitlines() if line[1] != " "]
