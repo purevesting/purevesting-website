@@ -143,3 +143,66 @@ When:  2027-01-06 21:30
 Title: One halal finance question a week.
 Text:  HalalEdge. One free email, with sources.
 Open:  /newsletter/
+
+
+# ---- Planned by the autopilot on 30 December 2026, up to 3 February 2027, from data/notification-pool.txt.
+
+When:  2027-01-09 21:30
+Title: Is there a halal bank in India?
+Text:  The short answer, and what exists instead.
+Open:  /halal-bank-india/
+
+When:  2027-01-11 21:30
+Title: Is this halal scheme real?
+Text:  Seven warning signs. Check it in 3 minutes.
+Open:  /is-it-registered/
+
+When:  2027-01-13 21:30
+Title: Which loan should you close first?
+Text:  Type your loans. See the order and the month.
+Open:  /debt-planner/
+
+When:  2027-01-16 21:30
+Title: Is Sukanya Samriddhi halal?
+Text:  What scholars in India say, and what to do about it.
+Open:  /instruments/sukanya-samriddhi/
+
+When:  2027-01-18 21:30
+Title: Do you pay zakat on your PF?
+Text:  The compulsory part and the extra part differ.
+Open:  /zakat/pf-ppf-nps/
+
+When:  2027-01-20 21:30
+Title: How many Indian stocks are halal?
+Text:  See the Nifty 500 as squares. Then look up yours.
+Open:  /halal-stocks/
+
+When:  2027-01-23 21:30
+Title: How does an interest-free cooperative work?
+Text:  One drawing. And five questions to ask before you join.
+Open:  /save/how-a-cooperative-works/
+
+When:  2027-01-25 21:30
+Title: Zakat on jewellery you wear?
+Text:  Scholars differ. See both views.
+Open:  /zakat/gold/
+
+When:  2027-01-27 21:30
+Title: What could your SIP grow to?
+Text:  Year by year. Starting from a real past return.
+Open:  /sip-calculator/
+
+When:  2027-01-30 21:30
+Title: Four halal mutual funds, side by side.
+Text:  And two that sound halal but are not. See which.
+Open:  /compare/shariah-mutual-funds/
+
+When:  2027-02-01 21:30
+Title: Zakat on shares and SIPs?
+Text:  Kept for years or sold soon? The answer changes.
+Open:  /zakat/shares-mutual-funds/
+
+When:  2027-02-03 21:30
+Title: Own halal shares?
+Text:  See how much to give away to purify the income.
+Open:  /purification-calculator/
